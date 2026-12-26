@@ -19,7 +19,7 @@ DECKS = [
                 "title": "Chọn đúng khối theo loại tín hiệu",
                 "img": "hinh/docx_cd01_so_do_khoi.png",
                 "formula": "Đầu vào  →  Điều hòa / ADC  →  MCU  →  PWM / Driver  →  Tải",
-                "mnemonic": "Analog → ADC  ·  Mức 0/1 → GPIO  ·  Xung → Timer/Counter  ·  Bản tin → UART/SPI/I2C",
+                "mnemonic": "Analog → ADC  |  Mức 0/1 → GPIO  |  Xung → Timer/Counter  |  Bản tin → UART/SPI/I2C",
                 "points": [
                     ("key", "Mục đích", "Trả lời 3 câu hỏi: <b>đo gì</b> → <b>quyết định gì</b> → <b>tác động ra sao</b>"),
                     ("rule", "Bảo vệ áp", "Dải điện áp cảm biến phải nằm <b>gọn trong dải ADC</b> của MCU"),
@@ -31,8 +31,8 @@ DECKS = [
                 "kicker": "Chuyên đề 2 · ADC & Dung lượng lưu",
                 "title": "Đổi điện áp liên tục thành mã số",
                 "img": "hinh/docx_cd02_adc.png",
-                "formula": "q = Vref / 2ᴺ    ·    code = ⌊Vin / q⌋    ·    Dung lượng = số mẫu × byte/mẫu",
-                "mnemonic": "q: bước lượng tử (V/mức) · Vref: áp tham chiếu · Vin: áp vào · N: số bit ADC (mã 0 → 2ᴺ−1)",
+                "formula": "q = Vref / 2ᴺ  |  code = ⌊Vin / q⌋  |  Dung lượng = số mẫu × byte/mẫu",
+                "mnemonic": "q: bước lượng tử (V/mức)  |  Vref: áp tham chiếu  |  Vin: áp vào  |  N: số bit ADC (mã 0 → 2ᴺ−1)",
                 "points": [
                     ("key", "Bản chất", "ADC chia dải điện áp <b>0 → Vref</b> thành <b>2ᴺ</b> mức đều nhau"),
                     ("rule", "Quy ước mã", "Làm đúng đề: <b>cắt phần nguyên</b> ⌊Vin/q⌋ khác với làm tròn gần nhất"),
@@ -44,8 +44,8 @@ DECKS = [
                 "kicker": "Chuyên đề 3 · Timer, Chu kỳ & Tràn [MỞ RỘNG]",
                 "title": "Đo chu kỳ, độ rộng xung & đếm vòng",
                 "img": "hinh/docx_cd03_timer.png",
-                "formula": "T = số nhịp × Ttick    ·    f = 1 / T    ·    D = Thigh / T    ·    nhịp = (sau − trước) mod M",
-                "mnemonic": "T: chu kỳ · f: tần số · D: duty cycle · Thigh: tg mức cao · Ttick: tg 1 nhịp · M = 2ᴺ (số trạng thái)",
+                "formula": "T = số nhịp × Ttick  |  f = 1 / T  |  D = Thigh / T  |  nhịp = (sau − trước) mod M",
+                "mnemonic": "T: chu kỳ  |  f: tần số  |  D: duty cycle  |  Thigh: tg mức cao  |  Ttick: tg 1 nhịp  |  M = 2ᴺ (số trạng thái)",
                 "points": [
                     ("key", "Đo chu kỳ T", "Lấy khoảng cách giữa <b>hai cạnh lên liên tiếp</b>"),
                     ("key", "Đo độ rộng", "Lấy khoảng cách từ <b>cạnh lên đến cạnh xuống kế tiếp</b> (Thigh)"),
@@ -57,8 +57,8 @@ DECKS = [
                 "kicker": "Chuyên đề 4 · Cache ánh xạ trực tiếp",
                 "title": "Khối bộ nhớ đi vào dòng cache nào?",
                 "img": "hinh/docx_cd04_cache.png",
-                "formula": "số khối = ⌊địa chỉ / B⌋    ·    dòng cache = số khối mod N    ·    AMAT = hit + miss_rate × penalty",
-                "mnemonic": "B: kích thước 1 khối (byte) · N: số dòng cache · hit: tg trúng · penalty: tg phạt thêm khi trượt",
+                "formula": "số khối = ⌊địa chỉ / B⌋  |  dòng cache = số khối mod N  |  AMAT = hit + miss_rate × penalty",
+                "mnemonic": "B: kích thước 1 khối (byte)  |  N: số dòng cache  |  hit: tg trúng  |  penalty: tg phạt thêm khi trượt",
                 "points": [
                     ("key", "2 tính cục bộ", "Dùng lại cùng địa chỉ = <b>thời gian</b>  ·  Đọc phần tử liền kề = <b>không gian</b>"),
                     ("rule", "Tránh nhầm", "<b>Dòng cache</b> là chỗ chứa; <b>khối bộ nhớ</b> là dữ liệu nạp vào chỗ chứa đó"),
@@ -76,8 +76,8 @@ DECKS = [
                 "kicker": "Chuyên đề 5 · Giao tiếp & Thời gian truyền",
                 "title": "Phân biệt khung truyền UART · SPI · I2C",
                 "img": "hinh/docx_cd05_giao_tiep.png",
-                "formula": "t_truyền = tổng số bit trên dây / tốc độ (bit/s)    ·    Tỷ lệ hữu ích = payload / (payload + header)",
-                "mnemonic": "UART 8N1 = 10 bit/byte   ·   SPI = 8 clock/byte   ·   I2C = 9 clock/byte",
+                "formula": "t_truyền = tổng số bit trên dây / tốc độ (bit/s)  |  Tỷ lệ hữu ích = payload / (payload + header)",
+                "mnemonic": "UART 8N1 = 10 bit/byte  |  SPI = 8 clock/byte  |  I2C = 9 clock/byte",
                 "points": [
                     ("key", "UART 8N1", "1 start + 8 data + 1 stop = <b>10 bit/byte</b> (không đồng bộ)"),
                     ("key", "SPI", "Song công toàn phần: truyền 2 chiều cùng lúc → <b>không nhân đôi clock</b> · mỗi slave cần <b>CS riêng</b> · chỉnh cạnh bằng <b>CPOL/CPHA</b>"),
@@ -90,7 +90,7 @@ DECKS = [
                 "title": "Khung tin, CRC & bộ đệm đôi DMA",
                 "img": "hinh/docx_cd05_giao_tiep.png",
                 "formula": "DMA ghi vùng A  ||  CPU đọc vùng B   →   Đổi vai khi hoàn tất",
-                "mnemonic": "Bán song công = 2 chiều luân phiên  ·  Toàn song công = 2 chiều đồng thời",
+                "mnemonic": "Bán song công = 2 chiều luân phiên  |  Toàn song công = 2 chiều đồng thời",
                 "points": [
                     ("rule", "Tách khung", "Nghe giữa luồng byte → dùng <b>dấu đầu khung có thoát ký tự</b> (escape)"),
                     ("key", "Kiểm tra CRC", "Phát hiện khung sai toàn vẹn — <b>không</b> mã hóa và <b>không</b> tự sửa/chỉ bit lỗi"),
@@ -102,8 +102,8 @@ DECKS = [
                 "kicker": "Chuyên đề 6 · Máy trạng thái (FSM) & Bộ đệm",
                 "title": "Hệ thống cần ghi nhớ lịch sử",
                 "img": "hinh/docx_cd06_fsm.png",
-                "formula": "trạng thái kế = δ(trạng thái hiện tại, sự kiện)    ·    chỉ số vòng = (hiện tại + bước) mod M",
-                "mnemonic": "δ: quy tắc chuyển trạng thái · M: số ô/trạng thái trong vòng · k: số bước/xung tiến thêm",
+                "formula": "trạng thái kế = δ(trạng thái hiện tại, sự kiện)  |  chỉ số vòng = (hiện tại + bước) mod M",
+                "mnemonic": "δ: quy tắc chuyển trạng thái  |  M: số ô/trạng thái trong vòng  |  k: số bước/xung tiến thêm",
                 "points": [
                     ("key", "Cấu tạo FSM", "Phải rõ: <b>trạng thái đầu</b> · <b>cung chuyển</b> · <b>hành động</b> · <b>quy ước sự kiện lạ</b>"),
                     ("rule", "Chống dội nút", "Lọc dội (chờ ổn định giữa <i>thời gian dội</i> và <i>thời gian giữ</i>) rồi mới phát 1 sự kiện"),
@@ -121,8 +121,8 @@ DECKS = [
                 "kicker": "Chuyên đề 7 · Lịch tác vụ, Đáp ứng & Hạn",
                 "title": "Đáp ứng gồm cả CHẠY lẫn CHỜ",
                 "img": "hinh/docx_cd07_lich_tac_vu.png",
-                "formula": "R = kết thúc − phát hành    ·    deadline_abs = phát hành + D    ·    U = Σ(Ci / Ti)",
-                "mnemonic": "R: tg đáp ứng · Ci: tg chạy · Ti: chu kỳ · D: hạn tương đối · U: tải CPU · Jitter: độ lệch max",
+                "formula": "R = kết thúc − phát hành  |  deadline_abs = phát hành + D  |  U = Σ(Ci / Ti)",
+                "mnemonic": "R: tg đáp ứng  |  Ci: tg chạy  |  Ti: chu kỳ  |  D: hạn tương đối  |  U: tải CPU  |  Jitter: độ lệch max",
                 "points": [
                     ("key", "Quan trọng", "Trên <b>1 lõi</b>, ngắt chỉ đổi thứ tự dùng CPU — tác vụ ưu tiên cao chiếm CPU làm tác vụ thấp chờ"),
                     ("rule", "Kiểm tra hạn", "<b>Tải CPU U &lt; 100% KHÔNG đảm bảo đúng hạn</b> — phải vẽ trục thời gian kiểm tra"),
@@ -135,7 +135,7 @@ DECKS = [
                 "title": "ISR thoát nhanh — Bảo vệ dữ liệu chung",
                 "img": "hinh/docx_cd08_isr_queue.png",
                 "formula": "cập nhật dùng chung (đọc → sửa → ghi)  =  PHẢI dùng Mutex hoặc thao tác nguyên tử",
-                "mnemonic": "Cờ đơn: chỉ biết CÓ ≥ 1 sự kiện  ·  Hàng đợi (Queue): giữ ĐỦ số lượng, thứ tự & dấu thời gian",
+                "mnemonic": "Cờ đơn: chỉ biết CÓ ≥ 1 sự kiện  |  Hàng đợi (Queue): giữ ĐỦ số lượng, thứ tự & dấu thời gian",
                 "points": [
                     ("key", "Nguyên tắc ISR", "Chỉ xác nhận ngắt, lưu tối thiểu rồi <b>báo cho task</b> xử lý nặng (không phân tích gói/in log)"),
                     ("warn", "Race condition", "Hai tác vụ cùng đọc trước khi ghi sẽ <b>ghi đè và làm mất 1 lần cập nhật</b>"),
@@ -147,7 +147,7 @@ DECKS = [
                 "kicker": "Chuyên đề 9 · Độ trễ & Thông lượng (Pipeline)",
                 "title": "Tách riêng độ trễ mẫu đầu và nhịp ra",
                 "img": "hinh/docx_cd09_pipeline.png",
-                "formula": "độ trễ mẫu đầu = Σ(từng tầng)    ·    nhịp đầu ra ≈ max(từng tầng)",
+                "formula": "độ trễ mẫu đầu = Σ(từng tầng)  |  nhịp đầu ra ≈ max(từng tầng)",
                 "mnemonic": "K mẫu hoàn tất = độ trễ mẫu đầu + (K − 1) × nhịp đầu ra",
                 "points": [
                     ("key", "Độ trễ (Latency)", "Thời gian <b>1 mẫu</b> đi xuyên từ tầng đầu tiên đến tầng cuối cùng"),
@@ -166,7 +166,7 @@ DECKS = [
                 "kicker": "Chuyên đề 10 · Bộ đệm khi mất mạng [MỞ RỘNG]",
                 "title": "Tồn đọng khi mất — Xả ròng khi có lại",
                 "img": "hinh/docx_cd10_buffer.png",
-                "formula": "tồn cuối = tồn đầu + sinh mới − đã gửi    ·    t_xả = tồn / (tốc độ gửi − tốc độ sinh)",
+                "formula": "tồn cuối = tồn đầu + sinh mới − đã gửi  |  t_xả = tồn / (tốc độ gửi − tốc độ sinh)",
                 "mnemonic": "Khi mạng có lại, dữ liệu MỚI vẫn tiếp tục sinh → phải trừ tốc độ sinh ra!",
                 "points": [
                     ("key", "Điều kiện vơi", "Tốc độ gửi thành công phải <b>lớn hơn tốc độ sinh</b> thì bộ đệm mới tự cạn"),
@@ -179,8 +179,8 @@ DECKS = [
                 "kicker": "Chuyên đề 11 · Dòng trung bình & Pin [MỞ RỘNG]",
                 "title": "Cộng điện lượng theo thời gian từng chế độ",
                 "img": "hinh/docx_cd11_pin.png",
-                "formula": "Iavg = Σ(Ii × ti) / Σti    ·    tuổi thọ pin lý tưởng (giờ) = dung lượng (mAh) / Iavg (mA)",
-                "mnemonic": "Ii: dòng ở chế độ i (mA) · ti: tg ở chế độ i (s) · Iavg: dòng trung bình (mA) · mAh: dung lượng pin",
+                "formula": "Iavg = Σ(Ii × ti) / Σti  |  tuổi thọ pin lý tưởng (giờ) = dung lượng (mAh) / Iavg (mA)",
+                "mnemonic": "Ii: dòng ở chế độ i (mA)  |  ti: tg ở chế độ i (s)  |  Iavg: dòng trung bình (mA)  |  mAh: dung lượng pin",
                 "points": [
                     ("key", "Cách tính đúng", "Lấy <b>dòng × thời gian</b> của từng trạng thái (đo, gửi, ngủ) cộng lại rồi chia tổng chu kỳ"),
                     ("rule", "Ưu tiên tối ưu", "Tác động vào chế độ chiếm <b>điện lượng lớn nhất</b> (thường là lúc phát/gửi) hiệu quả hơn"),
@@ -193,7 +193,7 @@ DECKS = [
                 "title": "Yêu cầu đo được & Cận trễ xấu nhất",
                 "img": "hinh/docx_cd12_kiem_thu.png",
                 "formula": "R_max ≈ T_sample × N_mẫu + T_xử_lý + T_đầu_ra   ≤   D",
-                "mnemonic": "R_max: trễ xấu nhất · T_sample: chu kỳ đọc · N_mẫu: số mẫu xác nhận · D: hạn chót yêu cầu",
+                "mnemonic": "R_max: trễ xấu nhất  |  T_sample: chu kỳ đọc  |  N_mẫu: số mẫu xác nhận  |  D: hạn chót yêu cầu",
                 "points": [
                     ("key", "Thử cận trễ", "Đặt sự kiện đến <b>ngay sát sau lần đọc vừa xong</b> để lộ thời gian chờ xấu nhất"),
                     ("rule", "Cô lập biến", "So sánh 2 bản firmware hoặc đo overhead log → <b>giữ nguyên bo mạch, tải và đầu vào</b>"),
@@ -212,7 +212,7 @@ DECKS = [
                 "title": "Mẫu 1: Bộ đệm FIFO khi bộ nhớ bận",
                 "img": "hinh/docx_de_a_fifo.png",
                 "formula": "Cảm biến  →  (SPI / ADC)  →  MCU  →  FIFO (trong RAM)  →  Bộ ghi  →  Thẻ nhớ / Flash",
-                "mnemonic": "Ý a) Sơ đồ khối 1,0 đ   ·   Ý b) Tính toán 1,0 đ   ·   Ý c) 2 ca thử sát biên 0,5 đ",
+                "mnemonic": "Ý a) Sơ đồ khối 1,0 đ  |  Ý b) Tính toán 1,0 đ  |  Ý c) 2 ca thử sát biên 0,5 đ",
                 "points": [
                     ("key", "Vị trí FIFO", "Phải vẽ <b>FIFO nằm trong RAM</b>, đứng <b>sau MCU</b> và <b>trước bộ ghi/thẻ nhớ</b>"),
                     ("rule", "Chú thích ngắn", "Ghi rõ: khi thẻ bận MCU vẫn nhận mẫu vào FIFO; khi rảnh bộ ghi rút từ FIFO ra thẻ"),

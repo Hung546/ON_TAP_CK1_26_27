@@ -78,7 +78,10 @@ $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \
 
 ### 11.4. Tự luyện & đáp số
 - **Đề:** Giữ `1 s` đo và `1 s` gửi, tăng ngủ lên `18 s` (chu kỳ `20 s`). Tính $I_{\text{avg}}$ và số bản tin/phút.
-- **Đáp số:** Điện lượng $= 12 + 36 + 0{,}5\times 18 = 57\text{ mA}\cdot\text{s}$ → $I_{\text{avg}} = 57 / 20 = \mathbf{2{,}85\text{ mA}}$ · Số bản tin $= 60 / 20 = \mathbf{3\text{ bản tin/phút}}$.
+- **Đáp số:**
+  - Điện lượng $= 12 + 36 + 0{,}5\times 18 = 57\text{ mA}\cdot\text{s}$
+  - $I_{\text{avg}} = 57 / 20 = \mathbf{2{,}85\text{ mA}}$
+  - Số bản tin $= 60 / 20 = \mathbf{3\text{ bản tin/phút}}$
 
 ### 11.5. Dạng câu trong Đề A & Đề B
 - **Đề A câu 28:** `20 mA` (`1 s`) + `2 mA` (`9 s`) → $(20 + 18)/10 = \mathbf{3{,}8\text{ mA}}$.

@@ -100,7 +100,10 @@ $$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc �
 
 ### 2.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** ADC `12-bit`, $V_{\text{ref}} = 3{,}072\text{ V}$. Tính bước lượng tử $q$, số bước ứng với `3 mV`, và bộ nhớ lưu `1200` mẫu (mỗi mẫu lưu trong ô `16-bit`).
-- **Giải nhanh:** $q = 3{,}072 / 4096 = \mathbf{0{,}75\text{ mV}}$ · Số bước $= 3 / 0{,}75 = \mathbf{4\text{ bước}}$ · Bộ nhớ $= 1200 \times 2\text{ byte} = \mathbf{2400\text{ byte}}$.
+- **Giải nhanh:**
+  - $q = 3{,}072 / 4096 = \mathbf{0{,}75\text{ mV}}$
+  - Số bước $= 3 / 0{,}75 = \mathbf{4\text{ bước}}$
+  - Bộ nhớ $= 1200 \times 2\text{ byte} = \mathbf{2400\text{ byte}}$
 
 ---
 
@@ -143,11 +146,17 @@ $$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$
 - **Giải chậm từng bước:**
   1. **Mức cao $T_{\text{high}}$ (từ `230` đến `4`):** đi từ `230` đến hết vòng `256` là `26` nhịp, đi tiếp từ `0` đến `4` là `4` nhịp → tổng **`30` nhịp** × `2 µs` = **`60 µs`**. *(Viết gọn: $(4 - 230) \bmod 256 = 30$.)*
   2. **Chu kỳ $T$ (từ `230` đến `74`):** `26` nhịp hết vòng + `74` nhịp vòng mới = **`100` nhịp** × `2 µs` = **`200 µs`**.
-  3. **Tần số & Duty:** $f = 1 / 200\ \mu\text{s} = \mathbf{5\text{ kHz}}$ · $D = 60 / 200 = \mathbf{30\%}$ *(nghĩa là 30% thời gian xung bật mức cao)*.
+  3. **Tần số & Duty:**
+     - $f = 1 / 200\ \mu\text{s} = \mathbf{5\text{ kHz}}$
+     - $D = 60 / 200 = \mathbf{30\%}$ *(nghĩa là 30% thời gian xung bật mức cao)*
 
 ### 3.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** Timer `2 MHz` ($T_{\text{tick}} = 0{,}5\ \mu\text{s}$), đo được chu kỳ `800` nhịp và mức cao `300` nhịp. Tính $T, f, D$. *(Cùng dạng Đề A câu 3: 8-bit đang ở `253`, sau `6` xung là bao nhiêu?)*
-- **Giải nhanh:** $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$ · $f = \mathbf{2{,}5\text{ kHz}}$ · $D = 300/800 = \mathbf{37{,}5\%}$ *(không cần bắt đầu từ `0` vì chỉ lấy hiệu)*. *(Đề A câu 3: $(253+6)\bmod 256 = \mathbf{3}$.)*
+- **Giải nhanh:**
+  - $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$
+  - $f = \mathbf{2{,}5\text{ kHz}}$
+  - $D = 300/800 = \mathbf{37{,}5\%}$ *(không cần bắt đầu từ `0` vì chỉ lấy hiệu)*
+  - *(Đề A câu 3: $(253+6)\bmod 256 = \mathbf{3}$)*
 
 ---
 

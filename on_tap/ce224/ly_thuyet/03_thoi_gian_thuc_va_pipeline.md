@@ -119,7 +119,10 @@ $$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song 
 
 ### 9.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** Tầng 2 giảm từ `6 ms` xuống `3 ms` (`2, 3, 4 ms`). Tầng nào nghẽn mới? Mẫu thứ `5` xong lúc nào?
-- **Giải nhanh:** Tầng 3 (**`4 ms`**) nghẽn mới · Mẫu 1 xong lúc `2 + 3 + 4 = 9 ms` · Mẫu 5 xong lúc $9 + 4 \times 4 = \mathbf{25\text{ ms}}$.
+- **Giải nhanh:**
+  - Tầng 3 (**`4 ms`**) nghẽn mới
+  - Mẫu 1 xong lúc `2 + 3 + 4 = 9 ms`
+  - Mẫu 5 xong lúc $9 + 4 \times 4 = \mathbf{25\text{ ms}}$
 
 ### 9.5. Hai câu đa lõi trong Đề A & Đề B
 - **Đề A câu 24:** Hai lõi chạy 2 phần độc lập `8 ms` và `5 ms`, sau đó ghép `2 ms` → $\max(8,5) + 2 = \mathbf{10\text{ ms}}$.
