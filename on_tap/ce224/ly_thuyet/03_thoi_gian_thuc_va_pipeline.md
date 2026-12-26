@@ -6,38 +6,59 @@
 
 ## Chuyên đề 7. Lịch tác vụ, đáp ứng và hạn (`CE224_On_tap.docx`, tr. 14–15)
 
-### 7.1. Ý tưởng cốt lõi ★
-- **Thời gian đáp ứng $R$** gồm **cả thời gian chạy lẫn thời gian chờ** (do bị ngắt/chiếm quyền bởi tác vụ ưu tiên cao hơn).
-- **Trên 1 lõi**, hai tác vụ *không* chạy đồng thời — ngắt chỉ đổi thứ tự dùng CPU.
-- **Lưu ý bẫy:** Tổng tải CPU $U < 100\%$ **không** tự đảm bảo mọi tác vụ đều kịp deadline! (Phải vẽ lịch kiểm tra trực tiếp.)
-
-![Biểu đồ Gantt tác vụ A và B cùng deadline](../hinh/docx_cd07_lich_tac_vu.png)
-
-*Cách đọc hình:* Đánh dấu cùng lúc **mốc phát hành (`release`)**, đoạn **chiếm CPU**, và **hạn chót (`deadline`)** trên một trục thời gian.
+### 7.1. Ý tưởng cốt lõi *(cho người mới)* ★
+- **Trên 1 lõi**, CPU giống như **1 người đầu bếp duy nhất** — hai tác vụ *không* thể chạy cùng lúc, tác vụ ưu tiên cao hơn đến thì được **chen ngang** (ngắt / chiếm quyền).
+- **Thời gian đáp ứng $R$** gồm **cả thời gian chạy lẫn thời gian phải đứng chờ** do bị tác vụ ưu tiên cao hơn giành CPU.
+- **Tải CPU $U$** là **tỷ lệ % thời gian bận trung bình** của CPU (ví dụ cứ `10 ms` lặp lại 1 lần và mỗi lần nấu mất `4 ms`, thì việc đó chiếm `4/10 = 40%` thời gian của đầu bếp).
+- **Lưu ý bẫy:** Tổng tải CPU $U < 100\%$ *(trung bình còn rảnh)* **không** tự đảm bảo mọi tác vụ đều kịp hạn chót! Nếu một tác vụ ưu tiên cao chen đúng lúc gấp thì tác vụ kia vẫn có thể **trễ hạn** → phải vẽ lịch kiểm tra trực tiếp.
 
 ### 7.2. Công thức
 $$R = t_{\text{finish}} - t_{\text{release}} \qquad \text{deadline}_{\text{abs}} = t_{\text{release}} + D$$
-$$U = \sum_i \frac{C_i}{T_i} \quad \text{(tải CPU định kỳ)}$$
+$$\text{Mức trễ hạn (khi } R > D\text{)} = R - D$$
+$$U = \sum_i \frac{C_i}{T_i} = \frac{C_A}{T_A} + \frac{C_B}{T_B} + \dots \quad \text{(tải CPU định kỳ)}$$
 $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 
 - **Trong đó:**
-  - $t_{\text{release}}$ *(ms hoặc s)*: thời điểm tác vụ được **phát hành** (đủ điều kiện bắt đầu chạy).
-  - $t_{\text{finish}}$ *(ms hoặc s)*: thời điểm tác vụ **hoàn tất** xong công việc.
-  - $R$ *(ms hoặc s)*: **thời gian đáp ứng** (gồm *cả* thời gian chạy *lẫn* thời gian chờ do bị tác vụ ưu tiên cao chiếm CPU).
+  - $t_{\text{release}}$ *(ms hoặc s)*: thời điểm tác vụ được **phát hành** (bắt đầu đủ điều kiện xin chạy).
+  - $t_{\text{finish}}$ *(ms hoặc s)*: thời điểm tác vụ **hoàn tất** toàn bộ công việc.
+  - $R$ *(ms hoặc s)*: **thời gian đáp ứng** (gồm *cả* thời gian tự chạy *lẫn* thời gian chờ do bị tác vụ ưu tiên cao chiếm CPU).
   - $D$ *(ms hoặc s)*: **hạn chót tương đối** (*relative deadline* — khoảng tối đa cho phép kể từ lúc phát hành).
   - $\text{deadline}_{\text{abs}}$ *(ms hoặc s)*: **hạn chót tuyệt đối** trên trục thời gian (đạt hạn nếu $t_{\text{finish}} \le \text{deadline}_{\text{abs}}$, tức $R \le D$).
-  - $C_i$ *(ms)*: thời gian thực thi CPU cần cho 1 lần chạy của tác vụ thứ $i$.
-  - $T_i$ *(ms)*: chu kỳ lặp lại của tác vụ định kỳ thứ $i$.
-  - $U$: tổng **tải CPU** (*CPU utilization*, dạng thập phân hoặc `%`).
+  - $C_i$ *(ms — ví dụ $C_A, C_B$)*: thời gian **cần CPU để chạy xong 1 lần** của tác vụ thứ $i$.
+  - $T_i$ *(ms — ví dụ $T_A, T_B$)*: **chu kỳ lặp lại** của tác vụ thứ $i$ (cứ mỗi $T_i$ ms lại phát sinh 1 lần chạy mới).
+  - $C_i / T_i$: **phần CPU riêng của tác vụ $i$** (mỗi chu kỳ dài $T_i$ mà phải chạy mất $C_i$).
+  - $U$: tổng **tải CPU** (*CPU utilization*, dạng thập phân hoặc `%`, ví dụ `0,65 = 65%`).
   - $t_{\text{actual},i}, t_{\text{ideal},i}$ *(ms)*: mốc thời gian bắt đầu **thực tế** và **lý tưởng** ở lần thứ $i$.
   - $\text{Jitter}$ *(ms)*: **độ lệch thời gian** lớn nhất so với lịch lý tưởng.
 
 ### 7.3. Ví dụ giải theo bước
 - **Đề bài:** Tác vụ A phát hành lúc `0 ms`, cần `4 ms` CPU, hạn chót $D_A = 6\text{ ms}$. Tác vụ B có ưu tiên cao hơn, đến lúc `2 ms` và cần `3 ms` CPU.
   **Yêu cầu:** Tính thời gian đáp ứng $R_A$, xem A có trễ hạn không, và tính tổng tải CPU $U$ nếu chu kỳ $T_A = 10\text{ ms}$, $T_B = 12\text{ ms}$.
-- **Diễn biến:** A chạy `0–2 ms` (còn `2 ms`) → B chiếm CPU chạy `2–5 ms` → A chạy tiếp `5–7 ms`.
-- **Kết quả:** $R_A = 7 - 0 = \mathbf{7\text{ ms}}$ → **trễ hạn `1 ms`**.
-- **Kiểm tra tải CPU:** $U = 4/10 + 3/12 = 40\% + 25\% = \mathbf{65\%}$ — vẫn `< 100%` nhưng vẫn **trễ hạn**!
+- **Hiểu yêu cầu đề:**
+  - *Thời gian đáp ứng $R_A$*: tổng thời gian từ lúc A xin chạy đến lúc A xong hẳn (**tính cả** đoạn đứng chờ B).
+  - *Trễ hạn không?*: lấy $R_A$ so với hạn cho phép $D_A = 6\text{ ms}$ (vượt quá là trễ).
+  - *Tổng tải CPU $U$*: xem tính trung bình cả A và B **chiếm hết bao nhiêu % thời gian của CPU**.
+
+![Biểu đồ Gantt minh họa riêng cho đề 7.3](../hinh/docx_cd07_lich_tac_vu.png)
+
+*Cách đọc hình:* Hình vẽ **riêng cho đề 7.3**. Từ `2 ms` đến `5 ms`, B (đỏ) chen ngang chiếm CPU khiến A (xanh) bị cắt làm 2 mảnh và xong ở mốc `7 ms` — vượt qua vạch hạn `6 ms`!
+
+- **Bước 1 — Tóm tắt số liệu từ đề bài:**
+  - Tác vụ **A**: phát hành $t_{\text{release},A} = 0\text{ ms}$, cần chạy $C_A = \mathbf{4\text{ ms}}$, hạn chót $D_A = 6\text{ ms}$, chu kỳ lặp $T_A = \mathbf{10\text{ ms}}$.
+  - Tác vụ **B** *(ưu tiên cao hơn A)*: phát hành $t_{\text{release},B} = 2\text{ ms}$, cần chạy $C_B = \mathbf{3\text{ ms}}$, chu kỳ lặp $T_B = \mathbf{12\text{ ms}}$.
+- **Bước 2 — Lần theo diễn biến chạy trên CPU:**
+  1. Từ `0 ms → 2 ms`: chỉ có A nên **A chạy được `2 ms`** (lúc đầu cần `4 ms`, nên **còn thiếu `4 - 2 = 2 ms`**).
+  2. Từ `2 ms → 5 ms`: B đến và ưu tiên cao hơn → **B chiếm CPU chạy trọn `3 ms`** (`2 + 3 = 5 ms`). Trong `3 ms` này, **A phải đứng chờ**.
+  3. Từ `5 ms → 7 ms`: B xong, trả CPU lại cho A → **A chạy nốt `2 ms` còn thiếu** (`5 + 2 = 7 ms`) → hoàn tất ở $t_{\text{finish},A} = \mathbf{7\text{ ms}}$.
+- **Bước 3 — Tính thời gian đáp ứng & kiểm tra trễ hạn:**
+  - Thời gian đáp ứng: $R_A = t_{\text{finish},A} - t_{\text{release},A} = 7 - 0 = \mathbf{7\text{ ms}}$ *(chính là `4 ms` chạy + `3 ms` chờ B)*.
+  - Kiểm tra hạn: vì $R_A = 7\text{ ms} > D_A = 6\text{ ms}$ → **A bị trễ hạn** $7 - 6 = \mathbf{1\text{ ms}}$.
+- **Bước 4 — Tính tổng tải CPU $U$ (từ đâu ra `4/10` và `3/12`?):**
+  - Áp dụng công thức: $U = \dfrac{C_A}{T_A} + \dfrac{C_B}{T_B}$
+  - **Tác vụ A:** cứ mỗi chu kỳ $T_A = 10\text{ ms}$, A cần CPU $C_A = 4\text{ ms}$ → chiếm $\dfrac{C_A}{T_A} = \dfrac{\mathbf{4}}{\mathbf{10}} = 0{,}4 = \mathbf{40\%}$ CPU.
+  - **Tác vụ B:** cứ mỗi chu kỳ $T_B = 12\text{ ms}$, B cần CPU $C_B = 3\text{ ms}$ → chiếm $\dfrac{C_B}{T_B} = \dfrac{\mathbf{3}}{\mathbf{12}} = 0{,}25 = \mathbf{25\%}$ CPU.
+  - **Cộng lại:** $U = \dfrac{4}{10} + \dfrac{3}{12} = 0{,}4 + 0{,}25 = 0{,}65 = \mathbf{65\%}$
+  - **Ý nghĩa:** dù tính trung bình CPU vẫn rảnh `35%` ($U = 65\% < 100\%$), tại khoảnh khắc `0–7 ms` vì B chen ngang đúng lúc A chưa xong nên A **vẫn trễ hạn `1 ms`**.
 
 ### 7.4. Tự luyện & đáp số
 - **Đề:** Giữ nguyên A; đổi B đến lúc `3 ms` và chỉ cần `2 ms` CPU. A xong lúc nào, đạt hạn `6 ms` không?
