@@ -8,7 +8,7 @@ Kho tài liệu ôn thi cuối kỳ 1 gồm cả **slide/đề gốc** của 5 m
 3. Có sẵn **Dark Mode** (mặc định bật, chuyển qua lại nút `☀ Sáng` / `🌙 Tối`), **bấm vào ảnh để phóng to**, **lưu tiến độ làm bài** bằng `localStorage`, chạy **100% offline**.
 
 ## ⚠ Thông báo quan trọng (Môn CE224 đã cập nhật theo 4 file `.docx` của thầy)
-Nếu bạn đã lỡ học **Chương 1–5 bản slide cũ** của CE224 thì **xem ngay [`on_tap/ce224/THAY_DOI_SO_VOI_BAN_CU.md`](on_tap/ce224/THAY_DOI_SO_VOI_BAN_CU.md)** để biết chính xác phần nào giữ lại, phần nào đã bỏ và phần nào cần học bù! *(4 môn còn lại `NT538`, `CE118`, `CE124`, `NT209` không thay đổi.)*
+Nếu bạn đã lỡ học **bộ slide cũ (Chương 1–9)** của CE224 thì **xem ngay [`on_tap/ce224/THAY_DOI_SO_VOI_BAN_CU.md`](on_tap/ce224/THAY_DOI_SO_VOI_BAN_CU.md)** để biết chính xác phần nào giữ lại, phần nào đã bỏ và phần nào cần học bù! *(4 môn còn lại `NT538`, `CE118`, `CE124`, `NT209` không thay đổi.)*
 
 ## Cấu trúc thư mục
 - `on_tap/` — Bộ tài liệu ôn tập tổng hợp (HTML + Markdown + JSON + hình vẽ):

@@ -13,21 +13,23 @@
 
 ---
 
-## 2. Bạn đã lỡ học hết **Chương 1–5 (bản slide cũ)** → xem bảng này để không học thừa!
+## 2. Đối chiếu đầy đủ **tất cả 9 chương** bản slide cũ → bản mới
 
-| Chương cũ bạn đã học | Phần **VẪN DÙNG ĐƯỢC** (giữ lại) | Phần **ĐÃ BỎ** (không còn trong 4 file `.docx` — bỏ qua!) |
+| Chương cũ | Phần **VẪN DÙNG ĐƯỢC** (giữ lại) | Phần **ĐÃ BỎ** (không còn trong 4 file `.docx` — bỏ qua!) |
 | :--- | :--- | :--- |
 | **Chương 1 cũ** *(Tổng quan, ADC/PWM, STM32)* | Sơ đồ khối `cảm biến → ADC → MCU → PWM/driver → tải`, dải áp, lượng tử hóa ADC (`q`, `code`), duty cycle PWM | Chi tiết board **STM32F407VET6**, cấu trúc đề thi cũ `12+2`, các mục hành chính slide |
 | **Chương 2 cũ** *(Tổ chức HTN, IC, ROM/RAM)* | Flash *(không mất điện)* vs SRAM *(mất điện)*, khái niệm cơ bản I/O & PWM | Phân loại IC (`SSI/MSI/LSI/VLSI/ULSI`), đóng gói (`SIP/DIP/QFN`), chi tiết `PROM/EPROM/EEPROM`, Opto-isolator, Heisenbug, JTAG/SWD, Fault Injection, `Module/Component/Allocation` |
-| **Chương 3 cũ** *(CPU, Cortex-M4, Pipeline, Cache)* | **Cache ánh xạ trực tiếp** (`block = ⌊addr/B⌋`, `line = block mod N`, `AMAT`), cục bộ thời gian/không gian, khái niệm cơ bản Pipeline (latency vs throughput) | Tập thanh ghi `R0–R15`, `xPSR`, `PRIMASK/BASEPRI/CONTROL`, Thumb-2, Hardwired/Microprogrammed, hazard/forwarding/branch prediction chi tiết, ILP, **ART Accelerator**, NVIC/EXTI, tách bit `Tag/Index/Offset` |
+| **Chương 3 cũ** *(CPU, Cortex-M4, Pipeline, Cache)* | **Cache ánh xạ trực tiếp** (`block = ⌊addr/B⌋`, `line = block mod N`, `AMAT`), cục bộ thời gian/không gian, ý tưởng cơ bản **Pipeline** (`latency` vs `throughput`) | Tập thanh ghi `R0–R15`, `xPSR`, `PRIMASK/BASEPRI/CONTROL`, Thumb-2, Hardwired/Microprogrammed, hazard/forwarding/branch prediction chi tiết, ILP, **ART Accelerator**, NVIC/EXTI, tách bit `Tag/Index/Offset` |
 | **Chương 4 cũ** *(Bus, Bộ nhớ, GPIO, UART, PWM)* | **UART 8N1 (`10 bit/byte`)**, đọc bit **GPIO**, **DMA double buffer**, chống dội nút nhấn, timer/PWM cơ bản | Bus **AHB/APB**, Memory Map chi tiết STM32, Linker script, thanh ghi `ODR`/`BSRR`, định luật Ohm hạn dòng LED |
-| **Chương 5 cũ** *(DFG/CDFG, Thumb, MPU, WCET)* | *Gần như toàn bộ đã bỏ khỏi phạm vi thi!* (chỉ giữ tư duy tìm **cận trên nhánh rẽ** `chung + max nhánh`) | **DFG/CDFG**, biên dịch C → ARM Thumb, mô hình bộ nhớ C, **MPU**, **WCET / DWT**, bảng nguồn |
-
-*(Các Chương 6–9 cũ cũng đã rút gọn mạnh: bỏ FreeRTOS API/TCB, RM/EDF, Amdahl, MESI, Hu & Richard, OSI, CAN bus, Ethernet, HW/SW co-design — chỉ giữ **lịch tác vụ cơ bản `R`/deadline/`U`/jitter, semaphore đếm, thứ tự khóa tránh deadlock, ISR/hàng đợi/`volatile`, SPI/I2C/CRC/framing, FSM**.)*
+| **Chương 5 cũ** *(DFG/CDFG, Thumb, MPU, WCET)* | Tư duy tìm **cận trên nhánh rẽ** (`phần chung + max nhánh`) | **DFG/CDFG**, biên dịch C → ARM Thumb, mô hình bộ nhớ C, **MPU**, **WCET / DWT**, bảng nguồn |
+| **Chương 6 cũ** *(RTOS, FreeRTOS, RM/EDF)* | **Lịch tác vụ cơ bản** (thời gian đáp ứng `R`, deadline, tải CPU `U`, jitter), **semaphore đếm**, **thứ tự khóa tránh deadlock**, **ISR thoát nhanh**, **hàng đợi vs cờ đơn**, **race condition & `volatile`** | Cấu trúc **TCB**, API **FreeRTOS** (`xTaskCreate`, `xQueueSend`...), định thời **RM / EDF** (cận Liu–Layland $n(2^{1/n}-1)$), Priority Inversion chi tiết |
+| **Chương 7 cũ** *(Đa vi xử lý)* | Ý tưởng **song song đa lõi** đơn giản (`t_tuần tự + t_song song / p`, hoặc `max(nhánh1, nhánh2) + ghép`) | **Định luật Amdahl**, kiến trúc **UMA/NUMA/Crossbar/Omega**, Spinlock, giao thức **MESI**, thuật toán lập lịch **Hu & Richard** |
+| **Chương 8 cũ** *(Mạng & giao tiếp nhúng)* | **UART 8N1**, **SPI** (`8 clock/B`, full-duplex, `CS`, `CPOL/CPHA`), **I2C** (`9 clock/B`, `ACK/NACK`, `mux`), **half-duplex / full-duplex**, phân xử bus độc quyền, **CRC**, **framing/thoát ký tự**, **Gateway** (nối tiếp → IP) | Mô hình **OSI** 7 tầng, **CAN bus** (bit stuffing/arbitration), **Ethernet**, chi tiết giao thức không dây (BLE/Zigbee/LoRa...) |
+| **Chương 9 cũ** *(Design flow & FSM)* | **FSM** (trạng thái, cung chuyển, hành động, sự kiện không hợp lệ, ưu tiên sự kiện, chống dội, FSM vòng), **yêu cầu đo được**, kiểm thử biên | Quy trình **Design flow** chi tiết, **HW/SW co-design**, QA framework hình thức, bài toán đèn giao thông / điều nhiệt dài |
 
 ---
 
-## 3. Những phần **MỚI** bạn cần học bù ngay *(vì bản cũ Ch.1–5 chưa có hoặc ít nói)*
+## 3. Những phần **MỚI** nổi bật so với bộ slide cũ *(cần học bù ngay)*
 
 1. **Chuyên đề 3 *(mở rộng)*:** **Timer & phép trừ modulo qua tràn** `(count2 - count1) mod M` + **polling bỏ sót xung ngắn** → [Xem mục 3](ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-3-timer-chu-ky-duty-va-tran-mo-rong)
 2. **Chuyên đề 5–6:** **SPI** (`8 clock/B`, `CS`, `CPOL/CPHA`), **I2C** (`9 clock/B`, `ACK/NACK`, `mux`), **CRC**, **framing/thoát ký tự**, **cache–DMA invalidate**, **FSM**, **FIFO**, **ring buffer** → [Xem Nhóm 2](ly_thuyet/02_giao_tiep_va_fsm.html)
@@ -39,7 +41,7 @@
 
 ---
 
-## 4. Lộ trình học lại nhanh nhất cho bạn đã học Ch.1–5 cũ
+## 4. Lộ trình học lại nhanh nhất cho bạn đã học bản slide cũ (Chương 1–9)
 1. Mở **[Slide tóm tắt nhanh (15 slide thuần lý thuyết + hình)](tom_tat_nhanh.html)** lướt 1 vòng (~3–5 phút).
 2. Đọc kỹ **Nhóm 2, Nhóm 3, Nhóm 4** và **mục 0 (Hướng dẫn vẽ sơ đồ khối)**.
 3. Làm thẳng **[★ Đề A gốc](de_thi/de_a_goc.html)** và **[★ Đề B gốc](de_thi/de_b_goc.html)** — bấm **Nộp bài** rồi bấm các nút **`📖 Ôn lại`** ở những câu sai để nhảy trúng mục cần vá!
