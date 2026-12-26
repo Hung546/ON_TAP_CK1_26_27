@@ -753,6 +753,7 @@ def convert_all() -> None:
         list(ROOT.glob("*/ly_thuyet/*.md"))
         + list(ROOT.glob("*/thuat_toan/*.md"))
         + list(ROOT.glob("*/nguon.md"))
+        + list(ROOT.glob("*/THAY_DOI_SO_VOI_BAN_CU.md"))
     )
     for md_path in targets:
         text = md_path.read_text(encoding="utf-8")

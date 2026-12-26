@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông Báo Thay Đổi CE224 (Dành Cho Bạn Đã Lỡ Học Bản Cũ)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1 id="thong-bao-thay-doi-ce224">Thông Báo Thay Đổi CE224 <em>(Dành Cho Bạn Đã Lỡ Học Bản Cũ)</em></h1>
+<blockquote><p><strong>Tóm tắt 1 câu:</strong> Sau khi giảng viên gửi <strong>4 file <code>.docx</code></strong> (<code>CE224_On_tap.docx</code>, <code>CE224_De_tham_khao_A_B.docx</code>, <code>CE224_De_A.docx</code>, <code>CE224_De_B.docx</code>) và dặn <strong>đề thi chỉ ra đúng trong 4 file này</strong>, toàn bộ phần ôn <strong>CE224</strong> đã được cập nhật lại — <strong>4 môn còn lại (<code>NT538</code>, <code>CE118</code>, <code>CE124</code>, <code>NT209</code>) KHÔNG thay đổi gì</strong>.</p></blockquote>
+<h2 id="1-hinh-thuc-thi-thay-doi-ra-sao">1. Hình thức thi thay đổi ra sao?</h2>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Bản cũ <em>(theo slide Tuần 0)</em></th><th style="text-align:left">Bản mới <em>(theo 4 file <code>.docx</code> của thầy)</em></th></tr></thead><tbody><tr><td style="text-align:left"><strong>Thời gian</strong></td><td style="text-align:left">Theo slide cũ</td><td style="text-align:left"><strong>75 phút</strong></td></tr><tr><td style="text-align:left"><strong>Tài liệu</strong></td><td style="text-align:left">Được dùng tài liệu giấy</td><td style="text-align:left"><strong>KHÔNG dùng tài liệu</strong>, <em>được dùng máy tính cầm tay</em></td></tr><tr><td style="text-align:left"><strong>Cấu trúc điểm</strong></td><td style="text-align:left">12 TN (6 đ) + 2 TL (4 đ)</td><td style="text-align:left"><strong>30 TN (7,5 đ, 0,25 đ/câu) + 1 TL (2,5 đ)</strong></td></tr><tr><td style="text-align:left"><strong>Dạng tự luận</strong></td><td style="text-align:left">Thiết kế tổng quát</td><td style="text-align:left">Đúng 1 khuôn: <strong>a) Sơ đồ khối (1,0 đ) · b) Tính toán (1,0 đ) · c) Kiểm thử biên / chọn chu kỳ (0,5 đ)</strong></td></tr></tbody></table>
+<hr />
+<h2 id="2-ban-da-lo-hoc-het-chuong-15-xem-bang-nay-de-khong-hoc-thua">2. Bạn đã lỡ học hết <strong>Chương 1–5 (bản slide cũ)</strong> → xem bảng này để không học thừa!</h2>
+<table><thead><tr><th style="text-align:left">Chương cũ bạn đã học</th><th style="text-align:left">Phần <strong>VẪN DÙNG ĐƯỢC</strong> (giữ lại)</th><th style="text-align:left">Phần <strong>ĐÃ BỎ</strong> (không còn trong 4 file <code>.docx</code> — bỏ qua!)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Chương 1 cũ</strong> <em>(Tổng quan, ADC/PWM, STM32)</em></td><td style="text-align:left">Sơ đồ khối <code>cảm biến → ADC → MCU → PWM/driver → tải</code>, dải áp, lượng tử hóa ADC (<code>q</code>, <code>code</code>), duty cycle PWM</td><td style="text-align:left">Chi tiết board <strong>STM32F407VET6</strong>, cấu trúc đề thi cũ <code>12+2</code>, các mục hành chính slide</td></tr><tr><td style="text-align:left"><strong>Chương 2 cũ</strong> <em>(Tổ chức HTN, IC, ROM/RAM)</em></td><td style="text-align:left">Flash <em>(không mất điện)</em> vs SRAM <em>(mất điện)</em>, khái niệm cơ bản I/O &amp; PWM</td><td style="text-align:left">Phân loại IC (<code>SSI/MSI/LSI/VLSI/ULSI</code>), đóng gói (<code>SIP/DIP/QFN</code>), chi tiết <code>PROM/EPROM/EEPROM</code>, Opto-isolator, Heisenbug, JTAG/SWD, Fault Injection, <code>Module/Component/Allocation</code></td></tr><tr><td style="text-align:left"><strong>Chương 3 cũ</strong> <em>(CPU, Cortex-M4, Pipeline, Cache)</em></td><td style="text-align:left"><strong>Cache ánh xạ trực tiếp</strong> (<code>block = ⌊addr/B⌋</code>, <code>line = block mod N</code>, <code>AMAT</code>), cục bộ thời gian/không gian, khái niệm cơ bản Pipeline (latency vs throughput)</td><td style="text-align:left">Tập thanh ghi <code>R0–R15</code>, <code>xPSR</code>, <code>PRIMASK/BASEPRI/CONTROL</code>, Thumb-2, Hardwired/Microprogrammed, hazard/forwarding/branch prediction chi tiết, ILP, <strong>ART Accelerator</strong>, NVIC/EXTI, tách bit <code>Tag/Index/Offset</code></td></tr><tr><td style="text-align:left"><strong>Chương 4 cũ</strong> <em>(Bus, Bộ nhớ, GPIO, UART, PWM)</em></td><td style="text-align:left"><strong>UART 8N1 (<code>10 bit/byte</code>)</strong>, đọc bit <strong>GPIO</strong>, <strong>DMA double buffer</strong>, chống dội nút nhấn, timer/PWM cơ bản</td><td style="text-align:left">Bus <strong>AHB/APB</strong>, Memory Map chi tiết STM32, Linker script, thanh ghi <code>ODR</code>/<code>BSRR</code>, định luật Ohm hạn dòng LED</td></tr><tr><td style="text-align:left"><strong>Chương 5 cũ</strong> <em>(DFG/CDFG, Thumb, MPU, WCET)</em></td><td style="text-align:left"><em>Gần như toàn bộ đã bỏ khỏi phạm vi thi!</em> (chỉ giữ tư duy tìm <strong>cận trên nhánh rẽ</strong> <code>chung + max nhánh</code>)</td><td style="text-align:left"><strong>DFG/CDFG</strong>, biên dịch C → ARM Thumb, mô hình bộ nhớ C, <strong>MPU</strong>, <strong>WCET / DWT</strong>, bảng nguồn</td></tr></tbody></table>
+<p><em>(Các Chương 6–9 cũ cũng đã rút gọn mạnh: bỏ FreeRTOS API/TCB, RM/EDF, Amdahl, MESI, Hu &amp; Richard, OSI, CAN bus, Ethernet, HW/SW co-design — chỉ giữ <strong>lịch tác vụ cơ bản <code>R</code>/deadline/<code>U</code>/jitter, semaphore đếm, thứ tự khóa tránh deadlock, ISR/hàng đợi/<code>volatile</code>, SPI/I2C/CRC/framing, FSM</strong>.)</em></p>
+<hr />
+<h2 id="3-nhung-phan-moi-ban-can-hoc-bu-ngay">3. Những phần <strong>MỚI</strong> bạn cần học bù ngay <em>(vì bản cũ Ch.1–5 chưa có hoặc ít nói)</em></h2>
+<ol><li><strong>Chuyên đề 3 <em>(mở rộng)</em>:</strong> <strong>Timer &amp; phép trừ modulo qua tràn</strong> <code>(count2 - count1) mod M</code> + <strong>polling bỏ sót xung ngắn</strong> → <a href="ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-3-timer-chu-ky-duty-va-tran-mo-rong">Xem mục 3</a></li><li><strong>Chuyên đề 5–6:</strong> <strong>SPI</strong> (<code>8 clock/B</code>, <code>CS</code>, <code>CPOL/CPHA</code>), <strong>I2C</strong> (<code>9 clock/B</code>, <code>ACK/NACK</code>, <code>mux</code>), <strong>CRC</strong>, <strong>framing/thoát ký tự</strong>, <strong>cache–DMA invalidate</strong>, <strong>FSM</strong>, <strong>FIFO</strong>, <strong>ring buffer</strong> → <a href="ly_thuyet/02_giao_tiep_va_fsm.html">Xem Nhóm 2</a></li><li><strong>Chuyên đề 7–9:</strong> <strong>Lịch tác vụ (<code>R</code>, deadline, <code>U &lt; 100%</code> vẫn trễ, jitter)</strong>, <strong>semaphore đếm</strong>, <strong>thứ tự khóa tránh deadlock</strong>, <strong>ISR thoát nhanh</strong>, <strong>hàng đợi vs cờ đơn</strong>, <strong>race condition &amp; <code>volatile</code></strong>, <strong>pipeline (<code>Σ</code> vs <code>max</code>)</strong> → <a href="ly_thuyet/03_thoi_gian_thuc_va_pipeline.html">Xem Nhóm 3</a></li><li><strong>Chuyên đề 10 <em>(mở rộng)</em>:</strong> <strong>Bộ đệm khi mất mạng</strong> (<code>backlog</code>, <code>t_drain</code>), <strong>Gateway</strong>, <strong>MQTT chống trùng</strong>, dò mất gói → <a href="ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-10-bo-dem-khi-mang-gian-doan-mo-rong">Xem mục 10</a></li><li><strong>Chuyên đề 11 <em>(mở rộng)</em>:</strong> <strong>Dòng trung bình &amp; tuổi thọ pin</strong> (<code>mA·s</code>, <code>I_avg</code>, <code>mAh / I_avg</code>) → <a href="ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-11-dong-trung-binh-pin-va-chu-ky-hoat-dong-mo-rong">Xem mục 11</a></li><li><strong>Chuyên đề 12:</strong> <strong>Kiểm thử &amp; cận trễ <code>R_max ≤ D</code></strong>, <strong>watchdog không kick trong ISR</strong>, cô lập biến khi test/đo log, phục hồi mất điện, yêu cầu đo được → <a href="ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-12-thiet-ke-de-co-the-kiem-thu">Xem mục 12</a></li><li><strong>Khuôn Tự luận 2,5 đ &amp; cách vẽ sơ đồ khối</strong> (Đề A gốc, Đề B gốc, Bài tích hợp băng tải) → <a href="ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html#0-huong-dan-ve-so-do-khoi-tu-luan">Xem hướng dẫn vẽ &amp; mẫu</a></li></ol>
+<hr />
+<h2 id="4-lo-trinh-hoc-lai-nhanh-nhat-cho-ban-da-hoc-ch-15-cu">4. Lộ trình học lại nhanh nhất cho bạn đã học Ch.1–5 cũ</h2>
+<ol><li>Mở <strong><a href="tom_tat_nhanh.html">Slide tóm tắt nhanh (15 slide thuần lý thuyết + hình)</a></strong> lướt 1 vòng (~3–5 phút).</li><li>Đọc kỹ <strong>Nhóm 2, Nhóm 3, Nhóm 4</strong> và <strong>mục 0 (Hướng dẫn vẽ sơ đồ khối)</strong>.</li><li>Làm thẳng <strong><a href="de_thi/de_a_goc.html">★ Đề A gốc</a></strong> và <strong><a href="de_thi/de_b_goc.html">★ Đề B gốc</a></strong> — bấm <strong>Nộp bài</strong> rồi bấm các nút <strong><code>📖 Ôn lại</code></strong> ở những câu sai để nhảy trúng mục cần vá!</li><li><em>(Nếu vẫn muốn xem lại tài liệu slide cũ thì toàn bộ còn nguyên ở <code>ce224/_luu_tru_slide_cu/</code>.)</em></li></ol>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
+    })();
+  </script>
+</body>
+</html>

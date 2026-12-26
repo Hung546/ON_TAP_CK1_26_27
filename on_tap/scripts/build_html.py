@@ -125,8 +125,11 @@ def build_index(root_dir: Path) -> None:
 
         nguon_link = ""
         header_actions = []
-        if code == "ce224" and (cdir / "tom_tat_nhanh.html").exists():
-            header_actions.append("<a class='badge-link' href='ce224/tom_tat_nhanh.html'>▶ Slide tóm tắt nhanh</a>")
+        if code == "ce224":
+            if (cdir / "tom_tat_nhanh.html").exists():
+                header_actions.append("<a class='badge-link' href='ce224/tom_tat_nhanh.html'>▶ Slide tóm tắt nhanh</a>")
+            if (cdir / "THAY_DOI_SO_VOI_BAN_CU.html").exists():
+                header_actions.append("<a class='badge-link' href='ce224/THAY_DOI_SO_VOI_BAN_CU.html'>📋 Thay đổi so với bản cũ</a>")
         if (cdir / "nguon.html").exists():
             header_actions.append(f"<a class='badge-link' href='{code}/nguon.html'>Nguồn & rà soát</a>")
         elif (cdir / "nguon.md").exists():
