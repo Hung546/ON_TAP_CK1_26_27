@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE124 (Các Thiết Bị và Mạch Điện Tử)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE124 (Các Thiết Bị và Mạch Điện Tử)</h1>
+<h2>1. Danh mục tài liệu gốc đã đọc</h2>
+<p>Thư mục gốc: <code>CK1/Thiết kế mạch điện tử/</code> (14 file PDF = 475 trang + 1 file DOCX, không sửa/xóa/đổi tên file gốc).</p>
+<table><thead><tr><th style="text-align:left">File gốc</th><th style="text-align:left">Ghi chú số chương bên trong</th><th style="text-align:left">Ánh xạ tài liệu ôn tập</th></tr></thead><tbody><tr><td style="text-align:left"><code>Buổi 01. Chương 01 - Đại cương và các linh kiện điện tử cơ bản.pdf</code></td><td style="text-align:left">Ch.1</td><td style="text-align:left"><code>ly_thuyet/chuong_01.md</code>, <code>trac_nghiem/chuong_01.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 02. Chương 02 - Diode.pdf</code></td><td style="text-align:left">Ch.2</td><td style="text-align:left"><code>ly_thuyet/chuong_02.md</code>, <code>trac_nghiem/chuong_02.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 03. Chương 03 - Transistor.pdf</code></td><td style="text-align:left">Ch.3</td><td style="text-align:left"><code>ly_thuyet/chuong_03.md</code>, <code>trac_nghiem/chuong_03.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 04. Chương 04 - Transistor tt.pdf</code></td><td style="text-align:left">Ch.4</td><td style="text-align:left"><code>ly_thuyet/chuong_04.md</code>, <code>trac_nghiem/chuong_04.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 05. Chương 05 - Transistor hiệu ứng trường (FET).pdf</code></td><td style="text-align:left">Ch.5</td><td style="text-align:left"><code>ly_thuyet/chuong_05.md</code>, <code>trac_nghiem/chuong_05.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 06. Chương 05 - Transistor hiệu ứng trường (FET) (tt).pdf</code></td><td style="text-align:left">Bài tập FET</td><td style="text-align:left"><code>ly_thuyet/chuong_05.md</code>, <code>trac_nghiem/chuong_05.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 07 -TestGK.pdf</code></td><td style="text-align:left">Ngân hàng GK (80 tr)</td><td style="text-align:left">Tham chiếu dạng câu hỏi Ch.1–Ch.5</td></tr><tr><td style="text-align:left"><code>Buổi 08. Chương 6 - Mạch khuếch đại thuật toán Opamp.pdf</code></td><td style="text-align:left">Ch.6</td><td style="text-align:left"><code>ly_thuyet/chuong_06_opamp_cb.md</code>, <code>trac_nghiem/chuong_06_opamp_cb.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 09. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.7</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_opamp_cb.md</code>, <code>trac_nghiem/chuong_06_opamp_cb.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 10. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.8</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code>, <code>trac_nghiem/chuong_06_ung_dung.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 11. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.9</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code>, <code>trac_nghiem/chuong_06_ung_dung.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 12 - Ôn tập chương 6.pdf</code></td><td style="text-align:left">Ôn tập Ch.6</td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code></td></tr><tr><td style="text-align:left"><code>Buổi 13. Chương 7 - Mạch lọc.pdf</code></td><td style="text-align:left"><strong>Ch.9</strong> <em>(trùng Buổi 11)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_07.md</code>, <code>trac_nghiem/chuong_07.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 14. Chương 7 - Mạch lọc tt (lọc tích cực).pdf</code></td><td style="text-align:left"><strong>Ch.11</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_07.md</code>, <code>trac_nghiem/chuong_07.json</code></td></tr><tr><td style="text-align:left"><code>đề thi CK -HKII-2024-2025-hoàn chỉnh.docx</code></td><td style="text-align:left">Tiêu đề bên trong: <strong>HKI 2024–2025</strong> (75 phút, 6 đ TN + 4 đ TL 2 bài)</td><td style="text-align:left">Tham chiếu dạng đề thi thật</td></tr></tbody></table>
+<h2>2. Thống kê sản phẩm đã tạo</h2>
+<ul><li><strong>Lý thuyết (<code>ly_thuyet/</code>):</strong> <strong>8 file</strong> (773 dòng) covering Ch.1–Ch.7 (<code>chuong_06</code> tách thành <code>opamp_cb</code> và <code>ung_dung</code>).</li><li><strong>Hình vẽ (<code>hinh/</code>):</strong> <strong>12 hình PNG</strong> (mạch điện <code>schemdraw</code> + đặc tuyến/đường tải/Bode <code>matplotlib</code>), <strong>0 liên kết ảnh hỏng</strong>.</li><li><strong>Trắc nghiệm (<code>trac_nghiem/</code>):</strong> <strong>8 file JSON + 8 file HTML</strong>, tổng <strong>240 câu</strong> (30 câu/file, <code>12/12/6</code>, <code>8/8/7/7</code>), <strong><code>validate_json.py</code> 8/8 PASS, 0 cảnh báo</strong>.</li><li><strong>Đề luyện thi (<code>de_thi/</code>):</strong> <strong>6 đề JSON + 6 file HTML</strong>, mỗi đề <strong>40 TN + 4 TL</strong> (tổng <strong>240 TN + 24 TL</strong>), <code>16/16/8</code>, <code>10/10/10/10</code>, <strong><code>validate_json.py</code> 6/6 PASS, 0 cảnh báo</strong>.</li><li><strong>Tỷ lệ trùng câu:</strong><ul><li>Giữa đề thi và trắc nghiệm chương: <strong><code>0 / 240 (0,00%)</code></strong> (đạt yêu cầu <code>≤ 20%</code>).</li><li>Giữa các đề thi (<code>de_01</code>..<code>de_06</code>, 15 cặp): <strong><code>0</code> câu trùng</strong>.</li></ul></li></ul>
+<h2>3. Kết quả kiểm chứng tính toán bằng Python</h2>
+<ul><li><code>hinh/script/verify_theory_calc.py</code>: <strong>51/51 PASS</strong>.</li><li><code>hinh/script/verify_quizzes.py</code>: <strong>166/166 assertions PASS</strong> (141 câu tính toán; đã sửa <code>ce124_c07_q29</code> từ <code>7.28 kHz</code> → <code>7.12 kHz</code>).</li><li><code>hinh/script/verify_exams.py</code>: <strong>144/144 câu tính toán TN PASS</strong>, kiểm chứng 24 bài TL và biểu điểm (4,0 đ/đề) <strong>0 lỗi</strong>.</li></ul>
+<h2>4. Lỗi gốc trong slide đã ghi chú minh bạch</h2>
+<ul><li><code>Buồi 02</code> tr. 49 (bài Zener): hình slide không ghi giá trị nguồn $V_i$ → bài mẫu ghi rõ giả thiết $V_i = 30\,\text{V}$.</li><li><code>Buồi 03</code> tr. 20: ghi thiếu dấu chia ở $\beta = \alpha(1-\alpha)$ → đúng là $\beta = \alpha/(1-\alpha)$.</li><li><code>Buồi 03</code> tr. 73: ghi nhầm <code>3.59 Ohm</code> thay vì <code>3.59 kΩ</code>.</li><li><code>Buổi 05</code> tr. 36: ghi nhầm &quot;D-MOSFET&quot; trong mục cấu tạo E-MOSFET.</li><li><code>Buổi 09</code> tr. 8: ghi nhầm Voltage Follower là trường hợp đặc biệt của mạch đảo → đúng là mạch <strong>không đảo</strong>.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

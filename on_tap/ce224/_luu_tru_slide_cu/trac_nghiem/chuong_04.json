@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "chapter_id": "chuong_04",
+    "title": "Chương 4: Hệ thống Bus, Kiến trúc Bộ nhớ và Thành phần Nhập Xuất",
+    "source_files": ["CE224 - Tuan 4.pptx"],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "ce224_c04_q01",
+      "level": "nhan_biet",
+      "topic": "Ba loại bus",
+      "slide_ref": "Tuần 4, s4",
+      "question": "Trong ba loại bus cơ bản của vi điều khiển, loại bus nào chỉ có nhiệm vụ mang địa chỉ để chọn ô nhớ hoặc thanh ghi ngoại vi?",
+      "image": null,
+      "options": [
+        "Bus địa chỉ (Address bus)",
+        "Bus dữ liệu (Data bus)",
+        "Bus điều khiển (Control bus)",
+        "Bus DMA riêng biệt"
+      ],
+      "answer_index": 0,
+      "explanation": "Bus địa chỉ do CPU phát ra để chọn đúng ô nhớ hoặc thanh ghi ngoại vi; với N bit địa chỉ có thể truy cập tối đa 2^N vị trí.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q02",
+      "level": "nhan_biet",
+      "topic": "Chu kỳ bus 4 pha",
+      "slide_ref": "Tuần 4, s5",
+      "question": "Trong chu kỳ đọc bus 4 pha, mục đích của pha chờ thiết bị đáp ứng (wait-state) là gì?",
+      "image": "../hinh/c04_bus_cycle.png",
+      "options": [
+        "Phát tín hiệu reset toàn hệ thống",
+        "Cho bộ nhớ chậm thêm thời gian để dữ liệu trở nên hợp lệ trước khi chốt",
+        "Chuyển đổi bus từ chế độ song song sang nối tiếp",
+        "Xóa bộ đệm cache của CPU"
+      ],
+      "answer_index": 1,
+      "explanation": "Khi thiết bị hoặc bộ nhớ đáp ứng chậm hơn CPU, hệ thống chèn wait-state (WS) và chờ tín hiệu READY báo dữ liệu đã hợp lệ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q03",
+      "level": "nhan_biet",
+      "topic": "Ma trận bus AHB",
+      "slide_ref": "Tuần 4, s6",
+      "question": "Ma trận bus AHB trên vi điều khiển STM32F407 có cấu trúc bao nhiêu master và bao nhiêu slave?",
+      "image": null,
+      "options": [
+        "4 master × 4 slave",
+        "6 master × 6 slave",
+        "8 master × 7 slave",
+        "16 master × 8 slave"
+      ],
+      "answer_index": 2,
+      "explanation": "STM32F407 sử dụng ma trận bus AHB gồm 8 master × 7 slave, cho phép nhiều đường truyền song song để giảm tranh chấp bus.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q04",
+      "level": "nhan_biet",
+      "topic": "Phân chia bus APB",
+      "slide_ref": "Tuần 4, s7",
+      "question": "Trên STM32F407 chạy ở xung nhịp hệ thống 168 MHz, tần số bus APB1 và APB2 lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "APB1 = 84 MHz, APB2 = 42 MHz",
+        "APB1 = 42 MHz, APB2 = 168 MHz",
+        "APB1 = 84 MHz, APB2 = 168 MHz",
+        "APB1 = 42 MHz, APB2 = 84 MHz"
+      ],
+      "answer_index": 3,
+      "explanation": "APB1 có hệ số chia AHB/4 nên đạt 42 MHz, còn APB2 có hệ số chia AHB/2 nên đạt 84 MHz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q05",
+      "level": "nhan_biet",
+      "topic": "DMA",
+      "slide_ref": "Tuần 4, s8",
+      "question": "Sự khác biệt chính giữa DMA1 và DMA2 trên STM32F407 là gì?",
+      "image": null,
+      "options": [
+        "DMA2 hỗ trợ thêm truyền bộ nhớ sang bộ nhớ (memory-to-memory) và phục vụ ADC/SPI1/USART1",
+        "DMA1 chỉ chạy ở tần số APB1 còn DMA2 chạy độc lập với bus AHB",
+        "DMA2 không có FIFO và không hỗ trợ chế độ circular",
+        "DMA1 có 16 stream còn DMA2 chỉ có 4 stream"
+      ],
+      "answer_index": 0,
+      "explanation": "Cả DMA1 và DMA2 đều có 8 stream × 8 channel, nhưng DMA2 hỗ trợ thêm chế độ memory-to-memory và các ngoại vi nhanh như ADC, SPI1, USART1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q06",
+      "level": "nhan_biet",
+      "topic": "Von Neumann vs Harvard",
+      "slide_ref": "Tuần 4, s10",
+      "question": "Đặc điểm nào sau đây đúng với kiến trúc Harvard so với Von Neumann?",
+      "image": null,
+      "options": [
+        "Dùng chung một không gian nhớ và một bus cho cả lệnh và dữ liệu",
+        "Tách riêng bộ nhớ chương trình và dữ liệu với các bus riêng, cho phép nạp lệnh và đọc/ghi dữ liệu song song",
+        "Không bao giờ được dùng trên vi điều khiển",
+        "Luôn có tốc độ thấp hơn Von Neumann do tốn thêm bus"
+      ],
+      "answer_index": 1,
+      "explanation": "Kiến trúc Harvard tách bộ nhớ lệnh và dữ liệu trên các bus riêng biệt giúp loại bỏ nút cổ chai Von Neumann và tăng băng thông.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q07",
+      "level": "nhan_biet",
+      "topic": "SRAM vs DRAM",
+      "slide_ref": "Tuần 4, s11",
+      "question": "Vì sao toàn bộ RAM trên chip STM32F407 đều là SRAM (192 KB) thay vì DRAM?",
+      "image": null,
+      "options": [
+        "Vì SRAM rẻ hơn DRAM rất nhiều",
+        "Vì SRAM có mật độ cao hơn DRAM",
+        "Vì SRAM không cần làm mới (refresh), cho thời gian truy cập hằng số và thuận lợi cho hệ thời gian thực",
+        "Vì SRAM là bộ nhớ bất biến, giữ dữ liệu khi mất điện"
+      ],
+      "answer_index": 2,
+      "explanation": "SRAM dùng 6 transistor/bit, không cần refresh nên thời gian truy cập cố định, dễ phân tích WCET cho hệ thời gian thực.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q08",
+      "level": "nhan_biet",
+      "topic": "NOR vs NAND Flash",
+      "slide_ref": "Tuần 4, s12-s13",
+      "question": "Loại Flash nào cho phép đọc theo byte và thực thi mã trực tiếp tại chỗ (Execute-In-Place — XIP) trong vi điều khiển?",
+      "image": null,
+      "options": [
+        "NAND Flash",
+        "Ổ cứng cơ học (HDD)",
+        "DRAM đồng bộ",
+        "NOR Flash"
+      ],
+      "answer_index": 3,
+      "explanation": "NOR Flash hỗ trợ đọc ngẫu nhiên theo byte như RAM nên có thể chạy mã trực tiếp tại chỗ (XIP), rất phù hợp chứa firmware trong MCU.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q09",
+      "level": "nhan_biet",
+      "topic": "Memory map STM32F407",
+      "slide_ref": "Tuần 4, s17",
+      "question": "Trên bản đồ bộ nhớ 4 GB của STM32F407, vùng SRAM chính và Flash nội bắt đầu tại các địa chỉ nào?",
+      "image": "../hinh/c04_memory_map.png",
+      "options": [
+        "Flash: 0x0800 0000; SRAM chính: 0x2000 0000",
+        "Flash: 0x2000 0000; SRAM chính: 0x0800 0000",
+        "Flash: 0x4000 0000; SRAM chính: 0x1000 0000",
+        "Flash: 0xE000 0000; SRAM chính: 0x6000 0000"
+      ],
+      "answer_index": 0,
+      "explanation": "Flash nội STM32F407 nằm tại 0x0800 0000, CCM RAM tại 0x1000 0000, SRAM chính tại 0x2000 0000 và ngoại vi bắt đầu từ 0x4000 0000.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q10",
+      "level": "nhan_biet",
+      "topic": "Linker script section",
+      "slide_ref": "Tuần 4, s19",
+      "question": "Trong chương trình nhúng biên dịch bằng arm-none-eabi-gcc, hai phần tử đầu tiên của bảng vector ngắt .isr_vector chứa gì?",
+      "image": null,
+      "options": [
+        "Địa chỉ hàm main() và kích thước heap",
+        "Giá trị MSP ban đầu và địa chỉ Reset_Handler",
+        "Địa chỉ Flash và kích thước EEPROM",
+        "Số lượng ngoại vi và tốc độ baud mặc định"
+      ],
+      "answer_index": 1,
+      "explanation": "Trên Cortex-M, ô [0] của bảng vector ngắt chứa giá trị Main Stack Pointer (MSP) ban đầu, còn ô [1] chứa địa chỉ hàm Reset_Handler.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q11",
+      "level": "nhan_biet",
+      "topic": "Thanh ghi GPIO",
+      "slide_ref": "Tuần 4, s23",
+      "question": "Thanh ghi nào của GPIO trên STM32F407 cho phép bật hoặc tắt từng chân một cách nguyên tử (atomic), an toàn khi dùng chung với ngắt?",
+      "image": null,
+      "options": [
+        "MODER",
+        "IDR",
+        "BSRR",
+        "OSPEEDR"
+      ],
+      "answer_index": 2,
+      "explanation": "Ghi bit 1 vào nửa thấp (n) của BSRR sẽ set chân n, ghi bit 1 vào nửa cao (n+16) sẽ reset chân n chỉ trong một lệnh ghi nguyên tử, không bị race condition như đọc-sửa-ghi ODR.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q12",
+      "level": "nhan_biet",
+      "topic": "Cấu hình điện GPIO",
+      "slide_ref": "Tuần 4, s24",
+      "question": "Kiểu ngõ ra GPIO nào chỉ có transistor kéo xuống GND và bắt buộc phải dùng cho đường truyền I2C để nhiều thiết bị nối chung an toàn?",
+      "image": null,
+      "options": [
+        "Push-pull",
+        "Analog input",
+        "Floating output",
+        "Open-drain"
+      ],
+      "answer_index": 3,
+      "explanation": "Open-drain chỉ kéo xuống mức 0; mức 1 do điện trở kéo lên (pull-up) đảm nhiệm, giúp nhiều thiết bị nối chung dây (wired-AND) mà không gây đoản mạch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q13",
+      "level": "nhan_biet",
+      "topic": "Khung dữ liệu UART",
+      "slide_ref": "Tuần 4, s28",
+      "question": "Trên đường truyền UART ở trạng thái nghỉ (idle), mức logic của dây truyền và giá trị của Start bit lần lượt là bao nhiêu?",
+      "image": "../hinh/c04_uart_pwm.png",
+      "options": [
+        "Nghỉ ở mức cao (1), Start bit là mức thấp (0)",
+        "Nghỉ ở mức thấp (0), Start bit là mức cao (1)",
+        "Nghỉ ở mức cao (1), Start bit là mức cao (1)",
+        "Nghỉ ở mức thấp (0), Start bit là mức thấp (0)"
+      ],
+      "answer_index": 0,
+      "explanation": "Đường truyền UART nghỉ ở mức cao (1); khi bắt đầu truyền một khung, bên phát kéo xuống mức thấp (0) làm Start bit rồi gửi các bit dữ liệu (LSB trước).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q14",
+      "level": "nhan_biet",
+      "topic": "Kiểm thử và gỡ lỗi",
+      "slide_ref": "Tuần 4, s35",
+      "question": "Phát biểu nào phân biệt đúng nhất giữa kiểm thử (test) và gỡ lỗi (debug)?",
+      "image": null,
+      "options": [
+        "Kiểm thử chỉ dùng phần cứng, gỡ lỗi chỉ dùng phần mềm",
+        "Kiểm thử nhằm phát hiện sự tồn tại của lỗi, còn gỡ lỗi nhằm tìm nguyên nhân và vị trí gây lỗi",
+        "Gỡ lỗi luôn được thực hiện trước khi viết mã nguồn",
+        "Kiểm thử và gỡ lỗi là hai tên gọi của cùng một công việc"
+      ],
+      "answer_index": 1,
+      "explanation": "Kiểm thử có kế hoạch lặp lại để báo đạt/không đạt (phát hiện lỗi tồn tại), còn gỡ lỗi mang tính khám phá để truy ra nguyên nhân gốc của lỗi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Bus địa chỉ",
+      "slide_ref": "Tuần 4, s4",
+      "question": "Một vi điều khiển có bus địa chỉ rộng 24 bit thì có thể đánh địa chỉ tối đa bao nhiêu ô nhớ (1 ô = 1 byte)?",
+      "image": null,
+      "options": [
+        "4 MB",
+        "8 MB",
+        "16 MB",
+        "32 MB"
+      ],
+      "answer_index": 2,
+      "explanation": "Với N = 24 bit địa chỉ, số vị trí tối đa là 2^24 = 16,777,216 byte = 16 MB.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Clock Timer trên APB",
+      "slide_ref": "Tuần 4, s7",
+      "question": "Trên STM32F407 (AHB = 168 MHz, APB1 = 42 MHz, APB2 = 84 MHz), xung nhịp TIMCLK cấp cho TIM3 (thuộc APB1) và TIM1 (thuộc APB2) lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "TIM3: 42 MHz; TIM1: 84 MHz",
+        "TIM3: 42 MHz; TIM1: 168 MHz",
+        "TIM3: 84 MHz; TIM1: 84 MHz",
+        "TIM3: 84 MHz; TIM1: 168 MHz"
+      ],
+      "answer_index": 3,
+      "explanation": "Do hệ số chia của cả APB1 (/4) và APB2 (/2) đều lớn hơn 1, clock cấp cho Timer trên mỗi bus được nhân đôi: TIM3 nhận 84 MHz và TIM1 nhận 168 MHz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q17",
+      "level": "hieu_ap_dung",
+      "topic": "CCM RAM và DMA",
+      "slide_ref": "Tuần 4, s6-s8",
+      "question": "Tại sao khi cấu hình bộ đệm nhận dữ liệu UART/ADC bằng DMA trên STM32F407, không được đặt buffer vào vùng CCM RAM (0x1000 0000)?",
+      "image": null,
+      "options": [
+        "Vì CCM RAM chỉ nối vào D-bus của CPU nên DMA không thể truy cập được",
+        "Vì CCM RAM là vùng chỉ đọc (read-only)",
+        "Vì CCM RAM nằm trong bộ nhớ ngoài qua giao tiếp FSMC",
+        "Vì CCM RAM chỉ lưu bảng vector ngắt"
+      ],
+      "answer_index": 0,
+      "explanation": "CCM RAM (64 KB) là scratchpad nối trực tiếp với D-bus của lõi Cortex-M4 để CPU truy cập nhanh, không đi qua ma trận bus AHB nên DMA không đọc/ghi được.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Phân cấp bộ nhớ",
+      "slide_ref": "Tuần 4, s15",
+      "question": "Vì sao bộ nhớ scratchpad (như CCM RAM) thường được ưa chuộng hơn cache trong các hệ thống thời gian thực cứng?",
+      "image": null,
+      "options": [
+        "Vì scratchpad có dung lượng lớn hơn DRAM",
+        "Vì phần mềm chủ động quản lý dữ liệu trong scratchpad nên thời gian truy cập dự đoán được",
+        "Vì scratchpad tự động thay thế dữ liệu theo thuật toán LRU",
+        "Vì scratchpad giữ dữ liệu khi mất nguồn"
+      ],
+      "answer_index": 1,
+      "explanation": "Cache gây hit/miss khó đoán trước, làm xấu hoặc khó phân tích WCET; ngược lại scratchpad do phần mềm chủ động chép dữ liệu nên thời gian truy cập ổn định.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Section .data và .bss",
+      "slide_ref": "Tuần 4, s19-s20",
+      "question": "Khi khai báo một mảng toàn cục lớn được khởi tạo bằng 0 (`uint8_t buf[4096] = {0};`), mảng này được đặt ở section nào và chiếm bộ nhớ gì?",
+      "image": null,
+      "options": [
+        "Section .rodata, chỉ chiếm Flash",
+        "Section .data, chiếm cả 4 KB Flash lẫn 4 KB SRAM",
+        "Section .bss, không chiếm chỗ trong Flash và được Reset_Handler xóa về 0 trong SRAM",
+        "Section .text, chiếm 4 KB trong CCM RAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Biến toàn cục/tĩnh khởi tạo bằng 0 hoặc không khởi tạo thuộc section .bss; linker chỉ lưu kích thước để Reset_Handler xóa 0 trong SRAM, không tốn dung lượng Flash.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Bit-banding",
+      "slide_ref": "Tuần 4, s18",
+      "question": "Lợi ích chính của cơ chế bit-banding (vùng 0x2200 0000 và 0x4200 0000) trên Cortex-M4 là gì?",
+      "image": null,
+      "options": [
+        "Tăng gấp đôi dung lượng SRAM nội",
+        "Cho phép CPU chạy mã lệnh trực tiếp từ ngoại vi",
+        "Thay thế hoàn toàn chức năng của bộ điều khiển ngắt NVIC",
+        "Đọc hoặc ghi từng bit riêng lẻ của SRAM/ngoại vi bằng một lệnh duy nhất mà không cần mặt nạ bit"
+      ],
+      "answer_index": 3,
+      "explanation": "Bit-banding ánh xạ mỗi bit trong vùng SRAM/ngoại vi sang một word alias riêng, giúp thao tác từng bit đơn lẻ bằng một truy cập nguyên tử.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Nút nhấn và Pull-up/Pull-down",
+      "slide_ref": "Tuần 4, s24",
+      "question": "Trên board STM32F407 Black, nút nhấn K0 (PE4) nối xuống GND khi nhấn, còn K_UP (PA0) nối lên 3V3 khi nhấn. Cần cấu hình điện trở kéo như thế nào?",
+      "image": null,
+      "options": [
+        "K0 dùng pull-up (nhấn đọc 0), K_UP dùng pull-down (nhấn đọc 1)",
+        "K0 dùng pull-down (nhấn đọc 0), K_UP dùng pull-up (nhấn đọc 1)",
+        "Cả hai đều dùng pull-up và nhấn đọc 1",
+        "Cả hai để floating để tiết kiệm điện"
+      ],
+      "answer_index": 0,
+      "explanation": "Để tránh chân đầu vào thả nổi, nút nối GND (K0) cần pull-up để mặc định mức 1 và nhấn đọc 0; nút nối 3V3 (K_UP) cần pull-down để mặc định mức 0 và nhấn đọc 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Ohm hạn dòng LED",
+      "slide_ref": "Tuần 4, s25",
+      "question": "Mạch LED dùng nguồn VDD = 3 V, điện áp rơi trên LED là 2 V. Nếu dùng điện trở hạn dòng R = 100 Ω thì dòng điện qua LED và công suất tiêu tán trên R lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "I = 20 mA, P_R = 20 mW",
+        "I = 10 mA, P_R = 10 mW",
+        "I = 10 mA, P_R = 20 mW",
+        "I = 30 mA, P_R = 30 mW"
+      ],
+      "answer_index": 1,
+      "explanation": "Áp trên điện trở là V_R = 3 - 2 = 1 V. Theo định luật Ohm, I = 1 / 100 = 0.01 A = 10 mA. Công suất trên trở là P_R = V_R × I = 1 × 0.01 = 0.01 W = 10 mW.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Ohm hạn dòng LED",
+      "slide_ref": "Tuần 4, s25",
+      "question": "Một chân GPIO cấp áp 3.3 V điều khiển LED có điện áp rơi 2.1 V. Để dòng qua LED đúng 12 mA thì cần chọn điện trở hạn dòng bao nhiêu?",
+      "image": null,
+      "options": [
+        "56 Ω",
+        "82 Ω",
+        "100 Ω",
+        "275 Ω"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp trên điện trở là V_R = 3.3 - 2.1 = 1.2 V. Giá trị điện trở cần thiết là R = 1.2 / 0.012 = 100 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Cấu hình thanh ghi GPIO",
+      "slide_ref": "Tuần 4, s22-s23",
+      "question": "Khi lập trình thanh ghi CMSIS để dùng GPIOA điều khiển LED, vì sao phải thực hiện `RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;` trước tiên?",
+      "image": null,
+      "options": [
+        "Để đặt mức logic ban đầu cho toàn bộ chân PA0–PA15",
+        "Để cấu hình tốc độ baud cho cổng nối tiếp",
+        "Để kích hoạt bộ so sánh Schmitt trigger",
+        "Để bật xung nhịp (clock) cho ngoại vi GPIOA, vì sau reset mọi clock ngoại vi đều tắt"
+      ],
+      "answer_index": 3,
+      "explanation": "Để tiết kiệm năng lượng, sau khi reset mọi clock cấp cho ngoại vi đều tắt; phải bật bit tương ứng trong RCC->AHB1ENR thì thanh ghi GPIO mới hoạt động.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Sai số baud rate UART",
+      "slide_ref": "Tuần 4, s28",
+      "question": "Sai số tốc độ baud giữa hai thiết bị UART vượt quá khoảng bao nhiêu phần trăm thì dữ liệu nhận được sẽ bị lỗi?",
+      "image": null,
+      "options": [
+        "2–3%",
+        "10–15%",
+        "20–25%",
+        "50%"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì UART không có dây clock chung, hai bên phải tự lấy mẫu theo tốc độ baud nội; nếu sai lệch vượt khoảng 2–3%, điểm lấy mẫu sẽ trượt sang bit kế tiếp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Tốc độ truyền UART",
+      "slide_ref": "Tuần 4, s28",
+      "question": "Với cấu hình UART 8N1 (1 Start bit, 8 bit dữ liệu, không Parity, 1 Stop bit) ở tốc độ 115200 bps, thông lượng dữ liệu hữu ích tối đa là bao nhiêu byte/giây?",
+      "image": null,
+      "options": [
+        "9600 byte/s",
+        "11520 byte/s",
+        "14400 byte/s",
+        "115200 byte/s"
+      ],
+      "answer_index": 1,
+      "explanation": "Mỗi byte dữ liệu trong khung 8N1 tốn tổng cộng 1 + 8 + 1 = 10 bit truyền, nên tốc độ hữu ích tối đa là 115200 / 10 = 11520 byte/giây.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Tính tần số và Duty PWM",
+      "slide_ref": "Tuần 4, s31-s32",
+      "question": "Cấu hình TIM3 (TIMCLK = 84 MHz) với PSC = 83, ARR = 999 và CCR1 = 250. Tần số PWM và chu kỳ làm việc (duty cycle) thu được là bao nhiêu?",
+      "image": null,
+      "options": [
+        "f = 500 Hz, duty = 25%",
+        "f = 1 kHz, duty = 50%",
+        "f = 1 kHz, duty = 25%",
+        "f = 2 kHz, duty = 25%"
+      ],
+      "answer_index": 2,
+      "explanation": "f_PWM = 84 000 000 / ((83 + 1) × (999 + 1)) = 84 000 000 / 84 000 = 1000 Hz = 1 kHz. Duty = CCR1 / (ARR + 1) = 250 / 1000 = 25%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Preload PWM",
+      "slide_ref": "Tuần 4, s33",
+      "question": "Khi lập trình PWM bằng thanh ghi (CMSIS), tại sao nên bật hai bit preload OC1PE và ARPE?",
+      "image": null,
+      "options": [
+        "Để tăng gấp đôi tần số TIMCLK của timer",
+        "Để tự động kích hoạt DMA mỗi khi ngõ ra đổi mức",
+        "Để chuyển đổi ngõ ra PWM sang chế độ open-drain",
+        "Để giá trị ARR và CCR mới chỉ có hiệu lực ở đầu chu kỳ kế tiếp, tránh tạo xung méo giữa chừng"
+      ],
+      "answer_index": 3,
+      "explanation": "Bật OC1PE và ARPE sử dụng thanh ghi đệm (shadow register), giúp việc cập nhật ARR/CCR diễn ra đồng bộ tại sự kiện update ở đầu chu kỳ mới.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q29",
+      "level": "van_dung",
+      "topic": "Thiết kế PWM 20 kHz",
+      "slide_ref": "Tuần 4, s38",
+      "question": "Dùng TIM3 (APB1, TIMCLK = 84 MHz) tạo PWM tần số đúng 20 kHz với yêu cầu độ phân giải ít nhất 100 mức duty. Cặp (PSC, ARR) nào sau đây hợp lệ?",
+      "image": null,
+      "options": [
+        "PSC = 20, ARR = 199",
+        "PSC = 41, ARR = 99",
+        "PSC = 83, ARR = 49",
+        "PSC = 19, ARR = 419"
+      ],
+      "answer_index": 0,
+      "explanation": "Cần (PSC + 1)(ARR + 1) = 84 000 000 / 20 000 = 4200 và ARR + 1 >= 100. Với PSC = 20, ARR = 199 thì 21 × 200 = 4200 và có 200 mức duty (>= 100).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q30",
+      "level": "van_dung",
+      "topic": "Thiết kế PWM trên TIM1",
+      "slide_ref": "Tuần 4, s7 & s31",
+      "question": "Trên STM32F407, cấu hình TIM1 (thuộc APB2) với PSC = 167, ARR = 499 và CCR1 = 150. Tần số PWM và duty cycle tạo ra là bao nhiêu?",
+      "image": null,
+      "options": [
+        "f = 1 kHz, duty = 30%",
+        "f = 2 kHz, duty = 30%",
+        "f = 2 kHz, duty = 15%",
+        "f = 4 kHz, duty = 30%"
+      ],
+      "answer_index": 1,
+      "explanation": "TIM1 nằm trên APB2 nên TIMCLK = 84 × 2 = 168 MHz. Do đó f_PWM = 168 000 000 / (168 × 500) = 2000 Hz = 2 kHz, và Duty = 150 / 500 = 30%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q31",
+      "level": "van_dung",
+      "topic": "Điều khiển Servo bằng PWM",
+      "slide_ref": "Tuần 4, s34",
+      "question": "Một động cơ servo yêu cầu xung PWM tần số 50 Hz (chu kỳ 20 ms) và độ rộng xung 1.5 ms để đứng ở góc giữa. Nếu dùng TIM3 (84 MHz) với PSC = 83, cần đặt ARR và CCR1 bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "ARR = 9999, CCR1 = 750",
+        "ARR = 19999, CCR1 = 150",
+        "ARR = 19999, CCR1 = 1500",
+        "ARR = 1999, CCR1 = 150"
+      ],
+      "answer_index": 2,
+      "explanation": "Với PSC = 83, tần số đếm là 84 MHz / 84 = 1 MHz (mỗi tick = 1 µs). Chu kỳ 20 ms = 20 000 µs nên ARR = 19999; độ rộng xung 1.5 ms = 1500 µs nên CCR1 = 1500 (duty 7.5%).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q32",
+      "level": "van_dung",
+      "topic": "An toàn ngắt với volatile và BSRR",
+      "slide_ref": "Tuần 4, s22-s23",
+      "question": "Trong chương trình có cả vòng lặp chính lẫn ngắt ngoài (EXTI) cùng thay đổi hai chân khác nhau trên cổng GPIOD, tình huống nào có thể xảy ra nếu dùng `GPIOD->ODR |= mask;` thay vì `GPIOD->BSRR = mask;`?",
+      "image": null,
+      "options": [
+        "Chip sẽ tự động chuyển sang chế độ tiết kiệm điện Stop",
+        "Tần số clock AHB1 bị giảm một nửa",
+        "Thanh ghi GPIOD sẽ bị khóa cứng cho tới lần nạp firmware mới",
+        "Xảy ra race condition làm mất thay đổi của ngắt do ODR thực hiện đọc-sửa-ghi không nguyên tử"
+      ],
+      "answer_index": 3,
+      "explanation": "Phép `ODR |= mask` gồm 3 bước đọc–sửa–ghi; nếu ngắt chen vào giữa lúc đọc và ghi thì giá trị cũ được ghi đè lại, làm mất cập nhật của ngắt. BSRR giải quyết triệt để nhờ ghi nguyên tử.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q33",
+      "level": "van_dung",
+      "topic": "Đánh đổi DMA và WCET",
+      "slide_ref": "Tuần 4, s8",
+      "question": "Một kỹ sư bật DMA circular để tự động lấy mẫu ADC vào SRAM nhằm giảm tải cho CPU. Hệ quả nào cần đặc biệt lưu ý khi phân tích hệ thời gian thực cứng?",
+      "image": null,
+      "options": [
+        "Khi CPU và DMA cùng truy cập một slave qua ma trận bus AHB, sự phân xử bus làm thời gian thực thi khó dự đoán hơn (khó tính WCET)",
+        "DMA làm giảm độ phân giải của bộ ADC từ 12 bit xuống 8 bit",
+        "DMA chỉ hoạt động được khi tắt toàn bộ ngắt hệ thống",
+        "DMA bắt buộc phải dùng chung với hàm chặn HAL_UART_Transmit"
+      ],
+      "answer_index": 0,
+      "explanation": "Dù DMA giúp CPU rảnh hơn, tranh chấp bus giữa CPU và DMA khi truy cập cùng một slave (như SRAM) gây độ trễ phân xử, làm tăng độ khó khi ước lượng WCET.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c04_q34",
+      "level": "van_dung",
+      "topic": "Kiểm tra kích thước bộ nhớ",
+      "slide_ref": "Tuần 4, s11 & s20",
+      "question": "Một dự án STM32F407VET6 có tổng 192 KB RAM (112 KB + 16 KB SRAM chính + 64 KB CCM RAM). Nếu kết quả `arm-none-eabi-size` báo `data = 10 KB`, `bss = 130 KB` thì chuyện gì sẽ xảy ra?",
+      "image": null,
+      "options": [
+        "Chương trình chạy bình thường vì tổng 140 KB nhỏ hơn 192 KB",
+        "Trình liên kết (linker) sẽ báo tràn SRAM chính (128 KB) trừ khi chủ động chuyển một phần dữ liệu sang CCM RAM bằng __attribute__((section(\".ccmram\")))",
+        "Dữ liệu thừa sẽ tự động được ghi vào vùng .rodata trong Flash",
+        "CPU sẽ tự động cấp phát thêm từ thẻ nhớ micro-SD"
+      ],
+      "answer_index": 1,
+      "explanation": "Mặc định .data và .bss đều nằm trong vùng SRAM chính 128 KB (0x2000 0000); 10 + 130 = 140 KB vượt quá 128 KB nên linker báo tràn nếu không chuyển bớt sang CCM RAM.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c04_q35",
+      "level": "van_dung",
+      "topic": "Quy trình gỡ lỗi 5 bước",
+      "slide_ref": "Tuần 4, s36",
+      "question": "Sau khi tái hiện được một lỗi hiếm gặp (heisenbug) phụ thuộc vào ngắt UART và đã thu hẹp phạm vi bằng cách tắt từng module, bước hợp lý tiếp theo trong quy trình gỡ lỗi 5 bước là gì?",
+      "image": null,
+      "options": [
+        "Xóa toàn bộ dự án và viết lại từ đầu",
+        "Thay ngay board vi điều khiển mới mà không cần đo đạc",
+        "Lập giả thuyết về nguyên nhân gốc rồi kiểm chứng bằng công cụ đo (ST-LINK/GDB, UART/SWO, toggle GPIO + logic analyzer)",
+        "Tăng tốc độ xung nhịp CPU lên mức tối đa để lỗi tự biến mất"
+      ],
+      "answer_index": 2,
+      "explanation": "Tiến trình gỡ lỗi 5 bước gồm: (1) Tái hiện lỗi → (2) Thu hẹp phạm vi → (3) Lập giả thuyết → (4) Kiểm chứng bằng đo đạc → (5) Sửa nguyên nhân gốc và thêm kiểm thử hồi quy.",
+      "verified_by_script": false
+    }
+  ]
+}

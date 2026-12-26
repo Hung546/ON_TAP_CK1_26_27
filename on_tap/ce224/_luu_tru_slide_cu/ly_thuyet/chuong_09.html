@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 – Chương 9 (Tuần 9): Phương pháp thiết kế và thiết kế dựa trên mô hình</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_09.md</span>
+      <a href="chuong_09.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>CE224 – Chương 9 (Tuần 9): Phương pháp thiết kế và thiết kế dựa trên mô hình</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 9.pptx</code> (37 slide) <strong>Board thực hành:</strong> STM32F407VET6 &quot;Black board&quot; (ARM Cortex-M4F, 168 MHz) <em>(s1)</em> <strong>Tài liệu tham khảo trong slide:</strong> Đoàn Duy &amp; Lê Hoài Nghĩa (UIT 2020); E. Lee &amp; S. Seshia (<em>Introduction to Embedded Systems</em>, 2nd ed.); ST RM0090 Reference Manual <em>(s37)</em></p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương <em>(s2)</em></h2>
+<p>Sau chương này, cần làm được:</p>
+<ul><li>So sánh 5 mô hình <strong>design flow</strong> (quy trình thiết kế): <em>waterfall</em>, <em>spiral</em>, <em>successive refinement</em>, <em>V-model</em>, và <em>agile/scrum</em>.</li><li>Phân biệt hai giai đoạn <strong>front-end</strong> và <strong>back-end</strong> trong <strong>hardware/software co-design</strong> (thiết kế phần cứng – phần mềm đồng thời) và ý nghĩa của <strong>design flow phân cấp</strong>.</li><li>Phân biệt <strong>yêu cầu</strong> (<em>requirements</em>) và <strong>đặc tả</strong> (<em>specification</em>), lập bảng yêu cầu <strong>chức năng</strong> (<em>functional</em>) và <strong>phi chức năng</strong> (<em>non-functional</em>) có mã truy vết (<em>traceability</em>).</li><li>Trình bày 4 trụ cột đảm bảo chất lượng (<em>quality assurance</em>) và 3 loại sơ đồ mô tả kiến trúc hệ thống.</li><li>Mô hình hoá hệ liên tục bằng <strong>mô hình tác nhân</strong> (<em>actor model</em>) và <strong>điều khiển phản hồi</strong> (<em>feedback control</em>), hệ rời rạc bằng <strong>máy trạng thái hữu hạn</strong> (<em>Finite State Machine – FSM</em>), hệ lai bằng <strong>mô hình phương thức</strong> (<em>modal model</em>).</li><li>Chuyển một FSM 5 phần tử sang mã C <strong>không chặn</strong> (<em>non-blocking</em>) trên STM32F407 (đèn giao thông và chống dội nút K0).</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm <em>(đánh dấu <code>★</code> phần dễ thi)</em></h2>
+<h3>2.1. Các mô hình Design Flow <em>(s3–s8)</em></h3>
+<p><strong>Design flow</strong> là một chuỗi các bước thực hiện liên tiếp nhau trong một thiết kế; một số bước do công cụ thực hiện (trình biên dịch, CAD, bộ sinh mã), số khác làm thủ công, nhằm biến yêu cầu mơ hồ thành sản phẩm chạy được, kiểm chứng và bảo trì được <em>(s4)</em>.</p>
+<ul><li><code>★</code> <strong>Mô hình thác nước (<em>Waterfall</em>):</strong> Giả định hệ thống chỉ xây dựng <strong>MỘT lần</strong>, mỗi bước hoàn tất mới sang bước sau <em>(s5)</em>:</li><li>Phân tích yêu cầu (<em>Requirement analysis</em>) — sai ở đây → sai toàn bộ.</li><li>Kiến trúc / thiết kế hệ thống (<em>Architecture &amp; system design</em>) — sơ đồ khối, kết nối, chọn linh kiện.</li><li>Hiện thực (<em>Implementation / coding</em>) — mạch, PCB, firmware, unit test.</li><li>Kiểm tra (<em>Verification / testing</em>) — tích hợp, hệ thống, đối chiếu đặc tả.</li><li>Triển khai &amp; bảo trì (<em>Deployment &amp; maintenance</em>) — lắp đặt, sửa lỗi, cập nhật OTA.</li><li><code>★</code> <strong>Mô hình xoắn ốc (<em>Spiral</em>):</strong> Giả định có <strong>NHIỀU phiên bản</strong>; mỗi vòng đi đủ 3 pha (<em>requirements → construction → testing</em>). Vòng sau mở rộng hơn vòng trước; ưu điểm lớn nhất là <strong>phát hiện rủi ro sớm</strong> với chi phí sửa thấp <em>(s6)</em>.</li><li><code>★</code> <strong>Mô hình sàng lọc liên tiếp (<em>Successive refinement</em>):</strong> Bản đầu là <strong>nguyên mẫu thô</strong> (<em>rough prototype</em>), các bản sau tinh chỉnh dần (có thể chỉ hoàn thiện một phần đang có vấn đề). Phù hợp khi yêu cầu chưa rõ <em>(s7)</em>.</li><li><code>★</code> <strong>V-model:</strong> Nhánh trái đi xuống (<em>yêu cầu hệ thống → kiến trúc → thiết kế module → viết mã</em>), nhánh phải đi lên (<em>unit test → integration test → system test → nghiệm thu</em>). Mỗi mức trái ánh xạ 1–1 sang mức phải (<strong>traceability</strong>). Bắt buộc trong chuẩn an toàn <strong>ISO 26262</strong> (ô tô) và <strong>IEC 62304</strong> (thiết bị y tế) <em>(s7)</em>.</li><li><strong>Agile / Scrum:</strong> Giao hàng theo sprint 2–4 tuần, thích ứng nhanh cho phần mềm nhúng trên phần cứng có sẵn <em>(s8)</em>.</li></ul>
+<table><thead><tr><th style="text-align:left">Mô hình</th><th style="text-align:left">Ưu điểm</th><th style="text-align:left">Nhược điểm</th><th style="text-align:left">Phù hợp khi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Waterfall</strong></td><td style="text-align:left">Đơn giản, dễ quản lý, tài liệu rõ</td><td style="text-align:left">Không quay lui; lỗi yêu cầu phát hiện rất muộn</td><td style="text-align:left">Yêu cầu rõ, ổn định, hệ nhỏ</td></tr><tr><td style="text-align:left"><strong>Spiral</strong></td><td style="text-align:left">Giảm rủi ro sớm, phản hồi mỗi vòng</td><td style="text-align:left">Tốn thời gian, cần quản lý rủi ro giỏi</td><td style="text-align:left">Dự án lớn, nhiều bất định</td></tr><tr><td style="text-align:left"><strong>Successive refinement</strong></td><td style="text-align:left">Có sản phẩm chạy được rất sớm</td><td style="text-align:left">Dễ tích tụ nợ kỹ thuật nếu không refactor</td><td style="text-align:left">Nghiên cứu, đồ án, sản phẩm mới</td></tr><tr><td style="text-align:left"><strong>V-model</strong></td><td style="text-align:left">Truy vết yêu cầu ↔ kiểm thử, hợp chuẩn an toàn</td><td style="text-align:left">Nặng tài liệu, chậm thích ứng thay đổi</td><td style="text-align:left">Ô tô, y tế, hàng không</td></tr><tr><td style="text-align:left"><strong>Agile / Scrum</strong></td><td style="text-align:left">Thích ứng nhanh, sprint 2–4 tuần</td><td style="text-align:left">Khó áp dụng cho phần cứng chu kỳ chế tạo dài</td><td style="text-align:left">Phần mềm nhúng trên HW sẵn có</td></tr></tbody></table>
+<blockquote><p><em>Căn cứ <code>★</code>:</em> Mục tiêu bài học <em>(s2)</em>, tổng kết <em>(s35)</em> và bài tập thảo luận số 5 <em>(s36)</em> đều yêu cầu so sánh các mô hình. Thực tế thường lai ghép: <strong>HW theo V-model, SW theo Agile</strong>, đồng bộ ở các mốc tích hợp <em>(s8)</em>.</p></blockquote>
+<h3>2.2. Hardware/Software Co-design &amp; Design Flow Phân cấp <em>(s9–s12)</em></h3>
+<ul><li><code>★</code> <strong>Hai giai đoạn HW/SW co-design <em>(s10)</em>:</strong></li><li><strong>Front-end:</strong> Xem xét đặc tả kỹ thuật và kiến trúc; cân nhắc <strong>đồng thời</strong> khía cạnh phần cứng và phần mềm, phân hoạch chức năng.</li><li><strong>Back-end:</strong> Hiện thực thiết kế (nhánh HW và nhánh SW chạy <strong>song song</strong>), tích hợp và kiểm tra toàn bộ hệ thống.</li><li><strong>Rủi ro lớn nhất:</strong> Giao diện HW–SW không khớp → phải chốt sớm bằng tài liệu <strong>ICD</strong> (<em>Interface Control Document</em>).</li><li><strong>Tiêu chí phân hoạch HW vs SW <em>(s11)</em>:</strong></li><li>Phần cứng: nhanh, song song, tiết kiệm điện cho cùng tác vụ, nhưng đắt và khó sửa (ví dụ trên STM32F407: sinh PWM bằng timer phần cứng, tính CRC bằng khối CRC).</li><li>Phần mềm: linh hoạt, dễ cập nhật, rẻ khi sản lượng lớn, nhưng chậm hơn và khó bảo đảm <em>timing</em>.</li><li>Tiêu chí quyết định: hiệu năng, công suất, chi phí đơn vị, thời gian phát triển, khả năng nâng cấp.</li><li><strong>Design flow phân cấp (<em>Hierarchical design flow</em>) <em>(s12)</em>:</strong> Mỗi mức có design flow riêng (<em>đặc tả → kiến trúc → hiện thực → kiểm thử</em>). Đầu ra của mức trên là yêu cầu (đầu vào) của mức dưới; kết quả kiểm thử mức dưới quay lại phục vụ tích hợp mức trên.</li></ul>
+<h3>2.3. Thiết kế theo đặc tả &amp; Đảm bảo chất lượng <em>(s13–s17)</em></h3>
+<ul><li><code>★</code> <strong>Requirements vs Specification <em>(s14)</em>:</strong></li><li><strong>Yêu cầu (<em>requirements</em>):</strong> Ngôn ngữ của khách hàng — hệ thống <strong>PHẢI LÀM GÌ</strong>.</li><li><strong>Đặc tả (<em>specification</em>):</strong> Mô tả kỹ thuật, đo được và kiểm chứng được — <strong>LÀM NHƯ THẾ NÀO, TỚI MỨC NÀO</strong>.</li><li><strong>Yêu cầu chức năng (<em>functional</em>):</strong> Chức năng, đầu vào/đầu ra, hành vi trong từng tình huống.</li><li><strong>Yêu cầu phi chức năng (<em>non-functional</em>):</strong> Thời gian đáp ứng, độ tin cậy, công suất, kích thước, giá thành, an toàn, bảo mật.</li><li>Một yêu cầu tốt phải: <strong>cụ thể, đo được, khả thi, kiểm thử được, không mâu thuẫn</strong>.</li><li>Xấu: <em>&quot;hệ thống phải nhanh&quot;</em>.</li><li>Tốt: <em>&quot;thời gian từ khi quét thẻ tới khi mở khoá ≤ 500 ms trong 99 % số lần&quot;</em>.</li><li><strong>Ba loại sơ đồ kiến trúc bắt buộc <em>(s16)</em>:</strong></li><li><strong>Sơ đồ khối chức năng:</strong> hệ thống gồm những gì (cảm biến, xử lý, nguồn, giao tiếp, hiển thị).</li><li><strong>Sơ đồ kết nối:</strong> nối với nhau thế nào (I²C, SPI, UART, GPIO, chân MCU, mức điện áp, nguồn cấp).</li><li><strong>Sơ đồ vận hành:</strong> hệ thống chạy ra sao (lưu đồ hoặc FSM).</li><li><code>★</code> <strong>Bốn trụ cột đảm bảo chất lượng <em>(s17)</em>:</strong></li><li><strong>Rà soát (<em>review</em>):</strong> Lỗi phát hiện sớm rẻ hơn <strong>10–100 lần</strong>.</li><li><strong>Kiểm thử (<em>testing</em>):</strong> Unit, integration, system; hộp đen / hộp trắng; độ bao phủ mã (<em>code coverage</em>).</li><li><strong>Chuẩn công nghiệp:</strong> <strong>ISO 26262</strong> (ô tô, ASIL A–D), <strong>IEC 61508</strong> (công nghiệp, SIL 1–4), <strong>MISRA C</strong> (quy tắc viết C an toàn cho nhúng).</li><li><strong>Quản lý cấu hình:</strong> Git (nhánh/tag), quản lý phiên bản schematic/BOM, ma trận truy vết <em>yêu cầu ↔ mã ↔ ca kiểm thử</em>, build tái lập được.</li></ul>
+<h3>2.4. Hệ thống liên tục &amp; Điều khiển phản hồi <em>(s25–s27)</em></h3>
+<ul><li><strong>Mô hình tác nhân (<em>actor model</em>) <em>(s25)</em>:</strong> Mô tả quan hệ vào–ra $S : X \to Y$ với $X = Y = \mathbb{R}^{\mathbb{R}}$. Ví dụ: điện trở $v(t) = R \cdot i(t)$, bộ cộng $y(t) = x_1(t) + x_2(t)$, bộ trừ $y(t) = x_1(t) - x_2(t)$. Nối tiếp $S_1 \to S_2$ thoả $\forall t,\; y_1(t) = x_2(t)$.</li><li><code>★</code> <strong>6 thuộc tính của hệ thống liên tục <em>(s26)</em>:</strong></li></ul>
+<table><thead><tr><th style="text-align:left">Thuộc tính</th><th style="text-align:left">Ý nghĩa trực quan</th><th style="text-align:left">Định nghĩa hình thức</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Nhân quả (<em>causal</em>)</strong></td><td style="text-align:left">Đầu ra chỉ phụ thuộc hiện tại và quá khứ</td><td style="text-align:left">$x_1</td></tr><tr><td style="text-align:left"><strong>Nhân quả chặt chẽ</strong></td><td style="text-align:left">Đầu ra tại $t$ không phụ thuộc đầu vào tại chính $t$</td><td style="text-align:left">$x_1</td></tr><tr><td style="text-align:left"><strong>Không nhớ (<em>memoryless</em>)</strong></td><td style="text-align:left">Chỉ là một hàm điểm</td><td style="text-align:left">$\exists f:\; (S(x))(t) = f(x(t))\; \forall t$</td></tr><tr><td style="text-align:left"><strong>Tuyến tính (<em>linear</em>)</strong></td><td style="text-align:left">Thoả nguyên lý chồng chất</td><td style="text-align:left">$S(ax_1 + bx_2) = aS(x_1) + bS(x_2)$</td></tr><tr><td style="text-align:left"><strong>Bất biến thời gian</strong></td><td style="text-align:left">Trễ đầu vào bao nhiêu, đầu ra trễ bấy nhiêu</td><td style="text-align:left">$S(D_\tau(x)) = D_\tau(S(x))$ với $D_\tau(x)(t) = x(t-\tau)$</td></tr><tr><td style="text-align:left"><strong>Ổn định BIBO</strong></td><td style="text-align:left">Đầu vào bị chặn thì đầu ra bị chặn</td><td style="text-align:left">$</td></tr></tbody></table>
+<ul><li><strong>LTI</strong> = tuyến tính + bất biến thời gian (nền tảng lý thuyết điều khiển).</li><li><code>★</code> <strong>Điều khiển có phản hồi (<em>feedback control</em>) <em>(s27)</em>:</strong></li><li>Lỗi $e = \text{giá trị mong muốn} - \text{giá trị thực tế}$.</li><li>Bộ điều khiển dùng $e$ sinh tín hiệu hiệu chỉnh để giảm lỗi <strong>tương lai</strong>.</li><li>Vì tín hiệu hiệu chỉnh chỉ tác động tương lai, <strong>mỗi vòng phản hồi phải có ít nhất một tác nhân nhân quả chặt chẽ</strong>.</li></ul>
+<h3>2.5. Máy trạng thái hữu hạn (FSM) — 5 phần tử <em>(s28–s31)</em></h3>
+<ul><li><code>★</code> <strong>Định nghĩa 5 phần tử <em>(s28)</em>:</strong> $$\text{FSM} = (\text{States},\; \text{Inputs},\; \text{Outputs},\; \text{update},\; \text{initialState})$$</li><li>$\text{States}$: tập hữu hạn trạng thái; $\text{initialState}$: trạng thái ban đầu.</li><li>$\text{Inputs}, \text{Outputs}$: tập giá trị cổng vào/ra.</li><li>$\text{update} : \text{States} \times \text{Inputs} \to \text{States} \times \text{Outputs}$.</li><li>Phương trình vận hành: $(s(n+1), y(n)) = \text{update}(s(n), x(n))$.</li><li>Nhãn cung chuyển: <code>guard / action</code>.</li><li><strong>Tín hiệu thuần tuý (<em>pure signal</em>):</strong> chỉ có 2 giá trị <em>present / absent</em>.</li><li><strong>Phản ứng chập chờn (<em>stuttering</em>):</strong> mọi đầu vào và đầu ra đều vắng mặt, máy giữ nguyên trạng thái.</li><li><code>★</code> <strong>Mealy vs Moore <em>(s28)</em>:</strong></li><li><strong>Mealy:</strong> đầu ra phụ thuộc trạng thái <strong>và</strong> đầu vào (ghi trên cung) — giáo trình dùng dạng này.</li><li><strong>Moore:</strong> đầu ra chỉ phụ thuộc trạng thái (ghi trong bong bóng) — an toàn hơn khi hiện thực phần cứng.</li><li>Hai dạng chuyển đổi tương đương được cho nhau.</li><li><strong>Hệ lai &amp; Tổ hợp FSM <em>(s31)</em>:</strong></li><li><strong>Hệ lai (<em>hybrid system</em> / <em>modal model</em>):</strong> gắn mỗi trạng thái FSM với một tinh chỉnh (<em>refinement</em>) liên tục (ví dụ: bộ điều nhiệt có đầu ra liên tục $h=1$ hoặc $h=0$).</li><li><strong>Đồng thời đồng bộ (<em>synchronous</em>):</strong> $\text{States}_C = \text{States}_A \times \text{States}_B$.</li><li><strong>Đồng thời bất đồng bộ (<em>asynchronous</em>):</strong> mỗi phản ứng chỉ 1 máy chạy (ngữ nghĩa đan xen) — có thể bỏ lỡ sự kiện.</li><li><strong>Xếp tầng (<em>cascade</em>):</strong> đầu ra máy A là đầu vào máy B; A chạy trước, B sau.</li><li><strong>Phân cấp (<em>HFSM / Statecharts</em>, Harel 1987):</strong> trạng thái chứa FSM con, có <em>preemptive</em>, <em>reset</em>, <em>history</em>.</li></ul>
+<hr />
+<h2>3. Cơ chế / Phương pháp áp dụng Waterfall: Hệ thống quản lý vào ra <em>(s18–s22)</em></h2>
+<p>Áp dụng 5 bước waterfall cho hệ thống quản lý người ra vào toà nhà:</p>
+<ol><li><strong>Phân tích yêu cầu <em>(s15, s19)</em>:</strong> Lập bảng yêu cầu có mã truy vết <code>R1..R7</code>:</li></ol>
+<table><thead><tr><th style="text-align:left">Mã</th><th style="text-align:left">Yêu cầu</th><th style="text-align:left">Loại</th><th style="text-align:left">Tiêu chí nghiệm thu</th></tr></thead><tbody><tr><td style="text-align:left">R1</td><td style="text-align:left">Đếm chính xác số người vào/ra</td><td style="text-align:left">Chức năng</td><td style="text-align:left">Sai số ≤ 1 người / 100 lượt</td></tr><tr><td style="text-align:left">R2</td><td style="text-align:left">Nhận diện vân tay mở cửa</td><td style="text-align:left">Chức năng</td><td style="text-align:left">FAR ≤ 0,01 %, FRR ≤ 2 %</td></tr><tr><td style="text-align:left">R3</td><td style="text-align:left">Ghi nhật ký ra vào vào CSDL</td><td style="text-align:left">Chức năng</td><td style="text-align:left">Đủ ID, thời gian, hướng, kết quả</td></tr><tr><td style="text-align:left">R4</td><td style="text-align:left">Thời gian từ đặt tay tới mở khoá</td><td style="text-align:left">Phi chức năng</td><td style="text-align:left">≤ 500 ms trong 99 % số lần</td></tr><tr><td style="text-align:left">R5</td><td style="text-align:left">Hoạt động khi mất điện lưới</td><td style="text-align:left">Phi chức năng</td><td style="text-align:left">Pin dự phòng ≥ 4 giờ</td></tr><tr><td style="text-align:left">R6</td><td style="text-align:left">Kích thước và nguồn đầu cuối</td><td style="text-align:left">Phi chức năng</td><td style="text-align:left">≤ 120 × 80 × 25 mm, nguồn 5 V / 1 A</td></tr><tr><td style="text-align:left">R7</td><td style="text-align:left">Bảo mật dữ liệu sinh trắc học</td><td style="text-align:left">Phi chức năng</td><td style="text-align:left">Lưu dạng template mã hoá AES-128</td></tr></tbody></table>
+<ol><li><strong>Thiết kế hệ thống <em>(s20)</em>:</strong> Khối chức năng (vân tay, camera, nguồn, bộ nhớ, MCU) → sơ đồ kết nối (UART/SPI/I²C/GPIO) → CSDL (bảng người dùng, quyền, nhật ký) → sơ đồ vận hành &amp; chọn linh kiện.</li><li><strong>Hiện thực <em>(s21)</em>:</strong> Chọn C (firmware) và Python/SQL (server); bare-metal hoặc FreeRTOS; viết driver và tích hợp; quản lý bằng Git + tag.</li><li><strong>Kiểm tra <em>(s21)</em>:</strong> Kịch bản 1 người, 2 người cùng lúc, đi ngược chiều, mất mạng, mất điện; công cụ <em>logic analyzer</em>, đồng hồ đo dòng, script tải; đối chiếu <code>R1..R7</code>.</li><li><strong>Triển khai &amp; bảo trì <em>(s22)</em>:</strong> Khảo sát lắp đặt, BOM, chạy song song đối chứng, bảo trì và cập nhật <strong>OTA</strong> (phải thiết kế <em>bootloader</em> ngay từ đầu). Chi phí bảo trì chiếm <strong>60–80 %</strong> vòng đời phần mềm; vòng đời nhúng công nghiệp thường <strong>5–20 năm</strong>.</li></ol>
+<hr />
+<h2>4. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 1: Tính điện trở hạn dòng LED <em>(s25)</em></h3>
+<p>Nguồn $3\text{ V}$, LED sụt áp $2\text{ V}$, dòng tối đa $18\text{ mA}$:</p>
+<p>$$R = \frac{V_{\text{nguồn}} - V_{\text{LED}}}{I_{\max}} = \frac{3 - 2}{0.018} \approx 55.6\;\Omega \rightarrow \text{chọn } 56\;\Omega$$</p>
+<h3>Ví dụ 2: FSM Bộ điều nhiệt có độ trễ (<em>Hysteresis</em>, Ví dụ 8.2) <em>(s29–s30)</em></h3>
+<ul><li><code>States = {cooling, heating}</code>, <code>initialState = cooling</code>.</li><li><code>Inputs = {temp}</code> (số thực liên tục), <code>Outputs = {heatOn, heatOff}</code> (tín hiệu thuần tuý).</li><li>Ngưỡng dưới <strong>18 °C</strong>, ngưỡng trên <strong>22 °C</strong> → khoảng trễ 4 °C bảo vệ máy nén, giảm hao mòn cơ khí.</li></ul>
+<figure><img src="../hinh/c09_fsm_thermostat.png" alt="FSM Bộ điều nhiệt có độ trễ (hysteresis)" loading="lazy" /><figcaption>FSM Bộ điều nhiệt có độ trễ (hysteresis)</figcaption></figure>
+<table><thead><tr><th style="text-align:left">Trạng thái hiện tại</th><th style="text-align:left">Guard</th><th style="text-align:left">Trạng thái kế tiếp</th><th style="text-align:left">Action</th></tr></thead><tbody><tr><td style="text-align:left"><code>cooling</code></td><td style="text-align:left"><code>temp &lt;= 18</code></td><td style="text-align:left"><code>heating</code></td><td style="text-align:left"><code>heatOn</code></td></tr><tr><td style="text-align:left"><code>cooling</code></td><td style="text-align:left"><code>temp &gt; 18</code></td><td style="text-align:left"><code>cooling</code></td><td style="text-align:left"><em>(không có)</em></td></tr><tr><td style="text-align:left"><code>heating</code></td><td style="text-align:left"><code>temp &gt;= 22</code></td><td style="text-align:left"><code>cooling</code></td><td style="text-align:left"><code>heatOff</code></td></tr><tr><td style="text-align:left"><code>heating</code></td><td style="text-align:left"><code>temp &lt; 22</code></td><td style="text-align:left"><code>heating</code></td><td style="text-align:left"><em>(không có)</em></td></tr></tbody></table>
+<h3>Ví dụ 3: FSM Đèn giao thông &amp; Chống dội nút K0 trên STM32F407 <em>(s32–s33)</em></h3>
+<figure><img src="../hinh/c09_fsm_traffic_debounce.png" alt="FSM đèn giao thông và FSM chống dội nút K0" loading="lazy" /><figcaption>FSM đèn giao thông và FSM chống dội nút K0</figcaption></figure>
+<ul><li><strong>Đèn giao thông (<code>tl_step</code>, s32):</strong></li><li>Ánh xạ: <code>States</code> → <code>enum { S_RED, S_GREEN, S_YELLOW }</code>; <code>initialState</code> → <code>st = S_RED</code>; thời gian giữ <code>DUR[3] = { 8000, 6000, 2000 }</code> ms.</li><li>Guard: <code>if (now - t0 &lt; DUR[st]) return;</code> → <strong>không dùng <code>HAL_Delay</code></strong>, trả về ngay (<em>non-blocking</em>).</li><li>Action: ghi GPIO ra LED <code>D2 = PA6</code>, <code>D3 = PA7</code>.</li><li><strong>Chống dội nút K0 (<code>k0_task</code>, s33):</strong></li><li>Nút K0 nối <code>PE4</code>, <em>active-low</em> (cần <em>pull-up</em> nội). Tiếp điểm cơ khí dội <strong>5–20 ms</strong>.</li><li>Gọi mỗi <strong>1 ms</strong> từ ngắt SysTick/timer:</li><li><code>IDLE</code>: nếu <code>raw == 0</code>, lưu <code>tmark = now</code> và sang <code>DEBOUNCE</code>.</li><li><code>DEBOUNCE</code>: nếu <code>raw != 0</code> → nhiễu, quay về <code>IDLE</code>; nếu <code>now - tmark &gt;= 20 ms</code> → sang <code>PRESSED</code> và gọi <code>on_key_press()</code> <strong>đúng một lần</strong>.</li><li><code>PRESSED</code>: chờ <code>raw != 0</code> (nhả phím) để quay về <code>IDLE</code>.</li></ul>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ol><li><strong>Nhầm <em>requirement</em> với <em>specification</em>:</strong> <em>&quot;Hệ thống phải nhanh&quot;</em> là yêu cầu mơ hồ, không phải đặc tả đo được <em>(s14)</em>.</li><li><strong>Quên điều kiện nhân quả chặt chẽ trong vòng phản hồi:</strong> Vòng lặp không có tác nhân nhân quả chặt chẽ có thể tạo vòng đại số không xác định <em>(s27)</em>.</li><li><strong>Nhầm Mealy và Moore:</strong> Mealy ghi đầu ra trên cung (phụ thuộc trạng thái + đầu vào); Moore ghi trong trạng thái (chỉ phụ thuộc trạng thái) <em>(s28)</em>.</li><li><strong>Dùng <code>HAL_Delay()</code> trong hiện thực FSM:</strong> Gây chặn CPU, làm hỏng tính đáp ứng thời gian thực của các tác vụ khác <em>(s32–s33)</em>.</li><li><strong>Bỏ <em>hysteresis</em> trong bộ điều khiển ngưỡng:</strong> Đặt cả hai ngưỡng bằng 20 °C khiến thiết bị bật/tắt liên tục quanh 20 °C do nhiễu cảm biến, gây hao mòn cơ khí <em>(s29, s36)</em>.</li><li><strong>Quên thiết kế <em>bootloader</em> từ đầu cho OTA:</strong> Không thể bổ sung OTA sau khi đã triển khai nếu kiến trúc bộ nhớ ban đầu chưa có bootloader <em>(s22)</em>.</li></ol>
+<hr />
+<h2>6. Tóm tắt công thức &amp; Quy tắc nhớ nhanh</h2>
+<ul><li><strong>Ohm (ví dụ LED):</strong> $R = (V_s - V_{\text{LED}}) / I$ <em>(s25)</em></li><li><strong>LTI:</strong> $\text{Linear} + \text{Time-Invariant}$ <em>(s26)</em></li><li><strong>Sai số phản hồi:</strong> $e = r - y$ <em>(s27)</em></li><li><strong>FSM 5 phần tử:</strong> $\text{FSM} = (\text{States}, \text{Inputs}, \text{Outputs}, \text{update}, \text{initialState})$ <em>(s28)</em></li><li><strong>Phương trình FSM:</strong> $(s(n+1), y(n)) = \text{update}(s(n), x(n))$ <em>(s28)</em></li><li><strong>Số trạng thái tối đa của tổ hợp đồng bộ:</strong> $|\text{States}_C| = |\text{States}_A| \times |\text{States}_B|$ <em>(s31, s36)</em></li><li><strong>Công cụ thiết kế dựa trên mô hình <em>(s34)</em>:</strong> Matlab/Simulink + Stateflow (Embedded Coder), UML State Machine Diagram (Enterprise Architect, PlantUML, Yakindu/itemis CREATE), Ptolemy II (UC Berkeley), hoặc draw.io / Mermaid / Excel cho đồ án CE224.</li></ul>
+  </main>
+</body>
+</html>

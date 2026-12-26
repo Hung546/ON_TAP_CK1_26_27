@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Tài Liệu Ôn Tập CK1</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb; --card: #ffffff; --text: #1f2937; --sub: #374151;
+      --muted: #6b7280; --border: #e5e7eb; --primary: #2563eb; --badge-bg: #eff6ff;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04); --code-bg: #eef2f7;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --sub: #cbd5e1;
+      --muted: #94a3b8; --border: #334155; --primary: #60a5fa; --badge-bg: rgba(59,130,246,0.16);
+      --shadow: 0 2px 10px rgba(0,0,0,0.28); --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.15s, color 0.15s; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
+    header { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; color: var(--muted); }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+      box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .course-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .course-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .course-header h2 { margin: 0; font-size: 1.2rem; }
+    .badge-link { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--primary); text-decoration: none; font-weight: 600; }
+    .badge-link:hover { filter: brightness(1.1); }
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .group h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--sub); }
+    .group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; font-size: 0.9rem; }
+    .group a { color: var(--primary); text-decoration: none; }
+    .group a:hover { text-decoration: underline; }
+    .ext { font-size: 0.72rem; color: var(--muted); }
+    .muted { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>📚 Bộ Tài Liệu Ôn Tập CK1 (UIT)</h1>
+        <p>Chạy offline trên trình duyệt • Bấm trực tiếp từng mục để ôn lý thuyết, thuật toán, trắc nghiệm &amp; đề thi.</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button">☀ Chế độ sáng</button>
+    </header>
+    
+        <section class="course-card">
+          <div class="course-header">
+            <h2>CE224 — Thiết kế hệ thống nhúng</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class='badge-link' href='ce224/tom_tat_nhanh.html'>▶ Slide tóm tắt nhanh</a> <a class='badge-link' href='ce224/nguon.html'>Nguồn & rà soát</a></div>
+          </div>
+          <div class="groups">
+            
+            <div class="group">
+              <h3>Lý thuyết</h3>
+              <ul><li><a href='ce224/ly_thuyet/01_tin_hieu_va_phan_cung.html'>01 Tin Hieu Va Phan Cung</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/ly_thuyet/02_giao_tiep_va_fsm.html'>02 Giao Tiep Va Fsm</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/ly_thuyet/03_thoi_gian_thuc_va_pipeline.html'>03 Thoi Gian Thuc Va Pipeline</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/ly_thuyet/04_iot_pin_va_kiem_thu.html'>04 Iot Pin Va Kiem Thu</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html'>05 Bai Tich Hop Va Tu Luan Mau</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            
+            <div class="group">
+              <h3>Trắc nghiệm theo chương</h3>
+              <ul><li><a href='ce224/trac_nghiem/nhom_01_tin_hieu_phan_cung.html'>Nhom 01 Tin Hieu Phan Cung</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/trac_nghiem/nhom_02_giao_tiep_fsm.html'>Nhom 02 Giao Tiep Fsm</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/trac_nghiem/nhom_03_thoi_gian_thuc.html'>Nhom 03 Thoi Gian Thuc</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/trac_nghiem/nhom_04_iot_pin_kiem_thu.html'>Nhom 04 Iot Pin Kiem Thu</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            <div class="group">
+              <h3>Đề luyện thi</h3>
+              <ul><li><a href='ce224/de_thi/de_a_goc.html'>★ Đề A gốc (của thầy)</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/de_thi/de_b_goc.html'>★ Đề B gốc (của thầy)</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/de_thi/de_luyen_01.html'>Đề luyện 01 (mô phỏng)</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/de_thi/de_luyen_02.html'>Đề luyện 02 (mô phỏng)</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/de_thi/de_luyen_03.html'>Đề luyện 03 (mô phỏng)</a> <span class='ext'>.html</span></li>
+<li><a href='ce224/de_thi/de_luyen_04.html'>Đề luyện 04 (mô phỏng)</a> <span class='ext'>.html</span></li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="course-card">
+          <div class="course-header">
+            <h2>NT538 — Giải thuật xử lý song song và phân bố</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class='badge-link' href='nt538/nguon.html'>Nguồn & rà soát</a></div>
+          </div>
+          <div class="groups">
+            
+            
+            <div class="group">
+              <h3>Thuật toán (4 mục/file)</h3>
+              <ul><li><a href='nt538/thuat_toan/README.html'>Readme</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/deterministic_parallelism.html'>Deterministic Parallelism</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/flatten.html'>Flatten</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/matrix_multiplication.html'>Matrix Multiplication</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/parallel_fibonacci.html'>Parallel Fibonacci</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/parallel_filter.html'>Parallel Filter</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/parallel_mergesort.html'>Parallel Mergesort</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/parallel_quicksort.html'>Parallel Quicksort</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/parallel_reduce.html'>Parallel Reduce</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/prefix_sum.html'>Prefix Sum</a> <span class='ext'>.html</span></li>
+<li><a href='nt538/thuat_toan/tableau_edit_distance.html'>Tableau Edit Distance</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            
+          </div>
+        </section>
+
+        <section class="course-card">
+          <div class="course-header">
+            <h2>CE118 — Thiết kế luận lý số</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class='badge-link' href='ce118/nguon.html'>Nguồn & rà soát</a></div>
+          </div>
+          <div class="groups">
+            
+            <div class="group">
+              <h3>Lý thuyết</h3>
+              <ul><li><a href='ce118/ly_thuyet/chuong_01.html'>Chuong 01</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/ly_thuyet/chuong_02.html'>Chuong 02</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/ly_thuyet/chuong_03.html'>Chuong 03</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/ly_thuyet/chuong_04.html'>Chuong 04</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            
+            <div class="group">
+              <h3>Trắc nghiệm theo chương</h3>
+              <ul><li><a href='ce118/trac_nghiem/chuong_01.html'>Chuong 01</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/trac_nghiem/chuong_02.html'>Chuong 02</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/trac_nghiem/chuong_03.html'>Chuong 03</a> <span class='ext'>.html</span></li>
+<li><a href='ce118/trac_nghiem/chuong_04.html'>Chuong 04</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+          </div>
+        </section>
+
+        <section class="course-card">
+          <div class="course-header">
+            <h2>CE124 — Các thiết bị và mạch điện tử</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class='badge-link' href='ce124/nguon.html'>Nguồn & rà soát</a></div>
+          </div>
+          <div class="groups">
+            
+            <div class="group">
+              <h3>Lý thuyết</h3>
+              <ul><li><a href='ce124/ly_thuyet/chuong_01.html'>Chuong 01</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_02.html'>Chuong 02</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_03.html'>Chuong 03</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_04.html'>Chuong 04</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_05.html'>Chuong 05</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_06_opamp_cb.html'>Chuong 06 Opamp Cb</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_06_ung_dung.html'>Chuong 06 Ung Dung</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/ly_thuyet/chuong_07.html'>Chuong 07</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            
+            <div class="group">
+              <h3>Trắc nghiệm theo chương</h3>
+              <ul><li><a href='ce124/trac_nghiem/chuong_01.html'>Chuong 01</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_02.html'>Chuong 02</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_03.html'>Chuong 03</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_04.html'>Chuong 04</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_05.html'>Chuong 05</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_06_opamp_cb.html'>Chuong 06 Opamp Cb</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_06_ung_dung.html'>Chuong 06 Ung Dung</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/trac_nghiem/chuong_07.html'>Chuong 07</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            <div class="group">
+              <h3>Đề luyện thi</h3>
+              <ul><li><a href='ce124/de_thi/de_01.html'>De 01</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/de_thi/de_02.html'>De 02</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/de_thi/de_03.html'>De 03</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/de_thi/de_04.html'>De 04</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/de_thi/de_05.html'>De 05</a> <span class='ext'>.html</span></li>
+<li><a href='ce124/de_thi/de_06.html'>De 06</a> <span class='ext'>.html</span></li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="course-card">
+          <div class="course-header">
+            <h2>NT209 — Lập trình hệ thống</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class='badge-link' href='nt209/nguon.html'>Nguồn & rà soát</a></div>
+          </div>
+          <div class="groups">
+            
+            <div class="group">
+              <h3>Lý thuyết</h3>
+              <ul><li><a href='nt209/ly_thuyet/chuong_01_bieu_dien_dl.html'>Chuong 01 Bieu Dien Dl</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/ly_thuyet/chuong_02_hop_ngu.html'>Chuong 02 Hop Ngu</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/ly_thuyet/chuong_03_dieu_khien.html'>Chuong 03 Dieu Khien</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/ly_thuyet/chuong_04_thu_tuc_stack.html'>Chuong 04 Thu Tuc Stack</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/ly_thuyet/chuong_05_proc64_reverse.html'>Chuong 05 Proc64 Reverse</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+            
+            <div class="group">
+              <h3>Trắc nghiệm theo chương</h3>
+              <ul><li><a href='nt209/trac_nghiem/chuong_01.html'>Chuong 01</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/trac_nghiem/chuong_02.html'>Chuong 02</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/trac_nghiem/chuong_03.html'>Chuong 03</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/trac_nghiem/chuong_04.html'>Chuong 04</a> <span class='ext'>.html</span></li>
+<li><a href='nt209/trac_nghiem/chuong_05.html'>Chuong 05</a> <span class='ext'>.html</span></li></ul>
+            </div>
+            
+          </div>
+        </section>
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function syncLabel(){
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀ Chế độ sáng' : '🌙 Chế độ tối';
+      }
+      syncLabel();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>

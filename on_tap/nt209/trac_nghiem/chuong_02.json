@@ -1,0 +1,610 @@
+{
+  "meta": {
+    "course": "nt209",
+    "course_name": "NT209 — Lập trình hệ thống",
+    "chapter_id": "chuong_02",
+    "title": "Chương 2: Giới thiệu Hợp ngữ x86-64 (Assembly)",
+    "source_files": [
+      "3- GioiThieuHopNgu.pdf",
+      "Tuan05-machine-exercise.pdf"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "nt209_c02_q01",
+      "level": "nhan_biet",
+      "topic": "Chuỗi biên dịch",
+      "slide_ref": "3-GHN, tr. 5, 8",
+      "question": "CPU trực tiếp thực thi dạng dữ liệu nào sau đây?",
+      "image": null,
+      "options": [
+        "Machine code (mã máy nhị phân)",
+        "Mã nguồn C/C++",
+        "File hợp ngữ .s",
+        "Mã giả (pseudocode)"
+      ],
+      "answer_index": 0,
+      "explanation": "Compiler dịch C/C++ sang Assembly, Assembler dịch Assembly sang Machine code; CPU chỉ thực thi trực tiếp Machine code.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q02",
+      "level": "nhan_biet",
+      "topic": "3 trụ cột Assembly",
+      "slide_ref": "3-GHN, tr. 9",
+      "question": "Ba trụ cột độc lập cần xác định khi đọc một đoạn mã Assembly là:",
+      "image": null,
+      "options": [
+        "Heap, Stack, BSS",
+        "Syntax, ISA, OS/ABI",
+        "RAM, Disk, Cache",
+        "HTML, CSS, JS"
+      ],
+      "answer_index": 1,
+      "explanation": "Cùng một ISA x86-64 có thể hiển thị bằng Intel hoặc AT&T syntax, và chạy dưới Linux System V hoặc Windows x64 ABI.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q03",
+      "level": "nhan_biet",
+      "topic": "Cú pháp Intel vs AT&T",
+      "slide_ref": "3-GHN, tr. 12, 17",
+      "question": "Trong AT&T syntax (GCC/GDB/objdump), thứ tự toán hạng và tiền tố thanh ghi/hằng số là:",
+      "image": null,
+      "options": [
+        "src, dest; thanh ghi $, hằng %",
+        "dest, src; không có tiền tố",
+        "src, dest; thanh ghi %, hằng $",
+        "dest, src; thanh ghi %, hằng $"
+      ],
+      "answer_index": 2,
+      "explanation": "AT&T syntax viết nguồn trước đích sau (movl %ebx, %eax), thanh ghi có '%', hằng số có '$', kích thước ghi bằng hậu tố b/w/l/q.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q04",
+      "level": "nhan_biet",
+      "topic": "Hậu tố kích thước AT&T",
+      "slide_ref": "Tuan05, tr. 7",
+      "question": "Trong AT&T syntax, các hậu tố b, w, l, q tương ứng với số byte nào?",
+      "image": null,
+      "options": [
+        "2, 4, 8, 16 byte",
+        "1, 4, 8, 16 byte",
+        "4, 8, 16, 32 bit",
+        "1, 2, 4, 8 byte"
+      ],
+      "answer_index": 3,
+      "explanation": "b (byte) = 1B, w (word) = 2B, l (long/dword) = 4B, q (quadword) = 8B.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q05",
+      "level": "nhan_biet",
+      "topic": "Con trỏ lệnh RIP",
+      "slide_ref": "3-GHN, tr. 14",
+      "question": "Thanh ghi nào luôn trỏ tới câu lệnh tiếp theo CPU sẽ thực thi (mục tiêu control-flow hijacking)?",
+      "image": null,
+      "options": [
+        "RIP / EIP",
+        "RSP / ESP",
+        "RBP / EBP",
+        "RAX / EAX"
+      ],
+      "answer_index": 0,
+      "explanation": "RIP (64-bit) / EIP (32-bit) là Instruction Pointer chứa địa chỉ lệnh kế tiếp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q06",
+      "level": "nhan_biet",
+      "topic": "Phân rã thanh ghi",
+      "slide_ref": "3-GHN, tr. 16",
+      "question": "Trong x86-64, khi ghi giá trị vào thanh ghi 32-bit (ví dụ EAX), 32 bit cao của RAX thay đổi thế nào?",
+      "image": null,
+      "options": [
+        "Đảo tất cả các bit",
+        "Tự động xóa về 0 (zero-ext)",
+        "Giữ nguyên giá trị cũ",
+        "Sao chép bit dấu (sign-ext)"
+      ],
+      "answer_index": 1,
+      "explanation": "Kiến trúc x86-64 quy định ghi vào thanh ghi 32-bit luôn zero-extend xóa sạch 32 bit cao của thanh ghi 64-bit tương ứng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q07",
+      "level": "nhan_biet",
+      "topic": "Quy tắc bộ nhớ MOV",
+      "slide_ref": "3-GHN, tr. 18",
+      "question": "Phát biểu nào đúng về lệnh MOV trên kiến trúc x86/x86-64?",
+      "image": null,
+      "options": [
+        "Luôn cập nhật cờ RFLAGS",
+        "Chỉ hoạt động trên thanh ghi RAX",
+        "Không hỗ trợ bộ nhớ sang bộ nhớ",
+        "Cho phép mov [mem1], [mem2]"
+      ],
+      "answer_index": 2,
+      "explanation": "x86/x86-64 cấm đồng thời cả toán hạng nguồn và đích đều là bộ nhớ; phải chuyển qua thanh ghi trung gian.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q08",
+      "level": "nhan_biet",
+      "topic": "Bản chất LEA",
+      "slide_ref": "3-GHN, tr. 19",
+      "question": "Điểm khác biệt cốt lõi giữa lệnh LEA và lệnh MOV là:",
+      "image": null,
+      "options": [
+        "LEA chỉ dùng cho số thực",
+        "MOV không nhận thanh ghi",
+        "LEA luôn làm giảm RSP đi 8",
+        "LEA không đọc RAM, không đổi cờ"
+      ],
+      "answer_index": 3,
+      "explanation": "LEA (Load Effective Address) chỉ tính giá trị biểu thức địa chỉ rồi gán vào đích, không dereference bộ nhớ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q09",
+      "level": "nhan_biet",
+      "topic": "Đánh địa chỉ D(Rb,Ri,S)",
+      "slide_ref": "Tuan05, tr. 9",
+      "question": "Trong chế độ đánh địa chỉ AT&T D(Rb, Ri, S), hệ số scale S hợp lệ thuộc tập nào?",
+      "image": null,
+      "options": [
+        "{1, 2, 4, 8}",
+        "{1, 2, 3, 4}",
+        "{0, 2, 4, 8}",
+        "{1, 4, 8, 16}"
+      ],
+      "answer_index": 0,
+      "explanation": "Scale factor S chỉ nhận các giá trị 1, 2, 4, 8 tương ứng kích thước kiểu dữ liệu cơ bản (char, short, int, long).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q10",
+      "level": "nhan_biet",
+      "topic": "Thanh ghi index",
+      "slide_ref": "Tuan05, tr. 9",
+      "question": "Thanh ghi nào KHÔNG được dùng làm index register (Ri) trong D(Rb, Ri, S)?",
+      "image": null,
+      "options": [
+        "%rdi / %edi",
+        "%rsp / %esp",
+        "%rax / %eax",
+        "%rdx / %edx"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo thiết kế mã hóa x86/x86-64, stack pointer (%rsp/%esp) không thể đóng vai trò index register.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q11",
+      "level": "nhan_biet",
+      "topic": "Lệnh XOR xóa thanh ghi",
+      "slide_ref": "3-GHN, tr. 22",
+      "question": "Vì sao người ta hay dùng 'xor eax, eax' thay vì 'mov eax, 0'?",
+      "image": null,
+      "options": [
+        "Không làm thay đổi cờ ZF",
+        "Tự động lưu EAX vào stack",
+        "Opcode ngắn, không chứa byte 0x00",
+        "Tạo số ngẫu nhiên nhanh hơn"
+      ],
+      "answer_index": 2,
+      "explanation": "xor eax, eax chỉ tốn 2 byte (so với 5 byte của mov eax, 0), chạy nhanh và tránh null byte (0x00) trong shellcode.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q12",
+      "level": "nhan_biet",
+      "topic": "Bố cục bộ nhớ tiến trình",
+      "slide_ref": "3-GHN, tr. 30",
+      "question": "Trong bố cục bộ nhớ ảo tiến trình, phân vùng nào chứa mã lệnh thực thi có quyền [R-X]?",
+      "image": null,
+      "options": [
+        "Heap",
+        "Stack",
+        "BSS segment",
+        "Text / Code segment"
+      ],
+      "answer_index": 3,
+      "explanation": "Text/Code segment nằm ở địa chỉ thấp, có quyền đọc và thực thi [R-X]; Stack/Heap/Data/BSS có quyền [RW-].",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q13",
+      "level": "nhan_biet",
+      "topic": "Cơ chế DEP/NX",
+      "slide_ref": "3-GHN, tr. 30, 34",
+      "question": "Cơ chế bảo vệ DEP / NX bit nhằm mục đích chính gì?",
+      "image": null,
+      "options": [
+        "Cấm thực thi mã trên Stack/Heap",
+        "Mã hóa toàn bộ file thực thi",
+        "Tắt hoàn toàn lời gọi syscall",
+        "Tăng kích thước vùng Stack"
+      ],
+      "answer_index": 0,
+      "explanation": "NX/DEP đảm bảo không vùng nhớ nào vừa có quyền Ghi (W) vừa có quyền Thực thi (X), chặn shellcode chạy trực tiếp trên Stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q14",
+      "level": "nhan_biet",
+      "topic": "System Call Linux",
+      "slide_ref": "3-GHN, tr. 37–39",
+      "question": "Trên Linux x86-64, lệnh syscall chuyển đặc quyền từ Ring 3 → Ring 0 với số hiệu sys_write và sys_exit là:",
+      "image": null,
+      "options": [
+        "write = 1, exit = 59 (ở RSI)",
+        "write = 1, exit = 60 (ở RAX)",
+        "write = 4, exit = 1 (ở EAX)",
+        "write = 60, exit = 1 (ở RDI)"
+      ],
+      "answer_index": 1,
+      "explanation": "Trên Linux x86-64: syscall number đặt ở RAX với write=1, execve=59, exit=60. (write=4, exit=1 là của x86-32 int 0x80).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Chuyển Intel → AT&T",
+      "slide_ref": "3-GHN, tr. 12, 17",
+      "question": "Lệnh Intel 'mov eax, [rbx + 4]' viết đúng sang AT&T syntax là:",
+      "image": null,
+      "options": [
+        "movl (%rbx+4), %eax",
+        "movq $4(%rbx), %eax",
+        "movl 4(%rbx), %eax",
+        "movl %eax, 4(%rbx)"
+      ],
+      "answer_index": 2,
+      "explanation": "AT&T đảo thứ tự nguồn–đích, thêm '%' trước thanh ghi, dùng 4(%rbx) cho truy cập bộ nhớ và hậu tố 'l' cho eax 32-bit.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Chuyển LEA",
+      "slide_ref": "3-GHN, tr. 19",
+      "question": "Lệnh AT&T 'leaq 5(%rdi, %rsi, 2), %rax' thực hiện phép toán nào?",
+      "image": null,
+      "options": [
+        "%rax = Mem[%rdi + 2*%rsi + 5]",
+        "%rax = 2*%rdi + %rsi + 5",
+        "%rax = 5*%rdi + 2*%rsi",
+        "%rax = %rdi + 2*%rsi + 5"
+      ],
+      "answer_index": 3,
+      "explanation": "D(Rb,Ri,S) = Rb + S*Ri + D; vì là lệnh leaq nên gán thẳng giá trị địa chỉ vào %rax, không đọc bộ nhớ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Tính hợp lệ lệnh MOV",
+      "slide_ref": "Tuan05, tr. 7",
+      "question": "Trong các lệnh AT&T sau, lệnh nào KHÔNG hợp lệ?",
+      "image": null,
+      "options": [
+        "movl %eax, %bl",
+        "movb $123, %bl",
+        "movl %eax, %ebx",
+        "movb $3, (%ecx)"
+      ],
+      "answer_index": 0,
+      "explanation": "movl yêu cầu cả hai toán hạng 4 byte, nhưng %bl chỉ rộng 1 byte nên lệnh movl %eax, %bl sai kích thước.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Toán hạng Immediate vs Memory",
+      "slide_ref": "Tuan05, tr. 17",
+      "question": "Trong AT&T syntax, lệnh 'movl 0x104, %ebx' khác gì so với 'movl $0x104, %ebx'?",
+      "image": null,
+      "options": [
+        "movl $0x104 gây lỗi cú pháp",
+        "0x104 đọc RAM; $0x104 gán hằng",
+        "0x104 gán hằng; $0x104 đọc RAM",
+        "Hai lệnh giống hệt nhau"
+      ],
+      "answer_index": 1,
+      "explanation": "Không có '$' nghĩa là địa chỉ bộ nhớ trực tiếp (absolute address); có '$' mới là hằng số immediate.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Dịch phải SHL/SHR/SAR",
+      "slide_ref": "3-GHN, tr. 22; Tuan05, tr. 11",
+      "question": "Điểm khác nhau giữa lệnh 'shrl' và 'sarl' khi dịch phải số nguyên âm là:",
+      "image": null,
+      "options": [
+        "shrl chỉ dùng cho số dương",
+        "sarl dịch trái thay vì dịch phải",
+        "shrl chèn 0; sarl giữ bit dấu 1",
+        "shrl giữ bit dấu 1; sarl chèn 0"
+      ],
+      "answer_index": 2,
+      "explanation": "shrl (logical shift right) luôn lấp bit 0 bên trái; sarl (arithmetic shift right) sao chép bit dấu (MSB) để bảo toàn dấu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Thao tác PUSH/POP",
+      "slide_ref": "3-GHN, tr. 20",
+      "question": "Trên x86-64, chuỗi lệnh 'push rax; push rbx; pop rax; pop rbx' có tác dụng gì?",
+      "image": null,
+      "options": [
+        "Xóa cả hai thanh ghi về 0",
+        "Gán RAX = RBX và giữ nguyên RBX",
+        "Gây lỗi tràn stack",
+        "Hoán đổi giá trị RAX và RBX"
+      ],
+      "answer_index": 3,
+      "explanation": "Stack hoạt động LIFO nên giá trị đẩy vào sau (RBX) được rút ra trước nạp vào RAX, sau đó RAX cũ được rút vào RBX.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Lệnh INC/DEC & cờ CF",
+      "slide_ref": "3-GHN, tr. 21",
+      "question": "Khác với ADD và SUB, lệnh INC và DEC KHÔNG làm thay đổi cờ trạng thái nào?",
+      "image": null,
+      "options": [
+        "CF (Carry Flag)",
+        "ZF (Zero Flag)",
+        "SF (Sign Flag)",
+        "OF (Overflow Flag)"
+      ],
+      "answer_index": 0,
+      "explanation": "INC/DEC cập nhật ZF, SF, OF nhưng giữ nguyên CF để không ảnh hưởng các phép cộng/trừ nhiều từ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Quy ước Syscall x86-32 vs x86-64",
+      "slide_ref": "3-GHN, tr. 39",
+      "question": "Trên Linux x86-32 (int 0x80), ba tham số đầu của syscall được truyền qua những thanh ghi nào?",
+      "image": null,
+      "options": [
+        "EAX, EBX, ECX",
+        "EBX, ECX, EDX",
+        "RDI, RSI, RDX",
+        "RCX, RDX, R8"
+      ],
+      "answer_index": 1,
+      "explanation": "Linux x86-32 dùng EAX chứa số hiệu syscall, tham số 1–3 ở EBX, ECX, EDX (gọi qua int 0x80).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Windows x64 shadow space",
+      "slide_ref": "3-GHN, tr. 34, 40",
+      "question": "So với Linux System V AMD64, quy ước Microsoft x64 ABI (Windows) có thêm yêu cầu đặc trưng nào?",
+      "image": null,
+      "options": [
+        "Truyền giá trị trả về qua RBX",
+        "Bắt buộc dùng lệnh int 0x80",
+        "Cấp 32 byte shadow space",
+        "Dùng RDI, RSI cho 2 tham số đầu"
+      ],
+      "answer_index": 2,
+      "explanation": "Microsoft x64 truyền 4 tham số đầu qua RCX, RDX, R8, R9 và bắt buộc caller cấp phát 32 byte shadow space trên stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Buffer overflow cơ bản",
+      "slide_ref": "3-GHN, tr. 32",
+      "question": "Trong tấn công tràn bộ đệm trên stack, kẻ tấn công cố tình ghi đè vùng nào để chiếm quyền điều khiển?",
+      "image": null,
+      "options": [
+        "Text / Code Segment",
+        "Biến cục bộ ở địa chỉ thấp hơn",
+        "Thanh ghi EFLAGS",
+        "Return Address (Saved RIP)"
+      ],
+      "answer_index": 3,
+      "explanation": "Dữ liệu tràn qua buf và Saved RBP để ghi đè Return Address; khi lệnh RET thực thi, CPU nạp địa chỉ đó vào RIP.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Số học nhanh bằng LEA",
+      "slide_ref": "Tuan05, tr. 10",
+      "question": "Đoạn lệnh 'leal (%rdi, %rdi, 2), %eax; sall $2, %eax' tương đương biểu thức C nào?",
+      "image": null,
+      "options": [
+        "return x * 12;",
+        "return x * 6;",
+        "return x * 8;",
+        "return (x + 2) * 4;"
+      ],
+      "answer_index": 0,
+      "explanation": "leal tính x + 2*x = 3*x; sall $2 nhân 4 → 12*x.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Công cụ phân tích",
+      "slide_ref": "3-GHN, tr. 41",
+      "question": "Công cụ dòng lệnh nào trên Linux dùng để theo dõi toàn bộ System Call của tiến trình khi đang chạy?",
+      "image": null,
+      "options": [
+        "nasm",
+        "strace",
+        "objdump",
+        "checksec"
+      ],
+      "answer_index": 1,
+      "explanation": "strace giám sát system calls (còn ltrace giám sát library calls) theo thời gian thực.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Lệnh SUB thứ tự AT&T",
+      "slide_ref": "3-GHN, tr. 21",
+      "question": "Nếu %rax = 10 và %rbx = 3, sau lệnh AT&T 'subq %rbx, %rax' thì %rax bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "13",
+        "3",
+        "7",
+        "-7"
+      ],
+      "answer_index": 2,
+      "explanation": "subq src, dest tính dest = dest - src = %rax - %rbx = 10 - 3 = 7.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Phát hiện null byte Shellcode",
+      "slide_ref": "3-GHN, tr. 38",
+      "question": "Vì sao shellcode tránh dùng byte 0x00 (null byte)?",
+      "image": null,
+      "options": [
+        "CPU không giải mã được 0x00",
+        "Hệ điều hành cấm ghi số 0",
+        "0x00 luôn gây lỗi chia 0",
+        "Hàm như strcpy dừng sao chép"
+      ],
+      "answer_index": 3,
+      "explanation": "Các hàm chuỗi C như strcpy coi 0x00 là ký tự kết thúc chuỗi nên sẽ cắt cụt payload nếu chứa null byte.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q29",
+      "level": "van_dung",
+      "topic": "Đọc chế độ đánh địa chỉ",
+      "slide_ref": "Tuan05, tr. 17",
+      "question": "Cho %eax = 0x100, %edx = 0x3, Mem[0x10C] = 0x11. Sau lệnh 'movl 9(%eax, %edx), %ebx', %ebx nhận giá trị nào?",
+      "image": null,
+      "options": [
+        "0x11",
+        "0x10C",
+        "0x103",
+        "0x9"
+      ],
+      "answer_index": 0,
+      "explanation": "Địa chỉ hiệu dụng = 0x100 + 0x3 + 9 = 0x10C. Vì là movl nên đọc Mem[0x10C] = 0x11.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q30",
+      "level": "van_dung",
+      "topic": "Đọc địa chỉ hiệu dụng",
+      "slide_ref": "Tuan05, tr. 9",
+      "question": "Cho %rdi = 0x40, %rsi = 5. Giá trị thanh ghi %rax sau lệnh 'leaq (%rdi, %rsi, 4), %rax' là:",
+      "image": null,
+      "options": [
+        "0x105",
+        "0x54",
+        "0x50",
+        "0x49"
+      ],
+      "answer_index": 1,
+      "explanation": "Địa chỉ hiệu dụng = 0x40 + 4 × 5 = 0x40 + 0x14 = 0x54.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q31",
+      "level": "van_dung",
+      "topic": "Vòng lặp tổng hợp ngữ",
+      "slide_ref": "3-GHN, tr. 28",
+      "question": "Đoạn lệnh 'xorl %eax,%eax; movl $10,%ecx; L: addl %ecx,%eax; decl %ecx; jnz L' kết thúc với %eax bằng:",
+      "image": null,
+      "options": [
+        "65",
+        "10",
+        "55",
+        "45"
+      ],
+      "answer_index": 2,
+      "explanation": "Vòng lặp cộng 10 + 9 + ... + 1 = 55 rồi dừng khi %ecx giảm về 0 (ZF=1).",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q32",
+      "level": "van_dung",
+      "topic": "Lỗi thanh ghi dịch bit",
+      "slide_ref": "Tuan05, tr. 27",
+      "question": "Trong 'sall %ecx, %eax; andl %edx, %eax; sarl %ecx, %eax', nguyên nhân lỗi cú pháp x86 là:",
+      "image": null,
+      "options": [
+        "sall không hỗ trợ thanh ghi",
+        "andl phải đứng trước sall",
+        "Phải dùng %eax làm số bit dịch",
+        "Số bit dịch động phải dùng %cl"
+      ],
+      "answer_index": 3,
+      "explanation": "Trên x86, lệnh dịch bit động (shift by register) bắt buộc lấy số bit dịch từ thanh ghi 8-bit %cl.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q33",
+      "level": "van_dung",
+      "topic": "Trích bit (bài bonus)",
+      "slide_ref": "Tuan05, tr. 27",
+      "question": "Sau khi sửa %ecx thành %cl, hàm C func3(int x, int n) tương ứng đoạn mã bonus thực hiện việc gì?",
+      "image": null,
+      "options": [
+        "Trả về (x >> n) & 1",
+        "Trả về x << n",
+        "Đảo bit thứ n của x",
+        "Đếm tổng số bit 1 trong x"
+      ],
+      "answer_index": 0,
+      "explanation": "Tạo mặt nạ (1 << n), AND với x để lọc bit n, dịch phải n bit rồi AND 1 → lấy bit thứ n của x.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c02_q34",
+      "level": "van_dung",
+      "topic": "Zero-extension 64-bit",
+      "slide_ref": "3-GHN, tr. 16",
+      "question": "Giả sử %rax = 0xFFFFFFFF12345678. Sau lệnh 'movl $5, %eax', giá trị mới của %rax là:",
+      "image": null,
+      "options": [
+        "0x0000000012345605",
+        "0x0000000000000005",
+        "0xFFFFFFFF00000005",
+        "0xFFFFFFFF12345605"
+      ],
+      "answer_index": 1,
+      "explanation": "Ghi vào thanh ghi 32-bit %eax tự động xóa sạch 32 bit cao của %rax về 0.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c02_q35",
+      "level": "van_dung",
+      "topic": "Phân biệt mov vs lea với con trỏ NULL",
+      "slide_ref": "3-GHN, tr. 19",
+      "question": "Nếu %rbx = 0, điều gì xảy ra khi thực thi 'leaq 8(%rbx), %rax'?",
+      "image": null,
+      "options": [
+        "%rax = 0, bật cờ ZF",
+        "%rax = Mem[8]",
+        "%rax = 8, không truy cập RAM",
+        "Gây lỗi segmentation fault"
+      ],
+      "answer_index": 2,
+      "explanation": "LEA chỉ thực hiện phép cộng địa chỉ 0 + 8 = 8, hoàn toàn không đọc bộ nhớ nên không crash.",
+      "verified_by_script": false
+    }
+  ]
+}

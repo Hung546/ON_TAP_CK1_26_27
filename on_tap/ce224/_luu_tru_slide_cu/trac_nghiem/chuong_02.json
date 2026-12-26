@@ -1,0 +1,626 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "chapter_id": "chuong_02",
+    "title": "Chương 2: Tổ chức hệ thống nhúng",
+    "source_files": [
+      "Chuong 2 - To chuc He thong nhung (CE224).pptx.pdf"
+    ],
+    "total_questions": 36
+  },
+  "questions": [
+    {
+      "id": "ce224_c02_q01",
+      "level": "nhan_biet",
+      "topic": "Yếu tố kiến trúc",
+      "slide_ref": "Ch.2, tr.4–5",
+      "question": "Trong 3 loại yếu tố cấu thành kiến trúc hệ thống, loại nào mô tả đơn vị hạ tầng cơ bản (ví dụ chip, tệp mã nguồn) mà hệ thống cần để chạy đúng?",
+      "image": null,
+      "options": [
+        "Connector",
+        "Module",
+        "Allocation",
+        "Scheduler"
+      ],
+      "answer_index": 1,
+      "explanation": "Module là đơn vị hạ tầng cơ bản (phần cứng như chip hoặc phần mềm như tệp mã nguồn). Connector là kênh liên lạc, còn Allocation là ánh xạ phần mềm xuống phần cứng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q02",
+      "level": "nhan_biet",
+      "topic": "Yếu tố kiến trúc",
+      "slide_ref": "Ch.2, tr.4, 7",
+      "question": "Yếu tố kiến trúc nào thể hiện sự ánh xạ hoặc phân bổ các khối phần mềm xuống phần cứng và ngoại vi cụ thể?",
+      "image": null,
+      "options": [
+        "Module phân lớp",
+        "Allocation (sự phân bổ)",
+        "Component trừu tượng",
+        "Interrupt vector"
+      ],
+      "answer_index": 1,
+      "explanation": "Allocation mô tả việc gán các khối phần mềm (software) xuống các khối phần cứng hoặc ngoại vi tương ứng trên board.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q03",
+      "level": "nhan_biet",
+      "topic": "Thành phần board nhúng",
+      "slide_ref": "Ch.2, tr.8",
+      "question": "5 thành phần cơ sở của một board hệ thống nhúng gồm CPU, bộ nhớ, bus hệ thống và cặp nào sau đây?",
+      "image": null,
+      "options": [
+        "Bàn phím cơ và màn hình cảm ứng",
+        "Module Wi-Fi và pin dự phòng",
+        "Ổ cứng SSD và card đồ họa rời",
+        "Thiết bị vào và thiết bị ra"
+      ],
+      "answer_index": 3,
+      "explanation": "5 thành phần cơ sở trên slide gồm: CPU, Bộ nhớ, Bus hệ thống, Thiết bị vào (Input) và Thiết bị ra (Output).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q04",
+      "level": "nhan_biet",
+      "topic": "Kiến trúc phân lớp",
+      "slide_ref": "Ch.2, tr.9",
+      "question": "Trong kiến trúc phân lớp của hệ thống nhúng, lớp nào là bắt buộc phải có?",
+      "image": null,
+      "options": [
+        "Hardware Layer",
+        "System Software Layer",
+        "Network Middleware Layer",
+        "Application Software Layer"
+      ],
+      "answer_index": 0,
+      "explanation": "Hardware Layer là lớp bắt buộc. System Software Layer và Application Software Layer được slide ghi nhận là tùy chọn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q05",
+      "level": "nhan_biet",
+      "topic": "Phân loại IC",
+      "slide_ref": "Ch.2, tr.12–13",
+      "question": "Theo biểu đồ phân loại IC giai đoạn hiện đại trên slide, mức tích hợp cao nhất (khoảng 100.000 phần tử trở lên) là gì?",
+      "image": null,
+      "options": [
+        "SSI",
+        "VLSI",
+        "MSI",
+        "ULSI"
+      ],
+      "answer_index": 3,
+      "explanation": "Giai đoạn đầu gồm SSI, MSI, LSI. Giai đoạn hiện đại gồm LSI (~1.000), VLSI (~10.000) và ULSI (~100.000+).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q06",
+      "level": "nhan_biet",
+      "topic": "Đóng gói IC",
+      "slide_ref": "Ch.2, tr.14",
+      "question": "Dạng đóng gói IC nào có chân dẹt ở 4 cạnh và không có chân kim loại lộ dài ra ngoài thân chip?",
+      "image": null,
+      "options": [
+        "SIP (1 hàng chân)",
+        "DIP (2 hàng chân song song)",
+        "Flat pack (2 cạnh chân dẹt)",
+        "QFN (Quad Flat No-leads)"
+      ],
+      "answer_index": 3,
+      "explanation": "QFN có chân dẹt nằm ở 4 cạnh bên dưới và không có chân lộ ra ngoài. SIP có 1 hàng chân, DIP có 2 hàng chân song song, Flat pack có chân dẹt 2 cạnh.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q07",
+      "level": "nhan_biet",
+      "topic": "Von Neumann vs Harvard",
+      "slide_ref": "Ch.2, tr.18–20",
+      "question": "Nguyên nhân chính gây ra nút thắt cổ chai (bottleneck) trong kiến trúc Von Neumann là gì?",
+      "image": null,
+      "options": [
+        "CPU không thể thực hiện phép cộng số nguyên",
+        "Bộ nhớ chương trình luôn phải xóa bằng tia UV",
+        "Lệnh và dữ liệu dùng chung một bus hệ thống",
+        "Tốc độ bus luôn lớn hơn gấp nhiều lần tốc độ CPU"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì dùng chung một bus cho cả lệnh và dữ liệu, CPU không thể vừa nạp lệnh vừa đọc/ghi dữ liệu trong cùng một chu kỳ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q08",
+      "level": "nhan_biet",
+      "topic": "Bộ nhớ ROM",
+      "slide_ref": "Ch.2, tr.22–23",
+      "question": "Loại bộ nhớ chương trình nào cho phép xóa từng byte bằng điện?",
+      "image": null,
+      "options": [
+        "PROM nạp một lần",
+        "EPROM cửa sổ thạch anh",
+        "DRAM tụ điện",
+        "EEPROM"
+      ],
+      "answer_index": 3,
+      "explanation": "EEPROM xóa từng byte bằng điện; Flash xóa theo sector/block; EPROM xóa bằng tia UV; PROM chỉ nạp một lần.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q09",
+      "level": "nhan_biet",
+      "topic": "Bộ nhớ RAM",
+      "slide_ref": "Ch.2, tr.26",
+      "question": "Phát biểu nào mô tả đúng cấu tạo một ô nhớ SRAM so với DRAM?",
+      "image": null,
+      "options": [
+        "SRAM dùng flip-flop 6 transistor, không cần làm tươi",
+        "SRAM dùng 1 transistor và 1 tụ điện, cần làm tươi",
+        "DRAM dùng flip-flop 6 transistor, tốc độ rất cao",
+        "DRAM giữ nguyên dữ liệu ngay cả khi bị ngắt điện"
+      ],
+      "answer_index": 0,
+      "explanation": "SRAM dùng cell flip-flop gồm 6 transistor nên nhanh và không cần refresh. DRAM dùng 1 transistor + 1 tụ điện nên cần refresh định kỳ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q10",
+      "level": "nhan_biet",
+      "topic": "Hệ thống Bus",
+      "slide_ref": "Ch.2, tr.30–31",
+      "question": "Trong 3 trục bus cơ bản của hệ thống vi xử lý, trục nào truyền tín hiệu một chiều từ CPU phát ra?",
+      "image": null,
+      "options": [
+        "Address Bus",
+        "Data Bus",
+        "Serial Bus",
+        "Power Bus"
+      ],
+      "answer_index": 0,
+      "explanation": "Address Bus là tuyến một chiều chỉ từ CPU phát ra để chọn ô nhớ hoặc ngoại vi. Data Bus truyền hai chiều.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q11",
+      "level": "nhan_biet",
+      "topic": "Truyền thông nối tiếp",
+      "slide_ref": "Ch.2, tr.37",
+      "question": "Chế độ truyền thông nối tiếp cho phép hai bên truyền và nhận dữ liệu đồng thời theo hai chiều gọi là gì?",
+      "image": null,
+      "options": [
+        "Simplex",
+        "Half-duplex",
+        "Broadcast",
+        "Full-duplex"
+      ],
+      "answer_index": 3,
+      "explanation": "Full-duplex truyền 2 chiều đồng thời. Half-duplex truyền 2 chiều nhưng luân phiên. Simplex chỉ truyền 1 chiều.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q12",
+      "level": "nhan_biet",
+      "topic": "Cô lập điện",
+      "slide_ref": "Ch.2, tr.47",
+      "question": "Cặp linh kiện chính bên trong một bộ Opto-isolator (cách ly quang) là gì?",
+      "image": null,
+      "options": [
+        "Cuộn cảm và tụ hóa lớn",
+        "LED hồng ngoại và phototransistor",
+        "Biến áp lõi sắt và diode chỉnh lưu",
+        "Điện trở nhiệt và cầu chì"
+      ],
+      "answer_index": 1,
+      "explanation": "Opto-isolator dùng LED hồng ngoại để phát tín hiệu ánh sáng và phototransistor để thu lại, nhờ đó cách ly điện hoàn toàn giữa hai mạch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q13",
+      "level": "nhan_biet",
+      "topic": "Testing vs Debugging",
+      "slide_ref": "Ch.2, tr.52–53",
+      "question": "Sự khác biệt cốt lõi giữa Testing và Debugging là gì?",
+      "image": null,
+      "options": [
+        "Testing là sửa lỗi, còn Debugging là viết tài liệu hướng dẫn",
+        "Testing là tìm lỗi, còn Debugging là tìm nguyên nhân và sửa lỗi",
+        "Testing chỉ làm ở phần cứng, Debugging chỉ làm ở phần mềm",
+        "Hai hoạt động luôn bắt buộc do cùng một người thực hiện"
+      ],
+      "answer_index": 1,
+      "explanation": "Testing nhằm phát hiện lỗi (nên có vai trò kiểm thử độc lập), còn Debugging nhằm khoanh vùng nguyên nhân gốc và vá lỗi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q14",
+      "level": "nhan_biet",
+      "topic": "Công cụ Debug",
+      "slide_ref": "Ch.2, tr.63",
+      "question": "Trong cặp công cụ gỡ lỗi hệ thống nhúng, JTAG/SWD đóng vai trò gì?",
+      "image": null,
+      "options": [
+        "Ngôn ngữ lập trình cấp cao",
+        "Trình soạn thảo văn bản mã nguồn",
+        "Mạch nạp và gỡ lỗi phần cứng",
+        "Hệ điều hành thời gian thực"
+      ],
+      "answer_index": 2,
+      "explanation": "JTAG/SWD là giao diện/mạch nạp và gỡ lỗi phần cứng kết nối tới vi điều khiển, còn IDE là phần mềm chạy trên máy tính.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Component & Connector",
+      "slide_ref": "Ch.2, tr.6",
+      "question": "Một hệ thống có hai bộ xử lý trao đổi dữ liệu qua cơ chế truyền thông điệp (message passing). Vai trò của message passing trong kiến trúc là gì?",
+      "image": null,
+      "options": [
+        "Connector (kênh liên lạc)",
+        "Hardware package",
+        "Allocation table",
+        "Program ROM"
+      ],
+      "answer_index": 0,
+      "explanation": "Các bộ xử lý/tiến trình là Component, còn bus hoặc message passing nối giữa chúng là Connector.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Von Neumann vs Harvard",
+      "slide_ref": "Ch.2, tr.18–21",
+      "question": "Vì sao kiến trúc Harvard đặc biệt phù hợp với bộ xử lý tín hiệu số (DSP) cần thực thi liên tục các phép nhân–cộng trên mảng dữ liệu?",
+      "image": null,
+      "options": [
+        "Cho phép giảm số chân nguồn xuống còn một chân",
+        "Cho phép lưu mã chương trình tạm thời trên tụ điện",
+        "Cho phép nạp lệnh và truy xuất dữ liệu cùng chu kỳ",
+        "Loại bỏ hoàn toàn nhu cầu dùng bộ đếm chương trình"
+      ],
+      "answer_index": 2,
+      "explanation": "Nhờ 2 bus riêng cho lệnh và dữ liệu, Harvard cho phép fetch lệnh và đọc/ghi toán hạng đồng thời trong cùng một chu kỳ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Flash vs EEPROM",
+      "slide_ref": "Ch.2, tr.23",
+      "question": "Khi thiết kế vi điều khiển cần lưu firmware hàng trăm KB và cập nhật định kỳ qua bootloader, vì sao Flash thường được chọn thay vì EEPROM?",
+      "image": null,
+      "options": [
+        "Flash không bị giới hạn số chu kỳ ghi xóa nào",
+        "Flash xóa theo sector/block nên nhanh và mật độ cao hơn",
+        "Flash là bộ nhớ bay hơi nên bảo mật tốt khi tắt điện",
+        "EEPROM bắt buộc phải chiếu tia UV trước khi nạp"
+      ],
+      "answer_index": 1,
+      "explanation": "Flash xóa theo sector/block giúp tốc độ xóa/ghi nhanh hơn và phù hợp lưu chương trình lớn so với EEPROM xóa từng byte.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Nguyên lý DRAM",
+      "slide_ref": "Ch.2, tr.25",
+      "question": "Nếu ngừng hoàn toàn chu trình làm tươi (refresh) của bộ nhớ DRAM trong khi vẫn cấp nguồn bình thường, điều gì sẽ xảy ra?",
+      "image": null,
+      "options": [
+        "Dữ liệu được giữ nguyên vĩnh viễn như Flash",
+        "Tốc độ đọc ghi tăng gấp đôi do bớt chu kỳ chờ",
+        "Tụ điện rò rỉ điện tích làm sai lệch/mất dữ liệu",
+        "DRAM tự chuyển đổi sang hoạt động giống SRAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Chu trình DRAM là Write → Leak → Refresh → Read. Tụ điện rò rỉ điện tích theo thời gian nên thiếu refresh sẽ làm mất dữ liệu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Memory Map",
+      "slide_ref": "Ch.2, tr.27–28",
+      "question": "Trong thiết kế không gian địa chỉ bộ nhớ (Memory Map), hiện tượng hai vùng nhớ bị gán chồng lấn (overlapped) có thể gây ra hậu quả nào?",
+      "image": null,
+      "options": [
+        "Tự động nhân đôi dung lượng RAM vật lý",
+        "Tắt hoàn toàn dòng rò rỉ của mạch DRAM",
+        "Chuyển đổi hệ thống từ 32-bit sang 64-bit",
+        "Xung đột truy cập khi CPU đọc hoặc ghi địa chỉ đó"
+      ],
+      "answer_index": 3,
+      "explanation": "Các phân vùng trong memory map phải tách biệt rõ ràng; nếu chồng lấn địa chỉ sẽ gây xung đột khi truy cập.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Hệ thống Bus",
+      "slide_ref": "Ch.2, tr.31",
+      "question": "Trong 3 trục bus, các tín hiệu như Read, Write và Interrupt thuộc về trục bus nào?",
+      "image": null,
+      "options": [
+        "Address Bus",
+        "Data Bus",
+        "Clock-only Bus",
+        "Control Bus"
+      ],
+      "answer_index": 3,
+      "explanation": "Control Bus truyền các tín hiệu điều khiển dạng xung như Read, Write, Interrupt để điều phối quá trình truy xuất.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Serial vs Parallel I/O",
+      "slide_ref": "Ch.2, tr.35, 38",
+      "question": "Khi cần truyền dữ liệu giữa hai thiết bị đặt cách xa nhau vài chục mét với chi phí dây dẫn tối thiểu, giao tiếp nào có lợi thế rõ rệt hơn?",
+      "image": null,
+      "options": [
+        "Parallel I/O 32 dây",
+        "DMA nội bộ CPU",
+        "Address Bus mở rộng",
+        "Serial I/O nối tiếp"
+      ],
+      "answer_index": 3,
+      "explanation": "Serial I/O dùng rất ít dây, truyền đi xa tốt hơn và dễ nối mạng hoặc tháo lắp nóng (hot plug) so với Parallel I/O.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Truyền thông nối tiếp",
+      "slide_ref": "Ch.2, tr.37",
+      "question": "Một cặp bộ đàm cầm tay cho phép hai người nói và nghe trên cùng kênh nhưng tại mỗi thời điểm chỉ một người được nói. Đó là chế độ nào?",
+      "image": null,
+      "options": [
+        "Simplex",
+        "Full-duplex",
+        "Half-duplex",
+        "Parallel burst"
+      ],
+      "answer_index": 2,
+      "explanation": "Giao tiếp hai chiều nhưng luân phiên (không đồng thời) là chế độ Half-duplex.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q23",
+      "level": "hieu_ap_dung",
+      "topic": "PWM",
+      "slide_ref": "Ch.2, tr.41–42",
+      "question": "Nếu giảm Duty Cycle của tín hiệu PWM cấp cho đèn LED từ 80% xuống 20% trong khi giữ nguyên tần số đủ cao, hiện tượng nào xảy ra?",
+      "image": null,
+      "options": [
+        "Đèn LED sáng mạnh hơn gấp 4 lần",
+        "Đèn LED nhấp nháy rất chậm theo từng giây",
+        "Đèn LED mờ đi vì thời gian bật trung bình giảm",
+        "Chu kỳ xung PWM tăng lên gấp 4 lần"
+      ],
+      "answer_index": 2,
+      "explanation": "Giữ nguyên chu kỳ (tần số) và giảm tỷ lệ thời gian mức cao làm điện áp trung bình cấp cho LED giảm nên đèn mờ hơn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q24",
+      "level": "hieu_ap_dung",
+      "topic": "GPIO",
+      "slide_ref": "Ch.2, tr.43–44",
+      "question": "Một kỹ sư nối trực tiếp động cơ DC công suất lớn vào chân GPIO của vi điều khiển mà không qua tầng đệm hay cách ly. Rủi ro chính là gì?",
+      "image": null,
+      "options": [
+        "Chân GPIO quá tải dòng và nhiễu điện làm reset/hỏng MCU",
+        "Động cơ tự chuyển sang chạy bằng tín hiệu UART",
+        "Tần số xung nhịp CPU tăng vượt mức định danh",
+        "Bộ nhớ Flash bị xóa theo từng byte một"
+      ],
+      "answer_index": 0,
+      "explanation": "Chân GPIO chỉ cấp được dòng nhỏ; động cơ/rơ-le khi đóng ngắt sinh xung nhiễu điện và dòng lớn có thể reset liên tục hoặc làm hỏng chip.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Heisenbug",
+      "slide_ref": "Ch.2, tr.55",
+      "question": "Một lỗi treo máy chỉ thỉnh thoảng xảy ra khi chạy thực tế nhưng biến mất hoàn toàn khi gắn debugger chạy từng bước. Lỗi này thuộc loại nào?",
+      "image": null,
+      "options": [
+        "Heisenbug",
+        "Compile-time error",
+        "Syntax warning",
+        "Linker duplicate symbol"
+      ],
+      "answer_index": 0,
+      "explanation": "Heisenbug là các lỗi xảy ra có vẻ ngẫu nhiên, rất khó tái hiện ổn định để khoanh vùng khi gỡ lỗi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Design for Debug",
+      "slide_ref": "Ch.2, tr.56",
+      "question": "Hành động nào thể hiện đúng nguyên tắc Design for Debug trong quá trình phát triển firmware nhúng?",
+      "image": null,
+      "options": [
+        "Đợi sản phẩm ra thị trường mới bắt đầu tìm lỗi",
+        "Dự trù sẵn điểm log/print và viết test case từ đầu",
+        "Xóa mọi lệnh kiểm tra lỗi trước khi chạy thử nghiệm",
+        "Bỏ hết test case để rút ngắn thời gian biên dịch"
+      ],
+      "answer_index": 1,
+      "explanation": "Design for Debug chủ động thiết kế điểm quan sát (logs/prints) và viết test cases ngay từ khi bắt đầu viết code.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Fault Injection",
+      "slide_ref": "Ch.2, tr.57",
+      "question": "Mục đích của kỹ thuật Fault Injection (ép lỗi) khi kiểm thử hệ thống nhúng là gì?",
+      "image": null,
+      "options": [
+        "Tăng tốc độ thực thi của vòng lặp chính",
+        "Thay thế hoàn toàn mạch cách ly quang opto-isolator",
+        "Chủ động tạo điều kiện bất thường để phát hiện lỗi hiếm gặp",
+        "Nén kích thước mã nhị phân lưu trong Flash"
+      ],
+      "answer_index": 2,
+      "explanation": "Nhiều lỗi chỉ bộc lộ trong tình huống bất thường (đầy bộ nhớ, mất sóng...). Fault Injection chủ động giả lập các điều kiện đó để bắt lỗi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Phân loại Bug",
+      "slide_ref": "Ch.2, tr.58–60",
+      "question": "Một chương trình biên dịch thành công nhưng ghi vượt giới hạn mảng làm hỏng biến kế cận và sập hệ thống. Đây là nhóm lỗi nào?",
+      "image": null,
+      "options": [
+        "Compile-time bug",
+        "Memory bug",
+        "Package layout bug",
+        "IC integration bug"
+      ],
+      "answer_index": 1,
+      "explanation": "Các lỗi như con trỏ NULL hay tràn mảng gây sập hệ thống thuộc nhóm Memory bugs.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q29",
+      "level": "hieu_ap_dung",
+      "topic": "Tiến trình Debug",
+      "slide_ref": "Ch.2, tr.61",
+      "question": "Sau khi sửa xong một lỗi trong mã nguồn nhúng, bước thứ 4 cần thực hiện trong tiến trình Debug tiêu chuẩn là gì?",
+      "image": null,
+      "options": [
+        "Xóa bỏ toàn bộ nhật ký kiểm thử cũ",
+        "Regression test (kiểm thử hồi quy)",
+        "Đổi kiến trúc vi điều khiển sang dòng khác",
+        "Tắt debugger và đóng gói xuất xưởng ngay"
+      ],
+      "answer_index": 1,
+      "explanation": "4 bước chuẩn là: Reproduce (tái hiện) → Cách ly module → So sánh & sửa code → Regression test để chắc chắn không phát sinh lỗi mới.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c02_q30",
+      "level": "van_dung",
+      "topic": "Tính toán Address Bus",
+      "slide_ref": "Ch.2, tr.30",
+      "question": "Một vi điều khiển có Address Bus rộng 20 bit và mỗi ô nhớ có kích thước 1 byte. Không gian địa chỉ tối đa nó quản lý được là bao nhiêu?",
+      "image": null,
+      "options": [
+        "256 KiB",
+        "512 KiB",
+        "4 MiB",
+        "1 MiB"
+      ],
+      "answer_index": 3,
+      "explanation": "Số ô nhớ tối đa là 2^20 = 1.048.576 byte = 1 MiB.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q31",
+      "level": "van_dung",
+      "topic": "Tính toán Address Bus",
+      "slide_ref": "Ch.2, tr.30",
+      "question": "Cần thiết kế hệ thống có khả năng đánh địa chỉ tới 64 MiB bộ nhớ (đánh địa chỉ theo byte). Address Bus phải rộng tối thiểu bao nhiêu bit?",
+      "image": null,
+      "options": [
+        "24 bit",
+        "26 bit",
+        "25 bit",
+        "28 bit"
+      ],
+      "answer_index": 1,
+      "explanation": "64 MiB = 2^6 × 2^20 = 2^26 byte, nên cần tối thiểu 26 đường địa chỉ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q32",
+      "level": "van_dung",
+      "topic": "Tính toán PWM",
+      "slide_ref": "Ch.2, tr.42",
+      "question": "Một tín hiệu PWM có tần số 2 kHz và thời gian mức cao Ton = 125 μs. Giá trị Duty Cycle là bao nhiêu?",
+      "image": null,
+      "options": [
+        "25%",
+        "20%",
+        "12,5%",
+        "50%"
+      ],
+      "answer_index": 0,
+      "explanation": "Chu kỳ T = 1 / 2000 Hz = 500 μs. Duty Cycle = (125 / 500) × 100% = 25%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q33",
+      "level": "van_dung",
+      "topic": "Tính toán PWM",
+      "slide_ref": "Ch.2, tr.42",
+      "question": "Để điều khiển một động cơ ở tần số PWM 500 Hz với Duty Cycle 35%, độ rộng xung mức cao Ton phải bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0,70 ms",
+        "0,35 ms",
+        "1,05 ms",
+        "1,40 ms"
+      ],
+      "answer_index": 0,
+      "explanation": "Chu kỳ T = 1 / 500 = 2 ms. Độ rộng mức cao Ton = 0,35 × 2 ms = 0,70 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q34",
+      "level": "van_dung",
+      "topic": "Memory Map",
+      "slide_ref": "Ch.2, tr.27",
+      "question": "Trên bản đồ bộ nhớ ARM Cortex-M3 trong slide, vùng nhớ SRAM từ 0x20000000 đến 0x3FFFFFFF có dung lượng bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0,25 GB (256 MiB)",
+        "1,0 GB (1024 MiB)",
+        "0,5 GB (512 MiB)",
+        "2,0 GB (2048 MiB)"
+      ],
+      "answer_index": 2,
+      "explanation": "Kích thước vùng = 0x3FFFFFFF - 0x20000000 + 1 = 0x20000000 byte = 2^29 byte = 512 MiB (0,5 GiB).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q35",
+      "level": "van_dung",
+      "topic": "Tính toán Address Bus",
+      "slide_ref": "Ch.2, tr.30–31",
+      "question": "Một CPU có Address Bus 16 bit và mỗi ô nhớ có độ rộng từ dữ liệu 16 bit (2 byte). Tổng dung lượng bộ nhớ tối đa tính theo KB (KiB) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "64 KiB",
+        "256 KiB",
+        "128 KiB",
+        "32 KiB"
+      ],
+      "answer_index": 2,
+      "explanation": "Số ô nhớ = 2^16 = 65.536 ô. Mỗi ô 2 byte nên tổng dung lượng = 65.536 × 2 = 131.072 byte = 128 KiB.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c02_q36",
+      "level": "van_dung",
+      "topic": "Concurrency Bug",
+      "slide_ref": "Ch.2, tr.60",
+      "question": "Tác vụ A đang khóa tài nguyên X và chờ tài nguyên Y; cùng lúc tác vụ B đang khóa tài nguyên Y và chờ tài nguyên X. Tình huống này thuộc nhóm lỗi nào và hậu quả ra sao?",
+      "image": null,
+      "options": [
+        "Concurrency bug (deadlock), cả hai tác vụ bị treo vô hạn",
+        "Design bug, chương trình chạy nhanh hơn bình thường",
+        "Program Logic bug, tự thoát khỏi vòng lặp sau 1 chu kỳ",
+        "Compile-time bug, trình biên dịch sẽ tự báo lỗi"
+      ],
+      "answer_index": 0,
+      "explanation": "Hai tiến trình giữ chéo tài nguyên và chờ lẫn nhau tạo nên deadlock — một dạng lỗi đồng thời (concurrency bug) khiến cả hai chờ vô hạn.",
+      "verified_by_script": false
+    }
+  ]
+}

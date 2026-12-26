@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deterministic Parallelism — Knuth Shuffle (Priority Write) &amp; List Contraction</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Deterministic Parallelism — Knuth Shuffle (Priority Write) &amp; List Contraction</h1>
+<h2>1. Ý tưởng thuật toán</h2>
+<p><strong>Bài toán:</strong> Thực hiện song song các thuật toán lặp tuần tự có phụ thuộc dữ liệu ngẫu nhiên (điển hình là <strong>Knuth Shuffle / Random Permutation</strong> — hoán vị ngẫu nhiên mảng <code>A</code> gồm $n$ phần tử dựa trên mảng số ngẫu nhiên <code>H</code> với $H[i] \in [1..i]$) sao cho kết quả và thứ tự phụ thuộc của mọi phép toán <strong>nhất quán hoàn toàn với bản tuần tự</strong> (<em>deterministic parallelism</em>). <strong>Đầu vào:</strong> <code>(A, H, n)</code>. <strong>Đầu ra:</strong> mảng <code>A</code> đã hoán vị giống hệt khi chạy tuần tự. <strong>Mô hình tính toán:</strong> Shared-memory với phép ghi có độ ưu tiên nguyên tử (<em>atomic priority write</em>: <code>max</code>).</p>
+<ul><li><strong>[Ý1] Khái niệm Deterministic Parallelism:</strong> Khác với thuật toán <em>race-free</em> (cấm mọi xung đột đọc/ghi), thuật toán <em>deterministic parallel</em> <strong>có thể có race</strong> (nhiều luồng cùng cập nhật một vị trí nhớ qua phép toán nguyên tử), nhưng đảm bảo mọi lần chạy đều cho <strong>cùng đầu ra và cùng trạng thái trung gian</strong> như bản tuần tự — rất dễ debug.</li><li><strong>[Ý2] Vì sao Knuth Shuffle tuần tự khó song song trực tiếp:</strong> Bản tuần tự duyệt ngược <code>i = n</code> về <code>1</code> và gọi <code>swap(A[H[i]], A[i])</code>. Hai phép hoán đổi <code>(i, H[i])</code> và <code>(j, H[j])</code> <strong>không thể</strong> chạy đồng thời nếu chúng chia sẻ chung một chỉ số (ví dụ <code>H[i] == H[j]</code> hoặc <code>H[i] == j</code>), vì thứ tự sẽ làm sai lệch kết quả so với chạy tuần tự từ lớn đến nhỏ.</li><li><strong>[Ý3] Giải quyết xung đột bằng Priority Write (<code>max</code>):</strong> Ở mỗi vòng lặp, với tất cả các phép swap chưa thực hiện <code>(i, H[i])</code>:<ol><li>Mỗi swap <code>i</code> ghi song song chỉ số ưu tiên <code>i</code> của mình vào cả hai đầu <code>R[i]</code> và <code>R[H[i]]</code> bằng phép ghi lấy cực đại (<strong>priority update</strong> <code>max</code>).</li><li>Vì bản tuần tự thực hiện <code>i</code> <strong>lớn hơn trước</strong>, chỉ những swap có <code>R[i] == i</code> <strong>và</strong> <code>R[H[i]] == i</code> (tức là không có swap lớn hơn nào chạm vào <code>i</code> hay <code>H[i]</code>) mới được phép chạy song song ở vòng này.</li><li>Gom (<em>pack</em>) các swap chưa hoàn tất và lặp lại vòng tiếp theo.</li></ol></li><li><strong>[Ý4] Mở rộng sang List Contraction (<code>L5.pptx</code> s44–46):</strong> Cùng triết lý xử lý theo vòng song song, <code>L5.pptx</code> liệt kê <em>List contraction</em>, <em>Tree contraction</em>, <em>Comparison sort</em>, <em>Convex hull</em>... Trong List Contraction (cũng được tóm tắt là <em>random mate</em> ở <code>L5.pptx</code> s3), mỗi vòng chọn ngẫu nhiên một tập nút độc lập (kỳ vọng khoảng $1/4$ số nút mỗi vòng) để co ngắn danh sách liên kết, giải đệ quy trên danh sách nhỏ hơn rồi mở rộng lại để khôi phục thứ hạng. <em>(Lưu ý: <code>L5.pptx</code> chỉ nêu ý tưởng và hình minh họa các vòng Round 1–4 ở s44–46, không cung cấp mã giả chi tiết cho List Contraction.)</em></li></ul>
+<h2>2. Mã giả và giải thích</h2>
+<p><em>Nguồn: <code>L5.pptx</code> (s21, s24–46).</em></p>
+<p><strong>Bản tuần tự Knuth Shuffle (<code>L5.pptx</code> s24):</strong></p>
+<pre><code class="language-text">1. KNUTHSHUFFLE(A, H)
+2.   for i &lt;- n down to 1 do
+3.     swap(A[H[i]], A[i])</code></pre>
+<p><strong>Bản song song Deterministic Knuth Shuffle (<code>L5.pptx</code> s38–40):</strong></p>
+<pre><code class="language-text">4.  while swaps unfinished do
+5.    parafor each swap (i, H[i]) do            // [SONG SONG - Priority Write]
+6.      R[i]    &lt;- max(R[i], i)                 // (atomic priority update)
+7.      R[H[i]] &lt;- max(R[H[i]], i)              // (atomic priority update)
+8.    parafor each swap (i, H[i]) do            // [SONG SONG - Execute Winners]
+9.      if (R[i] == i and R[H[i]] == i)
+10.       swap(A[H[i]], A[i])
+11.   pack the unfinished swaps                 // [SONG SONG - Filter/Pack]</code></pre>
+<p><em>(Trước mỗi vòng mới cần đặt lại mảng <code>R</code> về <code>0</code> cho các chỉ số còn tham gia.)</em></p>
+<table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2–3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Bản tuần tự: ưu tiên tuyệt đối chỉ số <code>i</code> lớn chạy trước <code>i</code> nhỏ.</td></tr><tr><td style="text-align:left">dòng 4</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Lặp theo các vòng cho tới khi mọi phép hoán đổi đều hoàn tất.</td></tr><tr><td style="text-align:left">dòng 5–7</td><td style="text-align:center">[Ý1], [Ý3]</td><td style="text-align:left"><strong>Chạy song song (có write race kiểm soát bằng atomic <code>max</code>):</strong> mỗi swap đăng ký độ ưu tiên <code>i</code> tại 2 ô <code>R[i]</code> và <code>R[H[i]]</code>.</td></tr><tr><td style="text-align:left">dòng 8–10</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song (race-free):</strong> chỉ swap thắng tuyệt đối ở cả hai đầu mới thực hiện <code>swap(A[H[i]], A[i])</code>.</td></tr><tr><td style="text-align:left">dòng 11</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> dùng <code>parallel_filter</code> gom các swap chưa chạy sang vòng kế tiếp.</td></tr></tbody></table>
+<h2>3. Tính độ phức tạp theo công thức</h2>
+<p><em>Theo <code>L5.pptx</code> (s42):</em></p>
+<ul><li><strong>Số vòng lặp (<code>while</code>):</strong> Do <code>H[i]</code> được chọn ngẫu nhiên đều trong <code>[1..i]</code>, phân tích xác suất chứng minh được số vòng hoàn tất là:</li></ul>
+<p>$$T_{\text{rounds}} = \Theta(\log n) \quad \text{với xác suất cao (w.h.p.)}$$ <em>(Slide <code>L5.pptx</code> s42 chỉ nêu kết quả $\Theta(\log n)$ mà không in đầy đủ chứng minh.)</em></p>
+<ul><li><strong>Chi phí mỗi vòng:</strong><ul><li><code>parafor</code> ghi <code>R</code>: work tỷ lệ với số swap còn lại $k_r$, depth $O(1)$ (hoặc $O(\log n)$ nếu tính cơ chế giải quyết xung đột).</li><li><code>parafor</code> thực thi swap thắng: work $O(k_r)$, depth $O(1)$.</li><li><code>pack</code> các swap chưa xong: work $O(k_r)$, depth $O(\log k_r)$.</li></ul></li><li><strong>Tổng Work và Span (theo <code>L5.pptx</code> s42):</strong><ul><li>Vì số swap còn lại giảm mạnh qua từng vòng:</li></ul></li></ul>
+<p>$$W(n) = O(n) \quad \text{(w.h.p.)}$$</p>
+<p>$$D(n) / \text{Span} = O(\log n) \quad \text{(w.h.p.)}$$</p>
+<ul><li><strong>Parallelism:</strong> $\dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li></ul>
+<ul><li><strong>So với bản tuần tự:</strong> Giữ nguyên tổng work $O(n)$ (<strong>work-efficient</strong>) và giảm mạnh thời gian chạy (theo số liệu thực nghiệm trên slide <code>L5.pptx</code> s43: vượt bản tuần tự từ 4 lõi, nhanh hơn 8.5× trên 40 lõi).</li><li><em>(Với <strong>List Contraction</strong> theo <code>L5.pptx</code> s3: mỗi vòng loại bỏ kỳ vọng $1/4$ số nút $\Rightarrow n_{r+1} \approx \frac{3}{4}n_r \Rightarrow$ số vòng $O(\log_{4/3} n) = O(\log n)$, tổng work $O(n)$ kỳ vọng.)</em></li></ul>
+<h2>4. Ví dụ</h2>
+<p>Dữ liệu đúng theo slide <code>L5.pptx</code> s24–40 ($n = 8$):</p>
+<ul><li><code>A = [a, b, c, d, e, f, g, h]</code> (chỉ số 1..8)</li><li><code>H = [1, 1, 2, 4, 2, 3, 4, 2]</code> (tức là các cặp swap <code>(i, H[i])</code>: <code>(1,1), (2,1), (3,2), (4,4), (5,2), (6,3), (7,4), (8,2)</code>).</li></ul>
+<p><strong>Chạy tay Vòng 1:</strong></p>
+<ol><li><strong>Dòng 5–7 — Priority write <code>max</code> ([Ý3]):</strong> → <strong><code>R = [2, 8, 6, 7, 5, 6, 7, 8]</code></strong> (khớp hoàn toàn slide <code>L5.pptx</code> s39!).<ul><li><code>R[1] = max(1, 2) = 2</code> (từ <code>i=1, 2</code>)</li><li><code>R[2] = max(2, 3, 5, 8) = 8</code> (từ <code>i=2, 3, 5, 8</code>)</li><li><code>R[3] = max(3, 6) = 6</code> (từ <code>i=3, 6</code>)</li><li><code>R[4] = max(4, 7) = 7</code> (từ <code>i=4, 7</code>)</li><li><code>R[5] = 5</code>, <code>R[6] = 6</code>, <code>R[7] = 7</code>, <code>R[8] = 8</code></li></ul></li><li><strong>Dòng 8–10 — Kiểm tra swap thắng (<code>R[i] == i</code> và <code>R[H[i]] == i</code>) ([Ý3]):</strong> <em>(Ghi chú trung thực: Hình minh họa trên slide <code>L5.pptx</code> s40 hiển thị <code>a h g f e d c b</code> — bị lệch nhẹ so với kết quả chính xác của 3 phép swap <code>(8,2), (7,4), (6,3)</code>. Script kiểm chứng Python xác nhận các vòng tiếp theo chạy <code>[4, 5]</code>, <code>[3]</code>, <code>[2]</code>, <code>[1]</code> cho ra kết quả cuối <strong><code>[f, a, e, g, h, c, d, b]</code></strong>, khớp <strong>chính xác</strong> với bản tuần tự ở slide <code>L5.pptx</code> s30!)</em><ul><li><code>i = 8</code>: <code>H[8]=2</code>, <code>R[8]=8</code> và <code>R[2]=8</code> → <strong>THẮNG</strong>, <code>swap(A[2], A[8])</code> (<code>b ↔ h</code>).</li><li><code>i = 7</code>: <code>H[7]=4</code>, <code>R[7]=7</code> và <code>R[4]=7</code> → <strong>THẮNG</strong>, <code>swap(A[4], A[7])</code> (<code>d ↔ g</code>).</li><li><code>i = 6</code>: <code>H[6]=3</code>, <code>R[6]=6</code> và <code>R[3]=6</code> → <strong>THẮNG</strong>, <code>swap(A[3], A[6])</code> (<code>c ↔ f</code>).</li><li>Các swap còn lại bị chặn: <code>i=5</code> (<code>R[2]=8≠5</code>), <code>i=4</code> (<code>R[4]=7≠4</code>), <code>i=3</code> (<code>R[3]=6≠3</code>), <code>i=2</code> (<code>R[2]=8≠2</code>), <code>i=1</code> (<code>R[1]=2≠1</code>).</li><li>Mảng <code>A</code> sau Vòng 1: <strong><code>[a, h, f, g, e, c, d, b]</code></strong>.</li></ul></li></ol>
+<figure><img src="../hinh/deterministic_knuth_shuffle.png" alt="Deterministic Parallel Knuth Shuffle vòng 1 dùng Priority Write" loading="lazy" /><figcaption>Deterministic Parallel Knuth Shuffle vòng 1 dùng Priority Write</figcaption></figure>
+<p><em>Cách đọc hình: hàng <code>R</code> ghi chỉ số ưu tiên lớn nhất cạnh tranh vào mỗi ô; 3 cặp mũi tên cùng màu <code>(8,2), (7,4), (6,3)</code> thắng cả hai đầu nên được phép hoán đổi song song ngay trong vòng 1.</em></p>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

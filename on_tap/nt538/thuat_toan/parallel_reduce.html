@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel Reduce (Thu gọn song song)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Parallel Reduce (Thu gọn song song)</h1>
+<h2>1. Ý tưởng thuật toán</h2>
+<p><strong>Bài toán:</strong> Cho mảng <code>A</code> gồm $n$ phần tử và một phép toán hai ngôi có tính kết hợp (ví dụ phép cộng <code>+</code>), tính tổng (hoặc giá trị thu gọn) toàn bộ phần tử trong <code>A</code>. <strong>Đầu vào:</strong> <code>(A, n)</code>. <strong>Đầu ra:</strong> một giá trị vô hướng $\sum_{i=0}^{n-1} A[i]$. <strong>Mô hình tính toán:</strong> Work–Depth (DAG) và Fork–Join (N-ary <code>parallel_for</code> hoặc binary fork <code>In parallel</code>).</p>
+<ul><li><strong>[Ý1] Khai thác tính kết hợp để bỏ phụ thuộc tuần tự:</strong> Bản tuần tự cộng dồn <code>A[0] + A[1] + ... + A[n-1]</code> tạo chuỗi phụ thuộc dài $n-1$ (không song song hóa được). Nhờ tính kết hợp <code>(a+b)+(c+d) = a+b+c+d</code>, ta có thể gom cặp độc lập để tạo thành cây nhị phân cân bằng có độ cao $\lceil \log_2 n \rceil$.</li><li><strong>[Ý2] Cách 1 — Giảm kích thước bài toán theo tầng (<code>parallel_for</code>):</strong> Ở mỗi vòng, chia mảng <code>A</code> thành $n/2$ cặp phần tử liền kề không giao nhau <code>(A[2i], A[2i+1])</code>, cộng song song tất cả các cặp vào mảng trung gian <code>B</code> có kích thước $n/2$, sau đó gọi đệ quy <code>reduce(B, n/2)</code> cho đến khi $n = 1$. Nếu $n$ lẻ thì đệm thêm 1 phần tử (tương đương cộng <code>0</code>).</li><li><strong>[Ý3] Cách 2 — Chia để trị nhị phân (<code>Divide-and-Conquer</code>):</strong> Chia mảng <code>A</code> thành hai nửa trái (<code>A[0..n/2-1]</code>) và phải (<code>A[n/2..n-1]</code>), gọi đệ quy song song trên hai nửa để nhận <code>L</code> và <code>R</code>, rồi kết hợp bằng một phép cộng <code>L + R</code>.</li><li><strong>[Ý4] Không ghi đè dữ liệu gây race:</strong> Mỗi cặp ghi vào một ô riêng biệt <code>B[i]</code> (Cách 1) hoặc hai nhánh đệ quy làm việc trên hai đoạn mảng tách rời rồi trả giá trị cục bộ <code>L, R</code> (Cách 2), nên hoàn toàn <strong>race-free</strong> (tránh được lỗi <em>determinacy race</em> khi nhiều luồng cùng ghi biến <code>sum</code>).</li><li><strong>[Ý5] So với bản tuần tự:</strong> Bản tuần tự có $W(n) = \Theta(n), D(n) = \Theta(n)$. Cả hai bản song song giữ nguyên tổng số phép toán $W(n) = \Theta(n)$ (<strong>work-efficient</strong>) nhưng giảm chiều sâu từ tuyến tính xuống $D(n) = \Theta(\log n)$, cho độ song song lớn và mở rộng tốt theo số lõi $p$ theo cận $T_p \le W/p + D$.</li></ul>
+<h2>2. Mã giả và giải thích</h2>
+<p><em>Nguồn: <code>Lecture1.pptx</code> (s15, s20), <code>L2.pptx</code> (s8, s38, s40), <code>L5.pptx</code> (s13–14).</em></p>
+<p><strong>Cách 1 — Giảm kích thước bài toán (mã giả theo slide <code>L2.pptx</code> s8):</strong></p>
+<pre><code class="language-text">1. reduce(A, n) {
+2.   if (n == 1) return A[0];
+3.   if (n is odd) n = n + 1;
+4.   parallel_for i = 0 to n/2 - 1     // [SONG SONG]
+5.     B[i] = A[2i] + A[2i+1];
+6.   return reduce(B, n/2);
+7. }</code></pre>
+<p><em>(Ghi chú: Slide gốc <code>Lecture1.pptx</code> s20 và <code>L2.pptx</code> s8 viết <code>parallel_for i=1 to n/2</code> với <code>B[i]=A[2i]+A[2i+1]</code>, dễ lệch chỉ số khi kết hợp với <code>A[0]</code> ở dòng 2. Mã giả trên đã chuẩn hóa chỉ số 0-based để khớp hoàn toàn với <code>return A[0]</code>.)</em></p>
+<p><strong>Cách 2 — Chia để trị nhị phân (mã giả theo slide <code>L2.pptx</code> s8):</strong></p>
+<pre><code class="language-text">1. reduce(A, n) {
+2.   if (n == 1) return A[0];
+3.   In parallel:                        // [SONG SONG - Fork]
+4.     L = reduce(A, n/2);
+5.     R = reduce(A + n/2, n - n/2);
+6.   return L + R;                       // [Join]
+7. }</code></pre>
+<table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">Cách 1, dòng 2</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Điều kiện dừng: còn 1 phần tử thì trả về <code>A[0]</code>.</td></tr><tr><td style="text-align:left">Cách 1, dòng 3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Nếu $n$ lẻ thì nới $n \leftarrow n+1$ (thực tế coi phần tử đệm là <code>0</code>).</td></tr><tr><td style="text-align:left">Cách 1, dòng 4–5</td><td style="text-align:center">[Ý1], [Ý2], [Ý4]</td><td style="text-align:left"><strong>Chạy song song:</strong> $n/2$ phép cộng cặp độc lập, mỗi luồng ghi vào 1 ô <code>B[i]</code> riêng biệt.</td></tr><tr><td style="text-align:left">Cách 1, dòng 6</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Gọi đệ quy trên mảng <code>B</code> có kích thước giảm một nửa.</td></tr><tr><td style="text-align:left">Cách 2, dòng 2</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Điều kiện dừng: mảng 1 phần tử trả về <code>A[0]</code>.</td></tr><tr><td style="text-align:left">Cách 2, dòng 3–5</td><td style="text-align:center">[Ý1], [Ý3], [Ý4]</td><td style="text-align:left"><strong>Chạy song song (Fork):</strong> hai nhánh đệ quy trái/phải xử lý hai vùng nhớ tách rời.</td></tr><tr><td style="text-align:left">Cách 2, dòng 6</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Join:</strong> chờ cả <code>L</code> và <code>R</code> hoàn tất rồi cộng kết quả <code>L + R</code>.</td></tr></tbody></table>
+<h2>3. Tính độ phức tạp theo công thức</h2>
+<p>Với cả hai cách (giả sử $n$ là lũy thừa của 2 để biểu diễn gọn):</p>
+<ul><li><strong>Work $W(n)$:</strong><ul><li>Cách 1: $W(n) = W(n/2) + \Theta(n)$, với $W(1) = \Theta(1)$. Áp dụng <strong>Master Theorem</strong> với $a = 1, b = 2 \Rightarrow \log_b a = 0$, $f(n) = \Theta(n) = \Omega(n^{0+\epsilon})$ ($\epsilon = 1$) và điều kiện chính quy $1 \cdot (n/2) \le c \cdot n$ ($c = 1/2 &lt; 1$) $\Rightarrow$ <strong>Trường hợp 3:</strong></li></ul></li></ul>
+<p>$$W(n) = \Theta(n)$$ (Cụ thể số phép cộng: $n/2 + n/4 + \dots + 1 = n - 1$.)</p>
+<ul><li>Cách 2: $W(n) = 2W(n/2) + \Theta(1)$, với $W(1) = \Theta(1)$. Áp dụng <strong>Master Theorem</strong> với $a = 2, b = 2 \Rightarrow \log_b a = 1$, $f(n) = \Theta(1) = O(n^{1-\epsilon})$ ($\epsilon = 1$) $\Rightarrow$ <strong>Trường hợp 1:</strong></li></ul>
+<p>$$W(n) = \Theta(n)$$</p>
+<ul><li><strong>Depth / Span $D(n)$:</strong><ul><li>Cách 1 (với <code>parallel_for</code> N-ary fork có depth $O(1)$):</li></ul></li></ul>
+<p>$$D(n) = D(n/2) + \Theta(1) \Rightarrow a=1, b=2, \log_b a=0, f(n)=\Theta(1)=\Theta(n^0\log^0 n)$$ Theo <strong>Trường hợp 2</strong> ($k=0$): $D(n) = \Theta(\log n)$. <em>(Nếu tính trong mô hình <strong>binary forking</strong>, vòng <code>parallel_for</code> kích thước $n/2$ tốn $\Theta(\log n)$ depth nên $D(n) = D(n/2) + \Theta(\log n) = \Theta(\log^2 n)$.)</em></p>
+<ul><li>Cách 2 (cả N-ary lẫn binary forking):</li></ul>
+<p>$$D(n) = \max(D(n/2), D(n/2)) + \Theta(1) = D(n/2) + \Theta(1) \Rightarrow D(n) = \Theta(\log n)$$</p>
+<ul><li><strong>Parallelism ($W/D$) và so sánh tuần tự:</strong><ul><li>$\text{Parallelism} = \dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li><li>So với tuần tự ($W = \Theta(n), D = \Theta(n)$): <strong>giữ nguyên Work</strong> (work-efficient), giảm Depth từ tuyến tính xuống lôgarit.</li></ul></li></ul>
+<h2>4. Ví dụ</h2>
+<p>Cho mảng <code>A = [1, 3, 2, 6, 5, 4, 8, 7]</code> ($n = 8$, ví dụ từ <code>Lecture1.pptx</code> s20, s26). Chạy tay theo Cách 1:</p>
+<ol><li><strong>Khởi tạo ($n=8$):</strong> Gọi <code>reduce(A, 8)</code> (dòng 1). $n \ne 1$ (dòng 2), $n$ chẵn (dòng 3).</li><li><strong>Round 1 (dòng 4–5, [Ý2], [Ý4]):</strong> 4 phép cộng chạy song song tạo <code>B</code> ($n/2 = 4$): Gọi đệ quy <code>reduce([4, 8, 9, 15], 4)</code> (dòng 6).<ul><li><code>B[0] = A[0] + A[1] = 1 + 3 = 4</code></li><li><code>B[1] = A[2] + A[3] = 2 + 6 = 8</code></li><li><code>B[2] = A[4] + A[5] = 5 + 4 = 9</code></li><li><code>B[3] = A[6] + A[7] = 8 + 7 = 15</code></li></ul></li><li><strong>Round 2 (dòng 4–5, [Ý2]):</strong> 2 phép cộng chạy song song tạo <code>B&#x27;</code> ($n = 2$): Gọi đệ quy <code>reduce([12, 24], 2)</code> (dòng 6).<ul><li><code>B&#x27;[0] = 4 + 8 = 12</code></li><li><code>B&#x27;[1] = 9 + 15 = 24</code></li></ul></li><li><strong>Round 3 (dòng 4–5, [Ý2]):</strong> 1 phép cộng tạo <code>B&#x27;&#x27;</code> ($n = 1$): Gọi đệ quy <code>reduce([36], 1)</code> (dòng 6) → dòng 2 trả về <strong>36</strong>.<ul><li><code>B&#x27;&#x27;[0] = 12 + 24 = 36</code></li></ul></li><li><strong>Tổng kết:</strong> Work $W(8) = 4 + 2 + 1 = 7 = n - 1$, Depth $D(8) = 3 = \log_2 8$.</li></ol>
+<figure><img src="../hinh/parallel_reduce.png" alt="Cây nhị phân song song Parallel Reduce trên mảng 8 phần tử" loading="lazy" /><figcaption>Cây nhị phân song song Parallel Reduce trên mảng 8 phần tử</figcaption></figure>
+<p><em>Cách đọc hình: đi từ đáy (mảng đầu vào <code>A</code>) lên đỉnh qua 3 tầng Round 1–3; mỗi vòng tròn <code>+</code> là một phép cộng độc lập trong cùng một tầng và có thể thực thi đồng thời.</em></p>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

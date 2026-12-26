@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1: Mạch tuần tự nâng cao (Sequential Logic – Advanced)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 1: Mạch tuần tự nâng cao (Sequential Logic – Advanced)</h1>
+<blockquote><p><strong>Nguồn slide:</strong> <code>Chapter01_Sequential Logic-advanced .pdf</code> (66 trang, mã môn trong slide: <code>CE_118</code>). <strong>Lưu ý:</strong> Slide CE118 bắt đầu từ mạch tuần tự nâng cao (p2–p3); đại số Boole và bìa Karnaugh (K-map) là kiến thức nền và được minh họa từng bước ngay trong ví dụ rút gọn ở mục 4.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Phân biệt mạch tổ hợp và mạch tuần tự; phân biệt <strong>Latch</strong> (nhạy mức) và <strong>Flip-Flop</strong> (nhạy cạnh / master-slave), cùng các thông số định thời <code>t_su</code>, <code>t_h</code>, <code>t_pd</code>. (p6–p20)</li><li>Thực hiện đúng quy trình <strong>phân tích mạch tuần tự</strong> (từ sơ đồ logic → phương trình kích thích → bảng trạng thái → giản đồ trạng thái). (p22–p26)</li><li>Mô hình hóa hệ thống bằng <strong>Máy trạng thái hữu hạn (FSM)</strong> kiểu <strong>Moore</strong> và <strong>Mealy</strong>. (p27–p34)</li><li>Thực hiện đúng quy trình <strong>tổng hợp mạch tuần tự</strong>: thu nhận FSM → rút gọn trạng thái (<strong>Implication Table</strong>) → mã hóa trạng thái (<strong>minimum-bit-change, prioritized adjacency, one-hot</strong>) → chọn Flip-Flop (<code>D, SR, JK, T</code>) → rút gọn K-map &amp; đánh giá cost/delay/timing. (p36–p65)</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm (★ Dễ thi)</h2>
+<table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:center">Mức độ</th><th style="text-align:left">Căn cứ từ slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>★ Latch vs Flip-Flop &amp; timing (<code>t_su</code>, <code>t_h</code>)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">Chiếm 15 trang (p6–p20); nền tảng tránh lỗi shifting</td></tr><tr><td style="text-align:left"><strong>★ Phân tích &amp; mô hình FSM Moore vs Mealy</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p22–p34; câu hỏi chuẩn về phương trình ngõ ra <code>h: S→O</code> hay <code>h: S×I→O</code></td></tr><tr><td style="text-align:left"><strong>★ Rút gọn trạng thái bằng Implication Table</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p40–p44; dạng bài tự luận/trắc nghiệm tính số trạng thái tối thiểu</td></tr><tr><td style="text-align:left"><strong>★ Mã hóa trạng thái (3 heuristic) &amp; so sánh cost/delay</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">p45–p57; ví dụ Modulo-3 up/down so sánh trực tiếp Encoding A/B/C</td></tr><tr><td style="text-align:left"><strong>★ Chọn loại Flip-Flop (bảng kích thích D/SR/JK/T)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p58–p63; câu hỏi biến đổi phương trình kích thích cho từng loại FF</td></tr><tr><td style="text-align:left"><strong>Tối ưu hóa &amp; giản đồ thời gian (timing diagram)</strong></td><td style="text-align:center">Trung bình</td><td style="text-align:left">p64–p65</td></tr></tbody></table>
+<hr />
+<h2>3. Cơ chế và phương pháp</h2>
+<h3>3.1. Tín hiệu xung nhịp, Latch và Flip-Flop (p6–p20)</h3>
+<ul><li><strong>Mạch tuần tự (Sequential circuit):</strong> chứa phần tử nhớ; ngõ ra phụ thuộc vào đầu vào hiện tại và/hoặc trạng thái lưu trong phần tử nhớ. Gồm hai loại: <strong>bất đồng bộ (asynchronous)</strong> (đổi trạng thái theo đầu vào) và <strong>đồng bộ (synchronous)</strong> (đổi trạng thái tại thời điểm cố định do <code>CLK</code> quy định). (p6)</li><li><strong>Thông số tín hiệu <code>CLK</code> (p7):</strong><ul><li>Chu kỳ xung nhịp <code>T</code> (clock period): thời gian giữa hai cạnh cùng hướng liên tiếp.</li><li>Tần số <code>f = 1 / T</code> (MHz hoặc GHz).</li><li>Độ rộng xung <code>t_w</code> (clock width): khoảng thời gian <code>CLK = 1</code>.</li><li>Hệ số chu kỳ (duty cycle) = <code>t_w / T</code>.</li></ul></li><li><strong>Latch (nhạy mức — level-sensitive, p8–p11):</strong><ul><li><strong>SR-Latch (NOR, p8):</strong> mức tích cực cao (<code>S=1, R=0</code> → Set <code>Q=1</code>; <code>S=0, R=1</code> → Reset <code>Q=0</code>; <code>S=0, R=0</code> → Giữ; <code>S=1, R=1</code> → Cấm).</li><li><strong>SR-Latch (NAND, p9):</strong> mức tích cực thấp.</li><li><strong>Gated SR-Latch (p10) &amp; Gated D-Latch (p11):</strong> có tín hiệu cho phép <code>C</code>; khi <code>C = 1</code>, ngõ ra <code>Q</code> <em>trong suốt</em> theo <code>D</code>.</li><li><strong>Thời gian thiết lập (<code>t_su</code>, setup time):</strong> thời gian tối thiểu đầu vào phải ổn định <em>trước</em> cạnh tắt <code>C</code> (hoặc cạnh lấy mẫu <code>CLK</code>).</li><li><strong>Thời gian giữ (<code>t_h</code>, hold time):</strong> thời gian tối thiểu đầu vào phải ổn định <em>sau</em> cạnh lấy mẫu.</li></ul></li><li><strong>Flip-Flop (FF, nhạy cạnh / MS, p12–p16):</strong><ul><li>Khắc phục lỗi dịch sai (<em>erroneous shifting</em>) do latch trong suốt suốt độ rộng xung <code>CLK</code> khi trễ <code>t_PLH ≠ t_PHL</code> (ví dụ p13: <code>t_PLH = 4.0 ns</code>, <code>t_PHL = 3.0 ns</code>).</li><li>Hai kiểu chính: <strong>Master-Slave (MS)</strong> (p14–p15) và <strong>Edge-Triggered (ET)</strong> (p16).</li><li><strong>Đầu vào bất đồng bộ (p19–p20):</strong> <code>Set</code>/<code>Preset</code> và <code>Reset</code>/<code>Clear</code> ghi đè trạng thái FF ngay lập tức, không chờ cạnh <code>CLK</code>.</li></ul></li></ul>
+<figure><img src="../hinh/c01_latch_ff_timing.png" alt="So sánh Gated D-Latch và Positive Edge-Triggered D-FF" loading="lazy" /><figcaption>So sánh Gated D-Latch và Positive Edge-Triggered D-FF</figcaption></figure>
+<p><em>Cách đọc hình:</em> Trong khoảng <code>CLK = 1</code> (tô vàng), Gated D-Latch thay đổi ngay theo nhiễu trên <code>D</code>, còn Positive Edge-Triggered D-FF chỉ lấy mẫu <code>D</code> đúng tại các cạnh lên <code>↑</code> (đường nét đứt). Vùng xanh/đỏ quanh <code>t = 9</code> minh họa cửa sổ <code>t_su</code> và <code>t_h</code>.</p>
+<h4>Bảng đặc trưng và bảng kích thích 4 loại Flip-Flop (p17–p18, p59)</h4>
+<table><thead><tr><th style="text-align:center">Loại FF</th><th style="text-align:left">Phương trình đặc trưng <code>Q(t+1)</code></th><th style="text-align:center"><code>0 → 0</code></th><th style="text-align:center"><code>0 → 1</code></th><th style="text-align:center"><code>1 → 0</code></th><th style="text-align:center"><code>1 → 1</code></th><th style="text-align:left">Đặc điểm chọn FF (p58)</th></tr></thead><tbody><tr><td style="text-align:center"><strong>D</strong></td><td style="text-align:left"><code>Q+ = D</code></td><td style="text-align:center"><code>D = 0</code></td><td style="text-align:center"><code>D = 1</code></td><td style="text-align:center"><code>D = 0</code></td><td style="text-align:center"><code>D = 1</code></td><td style="text-align:left">1 dây nối/FF, dễ thiết kế</td></tr><tr><td style="text-align:center"><strong>T</strong></td><td style="text-align:left"><code>Q+ = T ⊕ Q</code></td><td style="text-align:center"><code>T = 0</code></td><td style="text-align:center"><code>T = 1</code></td><td style="text-align:center"><code>T = 1</code></td><td style="text-align:center"><code>T = 0</code></td><td style="text-align:left">1 dây nối/FF, rất hợp mạch đếm</td></tr><tr><td style="text-align:center"><strong>SR</strong></td><td style="text-align:left"><code>Q+ = S + R&#x27;Q</code> (<code>SR = 0</code>)</td><td style="text-align:center"><code>S=0, R=X</code></td><td style="text-align:center"><code>S=1, R=0</code></td><td style="text-align:center"><code>S=0, R=1</code></td><td style="text-align:center"><code>S=X, R=0</code></td><td style="text-align:left">Logic đầu vào gọn nhưng cần 2 dây/FF</td></tr><tr><td style="text-align:center"><strong>JK</strong></td><td style="text-align:left"><code>Q+ = JQ&#x27; + K&#x27;Q</code></td><td style="text-align:center"><code>J=0, K=X</code></td><td style="text-align:center"><code>J=1, K=X</code></td><td style="text-align:center"><code>J=X, K=1</code></td><td style="text-align:center"><code>J=X, K=0</code></td><td style="text-align:left">Đạt cost/delay nhỏ nhất thường gặp, 2 dây/FF</td></tr></tbody></table>
+<hr />
+<h3>3.2. Quy trình phân tích mạch tuần tự (p22–p26)</h3>
+<ol><li><strong>Bước 1 — Viết phương trình kích thích (excitation equations):</strong> xác định biểu thức Boole đầu vào mỗi FF từ sơ đồ logic.</li><li><strong>Bước 2 — Viết phương trình trạng thái kế tiếp (next-state equations):</strong> thay phương trình kích thích vào phương trình đặc trưng của loại FF tương ứng (với D-FF thì <code>Q_next = D</code>).</li><li><strong>Bước 3 — Viết phương trình ngõ ra (output equations):</strong> biểu diễn ngõ ra theo trạng thái hiện tại (Moore) hoặc trạng thái + đầu vào (Mealy).</li><li><strong>Bước 4 — Lập bảng chuyển trạng thái (next-state table) và vẽ giản đồ trạng thái (state diagram):</strong> liệt kê toàn bộ tổ hợp <code>(Trạng thái hiện tại, Đầu vào)</code> → <code>(Trạng thái kế tiếp, Ngõ ra)</code>.</li><li><strong>Bước 5 — Vẽ giản đồ xung (timing diagram) &amp; kết luận chức năng mạch.</strong></li></ol>
+<hr />
+<h3>3.3. Mô hình FSM: Moore và Mealy (p27–p34)</h3>
+<p>FSM được định nghĩa bởi bộ 5 phần tử: <code>⟨S, I, O, f, h⟩</code> (p27):</p>
+<ul><li><code>S = Q1 × Q2 × … × Qm</code>: tập trạng thái (<code>2^m</code> tổ hợp tối đa với <code>m</code> FF).</li><li><code>I = A1 × A2 × … × Ak</code>: tập đầu vào.</li><li><code>O = Y1 × Y2 × … × Yn</code>: tập ngõ ra.</li><li><code>f : S × I → S</code>: hàm trạng thái kế tiếp.</li><li><code>h</code>: hàm ngõ ra:<ul><li><strong>Moore-type:</strong> <code>h : S → O</code> — ngõ ra <em>chỉ</em> phụ thuộc trạng thái hiện tại (ổn định hơn, ghi <code>Tên / Ngõ ra</code> bên trong vòng tròn trạng thái).</li><li><strong>Mealy-type:</strong> <code>h : S × I → O</code> — ngõ ra phụ thuộc trạng thái hiện tại <em>và</em> đầu vào (phản ứng nhanh hơn, thường ít trạng thái hơn, ghi <code>Đầu vào / Ngõ ra</code> trên cung chuyển).</li></ul></li></ul>
+<figure><img src="../hinh/c01_fsm_moore_mealy.png" alt="So sánh đồ thị trạng thái FSM Moore và Mealy" loading="lazy" /><figcaption>So sánh đồ thị trạng thái FSM Moore và Mealy</figcaption></figure>
+<p><em>Cách đọc hình:</em> Với cùng bộ đếm Modulo-4, máy Moore phát <code>Y = 1</code> ở trạng thái <code>S3</code> (<code>Y = Q0·Q1</code>, p28–29), còn máy Mealy chỉ phát <code>Y = 1</code> trên cạnh rời <code>S3</code> khi <code>Cnt = 1</code> (<code>Y = Q0·Q1·Cnt</code>, p30–31).</p>
+<hr />
+<h3>3.4. Quy trình tổng hợp mạch tuần tự (p36–p65)</h3>
+<ol><li><strong>Bước 1 — Thu nhận FSM (FSM capture):</strong> từ đặc tả bằng lời vẽ state diagram / lập state table.</li><li><strong>Bước 2 — Rút gọn trạng thái (State minimization, p40–p44):</strong> gộp các trạng thái tương đương bằng <strong>Implication Table</strong> để giảm số trạng thái và có thể giảm số FF.<ul><li>Hai trạng thái <code>s_j, s_k</code> <strong>tương đương</strong> khi thỏa đồng thời: (1) cùng ngõ ra với mọi đầu vào <code>i</code>: <code>h(s_j, i) = h(s_k, i)</code>; (2) có trạng thái kế tiếp tương đương với mọi đầu vào <code>i</code>: <code>f(s_j, i) ≡ f(s_k, i)</code>.</li></ul></li><li><strong>Bước 3 — Mã hóa trạng thái (State encoding, p45–p57):</strong> với <code>n</code> trạng thái có hơn <code>n!</code> cách mã hóa (vd <code>4! = 24</code>), không thể duyệt hết nên dùng 3 heuristic:<ul><li><strong>Minimum-bit-change:</strong> gán mã sao cho tổng số bit thay đổi trên tất cả các cung chuyển là nhỏ nhất (p46).</li><li><strong>Prioritized adjacency (p47–p48):</strong> gán mã kề nhau (khoảng cách Hamming = 1) theo 3 mức ưu tiên: (1) các trạng thái có <em>cùng trạng thái kế tiếp</em> với cùng đầu vào; (2) các <em>trạng thái kế tiếp của cùng một trạng thái</em>; (3) các trạng thái có <em>cùng ngõ ra</em> với cùng đầu vào.</li><li><strong>One-hot (Hot-one, p49):</strong> mỗi trạng thái dùng 1 FF riêng (chỉ 1 bit bằng <code>1</code>). Tổ hợp logic đơn giản, nhanh nhưng tốn FF khi <code>n</code> lớn.</li></ul></li><li><strong>Bước 4 — Chọn phần tử nhớ (FF selection, p58–p63):</strong> lập bảng kích thích cho từng loại FF (<code>D, SR, JK, T</code>), rút gọn K-map để so sánh cost/delay.</li><li><strong>Bước 5 — Tối ưu hóa logic &amp; kiểm tra thời gian (Optimization &amp; timing, p64–p65):</strong> triển khai mạng 2 mức NAND/NOR và vẽ timing diagram kiểm tra độ trễ tới hạn.</li></ol>
+<hr />
+<h2>4. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 1: Rút gọn FSM 6 trạng thái bằng Implication Table (p44)</h3>
+<p>Cho bảng chuyển trạng thái FSM 6 trạng thái <code>{u0, u1, u2, d0, d1, d2}</code> với 2 đầu vào <code>C, D</code>:</p>
+<table><thead><tr><th style="text-align:center">Hiện tại</th><th style="text-align:center"><code>CD = 0X</code></th><th style="text-align:center"><code>CD = 10</code></th><th style="text-align:center"><code>CD = 11</code></th></tr></thead><tbody><tr><td style="text-align:center"><code>u0</code></td><td style="text-align:center"><code>u0 / 0</code></td><td style="text-align:center"><code>u1 / 0</code></td><td style="text-align:center"><code>d2 / 1</code></td></tr><tr><td style="text-align:center"><code>u1</code></td><td style="text-align:center"><code>u0 / 0</code></td><td style="text-align:center"><code>u2 / 0</code></td><td style="text-align:center"><code>d0 / 0</code></td></tr><tr><td style="text-align:center"><code>u2</code></td><td style="text-align:center"><code>u2 / 0</code></td><td style="text-align:center"><code>u0 / 1</code></td><td style="text-align:center"><code>d1 / 0</code></td></tr><tr><td style="text-align:center"><code>d0</code></td><td style="text-align:center"><code>d0 / 0</code></td><td style="text-align:center"><code>u1 / 0</code></td><td style="text-align:center"><code>d2 / 1</code></td></tr><tr><td style="text-align:center"><code>d1</code></td><td style="text-align:center"><code>d2 / 0</code></td><td style="text-align:center"><code>u2 / 0</code></td><td style="text-align:center"><code>d0 / 0</code></td></tr><tr><td style="text-align:center"><code>d2</code></td><td style="text-align:center"><code>d2 / 0</code></td><td style="text-align:center"><code>u0 / 1</code></td><td style="text-align:center"><code>d1 / 0</code></td></tr></tbody></table>
+<p><strong>Các bước giải:</strong></p>
+<ol><li><strong>Lập bảng tam giác dưới:</strong> hàng <code>u1..d2</code>, cột <code>u0..d1</code>.</li><li><strong>Vòng 1 — Loại cặp khác ngõ ra (đánh <code>X</code>):</strong><ul><li><code>u0, d0</code> cùng output <code>(0, 0, 1)</code>; <code>u1, d1</code> cùng output <code>(0, 0, 0)</code>; <code>u2, d2</code> cùng output <code>(0, 1, 0)</code>. Mọi cặp khác nhóm đều bị gạch <code>X</code>.</li></ul></li><li><strong>Vòng 2 — Ghi cặp trạng thái kế tiếp kéo theo (implication):</strong><ul><li>Ô <code>(u0, d0)</code>: xét <code>CD=0X</code> → <code>(u0, d0)</code> (chính nó); <code>CD=10</code> → <code>(u1, u1)</code>; <code>CD=11</code> → <code>(d2, d2)</code> → <strong>luôn khớp</strong>.</li><li>Ô <code>(u2, d2)</code>: xét <code>CD=0X</code> → <code>(u2, d2)</code> (chính nó); <code>CD=10</code> → <code>(u0, u0)</code>; <code>CD=11</code> → <code>(d1, d1)</code> → <strong>luôn khớp</strong>.</li><li>Ô <code>(u1, d1)</code>: xét <code>CD=0X</code> → <code>(u0, d2)</code>; <code>CD=10</code> → <code>(u2, u2)</code>; <code>CD=11</code> → <code>(d0, d0)</code>. Ghi cặp kéo theo <code>⟨u0, d2⟩</code>.</li></ul></li><li><strong>Vòng 3 — Lan truyền dấu <code>X</code>:</strong> vì ô <code>(u0, d2)</code> đã bị đánh <code>X</code>, gạch <code>X</code> luôn ô <code>(u1, d1)</code>. Không còn thay đổi → dừng.</li><li><strong>Kết luận:</strong> còn lại 4 lớp tương đương: <code>⟨u0, d0⟩</code>, <code>⟨u1⟩</code>, <code>⟨d1⟩</code>, <code>⟨u2, d2⟩</code> (giảm từ 6 xuống 4 trạng thái).</li></ol>
+<figure><img src="../hinh/c01_implication_table.png" alt="Implication Table rút gọn FSM 6 trạng thái còn 4" loading="lazy" /><figcaption>Implication Table rút gọn FSM 6 trạng thái còn 4</figcaption></figure>
+<p><em>Cách đọc hình:</em> Các ô xanh là cặp tương đương giữ lại; ô vàng chứa cặp phụ thuộc <code>⟨u0, d2⟩</code> bị loại ở vòng lan truyền do ô <code>(u0, d2)</code> có dấu <code>X</code> đỏ.</p>
+<hr />
+<h3>Ví dụ 2: So sánh Encoding A/B/C &amp; chọn FF cho bộ đếm Modulo-3 Up/Down (p50–p63)</h3>
+<p>Bộ đếm Modulo-3 gồm 3 trạng thái <code>S0, S1, S2</code>; <code>C=0</code> giữ nguyên, <code>C=1, D=0</code> đếm lên (<code>Y=1</code> khi <code>S2→S0</code>), <code>C=1, D=1</code> đếm xuống (<code>Y=1</code> khi <code>S0→S2</code>).</p>
+<table><thead><tr><th style="text-align:left">Encoding</th><th style="text-align:center"><code>S0</code></th><th style="text-align:center"><code>S1</code></th><th style="text-align:center"><code>S2</code></th><th style="text-align:left">Phương trình tiêu biểu (p52–p57)</th><th style="text-align:center">Total Cost</th><th style="text-align:center">Max Input Delay</th><th style="text-align:center">Max Output Delay</th></tr></thead><tbody><tr><td style="text-align:left"><strong>A — Minimum-bit-change</strong></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:left"><code>Q1+ = Q1C&#x27; + Q0CD&#x27; + Q1&#x27;Q0&#x27;CD</code><br /><code>Q0+ = Q0C&#x27; + Q1CD + Q1&#x27;Q0&#x27;CD&#x27;</code><br /><code>Y = Q1CD&#x27; + Q1&#x27;Q0&#x27;CD</code></td><td style="text-align:center">66</td><td style="text-align:center">4.0 ns</td><td style="text-align:center">3.6 ns</td></tr><tr><td style="text-align:left"><strong>B — Prioritized adjacency</strong></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:left"><code>Q1+ = Q1C&#x27; + Q0CD + Q1&#x27;Q0&#x27;C&#x27;D&#x27;</code> <em>(theo slide p54–55)</em><br /><code>Q0+ = Q0C&#x27; + Q1CD&#x27; + Q1&#x27;Q0&#x27;CD</code><br /><code>Y = Q0CD + Q1CD&#x27;</code></td><td style="text-align:center"><strong>64</strong></td><td style="text-align:center">4.0 ns</td><td style="text-align:center"><strong>3.2 ns</strong></td></tr><tr><td style="text-align:left"><strong>C — One-hot (3 FF)</strong></td><td style="text-align:center"><code>001</code></td><td style="text-align:center"><code>010</code></td><td style="text-align:center"><code>100</code></td><td style="text-align:left"><code>Q2+ = Q2C&#x27; + Q0CD + Q1CD&#x27;</code><br /><code>Y = Q0CD + Q2CD&#x27;</code></td><td style="text-align:center">82</td><td style="text-align:center"><strong>3.6 ns</strong></td><td style="text-align:center"><strong>3.2 ns</strong></td></tr></tbody></table>
+<figure><img src="../hinh/c01_kmap_mod3.png" alt="Bìa Karnaugh rút gọn bộ đếm Modulo-3 Up/Down — Encoding A" loading="lazy" /><figcaption>Bìa Karnaugh rút gọn bộ đếm Modulo-3 Up/Down — Encoding A</figcaption></figure>
+<p><em>Cách đọc hình:</em> Trạng thái <code>Q1Q0 = 11</code> không dùng nên điền don&#x27;t care <code>X</code> để gom nhóm lớn hơn trên bìa 4 biến (<code>Q1Q0</code> theo mã Gray hàng, <code>CD</code> theo mã Gray cột):</p>
+<ul><li><code>Q1(next)</code>: nhóm xanh dương <code>(10, 00–01)</code> → <code>Q1C&#x27;</code>; nhóm xanh lá <code>(01–11, 10)</code> → <code>Q0CD&#x27;</code>; ô đỏ <code>(00, 11)</code> → <code>Q1&#x27;Q0&#x27;CD</code>.</li><li><code>Q0(next)</code>: nhóm xanh dương <code>(01–11, 00–01)</code> → <code>Q0C&#x27;</code>; nhóm xanh lá <code>(11–10, 11)</code> → <code>Q1CD</code>; ô đỏ <code>(00, 10)</code> → <code>Q1&#x27;Q0&#x27;CD&#x27;</code>.</li><li><code>Y</code>: nhóm xanh dương <code>(11–10, 10)</code> → <code>Q1CD&#x27;</code>; ô đỏ <code>(00, 11)</code> → <code>Q1&#x27;Q0&#x27;CD</code>.</li></ul>
+<p><strong>Lưu ý nhỏ trong slide gốc (đã đối chiếu):</strong> ở slide p54–55 cho Encoding B, biểu thức <code>Q1(next)</code> ghi <code>Q1&#x27;Q0&#x27;C&#x27;D&#x27;</code> — kiểm tra bảng trạng thái <code>S1(00)</code> khi <code>CD=0X</code> thì giữ <code>S1(00)</code> nên <code>Q1(next)</code> phải bằng <code>0</code> ở <code>CD=00</code>; hạng tử đúng theo bảng là <code>Q1&#x27;Q0&#x27;CD&#x27;</code> (khi <code>S1</code> đếm lên sang <code>S2(10)</code>). Tương tự ở p61 &amp; p64, <code>J0</code> có chỗ gõ nhầm lặp <code>Q1D&#x27;</code> hai lần thay vì <code>Q1D + Q1&#x27;D&#x27;</code>.</p>
+<p><strong>So sánh chọn Flip-Flop trên Encoding A (p60–p63):</strong></p>
+<table><thead><tr><th style="text-align:center">Loại FF</th><th style="text-align:left">Phương trình kích thích (p60–p63)</th><th style="text-align:center">Cost (FF logic)</th><th style="text-align:center">Max Delay</th></tr></thead><tbody><tr><td style="text-align:center"><strong>D</strong></td><td style="text-align:left"><code>D1 = Q1C&#x27; + Q0CD&#x27; + Q1&#x27;Q0&#x27;CD</code>, <code>D0 = Q0C&#x27; + Q1CD + Q1&#x27;Q0&#x27;CD&#x27;</code></td><td style="text-align:center">24 + 24 = 48</td><td style="text-align:center">4.0 ns</td></tr><tr><td style="text-align:center"><strong>T</strong></td><td style="text-align:left"><code>T1 = Q1C + Q0&#x27;CD + Q0CD&#x27;</code>, <code>T0 = Q0C + Q1CD + Q1&#x27;CD&#x27;</code></td><td style="text-align:center">22 + 22 = 44</td><td style="text-align:center">3.6 ns</td></tr><tr><td style="text-align:center"><strong>SR</strong></td><td style="text-align:left"><code>S1 = Q0CD&#x27; + Q1&#x27;Q0&#x27;CD</code>, <code>R1 = Q1C</code>; <code>S0 = Q1CD + Q1&#x27;Q0&#x27;CD&#x27;</code>, <code>R0 = Q0C</code></td><td style="text-align:center">18+4+18+4 = 44</td><td style="text-align:center">3.6 ns</td></tr><tr><td style="text-align:center"><strong>JK</strong></td><td style="text-align:left"><code>J1 = Q0CD&#x27; + Q0&#x27;CD = (C&#x27; + Q0D + Q0&#x27;D&#x27;)&#x27;</code>, <code>K1 = C</code>; <code>J0 = Q1CD + Q1&#x27;CD&#x27;</code>, <code>K0 = C</code></td><td style="text-align:center"><strong>12+0+12+0 = 24</strong></td><td style="text-align:center"><strong>2.4 ns</strong></td></tr></tbody></table>
+<p>→ <strong>JK-FF</strong> cho cost và delay nhỏ nhất trong ví dụ này vì các cột chuyển <code>1→0</code> và <code>1→1</code> đều nhận don&#x27;t care <code>X</code> giúp rút gọn <code>K1 = K0 = C</code>.</p>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ol><li><strong>Nhầm Latch với Flip-Flop:</strong> Latch <em>nhạy mức</em> (trong suốt suốt thời gian <code>CLK = 1</code>), còn Flip-Flop chỉ <em>lấy mẫu tại cạnh</em> <code>CLK</code>.</li><li><strong>Nhầm Moore và Mealy:</strong> Moore <code>h: S → O</code> (ngõ ra không đổi ngay khi đầu vào đổi giữa chu kỳ), Mealy <code>h: S × I → O</code> (ngõ ra đổi ngay theo đầu vào).</li><li><strong>Dừng Implication Table quá sớm:</strong> phải lặp bước lan truyền dấu <code>X</code> cho đến khi không còn ô nào bị gạch thêm; bỏ sót lan truyền sẽ gộp nhầm hai trạng thái không tương đương.</li><li><strong>Quên trạng thái không dùng (unused state) là <code>X</code> trên K-map:</strong> nếu không khai thác <code>X</code>, phương trình kích thích sẽ dài và tốn cổng hơn.</li><li><strong>Đọc sai thứ tự hàng/cột mã Gray trên K-map:</strong> thứ tự luôn là <code>00, 01, 11, 10</code> (không phải <code>00, 01, 10, 11</code>).</li></ol>
+<hr />
+<h2>6. Tóm tắt công thức</h2>
+<ul><li>Tần số &amp; chu kỳ xung nhịp: <code>f = 1 / T</code>; <code>Duty cycle = t_w / T</code>. (p7)</li><li>Số trạng thái tối đa với <code>m</code> Flip-Flop: <code>N_max = 2^m</code> (One-hot cần <code>n</code> FF cho <code>n</code> trạng thái). (p27, p49)</li><li>Mô hình FSM: <code>⟨S, I, O, f, h⟩</code>, với <code>f: S × I → S</code>, Moore <code>h: S → O</code>, Mealy <code>h: S × I → O</code>. (p27)</li><li>Phương trình đặc trưng: <code>D: Q+ = D</code> | <code>T: Q+ = T ⊕ Q</code> | <code>SR: Q+ = S + R&#x27;Q (SR=0)</code> | <code>JK: Q+ = JQ&#x27; + K&#x27;Q</code>. (p17–p18, p59)</li><li>Số cách mã hóa <code>n</code> trạng thái phân biệt: tối thiểu <code>n!</code> (p45).</li><li>Chi phí/trễ chuẩn so sánh Encoding A/B/C: xem bảng mục 4 (p53, p55, p57).</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

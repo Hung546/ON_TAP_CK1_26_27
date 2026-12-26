@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel Flatten (Trải phẳng mảng 2D không đều)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Parallel Flatten (Trải phẳng mảng 2D không đều)</h1>
+<h2>1. Ý tưởng thuật toán</h2>
+<p><strong>Bài toán:</strong> Cho mảng gồm $n$ mảng con <code>A[0], A[1], ..., A[n-1]</code> có độ dài tùy ý $|A[i]|$ khác nhau, ghép nối toàn bộ các phần tử vào một mảng 1 chiều duy nhất <code>B</code> mà vẫn bảo toàn thứ tự. <strong>Đầu vào:</strong> <code>(A, n)</code>. <strong>Đầu ra:</strong> mảng 1D <code>B</code> có tổng độ dài $m = \sum_{i=0}^{n-1} |A[i]|$. <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join (N-ary <code>parallel_for</code>).</p>
+<ul><li><strong>[Ý1] Vấn đề khi song song hóa:</strong> Không thể ghi song song <code>A[i]</code> vào <code>B</code> nếu chưa biết trước mảng con <code>A[i]</code> bắt đầu tại chỉ số nào trong <code>B</code> (vì độ dài các mảng con trước đó khác nhau).</li><li><strong>[Ý2] Dùng <code>scan_exclusive</code> để tính trước vị trí đích (<code>offset</code>):</strong><ol><li>Tính song song mảng độ dài <code>S[i] = |A[i]|</code>.</li><li>Chạy <code>offset = scan_exclusive(S, n)</code> để biết chính xác vị trí bắt đầu trong <code>B</code> của từng mảng con <code>A[i]</code> (<code>offset[i]</code> = tổng độ dài các mảng con đứng trước <code>i</code>).</li></ol></li><li><strong>[Ý3] Ghi song song không xung đột (race-free):</strong> Khi đã có <code>offset[i]</code>, mọi phần tử <code>A[i][j]</code> ghi thẳng vào vị trí duy nhất <code>B[offset[i] + j]</code>. Do các khoảng <code>[offset[i], offset[i] + S[i])</code> hoàn toàn tách rời, hai vòng <code>parallel_for</code> lồng nhau đều chạy song song hoàn toàn mà không có race.</li><li><strong>[Ý4] So với bản tuần tự:</strong> Tuần tự duyệt lần lượt từng phần tử và tăng con trỏ ghi: $W = \Theta(n + m), D = \Theta(n + m)$. Bản song song giữ nguyên work $W = \Theta(n + m)$ (<strong>work-efficient</strong>) và giảm depth xuống $D = \Theta(\log n)$.</li></ul>
+<h2>2. Mã giả và giải thích</h2>
+<p><em>Nguồn: <code>L3.pptx</code> (s23).</em></p>
+<pre><code class="language-text">1. Flatten(A, n) {
+2.   parallel_for (i = 0 to n - 1)             // [SONG SONG]
+3.     S[i] = |A[i]|;
+4.   offset = scan_exclusive(S, n);            // [SONG SONG - Prefix Sum]
+5.   parallel_for (i = 0 to n - 1) {           // [SONG SONG]
+6.     off = offset[i];
+7.     parallel_for (j = 0 to S[i] - 1)        // [SONG SONG]
+8.       B[off + j] = A[i][j];
+9.   }
+10.  return B;
+11. }</code></pre>
+<table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2–3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> đọc độ dài từng mảng con <code>A[i]</code> ghi vào <code>S[i]</code>.</td></tr><tr><td style="text-align:left">dòng 4</td><td style="text-align:center">[Ý1], [Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> gọi <code>scan_exclusive(S, n)</code> tạo mảng vị trí bắt đầu <code>offset</code>.</td></tr><tr><td style="text-align:left">dòng 5–9</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song 2 mức:</strong> mọi phần tử <code>A[i][j]</code> sao chép độc lập vào <code>B[offset[i] + j]</code>.</td></tr></tbody></table>
+<h2>3. Tính độ phức tạp theo công thức</h2>
+<p>Đặt $n$ là số mảng con và $m = \sum_{i=0}^{n-1} |A[i]|$ là tổng số phần tử:</p>
+<ul><li><strong>Dòng 2–3 (<code>parallel_for</code> tính <code>S</code>):</strong> $W_1 = \Theta(n)$, $D_1 = \Theta(1)$ (N-ary fork).</li><li><strong>Dòng 4 (<code>scan_exclusive</code>):</strong> $W_2 = \Theta(n)$, $D_2 = \Theta(\log n)$ (theo phân tích <code>prefix_sum.md</code>).</li><li><strong>Dòng 5–9 (sao chép song song $m$ phần tử):</strong> $W_3 = \Theta(n + m)$, $D_3 = \Theta(1)$ (N-ary fork).</li><li><strong>Tổng hợp (tuần tự giữa 3 bước):</strong></li></ul>
+<p>$$W(n, m) = W_1 + W_2 + W_3 = \Theta(n + m)$$</p>
+<p>$$D(n, m) = D_1 + D_2 + D_3 = \Theta(1) + \Theta(\log n) + \Theta(1) = \Theta(\log n)$$</p>
+<ul><li><strong>Parallelism:</strong> $\dfrac{W}{D} = \Theta\!\left(\dfrac{n + m}{\log n}\right)$.</li><li><strong>So với tuần tự:</strong> <strong>Work-efficient</strong> ($\Theta(n + m)$), depth giảm từ $\Theta(n + m)$ xuống $\Theta(\log n)$.</li></ul>
+<h2>4. Ví dụ</h2>
+<p>Dữ liệu đúng theo slide <code>L3.pptx</code> s23 ($n = 5$ mảng con, $m = 17$ phần tử):</p>
+<ul><li><code>A[0] = [a0, a1, a2]</code></li><li><code>A[1] = [b0, b1, b2, b3, b4]</code></li><li><code>A[2] = [c0, c1]</code></li><li><code>A[3] = [d0, d1, d2]</code></li><li><code>A[4] = [e0, e1, e2, e3]</code></li></ul>
+<p>Chạy tay từng bước:</p>
+<ol><li><strong>Dòng 2–3 ([Ý2]):</strong> Tính song song độ dài từng mảng con → <code>S = [3, 5, 2, 3, 4]</code>.</li><li><strong>Dòng 4 ([Ý2]):</strong> Chạy <code>scan_exclusive(S, 5)</code> → <code>offset = [0, 3, 8, 10, 13]</code>. (Kiểm tra: <code>offset[0]=0</code>, <code>offset[1]=3</code>, <code>offset[2]=3+5=8</code>, <code>offset[3]=8+2=10</code>, <code>offset[4]=10+3=13</code>, tổng $m = 13 + 4 = 17$.)</li><li><strong>Dòng 5–9 ([Ý3]):</strong> Sao chép song song mọi phần tử vào <code>B[offset[i] + j]</code>:<ul><li>Ví dụ <code>b2 = A[1][2]</code> → ghi vào <code>B[offset[1] + 2] = B[3 + 2] = B[5]</code>.</li><li>Ví dụ <code>e1 = A[4][1]</code> → ghi vào <code>B[offset[4] + 1] = B[13 + 1] = B[14]</code>.</li></ul></li><li><strong>Kết quả (dòng 10):</strong> <code>B = [a0, a1, a2, b0, b1, b2, b3, b4, c0, c1, d0, d1, d2, e0, e1, e2, e3]</code>.</li></ol>
+<figure><img src="../hinh/flatten.png" alt="Minh họa thuật toán Flatten song song dùng scan_exclusive" loading="lazy" /><figcaption>Minh họa thuật toán Flatten song song dùng scan_exclusive</figcaption></figure>
+<p><em>Cách đọc hình: mảng con cùng màu ở hàng trên ánh xạ đúng về đoạn liên tiếp cùng màu trong mảng phẳng <code>B</code> ở hàng dưới nhờ <code>offset</code> tính bởi <code>scan_exclusive</code>.</em></p>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

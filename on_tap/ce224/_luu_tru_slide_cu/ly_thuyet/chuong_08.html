@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 8 (Tuần 8): Mạng và giao tiếp trong hệ thống nhúng</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_08.md</span>
+      <a href="chuong_08.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 8 (Tuần 8): Mạng và giao tiếp trong hệ thống nhúng</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 8.pptx</code> (37 slide) — Thiết kế hệ thống nhúng, ĐH CNTT – ĐHQG-HCM. <strong>Board thực hành:</strong> STM32F407VET6 &quot;Black board&quot; (ARM Cortex-M4F, 168 MHz).</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương <em>(Tuần 8, s2)</em></h2>
+<p>Sau khi hoàn thành chương này, người học cần:</p>
+<ol><li>Giải thích được vì sao phải phân tán chức năng trong hệ thống nhúng và các thách thức cốt lõi.</li><li>Trình bày được 7 lớp của mô hình OSI, đơn vị dữ liệu từng lớp và vai trò của gói tin, giao thức.</li><li>So sánh được 4 kiến trúc phần cứng mạng (<strong>point-to-point</strong>, <strong>bus</strong>, <strong>crossbar</strong>, <strong>multistage</strong>) và các cơ chế phân xử bus.</li><li>Phân tích, so sánh và chọn được chuẩn giao tiếp phù hợp (<strong>UART</strong>, <strong>SPI</strong>, <strong>I²C</strong>, <strong>CAN</strong>, <strong>Ethernet</strong>) cho từng bài toán.</li><li>Hiểu các lựa chọn kết nối không dây (<strong>Wi-Fi</strong>, <strong>BLE</strong>, <strong>NRF24L01</strong>, <strong>LoRa</strong>) và giao thức ứng dụng IoT (<strong>MQTT</strong>, <strong>CoAP</strong>, <strong>HTTP</strong>, <strong>Modbus</strong>).</li><li>Vận dụng lập trình <strong>UART / SPI / I²C</strong> trên board STM32F407 Black bằng thư viện <strong>HAL</strong>.</li></ol>
+<hr />
+<h2>2. Kiến thức trọng tâm &amp; cơ chế chi tiết</h2>
+<h3>2.1. Hệ thống nhúng phân tán (Distributed Embedded Systems) <em>(Tuần 8, s3–s7)</em></h3>
+<ul><li><strong>Khái niệm</strong> <em>(s4)</em>: Phần mềm nhúng được lưu trữ trên nhiều hệ thống nhúng rời rạc, liên kết qua giao tiếp mạng để phục vụ như <strong>một chương trình thống nhất</strong>.</li><li>Mỗi nút (<strong>node</strong>) là một hệ thống nhúng hoàn chỉnh: MCU + cảm biến/cơ cấu chấp hành + giao tiếp mạng.</li><li><strong>Không có bộ nhớ chung</strong>: mọi trao đổi đều qua <strong>thông điệp (message)</strong> trên mạng.</li><li>Ví dụ: ô tô hiện đại có <strong>70–100 ECU</strong> nối qua CAN/LIN/FlexRay (chiều dài dây &gt; 2 km, CAN 2.0B tới 1 Mb/s) <em>(s4, s6)</em>.</li><li><strong>Bốn thách thức cốt lõi</strong> <em>(s4)</em>:</li><li>Trễ truyền và mất gói (ảnh hưởng thời gian thực).</li><li>Đồng bộ thời gian giữa các nút.</li><li>Phát hiện và chịu lỗi khi một nút chết.</li><li>Năng lượng và băng thông hữu hạn.</li><li><strong>Đặc điểm cơ bản</strong> <em>(s5)</em>: chia sẻ tài nguyên, trong suốt (<strong>transparency</strong>), đồng thời (<strong>concurrency</strong>), chịu lỗi (<strong>fault tolerance</strong>), khả năng mở rộng (<strong>scalability</strong>), không đồng nhất (<strong>heterogeneity</strong>).</li><li><strong>Lý do phải phân tán</strong> <em>(s6)</em>:</li><li>Hiệu năng cao với chi phí thấp (nhiều MCU rẻ thay cho 1 CPU đắt).</li><li>Xử lý ngay tại chỗ giúp tiết kiệm thời gian liên lạc.</li><li><strong>Giảm khối lượng dây dẫn</strong>: 1 bus 2 dây thay cho hàng chục dây điểm–điểm.</li><li>Tăng khả năng sửa lỗi (dùng 1 CPU debug CPU khác), dễ kiểm thử/tích hợp độc lập, <strong>cách ly lỗi và cách ly điện</strong>.</li><li><strong>Phân loại mạng nhúng</strong> <em>(s7)</em>:</li><li><strong>Mạng cảm biến (Sensor network)</strong>: quy mô lớn (hàng trăm–nghìn nút), chạy pin nhiều năm (ngủ sâu + <em>duty-cycling</em>).</li><li><strong>Mạng ad hoc</strong>: tự tổ chức, không hạ tầng cố định, nút tham gia/rời tuỳ ý (<em>volatile</em>).</li></ul>
+<hr />
+<h3>2.2. ★ Mô hình OSI 7 lớp &amp; Cấu trúc gói tin <em>(Tuần 8, s8–s11)</em></h3>
+<p><em>(Trọng tâm dễ thi: ánh xạ giao thức nhúng vào đúng lớp OSI và đơn vị dữ liệu từng lớp.)</em></p>
+<ul><li><strong>OSI (Open Systems Interconnection)</strong> do ISO phát triển: phân lớp mạng thành 7 lớp, mỗi lớp chỉ dùng dịch vụ của lớp dưới và cung cấp dịch vụ cho lớp trên <em>(s9)</em>.</li><li>Ưu điểm: thay đổi hiện thực một lớp không ảnh hưởng lớp khác (ví dụ đổi Wi-Fi sang Ethernet, ứng dụng giữ nguyên).</li><li>Hệ thống nhúng thường chỉ hiện thực một phần: <strong>UART/SPI/I²C/CAN</strong> dừng ở lớp 1–2; <strong>TCP/IP + MQTT</strong> lên tới lớp 7 <em>(s9)</em>.</li></ul>
+<table><thead><tr><th style="text-align:left">Lớp</th><th style="text-align:left">Chức năng chính</th><th style="text-align:left">Đơn vị dữ liệu <em>(s9)</em></th><th style="text-align:left">Ví dụ trong hệ thống nhúng <em>(s10)</em></th></tr></thead><tbody><tr><td style="text-align:left"><strong>7. Ứng dụng</strong></td><td style="text-align:left">Giao diện cho ứng dụng người dùng</td><td style="text-align:left">Dữ liệu (<em>data</em>)</td><td style="text-align:left">MQTT, CoAP, HTTP, Modbus TCP</td></tr><tr><td style="text-align:left"><strong>6. Trình diễn</strong></td><td style="text-align:left">Mã hoá, nén, bảo mật dữ liệu</td><td style="text-align:left">Dữ liệu (<em>data</em>)</td><td style="text-align:left">JSON, CBOR, TLS</td></tr><tr><td style="text-align:left"><strong>5. Phiên</strong></td><td style="text-align:left">Thiết lập, duy trì, kết thúc phiên</td><td style="text-align:left">Dữ liệu (<em>data</em>)</td><td style="text-align:left">Phiên MQTT keep-alive</td></tr><tr><td style="text-align:left"><strong>4. Giao vận</strong></td><td style="text-align:left">Truyền tin cậy đầu-cuối, kiểm soát luồng</td><td style="text-align:left">Đoạn (<em>segment</em>)</td><td style="text-align:left">TCP, UDP; API <code>send_msg</code>/<code>recv_msg</code></td></tr><tr><td style="text-align:left"><strong>3. Mạng</strong></td><td style="text-align:left">Định tuyến, địa chỉ logic giữa các mạng</td><td style="text-align:left">Gói (<em>packet</em>)</td><td style="text-align:left">IPv4/IPv6, 6LoWPAN, RPL</td></tr><tr><td style="text-align:left"><strong>2. Liên kết dữ liệu</strong></td><td style="text-align:left">Đóng khung, địa chỉ MAC, phát hiện lỗi, phân xử</td><td style="text-align:left">Khung (<em>frame</em>)</td><td style="text-align:left">Ethernet MAC, CAN, I²C, 802.15.4</td></tr><tr><td style="text-align:left"><strong>1. Vật lý</strong></td><td style="text-align:left">Mức điện áp, mã hoá đường truyền, đầu nối</td><td style="text-align:left">Bit</td><td style="text-align:left">RS-232/485, PHY 10/100, sóng 2,4 GHz</td></tr></tbody></table>
+<ul><li>Trên vi điều khiển: <strong>HAL/driver ngoại vi</strong> ≈ lớp 1–2; <strong>LwIP</strong> ≈ lớp 3–4; <strong>MQTT</strong> ≈ lớp 7 <em>(s10)</em>.</li><li><strong>Cấu trúc gói tin</strong> <em>(s11)</em>: <code>Header</code> (địa chỉ, độ dài, số thứ tự, loại gói) + <code>Dữ liệu</code> + <code>Mã kiểm lỗi (ECC/CRC)</code>.</li><li>Dữ liệu dài được chia nhỏ (<strong>fragmentation</strong>) ở nguồn và ghép lại ở đích.</li><li>$\text{Overhead} = \frac{\text{Số byte điều khiển}}{\text{Tổng số byte}}$ — rất quan trọng với gói nhỏ trong IoT.</li></ul>
+<hr />
+<h3>2.3. ★ Kiến trúc phần cứng mạng &amp; Phân xử bus <em>(Tuần 8, s12–s16)</em></h3>
+<p><em>(Trọng tâm dễ thi: so sánh đặc điểm crossbar vs multistage và các cơ chế phân xử bus.)</em></p>
+<p>Bốn mô hình cơ bản <em>(s12–s15)</em>:</p>
+<table><thead><tr><th style="text-align:left">Kiến trúc</th><th style="text-align:left">Đặc điểm chính</th><th style="text-align:left">Độ phức tạp phần cứng</th><th style="text-align:left">Chặn (<em>blocking</em>)?</th><th style="text-align:left">Ví dụ</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Point-to-point</strong></td><td style="text-align:left">1 nguồn nối 1 (hoặc nhiều) đích, không rẽ nhánh</td><td style="text-align:left">Thấp</td><td style="text-align:left">Không</td><td style="text-align:left">UART giữa 2 MCU</td></tr><tr><td style="text-align:left"><strong>Bus</strong></td><td style="text-align:left">Đường truyền chung chia sẻ; rẻ, ít dây nhưng phải phân xử</td><td style="text-align:left">Rất thấp</td><td style="text-align:left">Có (dùng chung)</td><td style="text-align:left">I²C, CAN, RS-485</td></tr><tr><td style="text-align:left"><strong>Crossbar</strong></td><td style="text-align:left">Ma trận chuyển mạch $n \times n$, nhiều kết nối đồng thời</td><td style="text-align:left"><strong>$O(n^2)$</strong></td><td style="text-align:left"><strong>Non-blocking</strong></td><td style="text-align:left">Ma trận AHB STM32F407 (8×7)</td></tr><tr><td style="text-align:left"><strong>Multistage</strong></td><td style="text-align:left">Nhiều tầng phần tử rẽ hướng $2 \times 2$</td><td style="text-align:left"><strong>$O(n \log n)$</strong></td><td style="text-align:left">Thường <strong>blocking</strong></td><td style="text-align:left">Mạng Omega, Butterfly, NoC</td></tr></tbody></table>
+<p>Ba vấn đề bắt buộc phải giải quyết cho mọi mô hình <em>(s12)</em>: <strong>Topology</strong> (ai nối với ai), <strong>Communication scheduling</strong> (khi nào được truyền), <strong>Routing</strong> (gói đi đường nào).</p>
+<p><strong>Các cơ chế phân xử bus (Bus Arbitration)</strong> <em>(s14)</em>:</p>
+<ul><li><strong>Master/Slave</strong>: 1 master truy vấn các slave (USB, SPI, I²C đơn master).</li><li><strong>Kích hoạt theo thời gian (Time-triggered)</strong>: mỗi nút có khe thời gian riêng (TDMA, FlexRay).</li><li><strong>Token ring</strong>: phải giữ token mới được truyền.</li><li><strong>Bus arbiter</strong>: mạch xử lý yêu cầu theo ưu tiên (<em>fixed / fair / round-robin</em>).</li><li><strong>CSMA</strong>: nghe sóng mang trước khi truyền, phát hiện xung đột và thử lại (Ethernet, CAN).</li></ul>
+<p><strong>Lập trình dựa trên thông điệp (Message-based programming)</strong> <em>(s16)</em>:</p>
+<ul><li>Hai kiểu gọi: <strong>blocking</strong> (chờ gửi xong) và <strong>non-blocking</strong> (trả về ngay, báo qua ngắt/callback).</li><li>Trên STM32 + FreeRTOS: dùng <strong>ISR nhận gói + <code>xQueueSendFromISR</code></strong> đẩy vào hàng đợi (<code>Queue</code>) cho tác vụ <code>net_task</code> xử lý bằng <code>xQueueReceive(..., portMAX_DELAY)</code>.</li></ul>
+<hr />
+<h3>2.4. ★ So sánh các chuẩn giao tiếp trên STM32F407 <em>(Tuần 8, s17–s31)</em></h3>
+<p><em>(Trọng tâm rất dễ thi: bảng so sánh, tính thời gian UART, mode SPI, phân xử I²C và CAN.)</em></p>
+<table><thead><tr><th style="text-align:left">Chuẩn</th><th style="text-align:left">Số dây / Tốc độ</th><th style="text-align:left">Cấu hình</th><th style="text-align:left">Ứng dụng tiêu biểu</th><th style="text-align:left">Chân tiêu biểu trên STM32F407 Black</th></tr></thead><tbody><tr><td style="text-align:left"><strong>UART</strong></td><td style="text-align:left">2 (TX, RX); 9,6 k – 4,5 Mbaud</td><td style="text-align:left">Điểm–điểm, không đồng bộ</td><td style="text-align:left">Console log, GPS, Wi-Fi AT</td><td style="text-align:left"><code>USART1</code>: PA9 (TX), PA10 (RX)</td></tr><tr><td style="text-align:left"><strong>SPI</strong></td><td style="text-align:left">4 (SCK, MOSI, MISO, CS); tới 42 Mb/s</td><td style="text-align:left">1 master, nhiều slave ($3+n$ dây)</td><td style="text-align:left">Flash W25Q16, NRF24L01, LCD</td><td style="text-align:left"><code>SPI1</code>: PB3/PB4/PB5, CS=PB0; <code>SPI2</code>: PB13/14/15</td></tr><tr><td style="text-align:left"><strong>I²C</strong></td><td style="text-align:left">2 (SCL, SDA); 100 k / 400 k / 1 Mb/s</td><td style="text-align:left">Đa master, địa chỉ 7 hoặc 10 bit</td><td style="text-align:left">MPU6050, BME280, EEPROM, RTC</td><td style="text-align:left"><code>I2C1</code>: PB6 (SCL), PB7 (SDA) — AF4</td></tr><tr><td style="text-align:left"><strong>CAN</strong></td><td style="text-align:left">2 (CANH, CANL); 1 Mb/s @ 40 m; 125 kb/s @ 500 m</td><td style="text-align:left">Đa master, phân xử theo ID</td><td style="text-align:left">Ô tô, công nghiệp, chống nhiễu</td><td style="text-align:left"><code>CAN1</code>: PB8 (RX), PB9 (TX) + transceiver SN65HVD230</td></tr><tr><td style="text-align:left"><strong>USB OTG FS</strong></td><td style="text-align:left">2 (D+, D−); 12 Mb/s</td><td style="text-align:left">Host/Device</td><td style="text-align:left">COM ảo (CDC), MSC, HID</td><td style="text-align:left">PA11, PA12</td></tr><tr><td style="text-align:left"><strong>Ethernet</strong></td><td style="text-align:left">MAC nội + PHY ngoài; 10/100 Mb/s</td><td style="text-align:left">Bus/switched, CSMA/CD</td><td style="text-align:left">TCP/IP (LwIP), web server</td><td style="text-align:left">Cần PHY ngoài (LAN8720)</td></tr></tbody></table>
+<h4>A. UART — Truyền nối tiếp không đồng bộ <em>(Tuần 8, s19–s21)</em></h4>
+<ul><li>Không có dây clock chung; hai bên thoả thuận trước <strong>baud rate</strong>.</li><li><strong>Khung ký tự</strong>: <code>1 Start (0)</code> → <code>5–9 Data (LSB trước)</code> → <code>Parity (tuỳ chọn)</code> → <code>1 hoặc 2 Stop (1)</code>.</li><li>Bộ nhận reset đồng hồ khi thấy cạnh xuống của start bit, lấy mẫu giữa mỗi bit (thường lấy mẫu ×16).</li><li>Sai lệch baud phải <strong>&lt; 2–3%</strong> nếu không sẽ gây lỗi khung (<em>framing error</em>).</li><li><strong>Mức điện áp</strong> <em>(s20)</em>:</li><li><strong>TTL/CMOS (chân MCU)</strong>: <code>0 V = 0</code>, <code>3,3 V = 1</code>.</li><li><strong>RS-232</strong>: <code>+3…+15 V = 0</code>, <code>−3…−15 V = 1</code> (đảo &amp; lưỡng cực, ~15 m) → cần IC chuyển mức <strong>MAX232</strong>.</li><li><strong>RS-485</strong>: vi sai A/B, ±200 mV, tới 1200 m, tối đa 32 nút trên đôi dây xoắn.</li><li><strong>Công thức baud trên STM32</strong> <em>(s21)</em>: $$\text{Baud} = \frac{f_{CK}}{8 \times (2 - \text{OVER8}) \times \text{USARTDIV}}$$</li><li>Ba chế độ HAL: <strong>Polling</strong>, <strong>Interrupt (<code>_IT</code>)</strong>, <strong>DMA</strong>. Dùng <code>_IT</code> phải gọi lại <code>HAL_UART_Receive_IT()</code> trong <code>HAL_UART_RxCpltCallback()</code> <em>(s21)</em>.</li></ul>
+<h4>B. SPI — Nối tiếp đồng bộ 4 dây <em>(Tuần 8, s22–s24)</em></h4>
+<ul><li><strong>Song công hoàn toàn (full-duplex)</strong>: mỗi xung SCK đồng thời dịch ra 1 bit (MOSI) và dịch vào 1 bit (MISO).</li><li>Không có địa chỉ, không có ACK; chọn slave bằng cách kéo chân <strong>CS/NSS</strong> xuống mức 0.</li><li>Với $n$ slave cần <strong>$3 + n$ dây</strong> <em>(s23)</em>.</li><li><strong>4 chế độ (mode)</strong> theo <code>CPOL</code> (mức nghỉ của SCK) và <code>CPHA</code> (lấy mẫu ở cạnh thứ 1 hay thứ 2) <em>(s22)</em>:</li><li><strong>Mode 0</strong> (<code>CPOL=0, CPHA=0</code>): SCK nghỉ ở 0, lấy mẫu cạnh lên (phổ biến nhất: W25Q16, MPU6050).</li><li><strong>Mode 1</strong> (<code>CPOL=0, CPHA=1</code>), <strong>Mode 2</strong> (<code>CPOL=1, CPHA=0</code>): ít gặp.</li><li><strong>Mode 3</strong> (<code>CPOL=1, CPHA=1</code>): SCK nghỉ ở 1, lấy mẫu cạnh lên (W25Q16 hỗ trợ cả mode 0 và 3).</li></ul>
+<figure><img src="../hinh/c08_spi_multi_slave.png" alt="Sơ đồ kết nối SPI 1 Master nhiều Slave" loading="lazy" /><figcaption>Sơ đồ kết nối SPI 1 Master nhiều Slave</figcaption></figure>
+<ul><li>Ví dụ đọc JEDEC ID Flash W25Q16 <em>(s24)</em>: gửi <code>{0x9F, 0xFF, 0xFF, 0xFF}</code> qua <code>HAL_SPI_TransmitReceive</code>; bỏ qua <code>rx[0]</code> (rác), nhận <code>rx[1]=0xEF</code> (Winbond), <code>rx[2]=0x40</code>, <code>rx[3]=0x15</code> (16 Mbit = 2 MB).</li></ul>
+<h4>C. I²C — Bus 2 dây đa master <em>(Tuần 8, s26–s29)</em></h4>
+<ul><li>Hai dây <strong>SCL</strong> và <strong>SDA</strong> đều là <strong>open-drain</strong> + điện trở kéo lên <strong>4,7 kΩ</strong> lên 3,3 V <em>(s26)</em>.</li><li>Thiết bị chỉ kéo bus xuống 0, không lái lên 1 → tránh xung đột điện.</li><li><strong>Khung truyền</strong> <em>(s27)</em>:</li><li><code>START</code>: SDA xuống <strong>0</strong> khi SCL = <strong>1</strong>.</li><li><code>STOP</code>: SDA lên <strong>1</strong> khi SCL = <strong>1</strong>.</li><li>Byte địa chỉ gồm <strong>7 bit địa chỉ</strong> + <strong>1 bit R/W</strong> (<code>0 = Ghi</code>, <code>1 = Đọc</code>). Địa chỉ <code>0x00</code> là phát quảng bá (<em>general call</em>).</li><li>Mỗi byte truyền đi có <strong>1 bit ACK</strong> ở xung clock thứ 9 (bên nhận kéo SDA = 0). Master phát <strong>NACK</strong> sau byte cuối khi đọc để báo slave dừng gửi.</li><li><strong>Phân xử không phá huỷ (non-destructive arbitration)</strong> <em>(s28)</em>:</li><li>Mức logic trên bus là <strong>AND</strong> của mọi thiết bị.</li><li>Master nào phát bit <code>1</code> nhưng đọc lại thấy <code>0</code> sẽ thua và lập tức nhường bus.</li><li>Master có <strong>địa chỉ nhỏ hơn</strong> (nhiều bit <code>0</code> ở đầu) sẽ thắng.</li><li><strong>Clock stretching</strong>: slave chậm giữ SCL = 0 để buộc master chờ.</li><li><strong>Lưu ý HAL</strong> <em>(s29)</em>: địa chỉ truyền vào hàm HAL là <strong>8 bit</strong> (dịch trái địa chỉ 7 bit một bit, ví dụ MPU6050: <code>0x68 &lt;&lt; 1</code>). Dùng <code>HAL_I2C_Mem_Read()</code> để đọc thanh ghi <code>WHO_AM_I</code> (<code>0x75</code> → trả về <code>0x68</code>).</li></ul>
+<figure><img src="../hinh/c08_i2c_frame_timing.png" alt="Khung truyền I2C, giản đồ sóng và so sánh thời gian" loading="lazy" /><figcaption>Khung truyền I2C, giản đồ sóng và so sánh thời gian</figcaption></figure>
+<h4>D. CAN — Bus phân xử theo bit trội <em>(Tuần 8, s30)</em></h4>
+<ul><li>Bosch (1986), 2 dây vi sai <strong>CANH/CANL</strong> chống nhiễu rất tốt.</li><li>Tốc độ: <strong>1 Mb/s @ 40 m</strong>, <strong>125 kb/s @ 500 m</strong>.</li><li>Không có địa chỉ đích: mỗi khung mang <strong>ID nội dung</strong>, các nút tự lọc theo ID.</li><li><strong>Phân xử bit trội (dominant-bit arbitration)</strong>: bit <strong><code>0</code> luôn thắng bit <code>1</code></strong> (ID càng nhỏ thì ưu tiên càng cao).</li><li>Phát hiện lỗi mạnh: CRC, ACK, <em>bit stuffing</em>, tự cách ly nút lỗi.</li></ul>
+<h4>E. Ethernet — CSMA/CD <em>(Tuần 8, s31)</em></h4>
+<ul><li>Tốc độ phổ biến: 10 / 100 Mb/s, 1 Gb/s.</li><li>Cơ chế <strong>CSMA/CD</strong>: nghe sóng mang → phát hiện xung đột → dừng → chờ ngẫu nhiên theo <strong>backoff mũ nhị phân</strong> rồi truyền lại.</li><li>QoS giảm phi tuyến ở mức tải cao → <strong>không đảm bảo thời gian thực cứng</strong>, nhưng rất tốt ở tải vừa phải.</li></ul>
+<hr />
+<h3>2.5. Kết nối không dây &amp; Giao thức ứng dụng IoT <em>(Tuần 8, s32–s34)</em></h3>
+<p><strong>Lựa chọn không dây cho STM32F407</strong> <em>(s33)</em> — dựa trên 3 tiêu chí: khoảng cách, tốc độ dữ liệu, ngân sách năng lượng:</p>
+<table><thead><tr><th style="text-align:left">Công nghệ / Module</th><th style="text-align:left">Giao tiếp MCU</th><th style="text-align:left">Tần số / Tốc độ</th><th style="text-align:left">Khoảng cách</th><th style="text-align:left">Tiêu thụ / Ứng dụng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Wi-Fi (ESP8266/ESP-01)</strong></td><td style="text-align:left">UART (lệnh AT)</td><td style="text-align:left">2,4 GHz; ~20 Mb/s</td><td style="text-align:left">30–50 m</td><td style="text-align:left">Cao (~200 mA khi phát); lên Internet trực tiếp</td></tr><tr><td style="text-align:left"><strong>BLE (HC-05 / HM-10)</strong></td><td style="text-align:left">UART</td><td style="text-align:left">2,4 GHz</td><td style="text-align:left">10–50 m</td><td style="text-align:left">Rất thấp (BLE 4.0); cấu hình qua app điện thoại</td></tr><tr><td style="text-align:left"><strong>NRF24L01</strong></td><td style="text-align:left">SPI2 (có sẵn header)</td><td style="text-align:left">2,4 GHz; tới 2 Mb/s</td><td style="text-align:left">tới 100 m (PA/LNA)</td><td style="text-align:left">Rẻ; mạng cảm biến nội bộ</td></tr><tr><td style="text-align:left"><strong>LoRa (SX1278)</strong></td><td style="text-align:left">SPI</td><td style="text-align:left">433/868/915 MHz; 0,3–50 kb/s</td><td style="text-align:left">Vài km</td><td style="text-align:left">Rất thấp (chạy pin nhiều năm); quan trắc diện rộng</td></tr></tbody></table>
+<p><strong>Giao thức tầng ứng dụng IoT</strong> <em>(s34)</em>:</p>
+<table><thead><tr><th style="text-align:left">Giao thức</th><th style="text-align:left">Mô hình</th><th style="text-align:left">Tầng giao vận</th><th style="text-align:left">Đặc điểm / Phù hợp khi</th></tr></thead><tbody><tr><td style="text-align:left"><strong>MQTT</strong></td><td style="text-align:left">Publish / Subscribe qua broker</td><td style="text-align:left">TCP</td><td style="text-align:left">Header 2 byte, QoS 0/1/2, <em>retain</em>, <em>last will</em> — mặc định cho đồ án CE224</td></tr><tr><td style="text-align:left"><strong>CoAP</strong></td><td style="text-align:left">Request / Response (REST)</td><td style="text-align:left">UDP</td><td style="text-align:left">Gói rất nhỏ, có <em>observe</em>, hợp 6LoWPAN &amp; mạng mất gói (<em>lossy</em>)</td></tr><tr><td style="text-align:left"><strong>HTTP / REST</strong></td><td style="text-align:left">Request / Response</td><td style="text-align:left">TCP</td><td style="text-align:left">Header lớn (hàng trăm byte), dễ tích hợp web, cấu hình / OTA</td></tr><tr><td style="text-align:left"><strong>Modbus RTU/TCP</strong></td><td style="text-align:left">Master / Slave, thanh ghi</td><td style="text-align:left">Serial / TCP</td><td style="text-align:left">Đơn giản, chuẩn công nghiệp lâu đời (PLC, đồng hồ đo)</td></tr></tbody></table>
+<hr />
+<h2>3. Ví dụ giải từng bước <em>(từ Bài tập Tuần 8, s36)</em></h2>
+<h3>Ví dụ 1: Tính thời gian truyền 1 byte và thông lượng UART <em>(Bài 1, s36)</em></h3>
+<blockquote><p>Cấu hình UART <code>115200 baud</code>, khung <code>8N1</code>. (a) Thời gian truyền 1 byte? (b) Thông lượng dữ liệu hữu ích (byte/s)?</p></blockquote>
+<p><strong>Giải:</strong></p>
+<ul><li>Khung <code>8N1</code> gồm: 1 start + 8 data + 0 parity + 1 stop = <strong>10 bit / byte</strong>.</li><li>(a) Thời gian truyền 1 bit: $t_{\text{bit}} = \frac{1}{115200} \approx 8{,}68\ \mu\text{s}$. $$t_{\text{byte}} = 10 \times \frac{1}{115200} = \mathbf{86{,}81\ \mu\text{s}}$$</li><li>(b) Thông lượng dữ liệu hữu ích: $$\text{Throughput} = \frac{115200}{10} = \mathbf{11\,520\ \text{byte/s}}$$</li><li>(c) Nếu đổi sang <code>9600 baud, 8E2</code>: khung gồm <code>1 + 8 + 1 + 2 = 12 bit / byte</code>. $$t_{\text{byte}} = \frac{12}{9600} = \mathbf{1250\ \mu\text{s} = 1{,}25\ \text{ms}}, \quad \text{Throughput} = \frac{9600}{12} = \mathbf{800\ \text{byte/s}}$$</li></ul>
+<h3>Ví dụ 2: Phân xử bus I²C đa master <em>(Bài 2, s36)</em></h3>
+<blockquote><p>Hai master cùng phát START: M1 địa chỉ <code>0x44</code>, M2 địa chỉ <code>0x4C</code>. Ai thắng và ở bit thứ mấy?</p></blockquote>
+<p><strong>Giải:</strong></p>
+<ul><li>Chuyển địa chỉ 7 bit sang nhị phân (MSB trước: bit 6 → bit 0):</li><li>M1 (<code>0x44</code>): <code>1 0 0 0 1 0 0</code></li><li>M2 (<code>0x4C</code>): <code>1 0 0 1 1 0 0</code></li><li>So sánh từng bit từ trái sang phải (bit thứ 1 là MSB):</li><li>Bit 1: M1=<code>1</code>, M2=<code>1</code> → hoà.</li><li>Bit 2: M1=<code>0</code>, M2=<code>0</code> → hoà.</li><li>Bit 3: M1=<code>0</code>, M2=<code>0</code> → hoà.</li><li><strong>Bit 4</strong>: M1 phát <strong><code>0</code></strong>, M2 phát <strong><code>1</code></strong>. Do đặc tính <strong>open-drain (wired-AND)</strong>, đường SDA bị kéo xuống <strong><code>0</code></strong>. M2 đọc lại thấy <code>0 ≠ 1</code> nên biết mình thua và nhường bus.</li><li><strong>Kết luận</strong>: <strong>M1 (<code>0x44</code>) thắng phân xử</strong> ngay tại <strong>bit địa chỉ thứ 4</strong> (tính từ MSB).</li></ul>
+<h3>Ví dụ 3: So sánh thời gian chiếm bus SPI vs I²C khi đọc 6 byte <em>(Bài 4, s36)</em></h3>
+<blockquote><p>Đọc 6 byte từ cảm biến với chu kỳ 1 ms: ước lượng thời gian chiếm bus của <strong>SPI 5 MHz</strong> và <strong>I²C 400 kHz</strong>.</p></blockquote>
+<p><strong>Giải:</strong></p>
+<ul><li><strong>SPI 5 MHz</strong>: cần truyền 1 byte địa chỉ/lệnh + 6 byte dữ liệu = 7 byte × 8 xung = 56 xung clock. $$t_{\text{SPI}} \approx \frac{56}{5 \times 10^6} = \mathbf{11{,}2\ \mu\text{s}} \quad (\text{chỉ } 1{,}12\% \text{ chu kỳ } 1\text{ ms})$$</li><li><strong>I²C 400 kHz</strong>: tối thiểu gồm 1 byte địa chỉ+W, 1 byte thanh ghi, Repeated START, 1 byte địa chỉ+R, 6 byte dữ liệu = <strong>9 byte</strong> × 9 xung (kể cả ACK/NACK) = 81 xung clock (chưa tính bit S/Sr/P). $$t_{\text{I2C}} \approx \frac{81}{400 \times 10^3} = \mathbf{202{,}5\ \mu\text{s}} \quad (\approx 20{,}3\% \text{ chu kỳ } 1\text{ ms})$$</li><li><strong>Kết luận</strong>: SPI nhanh hơn I²C khoảng <strong>18 lần</strong> và chiếm dụng bus rất ít, phù hợp khi đọc dữ liệu tần số cao.</li></ul>
+<hr />
+<h2>4. Lỗi hay nhầm</h2>
+<ol><li><strong>Nối thẳng chân UART MCU (TTL 3,3 V) vào cổng COM RS-232 máy tính</strong> → có thể <strong>hỏng chip</strong> vì RS-232 có điện áp lưỡng cực tới ±15 V <em>(s19)</em>.</li><li><strong>Quên gọi lại <code>HAL_UART_Receive_IT()</code> trong callback</strong> → chỉ nhận được đúng 1 byte rồi ngừng <em>(s21)</em>.</li><li><strong>Truyền sai địa chỉ I²C vào HAL</strong>: HAL yêu cầu <strong>địa chỉ 8 bit</strong> (<code>addr7 &lt;&lt; 1</code>), không phải địa chỉ 7 bit gốc <em>(s29)</em>.</li><li><strong>Quên bỏ qua <code>rx[0]</code> khi dùng <code>HAL_SPI_TransmitReceive</code></strong> đọc lệnh từ Flash W25Q16 → <code>rx[0]</code> chỉ là byte rác nhận trong lúc gửi byte lệnh <code>0x9F</code> <em>(s24)</em>.</li><li><strong>Quên điện trở kéo lên 4,7 kΩ trên bus I²C</strong> → SDA/SCL là open-drain, không thể tự lên mức 1.</li><li><strong>Xung đột chân trên board STM32F407 Black</strong>: <code>PB6/PB7</code> vừa là <code>I2C1 (SCL/SDA)</code> vừa trùng <code>CE/CSN</code> của header <code>NRF24L01</code> <em>(s26)</em>.</li></ol>
+<hr />
+<h2>5. Tóm tắt công thức cần nhớ</h2>
+<ul><li><strong>Thời gian 1 bit UART:</strong> $t_{\text{bit}} = \dfrac{1}{\text{baud}}$</li><li><strong>Thời gian 1 byte UART:</strong> $t_{\text{byte}} = \dfrac{N_{\text{bits/frame}}}{\text{baud}}$ (với <code>8N1</code>, $N = 10$; với <code>8E2</code>, $N = 12$)</li><li><strong>Tốc độ baud STM32:</strong> $\text{Baud} = \dfrac{f_{CK}}{8 \times (2 - \text{OVER8}) \times \text{USARTDIV}}$</li><li><strong>Số dây SPI ($n$ slave):</strong> $3 + n$ dây (SCK, MOSI, MISO + $n$ chân CS)</li><li><strong>Số điểm chuyển mạch:</strong> Crossbar $\sim O(n^2)$ | Multistage $\sim O(n \log n)$</li><li><strong>Overhead gói tin:</strong> $\dfrac{\text{Byte điều khiển}}{\text{Tổng byte}}$</li></ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1: Biểu diễn dữ liệu trong máy tính</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 1: Biểu diễn dữ liệu trong máy tính</h1>
+<p><strong>Nguồn:</strong> <code>C2 - Bieu dien DL.pdf</code> (23 trang — Thái Hùng Văn, <code>vanth@uit.edu.vn</code>).</p>
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Chuyển đổi thành thạo giữa các hệ cơ số <strong>nhị phân (Binary)</strong>, <strong>bát phân (Octal)</strong>, <strong>thập phân (Decimal)</strong> và <strong>thập lục phân (Hexadecimal)</strong>; cộng/trừ trên hệ 2 và hệ 16 (<code>C2</code>, tr. 1–5).</li><li>Nắm đơn vị <strong>bit, byte, word, DWord, QWord</strong>, mô hình dữ liệu (<code>LP64</code> / <code>LLP64</code>) và thứ tự byte <strong>Little-endian / Big-endian</strong> (<code>C2</code>, tr. 5–7).</li><li>Biểu diễn và giải mã <strong>số nguyên không dấu</strong> và <strong>số nguyên có dấu</strong> theo 4 cách: <strong>quá K (excess-K / bias)</strong>, <strong>dấu–lượng (sign-magnitude)</strong>, <strong>bù 1 (ones&#x27; complement)</strong>, <strong>bù 2 (two&#x27;s complement)</strong> (<code>C2</code>, tr. 7–13).</li><li>Biểu diễn và tính giá trị <strong>số thực dấu chấm động (floating-point)</strong> chuẩn <strong>IEEE 754</strong> (<code>FP32</code>, <code>FP64</code>), phân biệt 3 trường hợp giá trị (chuẩn hóa, phi chuẩn hóa, đặc biệt) và hiểu tính chất mất kết hợp/phân phối (<code>C2</code>, tr. 13–16).</li><li>Nhận biết các định dạng độ chính xác thấp dùng trong <strong>NPU / AI Hardware</strong> (<code>FP16</code>, <code>BF16</code>, <code>FP8</code>, <code>MXFP4</code>, <code>INT8</code>, <code>INT4</code>) (<code>C2</code>, tr. 16–18).</li><li>Hiểu mã hóa ký tự <strong>ASCII</strong>, <strong>Extended ASCII</strong> và <strong>Unicode</strong> (<code>UTF-8</code>, <code>UTF-16</code>, <code>UTF-32</code>) (<code>C2</code>, tr. 18–21).</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm ★ (dễ thi)</h2>
+<p>Căn cứ từ đề cương (<code>DeCuong</code>, CĐR <code>G1.2</code>, Buổi 2 &amp; Lab 1 Data Lab) và phần bài tập tổng hợp (<code>C2</code>, tr. 22–23):</p>
+<ol><li>★ <strong>Little-endian / Big-endian</strong> khi đọc dãy byte ở bộ nhớ thành số 16/32-bit (<code>C2</code>, tr. 6–7, 22–23).</li><li>★ <strong>Chuyển đổi qua lại số nguyên 8/16/32-bit</strong> giữa thập phân, hex và nhị phân ở các dạng <strong>không dấu, quá K, dấu–lượng, bù 1, bù 2</strong> (<code>C2</code>, tr. 8–13).</li><li>★ <strong>IEEE 754 FP32 (32-bit):</strong> giải mã chuỗi hex → số thực và mã hóa số thực → 4 byte Little-endian (<code>C2</code>, tr. 14–16, 22–23).</li><li>★ <strong>Mã ASCII</strong> (<code>&#x27;0&#x27; = 0x30</code>, <code>&#x27;A&#x27; = 0x41</code>, <code>&#x27;a&#x27; = 0x61</code>) và mẹo đổi HOA ↔ thường bằng bit thứ 5 (<code>0x20</code>) (<code>C2</code>, tr. 18–19).</li><li>★ <strong>UTF-8:</strong> xác định độ dài byte từ mã điểm Unicode và mã hóa 2 byte (<code>C2</code>, tr. 20).</li></ol>
+<hr />
+<h2>3. Cơ chế &amp; phương pháp</h2>
+<h3>3.1. Hệ đếm &amp; chuyển đổi cơ số (<code>C2</code>, tr. 1–5)</h3>
+<p>Giá trị của số $a_{n-1}\dots a_1 a_0 . a_{-1}\dots a_{-m}$ trong cơ số $b$:</p>
+<p>$$V = \sum_{k=-m}^{n-1} a_k \cdot b^k$$</p>
+<table><thead><tr><th style="text-align:left">Hệ đếm</th><th style="text-align:left">Cơ số $b$</th><th style="text-align:left">Tập chữ số</th><th style="text-align:left">Ứng dụng chính</th></tr></thead><tbody><tr><td style="text-align:left">Thập phân (Decimal)</td><td style="text-align:left">10</td><td style="text-align:left"><code>0–9</code></td><td style="text-align:left">Đời sống</td></tr><tr><td style="text-align:left">Nhị phân (Binary)</td><td style="text-align:left">2</td><td style="text-align:left"><code>0, 1</code> (bit)</td><td style="text-align:left">Mạch điện tử 2 trạng thái</td></tr><tr><td style="text-align:left">Bát phân (Octal)</td><td style="text-align:left">8</td><td style="text-align:left"><code>0–7</code></td><td style="text-align:left">Nén 3 bit → 1 chữ số</td></tr><tr><td style="text-align:left">Thập lục phân (Hex)</td><td style="text-align:left">16</td><td style="text-align:left"><code>0–9, A–F</code></td><td style="text-align:left">Nén 4 bit (1 nibble) → 1 chữ số</td></tr></tbody></table>
+<ul><li><strong>Đổi nguyên thập phân → cơ số $b$:</strong> chia liên tiếp cho $b$, đọc số dư từ dưới lên ($a_0$ là dư đầu tiên).</li><li><strong>Đổi phần phân thập phân → cơ số $b$:</strong> nhân liên tiếp với $b$, lấy phần nguyên từ trên xuống ($a_{-1}$ là phần nguyên đầu tiên).</li><li><strong>Đổi nhị phân ↔ hex:</strong> nhóm đúng <strong>4 bit từ phải sang trái</strong>, không cần nhân chia. Ví dụ: <code>101111000011100001₂</code> → <code>0010 1111 0000 1110 0001₂</code> = <code>0x2F0E1</code>.</li></ul>
+<h3>3.2. Bit, Byte, Word &amp; Endianness (<code>C2</code>, tr. 5–7)</h3>
+<ul><li><strong>Bit:</strong> đơn vị nhỏ nhất (<code>0</code> hoặc <code>1</code>), đánh số từ phải sang trái (<code>bit 0</code> là LSB).</li><li><strong>Byte:</strong> 8 bit; trong mảng byte, chỉ số tăng dần từ trái sang phải gọi là <strong>offset</strong> (<code>0, 1, 2, …</code>).</li><li><strong>Word (kiến trúc vs phần mềm):</strong><ul><li>Theo phần cứng: độ rộng thanh ghi/ALU/địa chỉ (<code>32-bit = 4B</code>, <code>64-bit = 8B</code>).</li><li>Theo mô hình dữ liệu C/ABI:<ul><li><strong>Windows 64-bit (<code>LLP64</code>):</strong> <code>int = 4B</code>, <code>long = 4B</code>, <code>pointer = 8B</code>.</li><li><strong>Linux/macOS 64-bit (<code>LP64</code>):</strong> <code>int = 4B</code>, <code>long = 8B</code>, <code>pointer = 8B</code>.</li><li><strong>32-bit:</strong> <code>int = 4B</code>, <code>pointer = 4B</code>.</li></ul></li><li>Quy ước x86 kinh điển (<code>C2</code>, tr. 7): <strong>Word = 2B (16-bit)</strong>, <strong>DWord = 4B (32-bit)</strong>, <strong>QWord = 8B (64-bit)</strong>.</li></ul></li><li><strong>Endianness:</strong><ul><li><strong>Little-endian (x86/x86-64):</strong> byte thấp (LSB) nằm ở địa chỉ nhỏ hơn.</li><li><strong>Big-endian:</strong> byte cao (MSB) nằm ở địa chỉ nhỏ hơn.</li></ul></li></ul>
+<figure><img src="../hinh/ch01_endianness_ieee754.png" alt="Thứ tự byte Little-endian vs Big-endian và bố cục bit IEEE 754 FP32" loading="lazy" /><figcaption>Thứ tự byte Little-endian vs Big-endian và bố cục bit IEEE 754 FP32</figcaption></figure>
+<p><em>Cách đọc hình:</em> Phần A cho thấy cùng giá trị 32-bit <code>0xC0DE00DE</code> nhưng xếp ngược thứ tự byte giữa Little-endian (<code>DE 00 DE C0</code>) và Big-endian (<code>C0 DE 00 DE</code>). Phần B minh họa cách tách 32 bit của <code>0x419C0000</code> thành <code>S</code> (1 bit), <code>E_raw</code> (8 bit) và <code>F</code> (23 bit).</p>
+<h3>3.3. Biểu diễn số nguyên không dấu &amp; 4 dạng có dấu (<code>C2</code>, tr. 7–11)</h3>
+<p>Với $n$ bit:</p>
+<table><thead><tr><th style="text-align:left">Dạng biểu diễn</th><th style="text-align:left">Cách biểu diễn số âm / giá trị $x$</th><th style="text-align:left">Miền giá trị ($n$ bit)</th><th style="text-align:left">Số biểu diễn số 0</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Không dấu (Unsigned)</strong></td><td style="text-align:left">Nhị phân thường, đệm <code>0</code> bên trái</td><td style="text-align:left">$0 \dots 2^n - 1$</td><td style="text-align:left">1 (<code>00…0</code>)</td></tr><tr><td style="text-align:left"><strong>Quá K (Excess-K / Bias)</strong></td><td style="text-align:left">Lưu $x + K$ dưới dạng không dấu</td><td style="text-align:left">$-K \dots 2^n - K - 1$</td><td style="text-align:left">1 (mẫu bit của $K$)</td></tr><tr><td style="text-align:left"><strong>Dấu–lượng (Sign-Magnitude)</strong></td><td style="text-align:left">Bit cao nhất = <code>1</code>, $n-1$ bit còn lại = $|x|$</td><td style="text-align:left">$-(2^{n-1}-1) \dots +(2^{n-1}-1)$</td><td style="text-align:left">2 (<code>+0</code> và <code>-0</code>)</td></tr><tr><td style="text-align:left"><strong>Bù 1 (Ones&#x27; complement)</strong></td><td style="text-align:left">Đảo tất cả các bit của $|x|$</td><td style="text-align:left">$-(2^{n-1}-1) \dots +(2^{n-1}-1)$</td><td style="text-align:left">2 (<code>00…0</code> và <code>11…1</code>)</td></tr><tr><td style="text-align:left"><strong>Bù 2 (Two&#x27;s complement)</strong></td><td style="text-align:left">Lấy bù 1 của $|x|$ rồi cộng <code>1</code></td><td style="text-align:left">$-2^{n-1} \dots +(2^{n-1}-1)$</td><td style="text-align:left">1 (<code>00…0</code>)</td></tr></tbody></table>
+<ul><li><strong>Vì sao máy tính dùng bù 2?</strong> Duy nhất một số <code>0</code>, và phép cộng/trừ số dương hay âm dùng chung một mạch cộng (bỏ bit nhớ dư vượt quá $n$ bit).</li><li><strong>Mẹo đổi nhanh số hex sang bù 1/bù 2 (16-bit):</strong> lấy <code>0xFFFF - val</code> để đảo bit (bù 1), cộng thêm <code>1</code> để được trị tuyệt đối của bù 2 (<code>C2</code>, tr. 12–13).</li></ul>
+<h3>3.4. Số thực dấu chấm động IEEE 754 (<code>C2</code>, tr. 13–16)</h3>
+<p>Cấu trúc chung:</p>
+<p>$$R = (-1)^S \times M \times 2^E$$</p>
+<table><thead><tr><th style="text-align:left">Chuẩn</th><th style="text-align:left">Tổng bit</th><th style="text-align:left">Dấu ($S$)</th><th style="text-align:left">Số mũ ($E_{\text{raw}}$)</th><th style="text-align:left">Bias ($K$)</th><th style="text-align:left">Phần phân ($F$)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>FP32 (Single)</strong></td><td style="text-align:left">32</td><td style="text-align:left">bit 31 (1 bit)</td><td style="text-align:left">bit 30–23 (8 bit)</td><td style="text-align:left">127</td><td style="text-align:left">bit 22–0 (23 bit)</td></tr><tr><td style="text-align:left"><strong>FP64 (Double)</strong></td><td style="text-align:left">64</td><td style="text-align:left">bit 63 (1 bit)</td><td style="text-align:left">bit 62–52 (11 bit)</td><td style="text-align:left">1023</td><td style="text-align:left">bit 51–0 (52 bit)</td></tr></tbody></table>
+<p><strong>3 trường hợp theo $E_{\text{raw}}$</strong> (<code>C2</code>, tr. 15–16):</p>
+<ol><li><strong>Chuẩn hóa (Normalized):</strong> $0 &lt; E_{\text{raw}} &lt; E_{\max}$ ($255$ với FP32, $2047$ với FP64):</li></ol>
+<p>$$E = E_{\text{raw}} - \text{Bias}, \qquad M = 1.F \text{ (bit 1 ngầm định)}$$</p>
+<ol><li><strong>Phi chuẩn hóa (Denormalized / Subnormal):</strong> $E_{\text{raw}} = 0$:</li></ol>
+<p>$$E = 1 - \text{Bias} \text{ (FP32: } -126\text{)}, \qquad M = 0.F \text{ (không có bit 1 ngầm định)}$$ Dùng cho <code>+0</code>/<code>-0</code> (khi $F=0$) và cơ chế <strong>gradual underflow</strong> gần 0.</p>
+<ol><li><strong>Đặc biệt (Special):</strong> $E_{\text{raw}} = E_{\max}$:<ul><li>$F = 0 \Rightarrow +\infty$ ($S=0$) hoặc $-\infty$ ($S=1$).</li><li>$F \neq 0 \Rightarrow \text{NaN}$ (Not a Number: <code>0/0</code>, <code>∞ - ∞</code>, $\sqrt{-1}$).</li></ul></li></ol>
+<p><strong>Tính chất đại số &amp; làm tròn (<code>C2</code>, tr. 16):</strong></p>
+<ul><li>Phép cộng/nhân số thực <strong>không có tính kết hợp</strong>: $(a+b)+c \neq a+(b+c)$. Ví dụ FP32: <code>(1e20 + -1e20) + 3.14 = 3.14</code>, nhưng <code>1e20 + (-1e20 + 3.14)</code> có thể ra <code>0</code>.</li><li>Phép nhân <strong>không phân phối</strong> qua phép cộng: $a(b+c) \neq ab + ac$.</li></ul>
+<h3>3.5. Định dạng số trong NPU &amp; phần cứng AI (<code>C2</code>, tr. 16–18)</h3>
+<p>Nhằm giảm băng thông bộ nhớ VRAM và điện năng cho phép nhân–tích lũy ma trận (MAC):</p>
+<table><thead><tr><th style="text-align:left">Kiểu</th><th style="text-align:left">Bit</th><th style="text-align:left">Cấu trúc <code>(S - E - F)</code></th><th style="text-align:left">Đặc điểm &amp; ứng dụng chính</th></tr></thead><tbody><tr><td style="text-align:left"><strong>FP64</strong></td><td style="text-align:left">64</td><td style="text-align:left"><code>1 - 11 - 52</code></td><td style="text-align:left">Mô phỏng khoa học, HPC</td></tr><tr><td style="text-align:left"><strong>FP32</strong></td><td style="text-align:left">32</td><td style="text-align:left"><code>1 - 8 - 23</code></td><td style="text-align:left">Đồ họa 3D, tính toán kỹ thuật chung</td></tr><tr><td style="text-align:left"><strong>FP16</strong></td><td style="text-align:left">16</td><td style="text-align:left"><code>1 - 5 - 10</code></td><td style="text-align:left">Tiết kiệm 50% so với FP32; dải mũ hẹp (<code>~6e-5</code> đến <code>65504</code>), dễ overflow/underflow</td></tr><tr><td style="text-align:left"><strong>BF16</strong></td><td style="text-align:left">16</td><td style="text-align:left"><code>1 - 8 - 7</code></td><td style="text-align:left">Giữ nguyên <strong>8 bit mũ như FP32</strong> → chống tràn số, chuẩn huấn luyện LLM (TPU, Tensor Cores)</td></tr><tr><td style="text-align:left"><strong>FP8 (E4M3)</strong></td><td style="text-align:left">8</td><td style="text-align:left"><code>1 - 4 - 3</code></td><td style="text-align:left">Chính xác hơn; dùng cho <strong>forward pass</strong> &amp; weights</td></tr><tr><td style="text-align:left"><strong>FP8 (E5M2)</strong></td><td style="text-align:left">8</td><td style="text-align:left"><code>1 - 5 - 2</code></td><td style="text-align:left">Dải mũ rộng hơn; dùng cho <strong>backward pass</strong> &amp; gradients</td></tr><tr><td style="text-align:left"><strong>INT8</strong></td><td style="text-align:left">8</td><td style="text-align:left">8-bit nguyên</td><td style="text-align:left">Lượng hóa (<strong>quantization</strong>) cho Edge AI / di động</td></tr><tr><td style="text-align:left"><strong>INT4 / MXFP4</strong></td><td style="text-align:left">4</td><td style="text-align:left">4-bit nguyên / block scale</td><td style="text-align:left">Nén cực hạn chạy LLM inference trên thiết bị (on-device NPU)</td></tr></tbody></table>
+<h3>3.6. Biểu diễn ký tự: ASCII &amp; Unicode (<code>C2</code>, tr. 18–21)</h3>
+<ul><li><strong>ASCII (7-bit chuẩn, lưu trong 1 byte, bit 7 = <code>0</code>):</strong> 128 ký tự (<code>0x00–0x7F</code>).<ul><li>Điều khiển: <code>0x00–0x1F</code>, <code>0x7F</code> (<code>\n = 0x0A</code>, <code>\r = 0x0D</code>, <code>\t = 0x09</code>, <code>\0 = 0x00</code>).</li><li>Chữ số <code>&#x27;0&#x27;–&#x27;9&#x27;</code>: <code>0x30–0x39</code> (48–57).</li><li>Chữ hoa <code>&#x27;A&#x27;–&#x27;Z&#x27;</code>: <code>0x41–0x5A</code> (65–90).</li><li>Chữ thường <code>&#x27;a&#x27;–&#x27;z&#x27;</code>: <code>0x61–0x7A</code> (97–122).</li><li><strong>Đổi HOA ↔ thường:</strong> khác nhau đúng <strong>bit 5</strong> (<code>0x20 = 32</code>):<ul><li>Hoa → thường: <code>c | 0x20</code> (hoặc <code>+ 32</code>).</li><li>Thường → hoa: <code>c &amp; ~0x20</code> (hoặc <code>- 32</code>).</li></ul></li></ul></li><li><strong>Unicode (Code Point):</strong> gán mã tĩnh <code>U+0000</code> đến <code>U+10FFFF</code> (&gt;1.1 triệu ký tự).</li></ul>
+<table><thead><tr><th style="text-align:left">Chuẩn mã hóa</th><th style="text-align:left">Kích thước/ký tự</th><th style="text-align:left">Tương thích ASCII</th><th style="text-align:left">Phụ thuộc Endianness</th><th style="text-align:left">Ứng dụng phổ biến</th></tr></thead><tbody><tr><td style="text-align:left"><strong>ASCII</strong></td><td style="text-align:left">1 byte cố định</td><td style="text-align:left">Chính nó</td><td style="text-align:left">Không</td><td style="text-align:left">Giao tiếp gốc, phần cứng cũ</td></tr><tr><td style="text-align:left"><strong>UTF-8</strong></td><td style="text-align:left">1–4 byte (biến thiên)</td><td style="text-align:left"><strong>Có (100%)</strong></td><td style="text-align:left">Không</td><td style="text-align:left">Web (HTML/JSON), Linux, macOS</td></tr><tr><td style="text-align:left"><strong>UTF-16</strong></td><td style="text-align:left">2 hoặc 4 byte (Surrogate pair)</td><td style="text-align:left">Không</td><td style="text-align:left"><strong>Có</strong> (LE/BE + BOM)</td><td style="text-align:left">Windows API, Java, JS, C#</td></tr><tr><td style="text-align:left"><strong>UTF-32</strong></td><td style="text-align:left">4 byte cố định</td><td style="text-align:left">Không</td><td style="text-align:left"><strong>Có</strong> (LE/BE)</td><td style="text-align:left">Buffer chuỗi nội bộ</td></tr></tbody></table>
+<p><strong>Mẫu bit UTF-8</strong> (<code>C2</code>, tr. 20) — có tính <strong>tự đồng bộ (self-synchronizing)</strong> vì byte đầu mang số bit <code>1</code> liên tiếp chỉ tổng độ dài, các continuation byte luôn bắt đầu bằng <code>10xxxxxx</code>:</p>
+<ul><li><code>U+0000 – U+007F</code> (1B): <code>0xxxxxxx</code></li><li><code>U+0080 – U+07FF</code> (2B): <code>110xxxxx 10xxxxxx</code></li><li><code>U+0800 – U+FFFF</code> (3B): <code>1110xxxx 10xxxxxx 10xxxxxx</code></li><li><code>U+10000 – U+10FFFF</code> (4B): <code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></li></ul>
+<hr />
+<h2>4. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 1: Giải mã dãy 4 byte Little-endian <code>DE, 00, DE, C0</code> (<code>C2</code>, tr. 22–23, bài 7.1)</h3>
+<ol><li><strong>Đảo byte</strong> (Little-endian: byte ở offset cao nhất là MSB): <code>0xC0DE00DE</code><ul><li>Nhị phân: <code>11000000 11011110 00000000 11011110₂</code></li></ul></li><li><strong>Không dấu:</strong> <code>0xC0DE00DE</code> = <code>3,235,774,686₁₀</code>.</li><li><strong>Có dấu bù 2:</strong> bit 31 = <code>1</code> (âm).<ul><li>Bù 1 = <code>0xC0DE00DE - 1 = 0xC0DE00DD</code>.</li><li>Đảo bit = <code>0xFFFFFFFF - 0xC0DE00DD = 0x3F21FF22 = 1,059,192,610</code>.</li><li>Vậy giá trị = <strong><code>-1,059,192,610</code></strong>.</li></ul></li><li><strong>IEEE 754 FP32:</strong><ul><li>$S = 1$ (âm).</li><li>$E_{\text{raw}} = \texttt{10000001}_2 = 129 \Rightarrow E = 129 - 127 = 2$.</li><li>$F = \texttt{1011110 00000000 11011110}_2 \Rightarrow M = 1.10111100000000011011110_2$.</li><li>$R = -1.10111100000000011011110_2 \times 2^2 = -110.11110000000001101111_2 \approx \mathbf{-6.937606}$.</li></ul></li></ol>
+<h3>Ví dụ 2: Mã hóa UTF-8 cho ký tự <code>&#x27;Ư&#x27;</code> (<code>U+01AF</code>) (<code>C2</code>, tr. 20)</h3>
+<ol><li><code>0x01AF = 001 1010 1111₂</code> (11 bit), thuộc khoảng <code>U+0080 – U+07FF</code> → dùng mẫu <strong>2 byte</strong>: <code>110xxxxx 10xxxxxx</code>.</li><li>Điền 5 bit cao (<code>00110</code>) vào byte 1: <code>11000110₂ = 0xC6</code>.</li><li>Điền 6 bit thấp (<code>101111</code>) vào byte 2: <code>10101111₂ = 0xAF</code>.</li><li>Kết quả lưu trong bộ nhớ: <strong><code>C6 AF</code></strong>.</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm &amp; lưu ý đối chiếu slide</h2>
+<ul><li><strong>Quên đảo byte khi đọc Little-endian:</strong> hay đọc thẳng <code>DE 00 DE C0</code> thành <code>0xDE00DEC0</code> thay vì <code>0xC0DE00DE</code>.</li><li><strong>Nhầm <code>E = 1 - Bias</code> cho số chuẩn hóa:</strong> công thức <code>1 - Bias</code> chỉ áp dụng khi <code>E_raw = 0</code> (subnormal), còn khi <code>0 &lt; E_raw &lt; E_max</code> dùng <code>E_raw - Bias</code>.</li><li><strong>Nhầm bit dấu bù 2:</strong> số <code>1000</code> (4-bit bù 2) là <code>-8</code>, không phải <code>-0</code>.</li><li><strong>Ghi chú lỗi in ấn trong slide gốc <code>C2 - Bieu dien DL.pdf</code>:</strong><ul><li><strong>Trang 7 (mục 2.4 Double Word):</strong> slide ghi kết quả Little-endian là <code>0x11C07EA</code> (thiếu số <code>0</code> sau <code>0x</code>), đúng phải là <code>0x011C07EA</code> (gồm 4 byte tại offset 5–8: <code>EA, 07, 1C, 01</code>).</li><li><strong>Trang 11 (Ví dụ 3, dấu–lượng của <code>-100d</code>):</strong> slide ghi đúng <code>100d = 64h</code>, nhưng dòng dưới lại chép nhầm thành <code>80000096h</code> (dãy byte <code>96, 00, 00, 80</code>) — thực chất <code>96</code> là nhầm decimal/hex (<code>0x64 = 100</code>, <code>0x96 = 150</code>). Đáp án đúng phải là <strong><code>0x80000064</code></strong> (dãy byte Little-endian: <code>64, 00, 00, 80</code>).</li><li><strong>Trang 10 (bảng so sánh 3-bit, cột Quá K với <code>K=2</code>):</strong> slide ghi <code>000b → 0</code>, <code>001b → 1</code>, <code>010b → 0</code>, <code>011b → +1</code>... không nhất quán với phần chữ tr. 8 (tr. 8 đúng: <code>000b → -2</code>, <code>001b → -1</code>, <code>010b → 0</code>, <code>011b → +1</code>, <code>100b → +2</code>, <code>101b → +3</code>, <code>110b → +4</code>, <code>111b → +5</code>).</li></ul></li></ul>
+<hr />
+<h2>6. Tóm tắt công thức nhanh</h2>
+<ul><li>Không dấu $n$-bit: $0 \dots 2^n - 1$.</li><li>Bù 2 $n$-bit: $-2^{n-1} \dots 2^{n-1} - 1$; với mẫu bit $b_{n-1}\dots b_0$: $-b_{n-1} 2^{n-1} + \sum_{k=0}^{n-2} b_k 2^k$.</li><li>Quá $K$: $\text{giá trị} = \text{unsigned} - K$.</li><li>IEEE 754: <strong>Normalized</strong> $(-1)^S (1.F)_2 2^{E_{\text{raw}}-\text{Bias}}$; <strong>Subnormal</strong> $(-1)^S (0.F)_2 2^{1-\text{Bias}}$; <strong>Bias</strong> = <code>127</code> (FP32) / <code>1023</code> (FP64) / <code>15</code> (FP16) / <code>127</code> (BF16).</li><li>ASCII: <code>&#x27;0&#x27; = 0x30</code>, <code>&#x27;A&#x27; = 0x41</code>, <code>&#x27;a&#x27; = 0x61</code>, đổi hoa/thường bằng bit <code>0x20</code>.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

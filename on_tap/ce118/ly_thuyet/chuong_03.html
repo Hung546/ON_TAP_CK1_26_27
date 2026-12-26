@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 3: Đặc tả và thiết kế mức chuyển thanh ghi (Register Transfer Design)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 3: Đặc tả và thiết kế mức chuyển thanh ghi (Register Transfer Design)</h1>
+<blockquote><p><strong>Nguồn slide:</strong> <code>Chapter03_RegisterTransferDesign_Part1.pdf</code> (21 trang), <code>Part2.pdf</code> (36 trang), <code>Part3.pdf</code> (25 trang). <strong>Tham chiếu chéo:</strong> Mô hình FSM <code>⟨S, I, O, f, h⟩</code> xem <a href="chuong_01.html#33-mô-hình-fsm-moore-và-mealy-p27p34">Chương 1, mục 3.3</a>; kiến trúc Datapath/Controller cho One&#x27;s-counter xem <a href="chuong_02.html#35-datapath-và-controller--ví-dụ-ones-counter-p2-p3p11">Chương 2, mục 3.5</a>.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Mô hình hóa hệ thống bằng <strong>FSMD</strong> (Finite State Machine with Datapath) và biểu diễn bằng <strong>bảng state-action</strong> cũng như <strong>biểu đồ ASM</strong> (đúng 2 quy tắc ASM). (P1 p7–p21)</li><li>Thực hiện tối ưu phần cứng theo bài toán <strong>xấp xỉ căn bậc hai (SRA)</strong>:<ul><li><strong>Chia sẻ thanh ghi (Register sharing):</strong> thuật toán <strong>Left-edge</strong> và <strong>Graph-partitioning</strong> trên <strong>Compatibility Graph</strong>. (P2 p8–p17)</li><li><strong>Chia sẻ khối chức năng (Functional-unit sharing)</strong> và <strong>chia sẻ bus (Bus sharing)</strong>. (P2 p18–p36)</li></ul></li><li>Phân biệt và áp dụng <strong>Chaining</strong>, <strong>Multicycling</strong> và 3 mức <strong>Pipelining</strong> (Unit, Control, Datapath). (P3 p3–p15)</li><li>Thực hiện <strong>lập lịch (Scheduling)</strong> đồ thị luồng dữ liệu: <strong>ASAP</strong>, <strong>ALAP</strong>, <strong>List scheduling</strong>, <strong>Resource-Constrained (RC)</strong> và <strong>Time-Constrained (TC)</strong>. (P3 p16–p24)</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm (★ Dễ thi)</h2>
+<table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:center">Mức độ</th><th style="text-align:left">Căn cứ từ slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>★ Biểu đồ ASM (3 ký hiệu, 2 quy tắc) &amp; State-action table</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P1 p12–p21; so sánh State-based (Moore) vs Input-based (Mealy)</td></tr><tr><td style="text-align:left"><strong>★ Thuật toán Left-edge (Lifetime biến &amp; số thanh ghi tối thiểu)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P2 p8–p11; bài toán kinh điển SRA</td></tr><tr><td style="text-align:left"><strong>★ Compatibility Graph &amp; Graph-partitioning (Register/FU/Bus)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P2 p13–p34; chú ý ý nghĩa cạnh nét đứt vs nét liền và trọng số <code>s/d</code></td></tr><tr><td style="text-align:left"><strong>Chaining vs Multicycling vs Pipelining</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">P3 p3–p15</td></tr><tr><td style="text-align:left"><strong>★ Scheduling: ASAP, ALAP, Mobility, RC &amp; TC</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P3 p16–p24; tính độ linh động <code>mobility = ALAP − ASAP</code></td></tr></tbody></table>
+<hr />
+<h2>3. Cơ chế và phương pháp</h2>
+<h3>3.1. Mô hình FSMD và biểu đồ ASM (P1 p7–p21)</h3>
+<ul><li><strong>FSMD (P1 p7–p8):</strong> mở rộng FSM bằng tập biến datapath <code>V = V1 × … × Vq</code>, tách <code>I = I_C × I_D</code>, <code>O = O_C × O_D</code> và bổ sung tập tín hiệu trạng thái <code>STAT</code> (quan hệ/biểu thức trên biến, vd <code>Data ≠ 0</code>):<ul><li><code>f_C : S × I_C × STAT → S</code> (hàm chuyển trạng thái điều khiển)</li><li><code>f_D : S × V × I_D → V</code> (hàm cập nhật biến datapath)</li><li><code>h_C : S × I_C × STAT → O_C</code> và <code>h_D : S × V × I_D → O_D</code></li></ul></li><li><strong>Biểu đồ ASM (Algorithmic State Machine, P1 p12–p14):</strong> biểu diễn đồ họa tương đương bảng <em>state-action</em>, gồm 3 ký hiệu: <strong>State Box</strong> (hình chữ nhật — 1 chu kỳ clock), <strong>Decision Box</strong> (hình thoi — kiểm tra điều kiện), <strong>Conditional Output Box</strong> (hình chữ nhật bo tròn — ngõ ra Mealy).</li><li><strong>2 quy tắc bắt buộc của biểu đồ ASM (P1 p14):</strong><ol><li><strong>Quy tắc 1:</strong> Biểu đồ phải xác định <em>duy nhất một</em> trạng thái kế tiếp cho mỗi trạng thái và tổ hợp điều kiện.</li><li><strong>Quy tắc 2:</strong> Mọi nhánh đi ra từ mạng lưới các hộp điều kiện (decision boxes) đều phải dẫn tới một trạng thái hợp lệ (không được treo hoặc không xác định).</li></ol></li><li><strong>State-based (Moore, P1 p16–p18) vs Input-based (Mealy, P1 p19–p21):</strong> trên cùng bài toán One&#x27;s-counter, bản <em>Input-based</em> gộp các phép gán vào nhánh điều kiện nên giảm số trạng thái (<code>6 → 4</code> trạng thái, chỉ cần <strong>2 FF</strong> thay vì <strong>3 FF</strong>).</li></ul>
+<figure><img src="../hinh/c03_asm_sra.png" alt="3 ký hiệu ASM và biểu đồ ASM bài toán SRA" loading="lazy" /><figcaption>3 ký hiệu ASM và biểu đồ ASM bài toán SRA</figcaption></figure>
+<p><em>Cách đọc hình:</em> Bên trái là 3 ký hiệu ASM chuẩn. Bên phải là biểu đồ ASM cho thuật toán xấp xỉ căn bậc hai (SRA, P2 p3): <code>√(a² + b²) ≈ max(0.875x + 0.5y, x)</code> với <code>x = max(|a|, |b|)</code> và <code>y = min(|a|, |b|)</code>; trong đó <code>0.875x = x − (x &gt;&gt; 3)</code> và <code>0.5y = y &gt;&gt; 1</code>.</p>
+<hr />
+<h3>3.2. Tối ưu phần cứng: Chia sẻ Register, Functional Unit và Bus (P2 p8–p36)</h3>
+<h4>A. Định nghĩa Lifetime của biến (P2 p8)</h4>
+<blockquote><p><strong>Lifetime</strong> của một biến là tập các trạng thái biến đó còn <em>sống</em>: tính từ <strong>trạng thái ngay sau</strong> trạng thái biến được ghi (<em>write state</em>) cho tới <strong>trạng thái cuối cùng</strong> biến được đọc (<em>read state</em>), bao gồm tất cả các trạng thái ở giữa.</p></blockquote>
+<h4>B. Quy trình thuật toán Left-Edge (P2 p9–p11)</h4>
+<ol><li><strong>Bước 1:</strong> Lập bảng sử dụng biến (<em>variable usage table</em>) ghi dấu <code>×</code> vào các trạng thái mà mỗi biến đang sống.</li><li><strong>Bước 2:</strong> Sắp xếp danh sách biến tăng dần theo <strong>trạng thái bắt đầu sống</strong> (<em>left edge</em>). Nếu 2 biến có cùng trạng thái bắt đầu: (1) ưu tiên biến có <strong>lifetime dài hơn</strong>; (2) nếu vẫn bằng nhau thì chọn ngẫu nhiên.</li><li><strong>Bước 3:</strong> Tạo thanh ghi mới <code>R_k</code>; duyệt danh sách từ trên xuống, gán mọi biến <strong>không trùng lifetime</strong> với các biến đã nằm trong <code>R_k</code>, đồng thời xóa biến đã gán khỏi danh sách.</li><li><strong>Bước 4:</strong> Lặp lại Bước 3 cho đến khi hết biến. Số thanh ghi tối thiểu luôn ≥ số biến sống đồng thời lớn nhất.</li></ol>
+<figure><img src="../hinh/c03_left_edge_sra.png" alt="Thuật toán Left-Edge cho bài toán SRA" loading="lazy" /><figcaption>Thuật toán Left-Edge cho bài toán SRA</figcaption></figure>
+<p><em>Cách đọc hình:</em> Đỉnh số biến sống đồng thời là <strong>3</strong> (ở <code>s4</code> và <code>s5</code>). Sau khi sắp xếp ưu tiên (<code>t4</code> dài 2 trạng thái đứng trước <code>t3</code> dài 1 trạng thái), Left-edge gom 11 biến vào đúng <strong>3 thanh ghi</strong>: <code>R1 = {a, t1, x, t7}</code>, <code>R2 = {b, t2, y, t4, t6}</code>, <code>R3 = {t3, t5}</code>.</p>
+<h4>C. Compatibility Graph &amp; Graph-Partitioning (P2 p13–p36)</h4>
+<p>Dùng chung ý tưởng đồ thị gồm <strong>cạnh không tương thích</strong> (nét đứt — xung đột thời gian) và <strong>cạnh ưu tiên</strong> (nét liền — tiết kiệm kết nối/MUX, có thể kèm trọng số <code>s/d</code> với <code>s</code> = số nguồn chung, <code>d</code> = số đích chung):</p>
+<table><thead><tr><th style="text-align:left">Loại chia sẻ</th><th style="text-align:left">Đỉnh là gì?</th><th style="text-align:left">Cạnh không tương thích (nét đứt)</th><th style="text-align:left">Cạnh ưu tiên (nét liền)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Register sharing</strong> (p13–p17)</td><td style="text-align:left">Biến</td><td style="text-align:left">2 biến trùng lifetime</td><td style="text-align:left">2 biến cùng nguồn/đích của cùng FU (<code>s/d</code>)</td></tr><tr><td style="text-align:left"><strong>Functional-unit sharing</strong> (p18–p28)</td><td style="text-align:left">Phép toán</td><td style="text-align:left">2 phép toán chạy đồng thời trong 1 state</td><td style="text-align:left">2 phép toán giống cấu tạo hoặc chung nguồn/đích (<code>s/d</code>)</td></tr><tr><td style="text-align:left"><strong>Bus sharing</strong> (p29–p34)</td><td style="text-align:left">Kết nối</td><td style="text-align:left">2 kết nối khác nguồn dùng cùng lúc</td><td style="text-align:left">2 kết nối chung nguồn hoặc chung đích</td></tr><tr><td style="text-align:left"><strong>Register merging</strong> (p35–p36)</td><td style="text-align:left">Thanh ghi</td><td style="text-align:left">2 thanh ghi bị truy cập đồng thời</td><td style="text-align:left">Gom vào cùng Register-file để giảm cổng/bus</td></tr></tbody></table>
+<figure><img src="../hinh/c03_compat_graph_sra.png" alt="Compatibility Graph &amp; Graph-Partitioning cho bài toán SRA" loading="lazy" /><figcaption>Compatibility Graph &amp; Graph-Partitioning cho bài toán SRA</figcaption></figure>
+<p><em>Cách đọc hình:</em> Các biến nối nét đứt đỏ (trùng lifetime) <strong>không được</strong> xếp chung thanh ghi. Kết quả gộp theo Graph-partitioning (P2 p16–p17) cũng dùng <strong>3 thanh ghi</strong>: <code>R1 = {a, t1, x, t7}</code>, <code>R2 = {b, t2, y, t3, t5, t6}</code>, <code>R3 = {t4}</code> nhưng giảm số đầu vào bộ chọn (MUX) so với Left-edge.</p>
+<hr />
+<h3>3.3. Chaining, Multicycling và Pipelining (P3 p3–p15)</h3>
+<ul><li><strong>Chaining (p3–p4):</strong> thực hiện <em>nối tiếp 2 hoặc nhiều phép toán</em> trong <strong>1 chu kỳ clock</strong> (1 state). Giúp giảm số state và tăng hiệu năng (thường áp dụng trên đường <em>không tới hạn</em> để không làm tăng chu kỳ clock).</li><li><strong>Multicycling (p3, p5–p6):</strong> cho phép <em>1 phép toán phức tạp/chậm</em> chạy trải qua <strong>2 hoặc nhiều chu kỳ clock</strong>. Giúp giảm kích thước/chi phí FU và giữ chu kỳ clock ngắn.</li><li><strong>Pipelining (p7–p15):</strong> chia tài nguyên thành các tầng chạy đồng thời cho các bộ dữ liệu khác nhau (nguyên lý dây chuyền). Gồm 3 mức:<ul><li><strong>(a) Unit pipelining (p8, p10):</strong> ống dẫn bên trong từng khối tính toán (vd AU).</li><li><strong>(b) Control pipelining (p14–p15):</strong> thêm <em>status register</em> và <em>control register</em> giữa Controller và Datapath.</li><li><strong>(c) Datapath pipelining (p11–p13):</strong> chia toàn bộ đường dữ liệu thành nhiều tầng hoạt động song song.</li></ul></li></ul>
+<hr />
+<h3>3.4. Lập lịch (Scheduling) đồ thị luồng dữ liệu (P3 p16–p24)</h3>
+<p>Chuyển lưu đồ (flowchart — chỉ có thứ tự phụ thuộc) thành đặc tả RT (gán phép toán vào từng state/chu kỳ). Gồm 2 bài toán:</p>
+<ul><li><strong>Resource-Constrained (RC):</strong> cho trước <em>số tài nguyên</em>, tối thiểu hóa <em>thời gian (số state)</em>.</li><li><strong>Time-Constrained (TC):</strong> cho trước <em>thời gian (số state)</em>, tối thiểu hóa <em>số tài nguyên</em>.</li></ul>
+<h4>Các bước thuật toán List Scheduling / RC (P3 p19–p20)</h4>
+<ol><li>Chạy <strong>ASAP</strong> (As Soon As Possible): gán mỗi phép toán vào state <em>sớm nhất</em> có thể.</li><li>Chạy <strong>ALAP</strong> (As Late As Possible): gán ngược từ <code>Out</code> về đầu, tìm state <em>trễ nhất</em> không làm tăng tổng số chu kỳ.</li><li>Tính độ linh động: <strong><code>mobility(op) = ALAP(op) − ASAP(op)</code></strong> (<code>mobility = 0</code> là phép toán nằm trên <em>đường tới hạn</em>).</li><li>Tạo <strong>Ready list</strong> gồm các phép toán đã sẵn sàng (mọi phép toán tiên quyết đã xong); sắp xếp <strong>tăng dần theo mobility</strong> (ưu tiên phép toán ít linh động nhất).</li><li>Lập lịch phép toán từ Ready list vào state hiện tại nếu còn đủ tài nguyên; xóa khỏi Ready list, thêm phép toán mới sẵn sàng, tăng chỉ số state <code>s</code> và lặp đến khi hết.</li></ol>
+<figure><img src="../hinh/c03_scheduling_sra.png" alt="So sánh lịch biểu ASAP, ALAP và RC cho bài toán SRA" loading="lazy" /><figcaption>So sánh lịch biểu ASAP, ALAP và RC cho bài toán SRA</figcaption></figure>
+<p><em>Cách đọc hình:</em> Với bài toán SRA, cả ASAP và ALAP đều hoàn tất trong <strong>7 chu kỳ</strong>; chỉ có <code>min</code> và <code>&gt;&gt;1</code> mang <strong><code>mobility = 1</code></strong> (tô vàng). Khi giới hạn tài nguyên còn <code>1 AU + 1 Shifter</code>, lịch biểu RC (c) tăng lên <strong>8 chu kỳ</strong> (+1 chu kỳ để đổi lấy phần cứng nhỏ hơn).</p>
+<ul><li><strong>Time-Constrained (TC) Scheduling (P3 p21–p24):</strong> giữ nguyên hạn chót (vd 7 hoặc 8 chu kỳ), sử dụng <strong>biểu đồ phân bố xác suất</strong> (<em>probability distribution graph</em>) để chọn vị trí đặt phép toán sao cho đỉnh số lượng tài nguyên ở mỗi chu kỳ là thấp nhất.</li></ul>
+<hr />
+<h2>4. Ví dụ giải từng bước</h2>
+<h3>Kiểm tra kết quả xấp xỉ SRA (P2 p3)</h3>
+<p>Với <code>a = 3, b = 4</code> (giá trị thật <code>√(3² + 4²) = 5</code>):</p>
+<ol><li><code>s1</code>: <code>t1 = |3| = 3</code>, <code>t2 = |4| = 4</code>.</li><li><code>s2</code>: <code>x = max(3, 4) = 4</code>, <code>y = min(3, 4) = 3</code>.</li><li><code>s3</code>: <code>t3 = x &gt;&gt; 3 = 4 × 0.125 = 0.5</code> (nếu số nguyên thì <code>4 &gt;&gt; 3 = 0</code>), <code>t4 = y &gt;&gt; 1 = 1.5</code>.</li><li><code>s4</code>: <code>t5 = x − t3 = 3.5</code>.</li><li><code>s5</code>: <code>t6 = t4 + t5 = 5.0</code>.</li><li><code>s6</code>: <code>t7 = max(5.0, 4) = 5.0</code> → sát với giá trị chính xác <code>5.0</code>!</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ol><li><strong>Tính sai lifetime của biến:</strong> quên rằng biến bắt đầu sống ở trạng thái <em>ngay sau</em> khi được ghi (<em>write state + 1</em>), không phải ngay trong <em>write state</em>.</li><li><strong>Sắp xếp Left-edge sai khi trùng trạng thái bắt đầu:</strong> phải ưu tiên biến có <strong>lifetime dài hơn</strong> trước (vd <code>t4</code> dài 2 state đứng trước <code>t3</code> dài 1 state).</li><li><strong>Nhầm Chaining và Multicycling:</strong> <em>Chaining</em> = nhiều phép toán trong <strong>1</strong> chu kỳ; <em>Multicycling</em> = <strong>1</strong> phép toán trong nhiều chu kỳ.</li><li><strong>Nhầm RC và TC:</strong> <em>Resource-Constrained</em> cố định <strong>tài nguyên</strong> (tối thiểu chu kỳ); <em>Time-Constrained</em> cố định <strong>thời gian/chu kỳ</strong> (tối thiểu tài nguyên).</li><li><strong>Vi phạm Quy tắc ASM 2:</strong> để nhánh <code>0</code> hoặc <code>1</code> của hộp điều kiện không nối về state Box hợp lệ.</li></ol>
+<hr />
+<h2>6. Tóm tắt công thức</h2>
+<ul><li>Công thức SRA: <code>√(a² + b²) ≈ max(0.875x + 0.5y, x)</code>, với <code>x = max(|a|, |b|)</code>, <code>y = min(|a|, |b|)</code>. (P2 p3)</li><li><code>0.875x = x − (x &gt;&gt; 3)</code>; <code>0.5y = y &gt;&gt; 1</code>. (P2 p3)</li><li>Độ linh động scheduling: <code>mobility(op) = ALAP(op) − ASAP(op)</code>. (P3 p20)</li><li>Cận dưới số thanh ghi khi chia sẻ: <code>R_min = max_s (số biến đang sống tại state s)</code>. (P2 p10)</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

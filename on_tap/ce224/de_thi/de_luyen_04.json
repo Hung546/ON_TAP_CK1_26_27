@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "exam_id": "de_luyen_04",
+    "title": "Đề luyện tập 04 — CE224 (75 phút · 30 TN + 1 TL)",
+    "disclaimer": "Đề luyện tập mô phỏng theo cấu trúc CE224_De_A/B.docx (AI biên soạn)",
+    "duration_minutes": 75,
+    "mc_points": 7.5,
+    "essay_points": 2.5
+  },
+  "multiple_choice": [
+    {
+      "id": "ce224_dl04_q01",
+      "level": "nhan_biet",
+      "topic": "Chọn ngoại vi theo tín hiệu vào (CĐ 1)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 1",
+      "question": "Một cảm biến nhiệt độ xuất điện áp tương tự liên tục từ 0,2 V đến 2,8 V. Khối ngoại vi nào trên MCU tiếp nhận trực tiếp tín hiệu này?",
+      "image": null,
+      "options": [
+        "ADC",
+        "UART",
+        "GPIO số",
+        "SPI"
+      ],
+      "answer_index": 0,
+      "explanation": "Tín hiệu điện áp analog nằm trong dải đo (0,2–2,8 V trong 0–3,3 V) được đưa vào khối chuyển đổi ADC.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q02",
+      "level": "hieu_ap_dung",
+      "topic": "Ngưỡng phát hiện mất cảm biến (CĐ 1)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 1",
+      "question": "Cảm biến hợp lệ luôn gửi mẫu cách nhau tối đa 18 ms. Hệ thống phải báo lỗi rút cảm biến trong vòng 30 ms kể từ mẫu cuối. Nên chọn ngưỡng im lặng nào?",
+      "image": null,
+      "options": [
+        "12 ms",
+        "24 ms",
+        "35 ms",
+        "15 ms"
+      ],
+      "answer_index": 1,
+      "explanation": "Ngưỡng 24 ms lớn hơn chu kỳ hợp lệ tối đa 18 ms (tránh báo giả) và nhỏ hơn hạn báo lỗi 30 ms.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q03",
+      "level": "van_dung",
+      "topic": "Bão hòa mã số ADC (CĐ 2)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 2",
+      "question": "ADC 8 bit (0–255) có V_ref = 2,56 V (q = 10 mV), cắt phần nguyên và có giới hạn biên (clip). Khi V_in = 2,65 V, mã đầu ra là gì?",
+      "image": null,
+      "options": [
+        "265",
+        "256",
+        "255",
+        "9"
+      ],
+      "answer_index": 2,
+      "explanation": "2,65 / 0,01 = 265 vượt quá mã tối đa 2^8 − 1 = 255 nên hàm clip giới hạn đầu ra ở 255.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q04",
+      "level": "hieu_ap_dung",
+      "topic": "Cấp phát bộ nhớ cho mẫu 12 bit (CĐ 2)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 2",
+      "question": "Hệ thống lưu 240 mẫu ADC 12 bit, mỗi mẫu xếp vào một biến nguyên 16 bit. Sai lầm nào xảy ra nếu lấy 240 × 1,5 = 360 byte?",
+      "image": null,
+      "options": [
+        "Dư thừa đúng 120 byte so với thực tế",
+        "Trùng khớp hoàn toàn với dung lượng cần",
+        "Phải nhân thêm số lượng chân GPIO dùng",
+        "Thiếu bộ nhớ vì thực tế cần 480 byte"
+      ],
+      "answer_index": 3,
+      "explanation": "Bộ nhớ được cấp phát theo ô 16 bit (2 byte) dù chỉ dùng 12 bit dữ liệu, nên cần 240 × 2 = 480 byte.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q05",
+      "level": "van_dung",
+      "topic": "Bộ đếm vòng 10 bit (CĐ 3)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 3",
+      "question": "Bộ đếm 10 bit không dấu (M = 1024) đang có giá trị 1019. Sau 12 xung tăng liên tiếp, giá trị đọc được nếu đếm vòng là bao nhiêu?",
+      "image": null,
+      "options": [
+        "7",
+        "8",
+        "1023",
+        "11"
+      ],
+      "answer_index": 0,
+      "explanation": "Tính (1019 + 12) mod 1024 = 1031 mod 1024 = 7.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q06",
+      "level": "nhan_biet",
+      "topic": "Chọn cạnh đo chu kỳ bằng timer (CĐ 3)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 3",
+      "question": "Để đo đúng chu kỳ T của một chuỗi xung vuông bằng tính năng chụp cạnh của bộ định thời, cần lấy hiệu giữa hai mốc nào?",
+      "image": null,
+      "options": [
+        "Một cạnh lên và cạnh xuống ngay sau nó",
+        "Hai cạnh cùng loại liên tiếp (vd. lên đến lên)",
+        "Thời điểm cấp nguồn và cạnh lên đầu tiên",
+        "Hai lần giá trị bộ đếm quay về mức 0"
+      ],
+      "answer_index": 1,
+      "explanation": "Chu kỳ là khoảng cách giữa hai cạnh cùng loại liên tiếp; cạnh lên đến cạnh xuống chỉ cho độ rộng mức cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q07",
+      "level": "hieu_ap_dung",
+      "topic": "Đọc tuần tự qua nhiều dòng cache (CĐ 4)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 4",
+      "question": "Cache ban đầu rỗng, kích thước dòng 32 byte. CPU đọc tuần tự mảng 128 byte từ đầu biên dòng, không tranh chấp. Có bao nhiêu lần trượt cache?",
+      "image": null,
+      "options": [
+        "1",
+        "32",
+        "4",
+        "128"
+      ],
+      "answer_index": 2,
+      "explanation": "Mỗi khối 32 byte chỉ trượt ở lần truy cập đầu tiên; 128 / 32 = 4 khối nên có đúng 4 lần trượt.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q08",
+      "level": "van_dung",
+      "topic": "So sánh AMAT khi giảm miss rate (CĐ 4)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 4",
+      "question": "Hệ thống có t_hit = 1 ns và chi phí phạt trượt 25 ns. Nếu tỷ lệ trượt giảm từ 12% xuống 4%, AMAT giảm được bao nhiêu ns?",
+      "image": null,
+      "options": [
+        "3 ns",
+        "1 ns",
+        "4 ns",
+        "2 ns"
+      ],
+      "answer_index": 3,
+      "explanation": "AMAT giảm bằng độ giảm miss_rate nhân phạt trượt: (0,12 − 0,04) × 25 = 0,08 × 25 = 2 ns (từ 4 ns xuống 2 ns).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q09",
+      "level": "van_dung",
+      "topic": "Thời gian truyền khung bit (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Một bản tin dài 144 bit được truyền trên đường truyền tốc độ 36 kbit/s. Bỏ qua mọi phụ phí, thời gian truyền là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4 ms",
+        "0,25 ms",
+        "40 ms",
+        "2 ms"
+      ],
+      "answer_index": 0,
+      "explanation": "Thời gian truyền bằng số bit chia tốc độ bit: 144 / 36 000 = 0,004 s = 4 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q10",
+      "level": "nhan_biet",
+      "topic": "Trao đổi SPI full-duplex (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Một thiết bị SPI gửi 4 byte đồng thời nhận lại 4 byte từ cảm biến. Tổng số xung clock SCLK cần thiết là bao nhiêu?",
+      "image": null,
+      "options": [
+        "64",
+        "32",
+        "16",
+        "8"
+      ],
+      "answer_index": 1,
+      "explanation": "SPI dịch đồng thời một bit ra và một bit vào trên mỗi xung clock nên 4 byte mỗi chiều chỉ cần 4 × 8 = 32 xung.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q11",
+      "level": "hieu_ap_dung",
+      "topic": "Độ lợi hữu ích khi gói tin ngắn (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Giao thức thêm 16 byte tiêu đề cố định vào mỗi khung. Nếu một bản tin chỉ mang 16 byte dữ liệu cảm biến, hiệu suất payload là bao nhiêu?",
+      "image": null,
+      "options": [
+        "100%",
+        "25%",
+        "50%",
+        "75%"
+      ],
+      "answer_index": 2,
+      "explanation": "Tổng độ dài khung là 16 + 16 = 32 byte nên phần dữ liệu hữu ích chiếm 16 / 32 = 50%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q12",
+      "level": "nhan_biet",
+      "topic": "Khắc phục lỗi đồng bộ đầu khung (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Bộ nhận UART bắt đầu lắng nghe ở giữa một luồng dữ liệu đang phát liên tục. Cơ chế nào giúp tìm lại đúng ranh giới đầu bản tin?",
+      "image": null,
+      "options": [
+        "Nhân đôi tốc độ xung nhịp của vi điều khiển",
+        "Lưu toàn bộ byte nhận được vào Flash rồi đọc",
+        "Dùng bộ chia áp giảm biên độ tín hiệu dây",
+        "Đánh dấu đầu khung có thoát ký tự khi trùng"
+      ],
+      "answer_index": 3,
+      "explanation": "Dấu đầu khung kèm byte thoát giúp bộ nhận nhận biết chính xác vị trí bắt đầu bản tin mới sau khi mất đồng bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q13",
+      "level": "nhan_biet",
+      "topic": "Kiểm tra ACK trên bus I2C (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Khi giao tiếp với cảm biến I2C, ở xung clock thứ chín sau byte địa chỉ mà không có thiết bị nào trả lời ACK, kết luận nào hợp lý nhất?",
+      "image": null,
+      "options": [
+        "Không có thiết bị đúng địa chỉ hoặc bị lỗi nối",
+        "Cảm biến đã tự động chuyển sang chuẩn UART",
+        "Bộ nhớ SRAM bên trong MCU đã bị tràn hết",
+        "Chế độ CPOL và CPHA trên bus bị chọn sai"
+      ],
+      "answer_index": 0,
+      "explanation": "Không nhận được ACK sau byte địa chỉ thường do sai địa chỉ I2C, dây nối/nguồn cảm biến lỗi hoặc thiết bị bận.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Đồng bộ bộ đệm kép DMA (CĐ 5)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 5",
+      "question": "Trong kỹ thuật đệm kép (double buffer) giữa DMA và CPU, điều gì bắt buộc khi hai khối đổi vai cho nhau?",
+      "image": null,
+      "options": [
+        "Bỏ hoàn toàn cờ báo hoàn tất truyền của DMA",
+        "Có quy tắc đồng bộ xác nhận khối đã ghi xong",
+        "Để cả CPU và DMA cùng ghi một địa chỉ chung",
+        "Ghi dữ liệu vào cả hai bộ đệm theo thứ tự ngược"
+      ],
+      "answer_index": 1,
+      "explanation": "Chỉ được hoán đổi vai trò khi DMA đã báo xong và có quy tắc đồng bộ rõ ràng (và invalidate cache nếu có).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Chống dội trước khi đưa vào FSM (CĐ 6)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 6",
+      "question": "Một nút nhấn cơ học điều khiển FSM đổi chế độ mỗi lần bấm. Vì sao phải lọc dội và bắt cạnh trước khi phát sự kiện cho FSM?",
+      "image": null,
+      "options": [
+        "Để làm cho FSM tự động chạy nhanh gấp đôi",
+        "Để giảm điện áp rơi trên dây nối tới nút nhấn",
+        "Để tránh một lần nhấn kích nhiều chuyển trạng thái",
+        "Để không cần khai báo trạng thái ban đầu FSM"
+      ],
+      "answer_index": 2,
+      "explanation": "Dội cơ học tạo nhiều cạnh giả trong vài mili giây khiến FSM tưởng người dùng nhấn nhiều lần liên tiếp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q16",
+      "level": "van_dung",
+      "topic": "Bộ đệm vòng FIFO (CĐ 6)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 6",
+      "question": "Bộ đệm vòng có 10 ô đánh số 0–9. Chỉ số ghi đang là 8 và chỉ số đọc đang là 2. Sau 4 lần ghi mới thành công, chỉ số ghi nằm ở đâu?",
+      "image": null,
+      "options": [
+        "1",
+        "3",
+        "12",
+        "2"
+      ],
+      "answer_index": 3,
+      "explanation": "Chỉ số ghi quay vòng theo modulo 10: (8 + 4) mod 10 = 12 mod 10 = 2.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q17",
+      "level": "van_dung",
+      "topic": "Lịch ưu tiên và trễ hạn (CĐ 7)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 7",
+      "question": "Tác vụ A phát hành lúc 0 ms, cần 4 ms CPU, hạn 6 ms. Tác vụ B ưu tiên cao hơn đến lúc 3 ms và cần 2 ms CPU. Kết quả của tác vụ A?",
+      "image": null,
+      "options": [
+        "Xong lúc 6 ms, đúng hạn",
+        "Xong lúc 7 ms, trễ 1 ms",
+        "Xong lúc 5 ms, dư 1 ms",
+        "Xong lúc 8 ms, trễ 2 ms"
+      ],
+      "answer_index": 0,
+      "explanation": "A chạy 0–3 ms (còn 1 ms), B chạy 3–5 ms, A chạy nốt 5–6 ms. Do R_A = 6 ms = D_A nên A vừa đúng hạn.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q18",
+      "level": "van_dung",
+      "topic": "Tính tải CPU tổng (CĐ 7)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 7",
+      "question": "Hệ thống có hai tác vụ định kỳ: tác vụ 1 chạy 2 ms mỗi 10 ms, tác vụ 2 chạy 6 ms mỗi 20 ms. Tổng tải CPU của hai tác vụ là bao nhiêu?",
+      "image": null,
+      "options": [
+        "40%",
+        "50%",
+        "60%",
+        "30%"
+      ],
+      "answer_index": 1,
+      "explanation": "U = 2/10 + 6/20 = 0,20 + 0,30 = 0,50 = 50%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q19",
+      "level": "nhan_biet",
+      "topic": "Nhận diện nguy cơ deadlock (CĐ 7)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 7",
+      "question": "Tác vụ A giữ khóa K1 và chờ K2; tác vụ B giữ khóa K2 và chờ K1. Đây là tình huống lỗi gì?",
+      "image": null,
+      "options": [
+        "Tràn bộ đệm vòng do tốc độ cao",
+        "Trượt cache do xung đột dòng",
+        "Khóa chết (deadlock) do chờ vòng",
+        "Mất đồng bộ do nhiễu điện từ"
+      ],
+      "answer_index": 2,
+      "explanation": "Hai tác vụ chờ vòng tài nguyên lẫn nhau làm cả hai bị treo vô thời hạn; tránh bằng cách lấy khóa cùng thứ tự.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Ý nghĩa jitter trong điều khiển (CĐ 7)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 7",
+      "question": "Hai tác vụ điều khiển có cùng chu kỳ trung bình 10 ms. Tác vụ P bắt đầu tại 0, 10, 20, 30 ms; tác vụ Q tại 0, 13, 18, 30 ms. Nhận xét nào đúng?",
+      "image": null,
+      "options": [
+        "Cả hai có độ lệch jitter bằng nhau là 0 ms",
+        "Tác vụ P có jitter lớn hơn tác vụ Q",
+        "Tác vụ Q có jitter cực đại là 5 ms",
+        "Tác vụ Q có jitter cực đại là 3 ms"
+      ],
+      "answer_index": 3,
+      "explanation": "P có jitter 0 ms; Q lệch so với lịch lý tưởng là 0, 3, 2, 0 ms nên jitter lớn nhất của Q là 3 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q21",
+      "level": "nhan_biet",
+      "topic": "Hành vi của cờ đơn khi nhiều xung (CĐ 8)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 8",
+      "question": "Ngắt ngoài chỉ gán flag = 1 khi có xung. Nếu có 4 xung xảy ra trước khi tác vụ nền kịp kiểm tra và xóa flag, tác vụ biết được điều gì?",
+      "image": null,
+      "options": [
+        "Chỉ biết có ít nhất một xung đã xảy ra",
+        "Biết chính xác có đúng bốn xung đã đến",
+        "Biết đầy đủ dấu thời gian của bốn xung",
+        "Không bao giờ biết có xung nào đã đến"
+      ],
+      "answer_index": 0,
+      "explanation": "Cờ nhị phân không đếm được số lần xảy ra và không giữ dấu thời gian; cần hàng đợi nếu phải bảo toàn từng sự kiện.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Phân biệt dữ liệu cũ và lỗi xen kẽ (CĐ 8)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 8",
+      "question": "Biến đếm sản phẩm tăng trong tác vụ A và bị reset trong tác vụ B. Để không mất xung hoặc sai giá trị, cách nào bảo vệ đúng?",
+      "image": null,
+      "options": [
+        "Tăng kích thước vùng nhớ ngăn xếp tác vụ A",
+        "Bao đoạn đọc-sửa-ghi trong khóa/phép nguyên tử",
+        "Chuyển toàn bộ đoạn xử lý vào hàm in log",
+        "Đổi độ phân giải của bộ định thời lên gấp đôi"
+      ],
+      "answer_index": 1,
+      "explanation": "Thực hiện nguyên tử hoặc dùng khóa bảo vệ chung ngăn B xen vào giữa thao tác đọc-tăng-ghi của A.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q23",
+      "level": "van_dung",
+      "topic": "Độ trễ mẫu đầu pipeline (CĐ 9)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 9",
+      "question": "Pipeline gồm 3 tầng tách biệt có thời gian lần lượt là 3 ms, 7 ms và 5 ms. Thời gian từ lúc mẫu đầu vào đến khi hoàn tất đầu ra là bao nhiêu?",
+      "image": null,
+      "options": [
+        "7 ms",
+        "10 ms",
+        "15 ms",
+        "21 ms"
+      ],
+      "answer_index": 2,
+      "explanation": "Độ trễ mẫu đầu bằng tổng thời gian đi qua mọi tầng: 3 + 7 + 5 = 15 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q24",
+      "level": "van_dung",
+      "topic": "Tính thời gian chạy K mẫu pipeline (CĐ 9)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 9",
+      "question": "Pipeline 2 tầng trên tài nguyên riêng dài 4 ms và 9 ms. Ở trạng thái rỗng ban đầu, tổng thời gian hoàn tất 3 mẫu liên tiếp là bao nhiêu?",
+      "image": null,
+      "options": [
+        "39 ms",
+        "27 ms",
+        "26 ms",
+        "31 ms"
+      ],
+      "answer_index": 3,
+      "explanation": "Mẫu đầu xong lúc 4 + 9 = 13 ms; tầng chậm nhất là 9 ms nên 3 mẫu xong lúc 13 + (3 − 1) × 9 = 31 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q25",
+      "level": "nhan_biet",
+      "topic": "Vai trò Gateway trong IoT (CĐ 10)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 10",
+      "question": "Nhiều cảm biến công nghiệp chỉ hỗ trợ giao tiếp nối tiếp cục bộ. Thiết bị nào đóng vai trò gom và chuyển tiếp dữ liệu của chúng lên mạng IP?",
+      "image": null,
+      "options": [
+        "Gateway hai giao diện",
+        "Bộ đếm vòng 8 bit",
+        "Bộ chia áp điện trở",
+        "Thanh ghi trạng thái"
+      ],
+      "answer_index": 0,
+      "explanation": "Gateway có cả giao diện cục bộ (nối tiếp) lẫn giao diện mạng IP để đóng gói và chuyển tiếp bản tin.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Phát hiện mất gói bằng sequence (CĐ 10)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 10",
+      "question": "Một nút cảm biến gắn số thứ tự tăng dần không quay vòng. Máy chủ nhận được các số 102, 103, 107, 108 đúng thứ tự. Có mấy gói bị thiếu?",
+      "image": null,
+      "options": [
+        "2 gói",
+        "3 gói",
+        "4 gói",
+        "1 gói"
+      ],
+      "answer_index": 1,
+      "explanation": "Giữa 103 và 107 bị thiếu ba số thứ tự 104, 105 và 106, tức mất 3 gói.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Giảm tần suất gửi để tiết kiệm pin (CĐ 11)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 11",
+      "question": "Thiết bị giữ nguyên 1 s đo (10 mA) và 1 s gửi (30 mA), tăng thời gian ngủ (1 mA) từ 8 s lên 18 s (chu kỳ 20 s). Một phút gửi mấy bản tin?",
+      "image": null,
+      "options": [
+        "6 bản tin",
+        "12 bản tin",
+        "3 bản tin",
+        "1 bản tin"
+      ],
+      "answer_index": 2,
+      "explanation": "Mỗi chu kỳ 20 s gửi 1 bản tin, nên trong 60 s thiết bị gửi 60 / 20 = 3 bản tin/phút.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_dl04_q28",
+      "level": "nhan_biet",
+      "topic": "Vi phạm thời gian thực cứng (CĐ 12)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 12",
+      "question": "Phiên bản firmware mới giảm thời gian phản hồi trung bình từ 12 ms xuống 8 ms nhưng có 1 lần vượt hạn cứng 20 ms. Kết luận nào đúng?",
+      "image": null,
+      "options": [
+        "Đạt yêu cầu vì 99% các mẫu đúng hạn",
+        "Đạt yêu cầu vì trung bình đã giảm mạnh",
+        "Không cần kiểm tra thêm nếu RAM còn dư",
+        "Chưa đạt yêu cầu thời gian thực cứng"
+      ],
+      "answer_index": 3,
+      "explanation": "Với hệ thời gian thực cứng, chỉ một lần vượt deadline là vi phạm yêu cầu dù giá trị trung bình rất tốt.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q29",
+      "level": "nhan_biet",
+      "topic": "Cô lập thay đổi khi so sánh firmware (CĐ 12)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 12",
+      "question": "Cần so sánh hiệu năng giữa bản firmware cũ và bản mới. Biện pháp nào giúp cô lập chính xác tác động của phần mã thay đổi?",
+      "image": null,
+      "options": [
+        "Chạy cùng chuỗi đầu vào trên cùng bo mạch",
+        "So sánh kích thước tệp biên dịch trên máy",
+        "Đổi cả cảm biến và chu kỳ lấy mẫu cùng lúc",
+        "Chạy thử trên hai tải khác nhau chưa đo"
+      ],
+      "answer_index": 0,
+      "explanation": "Giữ nguyên phần cứng, tải và chuỗi đầu vào giúp mọi chênh lệch đo được phản ánh đúng ảnh hưởng của mã mới.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_dl04_q30",
+      "level": "van_dung",
+      "topic": "Tiêu chí kiểm thử định lượng (CĐ 12)",
+      "slide_ref": "CE224_On_tap.docx, CĐ 12",
+      "question": "Đâu là yêu cầu kiểm thử có thể đo lường và xác minh trực tiếp nhất cho một cổng thu nhận dữ liệu nhúng?",
+      "image": null,
+      "options": [
+        "Giao diện phần mềm cần trực quan dễ dùng",
+        "Ở tải 40 gói/s suốt 30 phút, trễ ≤ 25 ms",
+        "Hệ thống phải xử lý thật nhanh và ổn định",
+        "Thiết bị nên tiết kiệm pin nhất có thể"
+      ],
+      "answer_index": 1,
+      "explanation": "Tiêu chí định lượng nêu đủ tải (40 gói/s), khoảng quan sát (30 phút) và ngưỡng chấp nhận (≤ 25 ms).",
+      "verified_by_script": false
+    }
+  ],
+  "essay": [
+    {
+      "id": "ce224_dl04_essay",
+      "topic": "Lấy mẫu định kỳ, FSM, PWM/UART và kiểm tra cận trễ (2,5 đ)",
+      "points": 2.5,
+      "prompt": "Một hệ điều khiển cảnh báo nhiệt độ đọc cảm biến định kỳ theo chu kỳ T_sample = 25 ms bằng timer và yêu cầu xác nhận N = 3 mẫu liên tiếp vượt ngưỡng (để chống nhiễu) trước khi FSM chuyển từ Chờ sang Cảnh báo. Khi vào Cảnh báo, MCU xử lý hết 5 ms để bật quạt làm mát 12 V (qua PWM và driver riêng), đồng thời gửi một bản tin báo động dài 12 byte qua UART 8N1 ở tốc độ 9600 bit/s đến bộ giám sát. Yêu cầu hạn chót từ lúc nhiệt độ vừa vượt ngưỡng đến khi bộ giám sát nhận xong bản tin là D = 80 ms. Giả sử tín hiệu có thể vượt ngưỡng sát ngay sau một lần lấy mẫu.\n\na) Vẽ sơ đồ khối từ cảm biến nhiệt độ đến hai ngõ ra (quạt 12 V qua PWM/driver và bộ giám sát qua UART 8N1), thể hiện rõ khối lọc xác nhận 3 mẫu, FSM trong MCU và timer lấy mẫu định kỳ. (1,0 điểm)\nb) Tính thời gian truyền bản tin UART 8N1, tính cận trên thời gian trễ xấu nhất R_max với T_sample = 25 ms và kết luận hệ thống có đạt hạn 80 ms không. (1,0 điểm)\nc) Tìm chu kỳ lấy mẫu nguyên lớn nhất T_sample mới để đạt hạn 80 ms đồng thời không làm hai bản tin UART liên tiếp chồng nhau (nếu phát tối đa một bản tin mỗi chu kỳ lấy mẫu), và đề xuất hai ca kiểm thử biên. (0,5 điểm)",
+      "image": null,
+      "solution_steps": [
+        "a) Sơ đồ khối: Cảm biến nhiệt độ → ADC/GPIO → Lọc xác nhận 3 mẫu liên tiếp → FSM (Chờ / Cảnh báo) trong MCU → (nhánh 1) PWM → driver → quạt 12 V (nguồn tải riêng); (nhánh 2) UART 8N1 → bộ giám sát. Timer T_sample kích hoạt lấy mẫu định kỳ.",
+        "b) UART 8N1 tốn 10 bit/byte → 12 byte × 10 = 120 bit → t_UART = 120 / 9600 = 0,0125 s = 12,5 ms.",
+        "b) Cận trên thời gian trễ xấu nhất khi sự kiện đến sát ngay sau mốc lấy mẫu: R_max = T_sample × N + T_process + t_UART = 25 × 3 + 5 + 12,5 = 75 + 5 + 12,5 = 92,5 ms.",
+        "b) So sánh hạn chót: 92,5 ms > 80 ms ⇒ KHÔNG đạt hạn (vượt 12,5 ms).",
+        "c) Điều kiện đạt hạn: 3 × T_sample + 5 + 12,5 ≤ 80 ⇒ 3 × T_sample ≤ 62,5 ⇒ T_sample ≤ 20,83 ms. Điều kiện không chồng bản tin: T_sample ≥ t_UART = 12,5 ms. Vậy chu kỳ nguyên lớn nhất là T_sample = 20 ms.",
+        "c) Kiểm tra với T_sample = 20 ms: R_max = 20 × 3 + 5 + 12,5 = 77,5 ms ≤ 80 ms (dư 2,5 ms) và khoảng nghỉ giữa hai bản tin là 20 − 12,5 = 7,5 ms (không chồng nhau).",
+        "c) Hai ca kiểm thử biên: (1) Chỉ tạo đúng 2 mẫu liên tiếp vượt ngưỡng rồi mẫu thứ 3 về bình thường → FSM vẫn ở Chờ, không bật quạt và không gửi UART; (2) Tạo sự kiện vượt ngưỡng sát ngay sau mốc lấy mẫu và giữ đủ 3 mẫu liên tiếp (ở T = 20 ms) → chuyển sang Cảnh báo, bật quạt và bộ giám sát nhận đủ 12 byte trong ≤ 77,5 ms ≤ 80 ms."
+      ],
+      "rubric": [
+        {
+          "criterion": "a) Đầu vào cảm biến nối ADC/GPIO và khối lọc xác nhận 3 mẫu",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) Có FSM (Chờ/Cảnh báo) trong MCU và timer lấy mẫu định kỳ",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) Nhánh ra 1: PWM → driver → quạt 12 V (tách nguồn tải)",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) Nhánh ra 2: UART 8N1 → bộ giám sát, mũi tên đúng chiều",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Tính đúng 120 bit và thời gian truyền UART t_UART = 12,5 ms",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Lập đúng công thức R_max = T_sample × 3 + T_process + t_UART",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Tính đúng R_max = 92,5 ms",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) So sánh 92,5 ms > 80 ms và kết luận không đạt hạn",
+          "points": 0.25
+        },
+        {
+          "criterion": "c) Giải được T ≤ 20,83 ms, T ≥ 12,5 ms → chọn T = 20 ms và kiểm chứng 77,5 ms",
+          "points": 0.25
+        },
+        {
+          "criterion": "c) Đề xuất đủ 2 ca kiểm thử biên (2 mẫu không kích hoạt; 3 mẫu sát sau mốc đạt ≤ 80 ms)",
+          "points": 0.25
+        }
+      ]
+    }
+  ]
+}

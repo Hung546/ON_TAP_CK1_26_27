@@ -1,0 +1,821 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "Các thiết bị và mạch điện tử",
+    "exam_id": "de_06",
+    "title": "Đề luyện thi số 06 — CE124 (Đề thật HKI 2024–2025 thi 75 phút, 2 bài TL)",
+    "disclaimer": "Đề luyện tập do AI biên soạn",
+    "duration_minutes": 90,
+    "mc_points": 6,
+    "essay_points": 4
+  },
+  "multiple_choice": [
+    {
+      "id": "ce124_d06_q01",
+      "level": "nhan_biet",
+      "topic": "Cuộn cảm ở AC (Ch.1)",
+      "slide_ref": "Buổi 01, tr. 32-34",
+      "question": "Khi tần số tín hiệu xoay chiều tăng gấp đôi, cảm kháng X_L của cuộn cảm lý tưởng thay đổi thế nào?",
+      "image": null,
+      "options": [
+        "Tăng lên gấp đôi so với giá trị ban đầu",
+        "Tăng lên gấp bốn lần so với giá trị ban đầu",
+        "Giảm đi một nửa so với giá trị ban đầu",
+        "Không thay đổi vì chỉ phụ thuộc độ tự cảm L"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì X_L = 2πfL tỉ lệ thuận bậc nhất với tần số f nên khi f tăng gấp đôi thì X_L cũng tăng gấp đôi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q02",
+      "level": "nhan_biet",
+      "topic": "Tụ điện ở AC (Ch.1)",
+      "slide_ref": "Buổi 01, tr. 32-34",
+      "question": "Khi tần số tín hiệu xoay chiều tăng gấp đôi, dung kháng X_C của tụ điện lý tưởng thay đổi như thế nào?",
+      "image": null,
+      "options": [
+        "Giữ nguyên giá trị không phụ thuộc tần số",
+        "Giảm đi một nửa so với giá trị ban đầu",
+        "Giảm đi bốn lần so với giá trị ban đầu",
+        "Tăng lên gấp đôi so với giá trị ban đầu"
+      ],
+      "answer_index": 1,
+      "explanation": "Dung kháng X_C = 1/(2πfC) tỉ lệ nghịch với tần số f nên khi f tăng gấp đôi thì X_C giảm đi một nửa.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q03",
+      "level": "hieu_ap_dung",
+      "topic": "Điện tích & công suất (Ch.1)",
+      "slide_ref": "Buổi 01, tr. 28-31",
+      "question": "Một dòng điện không đổi I = 2,5 A chạy qua dây dẫn trong thời gian t = 8 phút. Lượng điện tích dịch chuyển qua tiết diện dây là bao nhiêu?",
+      "image": null,
+      "options": [
+        "1200 C",
+        "2400 C",
+        "20 C",
+        "600 C"
+      ],
+      "answer_index": 0,
+      "explanation": "Đổi thời gian t = 8 phút = 480 s. Áp dụng Q = I · t = 2,5 × 480 = 1200 C.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q04",
+      "level": "hieu_ap_dung",
+      "topic": "Định lý Thevenin & chia áp (Ch.1)",
+      "slide_ref": "Buổi 01, tr. 33-37",
+      "question": "Cho mạch cầu chia áp gồm nguồn DC U = 16 V mắc nối tiếp với R1 = 3 Ω và R2 = 5 Ω. Mạch tương đương Thevenin nhìn từ hai đầu điện trở R2 có (V_TH, R_TH) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "10 V và 1,88 Ω",
+        "10 V và 8 Ω",
+        "8 V và 5 Ω",
+        "6 V và 1,88 Ω"
+      ],
+      "answer_index": 0,
+      "explanation": "Áp hở mạch trên R2 là V_TH = 16 × 5/(3+5) = 10 V. Nối tắt nguồn U, R_TH = R1 || R2 = (3×5)/(3+5) = 1,88 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q05",
+      "level": "nhan_biet",
+      "topic": "Điện trở diode thuận và nghịch (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 19-25",
+      "question": "Trên đặc tuyến V-I của diode thực tế, tỉ lệ điện trở tĩnh R_D ở trạng thái phân cực thuận so với phân cực nghịch ra sao?",
+      "image": null,
+      "options": [
+        "Hai trạng thái luôn có giá trị điện trở hoàn toàn bằng nhau",
+        "Bằng vô cùng khi thuận và bằng đúng 0 Ω khi phân cực nghịch",
+        "Rất nhỏ khi thuận và rất lớn (cỡ MΩ) khi phân cực nghịch",
+        "Rất lớn khi thuận và xấp xỉ vài chục Ohm khi nghịch"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi phân cực thuận dòng lớn nên R_D nhỏ (vài chục đến vài trăm Ω); khi phân cực nghịch dòng rò cực nhỏ nên R_D rất lớn (cỡ MΩ).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q06",
+      "level": "nhan_biet",
+      "topic": "Cực tính Diode Zener (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 44-46",
+      "question": "Trong mạch ổn áp nguồn dương dùng diode Zener, cực Cathode (K) của Zener phải được đấu về phía nào?",
+      "image": null,
+      "options": [
+        "Nối tiếp trực tiếp với cầu chì ở cuộn sơ cấp biến áp",
+        "Hướng về đất GND để diode luôn phân cực thuận 0,7 V",
+        "Thả nổi không nối vào nút điện áp ngõ ra trên tải",
+        "Hướng về cực dương nguồn DC (mắc phân cực nghịch)"
+      ],
+      "answer_index": 3,
+      "explanation": "Để Zener ghim áp ở mức V_Z, nó phải được phân cực nghịch, tức Cathode (vạch đánh dấu) nối phía điện thế dương hơn Anode.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q07",
+      "level": "hieu_ap_dung",
+      "topic": "Chỉnh lưu cầu toàn chu kỳ (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 32-36",
+      "question": "Mạch chỉnh lưu cầu dùng 4 diode Si (V_γ = 0,7 V) nhận áp thứ cấp đỉnh V_p(sec) = 22 V, tần số 50 Hz. Điện áp đỉnh ngõ ra và giá trị trung bình V_AVG lần lượt là:",
+      "image": null,
+      "options": [
+        "22 V và 14,01 V",
+        "20,6 V và 13,11 V",
+        "21,3 V và 13,56 V",
+        "20,6 V và 6,56 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Chỉnh lưu cầu dẫn 2 diode mỗi nửa chu kỳ nên V_p(out) = 22 - 1,4 = 20,6 V. V_AVG = 2·V_p(out)/π = 13,11 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q08",
+      "level": "hieu_ap_dung",
+      "topic": "Mạch lọc nguồn tụ C (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 37-41",
+      "question": "Sau chỉnh lưu cầu (nguồn lưới 60 Hz) có V_p(rect) = 16 V, người ta mắc tụ lọc C = 500 µF song song tải R_L = 1000 Ω. Điện áp gợn đỉnh-đỉnh V_r(pp) xấp xỉ là:",
+      "image": null,
+      "options": [
+        "0,53 V",
+        "0,40 V",
+        "0,13 V",
+        "0,27 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Sau chỉnh lưu cầu f_out = 2×60 = 120 Hz. Do đó V_r(pp) ≈ V_p(rect)/(f_out·R_L·C) = 16/(120×1000×500×10^-6) = 0,27 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q09",
+      "level": "hieu_ap_dung",
+      "topic": "Chỉnh lưu điểm giữa & PIV (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 31-35",
+      "question": "Mạch chỉnh lưu toàn chu kỳ biến áp điểm giữa có điện áp đỉnh toàn cuộn thứ cấp V_p(sec) = 20 V (diode Si). Điện áp nghịch cực đại (PIV) mỗi diode phải chịu là:",
+      "image": null,
+      "options": [
+        "30,0 V",
+        "19,3 V",
+        "9,3 V",
+        "10,0 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Mỗi nửa cuộn thứ cấp có đỉnh 10 V nên V_p(out) = 10 - 0,7 = 9,3 V. PIV = 2·V_p(out) + 0,7 = 19,3 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q10",
+      "level": "van_dung",
+      "topic": "Mạch ổn áp Diode Zener (Ch.2)",
+      "slide_ref": "Buổi 02, tr. 46-49",
+      "question": "Mạch ổn áp Zener có V_i = 24 V, R_S = 160 Ω, V_Z = 12 V và tải R_L = 600 Ω. Giả sử Zener lý tưởng (I_Zmin ≈ 0, I_Zmax rất lớn), dòng điện I_Z qua Zener là:",
+      "image": null,
+      "options": [
+        "75 mA",
+        "55 mA",
+        "95 mA",
+        "20 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "Kiểm tra áp hở Zener: V_RL' = 24×600/(160+600) = 18,95 V > 12 V nên Zener dẫn ổn áp. I_RS = (24-12)/160 = 75 mA; I_L = 12/600 = 20 mA; I_Z = I_RS - I_L = 55 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q11",
+      "level": "nhan_biet",
+      "topic": "Quan hệ dòng cực BJT (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 13-20",
+      "question": "Với transistor BJT làm việc trong vùng tuyến tính, hệ thức đúng liên hệ giữa β và α là gì?",
+      "image": null,
+      "options": [
+        "β = α × (1 - α) và α = β / (β - 1)",
+        "β = α / (1 - α) và α = β / (β + 1)",
+        "β = (1 - α) / α và α = β + 1",
+        "β = 1 + α và α = 1 / (β + 1)"
+      ],
+      "answer_index": 1,
+      "explanation": "Từ I_E = I_B + I_C, β = I_C/I_B và α = I_C/I_E ta suy ra trực tiếp α = β/(β+1) và β = α/(1-α).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q12",
+      "level": "nhan_biet",
+      "topic": "Bão hòa và méo xén (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 49-53",
+      "question": "Nếu điểm làm việc tĩnh Q được đặt quá gần điểm ngưng M trên đường tải DC thì tín hiệu ra AC sẽ bị hiện tượng gì trước tiên?",
+      "image": null,
+      "options": [
+        "Ngõ ra chuyển sang cùng pha với tín hiệu điện áp ngõ vào",
+        "Độ lợi điện áp tăng đột ngột lên vô cùng không giới hạn",
+        "Méo xén ở nửa chu kỳ dương của điện áp V_CE ngõ ra",
+        "Méo xén ở nửa chu kỳ âm khi dòng I_C chạm bão hòa"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi Q gần điểm ngưng M (V_CE lớn, I_C nhỏ), khi V_CE tăng nhẹ sẽ chạm V_CC làm đỉnh dương V_CE bị cắt phẳng (xén).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Quan hệ hệ số α và β (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 15-20",
+      "question": "Một transistor BJT có hệ số khuếch đại dòng α_DC = 0,985. Giá trị β_DC tương ứng xấp xỉ là:",
+      "image": null,
+      "options": [
+        "65,7",
+        "75,7",
+        "32,8",
+        "0,50"
+      ],
+      "answer_index": 0,
+      "explanation": "Áp dụng công thức β = α / (1 - α) = 0,985 / (1 - 0,985) = 65,7.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Dòng bão hòa đường tải DC (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 46-50",
+      "question": "Một mạch BJT mắc CE có nguồn V_CC = 20 V, R_C = 3,3 kΩ và R_E = 0,7 kΩ. Dòng cực thu bão hòa lý tưởng I_C(sat) (lấy V_CE ≈ 0) là:",
+      "image": null,
+      "options": [
+        "28,57 mA",
+        "6,06 mA",
+        "2,50 mA",
+        "5,00 mA"
+      ],
+      "answer_index": 3,
+      "explanation": "Trên đường tải DC, khi V_CE = 0 thì I_C(sat) = V_CC / (R_C + R_E) = 20 / (3,3 + 0,7) = 5,00 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q15",
+      "level": "van_dung",
+      "topic": "Phân cực cố định BJT (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 59-62",
+      "question": "Mạch BJT phân cực cố định (fixed-bias, không có R_E) dùng V_CC = 18 V, R_B = 510 kΩ, R_C = 2,4 kΩ, β_DC = 80, V_BE = 0,7 V. Điện áp V_CEQ xấp xỉ bằng:",
+      "image": null,
+      "options": [
+        "11,49 V",
+        "6,51 V",
+        "13,29 V",
+        "9,00 V"
+      ],
+      "answer_index": 0,
+      "explanation": "I_B = (18 - 0,7)/510 kΩ = 33,9 µA; I_C = 80·I_B = 2,71 mA; V_CE = 18 - 2,71×2,4 = 11,49 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q16",
+      "level": "van_dung",
+      "topic": "Phân cực cầu chia áp BJT (Ch.3)",
+      "slide_ref": "Buổi 03, tr. 66-72",
+      "question": "Mạch BJT phân cực cầu chia áp (gần đúng, bỏ qua I_B) có V_CC = 14 V, R_1 = 25 kΩ, R_2 = 10 kΩ, R_E = 0,8 kΩ, V_BE = 0,7 V. Dòng I_E xấp xỉ là:",
+      "image": null,
+      "options": [
+        "2,06 mA",
+        "4,12 mA",
+        "5,00 mA",
+        "6,19 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "V_B = 14 × 10/(25+10) = 4,00 V. V_E = V_B - 0,7 = 3,30 V. I_E = V_E / R_E = 4,12 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q17",
+      "level": "nhan_biet",
+      "topic": "Trở kháng ngõ ra mạch CE (Ch.4)",
+      "slide_ref": "Buổi 04, tr. 4-9",
+      "question": "Bỏ qua điện trở nội r_o của transistor, trở kháng ngõ ra Z_o nhìn từ hai cực ra của mạch khuếch đại CE (không tải R_L) bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "Xấp xỉ bằng điện trở cực phát R_E",
+        "Bằng song song hai điện trở phân cực R_1 || R_2",
+        "Xấp xỉ bằng điện trở cực thu R_C",
+        "Bằng điện trở động r_e của tiếp giáp B-E"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi nối tắt v_i = 0, nguồn dòng β·i_b = 0 (hở mạch), nhìn từ cực C xuống đất chỉ còn điện trở R_C.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q18",
+      "level": "nhan_biet",
+      "topic": "Tụ C_E và ổn định (Ch.4)",
+      "slide_ref": "Buổi 04, tr. 4-9",
+      "question": "Ngoài việc làm giảm |A_v|, sự xuất hiện của R_E trên đường AC (không có tụ C_E) mang lại lợi ích gì cho tầng khuếch đại CE?",
+      "image": null,
+      "options": [
+        "Loại bỏ hoàn toàn độ lệch pha 180 độ giữa ngõ vào và ngõ ra",
+        "Tăng công suất tiêu tán cực đại cho transistor khi không tải",
+        "Tăng trở kháng vào Z_i và ổn định hơn trước biến thiên của r_e",
+        "Giảm trở kháng vào Z_i xuống mức thấp nhất để hút dòng nguồn"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi R_E ≫ r_e, A_v ≈ -R_C/R_E ít phụ thuộc r_e (ít méo, ổn định nhiệt tốt) và Z_b = β(r_e+R_E) tăng cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Điện trở động emitter r_e (Ch.4)",
+      "slide_ref": "Buổi 03, tr. 84-87",
+      "question": "Một transistor BJT được phân cực ở điểm tĩnh có dòng I_E(DC) = 3,25 mA. Giá trị điện trở động r_e trong mô hình tín hiệu nhỏ là:",
+      "image": null,
+      "options": [
+        "16 Ω",
+        "4 Ω",
+        "8 Ω",
+        "80 Ω"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp dụng r_e = 26 mV / I_E(DC) = 26 / 3,25 = 8 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Độ lợi áp mạch CE có C_E (Ch.4)",
+      "slide_ref": "Buổi 04, tr. 4-9",
+      "question": "Mạch khuếch đại CE có tụ bypass C_E mắc song song R_E. Biết R_C = 2,4 kΩ và r_e = 8 Ω. Độ lợi điện áp A_v (không tải) bằng:",
+      "image": null,
+      "options": [
+        "-150",
+        "-300",
+        "-30",
+        "300"
+      ],
+      "answer_index": 1,
+      "explanation": "Khi có tụ C_E nối tắt R_E trên AC, A_v = -R_C / r_e = -2400 / 8 = -300.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q21",
+      "level": "van_dung",
+      "topic": "Trở kháng vào CE không C_E (Ch.4)",
+      "slide_ref": "Buổi 04, tr. 4-9",
+      "question": "Mạch khuếch đại CE (không có tụ bypass C_E) có R_1 || R_2 = 6 kΩ, β = 150, r_e = 10 Ω và R_E = 390 Ω. Trở kháng vào toàn mạch Z_i xấp xỉ là:",
+      "image": null,
+      "options": [
+        "2,73 kΩ",
+        "6,00 kΩ",
+        "60,00 kΩ",
+        "5,45 kΩ"
+      ],
+      "answer_index": 3,
+      "explanation": "Z_b = β(r_e + R_E) = 150×(10+390) = 60 kΩ. Z_i = (R_1||R_2)||Z_b = 6||60 = 5,45 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q22",
+      "level": "nhan_biet",
+      "topic": "Công thức dòng E-MOSFET (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 38-40",
+      "question": "Phương trình đặc tuyến truyền đạt nào dùng để tính dòng máng I_D cho E-MOSFET khi dẫn (V_GS > V_GS(th))?",
+      "image": null,
+      "options": [
+        "I_D = K · (V_GS - V_GS(th))²",
+        "I_D = β · I_G + I_DSS",
+        "I_D = I_DSS · (1 - V_GS / V_GS(off))²",
+        "I_D = V_DD / (R_D + R_S) - V_GS"
+      ],
+      "answer_index": 0,
+      "explanation": "E-MOSFET không có I_DSS nên không dùng Shockley; nó tuân theo phương trình bậc hai I_D = K(V_GS - V_GS(th))².",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q23",
+      "level": "nhan_biet",
+      "topic": "Tự phân cực JFET (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 24-28",
+      "question": "Trong mạch tự phân cực (self-bias) của JFET kênh n có R_G nối xuống mass (V_G = 0), điện áp V_GS được tính bằng công thức nào?",
+      "image": null,
+      "options": [
+        "V_GS = +I_D · R_S",
+        "V_GS = I_D · (R_D + R_S)",
+        "V_GS = -I_D · R_S",
+        "V_GS = V_DD - I_D · R_D"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì I_G ≈ 0 nên V_G = 0 V, còn V_S = I_S·R_S = I_D·R_S. Do đó V_GS = V_G - V_S = -I_D·R_S (luôn âm với kênh n).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Quan hệ V_P và V_GS(off) (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 20-21",
+      "question": "Datasheet của một JFET kênh n ghi điện áp ngắt V_GS(off) = -5,5 V. Giá trị điện áp thắt kênh V_P tương ứng của JFET này là:",
+      "image": null,
+      "options": [
+        "+5,5 V",
+        "+2,75 V",
+        "+11 V",
+        "-5,5 V"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo quan hệ chuẩn V_GS(off) = -V_P, với V_GS(off) = -5,5 V thì V_P = +5,5 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Phương trình Shockley JFET (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Một JFET kênh n có I_DSS = 15 mA và V_GS(off) = -5 V. Khi phân cực tại V_GS = -1 V, dòng máng I_D bằng:",
+      "image": null,
+      "options": [
+        "0,6 mA",
+        "12 mA",
+        "9,6 mA",
+        "7,5 mA"
+      ],
+      "answer_index": 2,
+      "explanation": "I_D = I_DSS(1 - V_GS/V_GS(off))² = 15×(1 - (-1)/(-5))² = 9,6 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q26",
+      "level": "van_dung",
+      "topic": "Độ hỗ dẫn g_m của JFET (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 21; Buổi 06, Bài 3",
+      "question": "JFET kênh n có I_DSS = 14 mA, V_GS(off) = -5 V hoạt động tại V_GS = -1 V. Độ hỗ dẫn g_m tại điểm làm việc là:",
+      "image": null,
+      "options": [
+        "2,24 mS",
+        "5,6 mS",
+        "6,27 mS",
+        "4,48 mS"
+      ],
+      "answer_index": 3,
+      "explanation": "g_m0 = 2·I_DSS/|V_GS(off)| = 5,6 mS. Do đó g_m = g_m0(1 - V_GS/V_GS(off)) = 5,6×(1 - 0,2) = 4,48 mS.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q27",
+      "level": "van_dung",
+      "topic": "Hằng số K của E-MOSFET (Ch.5)",
+      "slide_ref": "Buổi 05, tr. 39",
+      "question": "Một E-MOSFET kênh n có V_GS(th) = 3,5 V và đạt dòng I_D(on) = 225 mA tại V_GS(on) = 6,5 V. Hằng số dẫn K của MOSFET này là:",
+      "image": null,
+      "options": [
+        "5,33 mA/V²",
+        "75 mA/V²",
+        "12,5 mA/V²",
+        "25 mA/V²"
+      ],
+      "answer_index": 3,
+      "explanation": "K = I_D(on) / (V_GS(on) - V_GS(th))² = 225 / (6,5 - 3,5)² = 25 mA/V².",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q28",
+      "level": "nhan_biet",
+      "topic": "Tích độ lợi – băng thông GBW (Ch.6)",
+      "slide_ref": "Buổi 09, tr. 16-19",
+      "question": "Theo quy luật tích độ lợi – băng thông (GBW = hằng số) của Op-Amp hồi tiếp âm, khi tăng độ lợi vòng kín A_cl lên gấp đôi thì băng thông BW thay đổi ra sao?",
+      "image": null,
+      "options": [
+        "Băng thông hoạt động giảm đi một nửa",
+        "Băng thông hoạt động tăng lên gấp đôi",
+        "Băng thông giữ nguyên không bị ảnh hưởng",
+        "Băng thông giảm đi bốn lần so với ban đầu"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì A_cl × BW = GBW không đổi nên khi tăng độ lợi vòng kín lên gấp đôi, băng thông tương ứng phải giảm đi một nửa.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q29",
+      "level": "nhan_biet",
+      "topic": "Mạch kẹp ngõ ra dùng Zener (Ch.6)",
+      "slide_ref": "Buổi 10, tr. 9-10",
+      "question": "Nếu đặt hai diode Zener giống nhau (có áp V_Z) mắc nối tiếp ngược chiều trong nhánh hồi tiếp của comparator, ngõ ra bị kẹp ở mức nào?",
+      "image": null,
+      "options": [
+        "±0,7 V cố định",
+        "±V_Z chính xác",
+        "±(V_Z + 0,7 V)",
+        "±(V_CC - V_Z)"
+      ],
+      "answer_index": 2,
+      "explanation": "Ở mỗi cực tính, một Zener đánh thủng ngược ở V_Z và Zener còn lại dẫn thuận ở 0,7 V, nên tổng áp kẹp là ±(V_Z + 0,7 V).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q30",
+      "level": "nhan_biet",
+      "topic": "Đa hài đơn ổn monostable (Ch.6)",
+      "slide_ref": "Buổi 11, tr. 4-6",
+      "question": "Mạch đa hài đơn ổn (monostable multivibrator) tạo ra đáp ứng ngõ ra như thế nào khi có một xung kích phù hợp?",
+      "image": null,
+      "options": [
+        "Tự động phát chuỗi xung vuông liên tục không cần xung kích",
+        "Giữ nguyên mãi trạng thái mới cho đến khi có xung kích thứ hai",
+        "Chuyển đổi điện áp một chiều thành sóng sin ổn định biên độ",
+        "Chuyển sang trạng thái tạm bền tạo một xung rồi tự quay về trạng thái bền"
+      ],
+      "answer_index": 3,
+      "explanation": "Đa hài đơn ổn có 1 trạng thái bền duy nhất; khi kích sẽ phát một xung độ rộng cố định rồi tự hồi về trạng thái bền.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q31",
+      "level": "nhan_biet",
+      "topic": "Ổn định biên độ cầu Wien (Ch.6)",
+      "slide_ref": "Buổi 11, tr. 17",
+      "question": "Trong mạch dao động cầu Wien thực tế, việc thêm cặp diode Zener ở nhánh hồi tiếp nhằm mục đích gì?",
+      "image": null,
+      "options": [
+        "Ngăn không cho mạch tự động dao động khi mới cấp nguồn",
+        "Tự khởi động với A_v > 3 rồi ghim biên độ để dao động không méo",
+        "Biến đổi tín hiệu sóng sin đầu ra thành sóng tam giác",
+        "Tăng tần số dao động lên gấp mười lần trên mức 10 MHz"
+      ],
+      "answer_index": 1,
+      "explanation": "Khi biên độ nhỏ diode chưa dẫn nên A_v > 3 giúp khởi động dao động; khi lớn diode dẫn làm giảm A_v về đúng 3 để ổn định biên độ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q32",
+      "level": "hieu_ap_dung",
+      "topic": "Độ lợi Op-Amp đảo (Ch.6)",
+      "slide_ref": "Buổi 09, tr. 6-10",
+      "question": "Một mạch khuếch đại Op-Amp đảo có điện trở R_i = 8 kΩ và R_f = 64 kΩ. Độ lợi vòng kín A_cl của mạch bằng:",
+      "image": null,
+      "options": [
+        "-9",
+        "9",
+        "8",
+        "-8"
+      ],
+      "answer_index": 3,
+      "explanation": "Mạch đảo: A_cl = -R_f/R_i = -64/8 = -8.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q33",
+      "level": "hieu_ap_dung",
+      "topic": "Hệ số CMRR theo dB (Ch.6)",
+      "slide_ref": "Buổi 08, tr. 26",
+      "question": "Một Op-Amp có độ lợi vòng hở A_ol = 150000 và độ lợi đồng pha A_cm = 0,15. Giá trị CMRR tính theo dB xấp xỉ là:",
+      "image": null,
+      "options": [
+        "60,0 dB",
+        "100,0 dB",
+        "120,0 dB",
+        "140,0 dB"
+      ],
+      "answer_index": 2,
+      "explanation": "CMRR(dB) = 20·log10(A_ol / A_cm) = 20·log10(150000/0,15) = 120,0 dB.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q34",
+      "level": "van_dung",
+      "topic": "Mạch tạo trễ Schmitt Trigger (Ch.6)",
+      "slide_ref": "Buổi 10, tr. 6-8",
+      "question": "Mạch Schmitt Trigger đảo dùng Op-Amp có mức bão hòa ±V_MAX = ±10 V, cầu hồi tiếp dương R_1 = 15 kΩ (nối mass) và R_2 = 35 kΩ (nối ngõ ra). Hai ngưỡng kích UTP, LTP và độ rộng trễ V_H là:",
+      "image": null,
+      "options": [
+        "+3 V, 0 V và 3 V",
+        "+6 V, -6 V và 12 V",
+        "+7 V, -7 V và 14 V",
+        "+3 V, -3 V và 6 V"
+      ],
+      "answer_index": 3,
+      "explanation": "B = R_1/(R_1+R_2) = 15/(15+35) = 0,3. UTP = +B·V_MAX = +3 V, LTP = -3 V, V_H = UTP - LTP = 6 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q35",
+      "level": "nhan_biet",
+      "topic": "Tầng lọc thông dải cascade (Ch.7)",
+      "slide_ref": "Buổi 14, tr. 18-19",
+      "question": "Để tạo mạch lọc thông dải (Band-Pass) rộng từ các tầng lọc cơ bản, người ta thường ghép nối tiếp hai mạch nào?",
+      "image": null,
+      "options": [
+        "Hai mạch thông thấp giống hệt nhau có cùng tần số cắt",
+        "Một mạch thông thấp (f_c1) song song một mạch chắn dải",
+        "Một mạch thông cao (f_c1) nối tiếp một mạch thông thấp (f_c2 > f_c1)",
+        "Hai mạch thông cao giống hệt nhau có cùng tần số cắt"
+      ],
+      "answer_index": 2,
+      "explanation": "HPF loại tần số dưới f_c1, LPF loại tần số trên f_c2 nên khi mắc nối tiếp (f_c1 < f_c2) chỉ cho dải f_c1 < f < f_c2 đi qua.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q36",
+      "level": "nhan_biet",
+      "topic": "Độ lợi mạch lọc tích cực bậc 1 (Ch.7)",
+      "slide_ref": "Buổi 14, tr. 8, 14",
+      "question": "Trong mạch lọc tích cực bậc 1 dùng Op-Amp không đảo, điện trở R_1 và R_2 quyết định thông số nào của mạch lọc?",
+      "image": null,
+      "options": [
+        "Loại mạch là thông thấp hay thông cao",
+        "Độ lợi băng thông A_cl = 1 + R_1 / R_2",
+        "Độ dốc suy hao roll-off của toàn mạch",
+        "Tần số cắt f_c = 1 / (2π R_1 R_2)"
+      ],
+      "answer_index": 1,
+      "explanation": "Tần số cắt do khâu RC ở chân (+) quyết định, còn R_1 và R_2 ở hồi tiếp âm đặt độ lợi A_cl = 1 + R_1/R_2.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_d06_q37",
+      "level": "hieu_ap_dung",
+      "topic": "Tần số cắt mạch lọc RC (Ch.7)",
+      "slide_ref": "Buổi 13, tr. 5-12",
+      "question": "Một mạch lọc thông thấp thụ động RC có R = 10 kΩ và C = 22 nF. Tần số cắt f_c của mạch xấp xỉ là:",
+      "image": null,
+      "options": [
+        "2,27 kHz",
+        "1,45 kHz",
+        "0,36 kHz",
+        "0,72 kHz"
+      ],
+      "answer_index": 3,
+      "explanation": "Áp dụng f_c = 1/(2πRC) = 1/(2π × 10000 × 22×10^-9) ≈ 723,4 Hz = 0,72 kHz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q38",
+      "level": "hieu_ap_dung",
+      "topic": "Độ dốc suy hao roll-off (Ch.7)",
+      "slide_ref": "Buổi 14, tr. 6-7",
+      "question": "Một mạch lọc thông thấp tích cực bậc 7 có độ dốc suy hao (roll-off) ở dải chắn bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "-140 dB/decade",
+        "-280 dB/decade",
+        "-120 dB/decade",
+        "-160 dB/decade"
+      ],
+      "answer_index": 0,
+      "explanation": "Độ dốc suy hao của mạch lọc bậc n là -20n dB/decade. Với n = 7, roll-off = -20 × 7 = -140 dB/decade.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q39",
+      "level": "hieu_ap_dung",
+      "topic": "Thông dải BW và độ chọn lọc Q (Ch.7)",
+      "slide_ref": "Buổi 14, tr. 18-19",
+      "question": "Mạch lọc thông dải có tần số cắt dưới f_c1 = 250 Hz và tần số cắt trên f_c2 = 1000 Hz. Băng thông BW, tần số trung tâm f_0 và độ chọn lọc Q lần lượt là:",
+      "image": null,
+      "options": [
+        "375 Hz, 500 Hz và 0,33",
+        "750 Hz, 500 Hz và 0,67",
+        "1250 Hz, 625 Hz và 1,33",
+        "750 Hz, 625 Hz và 0,83"
+      ],
+      "answer_index": 1,
+      "explanation": "BW = f_c2 - f_c1 = 750 Hz; f_0 = √(250×1000) = 500 Hz; Q = f_0/BW = 0,67.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_q40",
+      "level": "van_dung",
+      "topic": "Thiết kế Sallen-Key Butterworth bậc 2 (Ch.7)",
+      "slide_ref": "Buổi 14, tr. 7-11",
+      "question": "Thiết kế mạch lọc thông thấp tích cực Sallen-Key Butterworth bậc 2 (chọn R_A = R_B, C_A = C_B) với R_2 = 1,2 kΩ. Theo bảng Butterworth (R_1/R_2 = 0,586), giá trị điện trở hồi tiếp R_1 cần chọn là:",
+      "image": null,
+      "options": [
+        "703 Ω",
+        "1697 Ω",
+        "182 Ω",
+        "1482 Ω"
+      ],
+      "answer_index": 0,
+      "explanation": "Với đáp ứng Butterworth bậc 2 (DF = 1,414), tỉ lệ R_1/R_2 = 0,586 nên R_1 = 0,586 × 1200 = 703 Ω.",
+      "verified_by_script": true
+    }
+  ],
+  "essay": [
+    {
+      "id": "ce124_d06_e01",
+      "points": 1.0,
+      "topic": "Kiểm tra & thiết kế lại mạch ổn áp Zener (Ch.2)",
+      "prompt": "Cho mạch ổn áp song song Diode Zener có V_i = 15 V, R_S = 500 Ω, tải R_L = 1 kΩ, V_Z = 12 V (bỏ qua I_Zmin).\n(a) Kiểm tra Zener có đánh thủng ổn áp không? Xác định điện áp ngõ ra V_o và dòng I_Z thực tế.\n(b) Nếu giữ nguyên V_i = 15 V, R_L = 1 kΩ, hãy tìm giá trị lớn nhất R_Smax của điện trở hạn dòng để mạch bắt đầu ổn áp được tại 12 V.\n(c) Nếu chọn R_S = 100 Ω thay cho 500 Ω, tính lại I_RS, I_L, I_Z và công suất P_RS.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Kiểm tra trạng thái ban đầu): V_RL' = 15×1000/(500 + 1000) = 10,0 V < V_Z = 12 V ⇒ Zener CHƯA đánh thủng (tắt), V_o = 10 V và I_Z = 0 mA.",
+        "Bước 2 (Tìm R_Smax): Để V_RL' ≥ V_Z = 12 V thì 15×1000/(R_S + 1000) ≥ 12 ⇒ R_Smax = 1000×(15/12 - 1) = 250 Ω.",
+        "Bước 3 (Khi R_S = 100 Ω): V_RL' = 15×1000/1100 = 13,64 V > 12 V (ổn áp tốt). I_RS = (15 - 12)/100 = 30 mA; I_L = 12/1000 = 12 mA; I_Z = 30 - 12 = 18 mA; P_RS = (0,03)² × 100 = 0,09 W."
+      ],
+      "rubric": [
+        {
+          "criterion": "Tính đúng V_RL' = 10 V < 12 V, kết luận Zener tắt và I_Z = 0",
+          "points": 0.3
+        },
+        {
+          "criterion": "Tìm đúng R_Smax = 250 Ω",
+          "points": 0.3
+        },
+        {
+          "criterion": "Tính đúng I_RS = 30 mA, I_L = 12 mA, I_Z = 18 mA",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng P_RS = 0,09 W",
+          "points": 0.15
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_e02",
+      "points": 1.0,
+      "topic": "Phân tích DC & AC tổng hợp mạch BJT CE (Ch.3 & Ch.4)",
+      "prompt": "Cho mạch khuếch đại CE dùng BJT phân cực cầu chia áp (có tụ bypass C_E): V_CC = 12 V, R_1 = 20 kΩ, R_2 = 5 kΩ, R_C = 1,5 kΩ, R_E = 500 Ω, β = 100, V_BE = 0,7 V.\n(a) Phân tích DC gần đúng (bỏ qua I_B): tính V_B, V_E, I_E và V_CEQ.\n(b) Tính điện trở động r_e.\n(c) Phân tích AC (không tải ngoài): tính A_v, Z_i và Z_o.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (DC): V_B = 12×5/25 = 2,40 V; V_E = 2,4 - 0,7 = 1,70 V; I_E = 1,7/0,5 = 3,40 mA; V_CEQ = 12 - 3,4×2,0 = 5,20 V.",
+        "Bước 2 (r_e): r_e = 26 / 3,4 ≈ 7,65 Ω.",
+        "Bước 3 (AC có C_E): A_v = -1500/7,647 ≈ -196,2. R_TH = 20 || 5 = 4 kΩ; Z_b = 100×7,647 = 764,7 Ω; Z_i = 4000 || 764,7 ≈ 642,0 Ω; Z_o = R_C = 1,5 kΩ."
+      ],
+      "rubric": [
+        {
+          "criterion": "Tính đúng V_B = 2,4 V, V_E = 1,7 V, I_E = 3,4 mA, V_CEQ = 5,2 V",
+          "points": 0.35
+        },
+        {
+          "criterion": "Tính đúng r_e ≈ 7,65 Ω",
+          "points": 0.2
+        },
+        {
+          "criterion": "Tính đúng A_v ≈ -196,2",
+          "points": 0.2
+        },
+        {
+          "criterion": "Tính đúng Z_i ≈ 642 Ω và Z_o = 1,5 kΩ",
+          "points": 0.25
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_e03",
+      "points": 1.0,
+      "topic": "Phân tích D-MOSFET ở chế độ suy giảm & tăng cường (Ch.5)",
+      "prompt": "Một D-MOSFET kênh n có I_DSS = 10 mA và V_GS(off) = -4 V.\n(a) Tính dòng I_D khi phân cực zero-bias (V_GS = 0 V).\n(b) Tính dòng I_D ở chế độ suy giảm (V_GS = -1 V) và chế độ tăng cường (V_GS = +1 V).\n(c) Tính độ hỗ dẫn g_m0 và giải thích vì sao D-MOSFET có thể làm việc với cả V_GS âm và dương.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Zero-bias): Tại V_GS = 0 V, I_D = I_DSS = 10 mA.",
+        "Bước 2 (Suy giảm & Tăng cường): Với V_GS = -1 V: I_D = 10×(1 - (-1)/(-4))² = 10×(0,75)² = 5,625 mA. Với V_GS = +1 V: I_D = 10×(1 - 1/(-4))² = 10×(1,25)² = 15,625 mA.",
+        "Bước 3 (g_m0 và giải thích): g_m0 = 2×10/4 = 5 mS. Vì cực Gate cách ly bởi lớp oxit SiO2 và có sẵn kênh dẫn liên tục nên V_GS < 0 làm thu hẹp kênh còn V_GS > 0 kéo thêm electron mở rộng kênh mà không gây dẫn thuận mối nối."
+      ],
+      "rubric": [
+        {
+          "criterion": "Nêu đúng I_D = 10 mA khi V_GS = 0 V",
+          "points": 0.2
+        },
+        {
+          "criterion": "Tính đúng I_D = 5,625 mA tại V_GS = -1 V",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng I_D = 15,625 mA tại V_GS = +1 V",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng g_m0 = 5 mS và giải thích cấu trúc SiO2",
+          "points": 0.3
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_d06_e04",
+      "points": 1.0,
+      "topic": "Thiết kế mạch lọc thông thấp Butterworth bậc 4 (Ch.7)",
+      "prompt": "Thiết kế mạch lọc thông thấp tích cực Butterworth bậc 4 gồm hai tầng Sallen-Key mắc nối tiếp với R_A = R_B = R_2 = R_4 = 2,0 kΩ, các tụ điện bằng nhau C, tần số cắt f_c = 3 kHz.\n(a) Nêu độ dốc suy hao roll-off của mạch lọc bậc 4.\n(b) Tính giá trị tụ điện C cần chọn.\n(c) Tra bảng Butterworth bậc 4 (Tầng 1: R_1/R_2 = 0,152; Tầng 2: R_3/R_4 = 1,235) để tính R_1, R_3 và độ lợi tổng A_cl của toàn mạch.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Roll-off): Bậc 4 có độ dốc roll-off = -20 × 4 = -80 dB/decade.",
+        "Bước 2 (Giá trị tụ C): C = 1/(2π·R·f_c) = 1/(2π × 2000 × 3000) ≈ 26,53 nF.",
+        "Bước 3 (R_1, R_3): Tầng 1 có R_1 = 0,152 × 2000 = 304 Ω. Tầng 2 có R_3 = 1,235 × 2000 = 2470 Ω.",
+        "Bước 4 (Độ lợi tổng): A_cl1 = 1 + 0,152 = 1,152; A_cl2 = 1 + 1,235 = 2,235 ⇒ A_cl(tổng) = 1,152 × 2,235 ≈ 2,575."
+      ],
+      "rubric": [
+        {
+          "criterion": "Nêu đúng roll-off = -80 dB/decade",
+          "points": 0.2
+        },
+        {
+          "criterion": "Tính đúng C ≈ 26,53 nF",
+          "points": 0.3
+        },
+        {
+          "criterion": "Tính đúng R_1 = 304 Ω và R_3 = 2470 Ω",
+          "points": 0.3
+        },
+        {
+          "criterion": "Tính đúng độ lợi tổng A_cl ≈ 2,575",
+          "points": 0.2
+        }
+      ],
+      "verified_by_script": true
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 4 (Tuần 4): Hệ thống Bus, Kiến trúc Bộ nhớ và Thành phần Nhập Xuất</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_04.md</span>
+      <a href="chuong_04.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>CE224 — Chương 4 (Tuần 4): Hệ thống Bus, Kiến trúc Bộ nhớ và Thành phần Nhập Xuất</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 4.pptx</code> (39 slides, minh họa trên board <strong>STM32F407VET6 &quot;Black board&quot;</strong> — ARM Cortex-M4F, 168 MHz) <em>(s1)</em>.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương <em>(s2)</em></h2>
+<p>Sau khi học xong chương này, bạn cần nắm được:</p>
+<ul><li>Mô tả ba loại bus của vi điều khiển và chu kỳ đọc/ghi 4 pha của bus CPU.</li><li>Giải thích ma trận bus AHB (8×7), sự khác nhau giữa AHB/APB1/APB2 và vai trò của DMA.</li><li>Phân biệt Von Neumann và Harvard; so sánh các công nghệ bộ nhớ SRAM, DRAM, ROM, EEPROM, Flash NOR/NAND.</li><li>Đọc hiểu bản đồ bộ nhớ (memory map) 4 GB của STM32F407 và bố trí các section <code>.isr_vector</code>, <code>.text</code>, <code>.rodata</code>, <code>.data</code>, <code>.bss</code>, heap, stack qua linker script (<code>.ld</code>).</li><li>Cấu hình và lập trình GPIO (push-pull, open-drain, pull-up/pull-down, định luật Ohm), UART (khung dữ liệu, baud rate) và PWM trên STM32F407 bằng cả HAL lẫn thanh ghi (CMSIS).</li><li>Phân biệt kiểm thử (test) và gỡ lỗi (debug), áp dụng quy trình gỡ lỗi 5 bước có kỷ luật.</li></ul>
+<hr />
+<h2>2. Hệ thống bus của vi điều khiển và DMA <em>(s3–s8)</em></h2>
+<h3>2.1. Ba loại bus cơ bản <em>(s4)</em></h3>
+<ul><li><strong>Bus địa chỉ (Address bus):</strong> CPU phát địa chỉ để chọn ô nhớ hoặc thanh ghi ngoại vi; $N$ bit địa chỉ cho phép truy cập $2^N$ vị trí.</li><li><strong>Bus dữ liệu (Data bus):</strong> Hai chiều, mang lệnh và dữ liệu; độ rộng quyết định năng lực xử lý mỗi lần truyền (32 bit trên STM32F407).</li><li><strong>Bus điều khiển (Control bus):</strong> Mang tín hiệu đọc/ghi (<code>RD</code>/<code>WR</code>), xung nhịp, sẵn sàng (<code>READY</code>), yêu cầu ngắt, reset.</li><li>Bus là <strong>kênh dùng chung (shared)</strong> nên luôn cần cơ chế phân xử truy cập (MAC). Việc chia sẻ bus luôn ảnh hưởng đến thời gian thực thi của phần mềm.</li></ul>
+<h3>2.2. ★ Chu kỳ bus 4 pha <em>(s5)</em></h3>
+<p>Mỗi lệnh truy cập bộ nhớ được phần cứng dịch thành một <strong>chu kỳ bus (bus cycle)</strong> gồm 4 pha:</p>
+<ol><li><strong>Phát địa chỉ:</strong> CPU đặt địa chỉ lên bus địa chỉ; bộ giải mã chọn đúng thiết bị (chip select — <code>CS#</code>). Địa chỉ phải giữ ổn định suốt chu kỳ.</li><li><strong>Khẳng định tín hiệu điều khiển:</strong></li><li>Đọc: kích hoạt <code>RD</code> (<code>OE</code>).</li><li>Ghi: đặt dữ liệu lên bus rồi kích hoạt <code>WR</code>.</li><li><strong>Chờ thiết bị đáp ứng:</strong> Bộ nhớ chậm chèn <strong>wait-state (WS)</strong>; tín hiệu <code>READY</code> báo dữ liệu đã hợp lệ. (Flash STM32F407 ở 168 MHz cần <strong>5 WS</strong>, được ART Accelerator che lấp).</li><li><strong>Chốt dữ liệu:</strong> CPU chốt dữ liệu vào thanh ghi (đọc) hoặc thiết bị chốt dữ liệu vào ô nhớ (ghi), rồi nhả tín hiệu điều khiển.</li></ol>
+<figure><img src="../hinh/c04_bus_cycle.png" alt="Giản đồ thời gian chu kỳ đọc bus 4 pha" loading="lazy" /><figcaption>Giản đồ thời gian chu kỳ đọc bus 4 pha</figcaption></figure>
+<h3>2.3. ★ Ma trận bus AHB 8×7 và phân chia APB1/APB2 <em>(s6–s7)</em></h3>
+<ul><li><strong>Ma trận bus AHB</strong> trên STM32F407 có cấu trúc <strong>8 master × 7 slave</strong>, cho phép nhiều đường truyền song song để giảm tranh chấp.</li><li><strong>AHB (Advanced High-performance Bus, 168 MHz):</strong> Nối lõi CPU, DMA, Flash, SRAM, GPIO.</li><li><strong>APB (Advanced Peripheral Bus):</strong> Chậm hơn, đơn giản hơn, dành cho ngoại vi:</li><li><strong>APB1 = 42 MHz</strong> (<code>AHB/4</code>).</li><li><strong>APB2 = 84 MHz</strong> (<code>AHB/2</code>).</li><li><strong>Quy tắc quan trọng cho Timer:</strong> Clock của timer trên APB được <strong>nhân đôi</strong> khi hệ số chia APB &gt; 1:</li><li>Timer trên APB1 nhận <strong>TIMCLK = 84 MHz</strong> (<code>42 × 2</code>).</li><li>Timer trên APB2 nhận <strong>TIMCLK = 168 MHz</strong> (<code>84 × 2</code>).</li><li><strong>CCM RAM (64 KB):</strong> Chỉ nối vào D-bus của CPU — <strong>DMA không truy cập được</strong>.</li></ul>
+<table><thead><tr><th style="text-align:left">Bus</th><th style="text-align:center">Tần số</th><th style="text-align:left">Ngoại vi tiêu biểu <em>(s7)</em></th></tr></thead><tbody><tr><td style="text-align:left"><strong>AHB1</strong></td><td style="text-align:center">168 MHz</td><td style="text-align:left"><code>GPIOA–GPIOE</code>, <code>RCC</code>, <code>DMA1/DMA2</code>, <code>CRC</code>, Flash interface</td></tr><tr><td style="text-align:left"><strong>AHB2</strong></td><td style="text-align:center">168 MHz</td><td style="text-align:left"><code>USB OTG FS</code>, <code>DCMI</code>, <code>RNG</code>, hash/crypto</td></tr><tr><td style="text-align:left"><strong>AHB3</strong></td><td style="text-align:center">168 MHz</td><td style="text-align:left"><code>FSMC</code> (SRAM/NOR/LCD ngoài)</td></tr><tr><td style="text-align:left"><strong>APB1</strong></td><td style="text-align:center">42 MHz</td><td style="text-align:left"><code>TIM2–TIM7</code>, <code>TIM12–TIM14</code>, <code>USART2/3</code>, <code>UART4/5</code>, <code>SPI2/3</code>, <code>I2C1–3</code>, <code>CAN</code>, <code>DAC</code></td></tr><tr><td style="text-align:left"><strong>APB2</strong></td><td style="text-align:center">84 MHz</td><td style="text-align:left"><code>TIM1</code>, <code>TIM8–TIM11</code>, <code>USART1/USART6</code>, <code>SPI1</code>, <code>ADC1–3</code>, <code>SDIO</code>, <code>SYSCFG</code>, <code>EXTI</code></td></tr></tbody></table>
+<h3>2.4. ★ DMA — Truy cập bộ nhớ trực tiếp <em>(s8)</em></h3>
+<ul><li><strong>Direct Memory Access (DMA)</strong> cho phép ngoại vi trao đổi dữ liệu trực tiếp với bộ nhớ mà không cần CPU thực hiện từng lần truyền.</li><li>STM32F407 có <strong>2 bộ DMA × 8 stream × 8 channel</strong>; mỗi stream có FIFO và chế độ burst.</li><li><strong>DMA1:</strong> Chỉ phục vụ ngoại vi APB1/APB2.</li><li><strong>DMA2:</strong> Thêm khả năng <strong>memory-to-memory</strong> và phục vụ <code>ADC</code>/<code>SPI1</code>/<code>USART1</code>.</li><li><strong>Chế độ hoạt động:</strong> <code>normal</code> (một lần), <code>circular</code> (vòng, thường dùng cho ADC/audio), <code>double-buffer</code>.</li><li>Khi truyền xong, DMA sinh ngắt <strong>TC (Transfer Complete)</strong> → gọi callback (ví dụ <code>HAL_UART_TxCpltCallback</code>).</li><li><strong>Đánh đổi:</strong> CPU rảnh hơn, nhưng khi CPU và DMA cùng truy cập một slave thì ma trận bus phải phân xử → thời gian thực thi <strong>khó phân tích WCET</strong>.</li></ul>
+<hr />
+<h2>3. Công nghệ và phân cấp bộ nhớ <em>(s9–s15)</em></h2>
+<h3>3.1. Von Neumann vs Harvard <em>(s10)</em></h3>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Von Neumann</th><th style="text-align:left">Harvard</th></tr></thead><tbody><tr><td style="text-align:left">Không gian nhớ &amp; bus</td><td style="text-align:left">Chung một không gian nhớ, chung một bus</td><td style="text-align:left">Tách bộ nhớ chương trình và dữ liệu, mỗi loại có bus riêng</td></tr><tr><td style="text-align:left">Hiệu năng</td><td style="text-align:left">Có <strong>nút cổ chai Von Neumann</strong> (không thể nạp lệnh và đọc dữ liệu cùng lúc)</td><td style="text-align:left">Nạp lệnh và đọc/ghi dữ liệu song song → băng thông gấp đôi</td></tr><tr><td style="text-align:left">Bảo mật / linh hoạt</td><td style="text-align:left">Code có thể tự sửa; rủi ro <em>buffer overflow</em> thực thi mã chèn</td><td style="text-align:left">Phù hợp vi điều khiển (mã trong Flash, dữ liệu trong SRAM)</td></tr><tr><td style="text-align:left">Ví dụ</td><td style="text-align:left">PC, server</td><td style="text-align:left">Cortex-M4 dùng <strong>Harvard sửa đổi</strong>: <code>I-bus</code>, <code>D-bus</code>, <code>S-bus</code> riêng nhưng chung không gian địa chỉ 4 GB</td></tr></tbody></table>
+<h3>3.2. Bộ nhớ khả biến (Volatile): SRAM vs DRAM <em>(s11)</em></h3>
+<ul><li><strong>SRAM (Static RAM):</strong> 6 transistor/bit; giữ dữ liệu chừng nào còn nguồn; nhanh nhất, diện tích lớn, đắt. <strong>Toàn bộ RAM trên chip STM32F407 là SRAM</strong> (192 KB = 112 KB + 16 KB + 64 KB CCM) → thời gian truy cập là hằng số, thuận lợi cho hệ thời gian thực.</li><li><strong>DRAM (Dynamic RAM):</strong> 1 transistor + 1 tụ/bit; rẻ, mật độ cao, nhưng phải <strong>làm mới (refresh)</strong> định kỳ (điển hình 64 ms/hàng). Khi refresh, truy cập bị chặn → thời gian truy cập biến thiên, khó tính WCET.</li></ul>
+<h3>3.3. Bộ nhớ bất biến (Non-volatile) &amp; bảng so sánh <em>(s12–s13)</em></h3>
+<ul><li><strong>ROM / mask ROM:</strong> Ghi cố định tại nhà máy (firmware).</li><li><strong>PROM:</strong> Ghi 1 lần (đốt cầu chì). <strong>EPROM:</strong> Xóa bằng tia cực tím.</li><li><strong>EEPROM:</strong> Ghi/xóa bằng điện theo từng byte; ghi chậm, giới hạn số lần ghi (<code>~10^5–10^6</code>).</li><li><strong>Flash (Fujio Masuoka, Toshiba, ~1980):</strong> Xóa theo khối.</li><li><strong>NOR Flash:</strong> Đọc theo byte như RAM (<strong>execute-in-place — XIP</strong>), xóa/ghi chậm, <code>&lt; 10^6</code> lần ghi. Dùng chứa mã trong MCU.</li><li><strong>NAND Flash:</strong> Rẻ hơn, mật độ cao hơn, phải đọc/ghi theo khối (≥ 512 B), <code>&lt; 10^7</code> lần ghi. Dùng cho thẻ SD, USB.</li></ul>
+<table><thead><tr><th style="text-align:left">Loại</th><th style="text-align:center">Khả biến</th><th style="text-align:left">Tốc độ đọc / ghi</th><th style="text-align:left">Mật độ – chi phí – số lần ghi <em>(s13)</em></th></tr></thead><tbody><tr><td style="text-align:left">SRAM</td><td style="text-align:center">Có</td><td style="text-align:left">Nhanh nhất, đọc = ghi</td><td style="text-align:left">Mật độ thấp, đắt nhất; ghi không giới hạn</td></tr><tr><td style="text-align:left">DRAM</td><td style="text-align:center">Có (cần refresh)</td><td style="text-align:left">Nhanh, có wait khi refresh</td><td style="text-align:left">Mật độ cao, rẻ; ghi không giới hạn</td></tr><tr><td style="text-align:left">ROM / mask ROM</td><td style="text-align:center">Không</td><td style="text-align:left">Đọc nhanh, không ghi được</td><td style="text-align:left">Rẻ khi số lượng lớn; 0 lần ghi</td></tr><tr><td style="text-align:left">EEPROM</td><td style="text-align:center">Không</td><td style="text-align:left">Đọc nhanh, ghi rất chậm</td><td style="text-align:left">Mật độ thấp, đắt; <code>~10^5–10^6</code> lần</td></tr><tr><td style="text-align:left">NOR Flash</td><td style="text-align:center">Không</td><td style="text-align:left">Đọc như RAM, xóa/ghi chậm</td><td style="text-align:left">Mật độ trung bình; <code>&lt; 10^6</code> lần</td></tr><tr><td style="text-align:left">NAND Flash</td><td style="text-align:center">Không</td><td style="text-align:left">Đọc/ghi theo khối, nhanh hơn NOR</td><td style="text-align:left">Mật độ cao nhất, rẻ nhất; <code>&lt; 10^7</code> lần</td></tr><tr><td style="text-align:left">Đĩa cứng</td><td style="text-align:center">Không</td><td style="text-align:left">Chậm nhất (ms)</td><td style="text-align:left">Dung lượng rất lớn, cơ khí, hiếm dùng trong nhúng</td></tr></tbody></table>
+<h3>3.4. Phân cấp bộ nhớ &amp; Scratchpad vs Cache <em>(s14–s15)</em></h3>
+<ul><li>Trên board STM32F407 Black: <strong>512 KB NOR Flash</strong> (<code>0x0800 0000</code>), <strong>128 KB SRAM chính</strong> (<code>0x2000 0000</code>), <strong>64 KB CCM RAM</strong> (<code>0x1000 0000</code>), <strong>2 MB SPI NOR Flash W25Q16</strong>, <strong>thẻ micro-SD (SDIO)</strong>, <strong>4 KB Backup SRAM</strong> (pin CR1220), <strong>20 B Backup RTC register</strong>, <strong>ART Accelerator</strong> (64 dòng × 128 bit).</li><li><strong>Scratchpad</strong> (như CCM RAM): Có không gian địa chỉ riêng, phần mềm chủ động chép dữ liệu vào/ra → hành vi thời gian <strong>dự đoán được</strong>, được ưa chuộng hơn <strong>cache</strong> trong hệ thời gian thực.</li><li>Cortex-M thường <strong>không có MMU/TLB</strong>, nên địa chỉ luận lý trùng địa chỉ vật lý.</li></ul>
+<hr />
+<h2>4. Ánh xạ bộ nhớ (Memory Map) và Linker Script <em>(s16–s20)</em></h2>
+<h3>4.1. Memory map STM32F407 (không gian 4 GB) <em>(s17–s18)</em></h3>
+<table><thead><tr><th style="text-align:left">Vùng</th><th style="text-align:center">Địa chỉ bắt đầu</th><th style="text-align:left">Nội dung</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Code (A)</strong></td><td style="text-align:center"><code>0x0000 0000</code></td><td style="text-align:left">Alias của Flash / System memory / SRAM tùy chân <code>BOOT0–BOOT1</code></td></tr><tr><td style="text-align:left"><strong>Flash</strong></td><td style="text-align:center"><code>0x0800 0000</code></td><td style="text-align:left">512 KB: bảng vector, <code>.text</code>, <code>.rodata</code>, bản gốc <code>.data</code></td></tr><tr><td style="text-align:left"><strong>CCM RAM</strong></td><td style="text-align:center"><code>0x1000 0000</code></td><td style="text-align:left">64 KB scratchpad, chỉ CPU truy cập</td></tr><tr><td style="text-align:left"><strong>System memory</strong></td><td style="text-align:center"><code>0x1FFF 0000</code></td><td style="text-align:left">Bootloader ROM của ST (nạp qua USART1 / USB DFU)</td></tr><tr><td style="text-align:left"><strong>SRAM (B)</strong></td><td style="text-align:center"><code>0x2000 0000</code></td><td style="text-align:left">112 + 16 KB: <code>.data</code>, <code>.bss</code>, heap (mọc lên), stack (mọc xuống)</td></tr><tr><td style="text-align:left"><strong>Peripheral (C)</strong></td><td style="text-align:center"><code>0x4000 0000</code></td><td style="text-align:left">APB1 <code>0x4000 0000</code>; APB2 <code>0x4001 0000</code>; AHB1 <code>0x4002 0000</code> (<code>GPIOA</code>)</td></tr><tr><td style="text-align:left"><strong>FSMC (D)</strong></td><td style="text-align:center"><code>0x6000 0000</code></td><td style="text-align:left">Bộ nhớ ngoài / LCD TFT 16-bit song song</td></tr><tr><td style="text-align:left"><strong>Private</strong></td><td style="text-align:center"><code>0xE000 0000</code></td><td style="text-align:left"><code>SysTick</code> (<code>0xE000 E010</code>), <code>NVIC</code> (<code>0xE000 E100</code>), <code>SCB</code>, <code>DWT</code>, <code>ITM</code></td></tr></tbody></table>
+<ul><li><strong>Bit-banding</strong> <em>(s18)</em>: Vùng <code>0x2200 0000</code> và <code>0x4200 0000</code> cho phép đọc/ghi từng bit của SRAM và ngoại vi bằng một lệnh duy nhất, không cần mặt nạ bit.</li></ul>
+<figure><img src="../hinh/c04_memory_map.png" alt="Memory map STM32F407 và bố trí chương trình" loading="lazy" /><figcaption>Memory map STM32F407 và bố trí chương trình</figcaption></figure>
+<h3>4.2. ★ Bố trí chương trình và Linker script (<code>.ld</code>) <em>(s19–s20)</em></h3>
+<ul><li><code>.isr_vector</code>: Bảng vector ngắt ở đầu Flash; <code>[0]</code> = giá trị MSP ban đầu, <code>[1]</code> = <code>Reset_Handler</code>.</li><li><code>.text</code> và <code>.rodata</code>: Mã lệnh và hằng số, nằm trong Flash (XIP).</li><li><code>.data</code>: Biến toàn cục/tĩnh <strong>có khởi tạo khác 0</strong> → có <strong>2 bản</strong>: bản gốc lưu trong Flash (<code>AT&gt; FLASH</code>), bản làm việc nằm trong SRAM (<code>&gt;RAM</code>). <code>Reset_Handler</code> chép từ <code>_sidata</code> sang <code>[_sdata, _edata)</code>.</li><li><code>.bss</code>: Biến toàn cục/tĩnh <strong>khởi tạo bằng 0</strong> (hoặc không khởi tạo) → <strong>không chiếm chỗ trong Flash</strong>, chỉ được <code>Reset_Handler</code> xóa về 0 trong SRAM từ <code>_sbss</code> đến <code>_ebss</code>.</li><li>Muốn đặt mảng vào CCM RAM: <code>__attribute__((section(&quot;.ccmram&quot;)))</code>.</li><li>Công cụ <code>arm-none-eabi-size</code> cho biết kích thước <code>text</code> / <code>data</code> / <code>bss</code> thực tế.</li></ul>
+<hr />
+<h2>5. Thiết bị nhập xuất số: GPIO &amp; UART <em>(s21–s29)</em></h2>
+<h3>5.1. Memory-mapped I/O &amp; 8 nhóm thanh ghi GPIO <em>(s22–s23)</em></h3>
+<p>Mỗi ngoại vi là một <strong>port controller</strong> với các thanh ghi dữ liệu, trạng thái, điều khiển ánh xạ vào không gian địa chỉ. <strong>Bắt buộc khai báo con trỏ <code>volatile</code></strong> khi truy cập thanh ghi ngoại vi. Trước khi dùng bất kỳ GPIO nào phải bật clock: <code>RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOxEN</code>.</p>
+<table><thead><tr><th style="text-align:left">Thanh ghi</th><th style="text-align:center">Offset</th><th style="text-align:left">Chức năng <em>(s23)</em></th></tr></thead><tbody><tr><td style="text-align:left"><code>MODER</code></td><td style="text-align:center"><code>0x00</code></td><td style="text-align:left">2 bit/chân: <code>00</code> input, <code>01</code> output, <code>10</code> alternate function, <code>11</code> analog</td></tr><tr><td style="text-align:left"><code>OTYPER</code></td><td style="text-align:center"><code>0x04</code></td><td style="text-align:left">1 bit/chân: <code>0</code> = push-pull, <code>1</code> = open-drain</td></tr><tr><td style="text-align:left"><code>OSPEEDR</code></td><td style="text-align:center"><code>0x08</code></td><td style="text-align:left">2 bit/chân: low / medium / fast / high speed</td></tr><tr><td style="text-align:left"><code>PUPDR</code></td><td style="text-align:center"><code>0x0C</code></td><td style="text-align:left">2 bit/chân: <code>00</code> không, <code>01</code> pull-up, <code>10</code> pull-down</td></tr><tr><td style="text-align:left"><code>IDR</code></td><td style="text-align:center"><code>0x10</code></td><td style="text-align:left">Chỉ đọc: mức logic thực tế trên 16 chân (sau Schmitt trigger)</td></tr><tr><td style="text-align:left"><code>ODR</code></td><td style="text-align:center"><code>0x14</code></td><td style="text-align:left">Đọc/ghi: giá trị đầu ra (đọc-sửa-ghi, <strong>không nguyên tử</strong>)</td></tr><tr><td style="text-align:left"><code>BSRR</code></td><td style="text-align:center"><code>0x18</code></td><td style="text-align:left">Ghi 1 vào bit <code>n</code> = set, bit <code>n+16</code> = reset (<strong>nguyên tử</strong>, an toàn với ngắt)</td></tr><tr><td style="text-align:left"><code>AFRL</code>/<code>AFRH</code></td><td style="text-align:center"><code>0x20</code>/<code>0x24</code></td><td style="text-align:left">4 bit/chân: chọn <code>AF0–AF15</code> (<code>AF7</code> = USART1, <code>AF2</code> = TIM3)</td></tr></tbody></table>
+<h3>5.2. ★ Cấu hình điện chân GPIO &amp; định luật Ohm <em>(s24–s25)</em></h3>
+<ul><li><strong>Push-pull:</strong> Hai transistor (một kéo lên VDD, một kéo xuống GND); chủ động cả hai mức. Không được nối chung nhiều đầu ra push-pull → đoản mạch.</li><li><strong>Open-drain:</strong> Chỉ có transistor kéo xuống; mức cao nhờ điện trở kéo lên. Nhiều thiết bị nối chung một dây an toàn (wired-AND); <strong>bắt buộc cho I²C</strong>.</li><li><strong>Pull-up / Pull-down:</strong> Điện trở nội <code>~40 kΩ</code> tránh đầu vào thả nổi.</li><li>Nút <code>K0</code> (<code>PE4</code>) nối GND khi nhấn → cần <strong>pull-up</strong>, nhấn đọc <code>0</code>.</li><li>Nút <code>K_UP</code> (<code>PA0</code>) nối 3V3 khi nhấn → cần <strong>pull-down</strong>, nhấn đọc <code>1</code>.</li><li><strong>Schmitt trigger:</strong> Bộ so sánh có trễ (hysteresis) ở đầu vào số, làm sạch sườn xung chậm/nhiễu (nhưng <strong>không</strong> thay thế chống rung phím phần mềm 10–20 ms).</li><li><strong>Định luật Ohm &amp; giới hạn dòng:</strong> $I = V_R / R$. Ví dụ giáo trình: $V_{DD} = 3\text{ V}$, LED sụt áp $2\text{ V} \Rightarrow V_R = 1\text{ V}$. Để $I \le 18\text{ mA}$ cần $R \ge 1/0.018 \approx 56\ \Omega$. Dùng $R = 100\ \Omega \Rightarrow I = 10\text{ mA}$, $P_R = 10\text{ mW}$, $P_{\text{LED}} = 20\text{ mW}$. Trên STM32F407: tối đa ~25 mA/chân, tổng ~120 mA/chip. Tải lớn cần mạch công suất &amp; cách ly quang (<code>PC817</code>).</li></ul>
+<h3>5.3. ★ UART: khung dữ liệu và tốc độ baud <em>(s27–s29)</em></h3>
+<ul><li>Truyền <strong>nối tiếp (serial)</strong> ít dây, ít bị skew hơn song song, có thể đẩy tần số rất cao.</li><li>Trên STM32F407 Black: <strong>USART1</strong> = <code>PA9</code> (TX), <code>PA10</code> (RX), nằm trên <strong>APB2 (84 MHz)</strong>, dùng <code>AF7</code>.</li><li><strong>Khung dữ liệu UART:</strong> Đường truyền nghỉ ở mức <strong>cao (1)</strong> → <strong>Start bit = 0</strong> → <strong>8 bit dữ liệu</strong> (LSB trước) → <strong>Parity</strong> (tùy chọn) → <strong>1 hoặc 2 Stop bit = 1</strong>.</li><li>Sai số <strong>baud rate</strong> giữa hai bên vượt quá <strong>2–3%</strong> sẽ hỏng dữ liệu. STM32 dùng thanh ghi <code>USARTx-&gt;BRR</code> để chia clock.</li><li>Hàm <code>HAL_UART_Transmit</code> là hàm chặn (blocking); muốn không chặn thì dùng <code>_IT</code> hoặc <code>_DMA</code>.</li></ul>
+<figure><img src="../hinh/c04_uart_pwm.png" alt="Sơ đồ khung dữ liệu UART và xung PWM" loading="lazy" /><figcaption>Sơ đồ khung dữ liệu UART và xung PWM</figcaption></figure>
+<hr />
+<h2>6. ★ PWM, cảm biến – cơ cấu chấp hành &amp; gỡ lỗi <em>(s30–s36)</em></h2>
+<h3>6.1. PWM (Pulse Width Modulation) <em>(s31–s33)</em></h3>
+<ul><li>Chuyển đổi nhanh giữa hai mức điện áp ở tần số cố định, thay đổi độ rộng mức cao để tải (chậm) tự lấy trung bình: $$f_{\text{PWM}} = \frac{\text{TIMCLK}}{(\text{PSC} + 1) \times (\text{ARR} + 1)}, \qquad \text{Duty} = \frac{\text{CCR}}{\text{ARR} + 1}$$</li><li><strong>Ví dụ <code>TIM3_CH1</code> (<code>PA6</code>, <code>AF2</code>)</strong> <em>(s31–s32)</em>: <code>TIM3</code> thuộc APB1 → <code>TIMCLK = 84 MHz</code>. Chọn <code>PSC = 83</code> (1 MHz), <code>ARR = 999</code> (<code>f_PWM = 1 kHz</code>, 1000 mức duty), <code>CCR1 = 250</code> (<code>duty = 25%</code>).</li><li>Đánh đổi: tăng <code>ARR</code> thì <strong>độ phân giải duty tăng</strong> nhưng <strong>tần số giảm</strong>.</li><li>Khi lập trình thanh ghi (CMSIS), bật <code>OC1PE</code> và <code>ARPE</code> (preload) để <code>ARR</code>/<code>CCR</code> chỉ cập nhật ở đầu chu kỳ mới, tránh tạo xung méo <em>(s33)</em>.</li></ul>
+<h3>6.2. Cảm biến &amp; cơ cấu chấp hành <em>(s34)</em></h3>
+<ul><li>Cảm biến: <code>MPU6050</code> (I²C1: PB6/PB7), encoder quay (TIM chế độ Encoder 2 kênh A/B), micro (ADC1+DMA circular hoặc I2S), công tắc (GPIO pull-up/pull-down).</li><li>Cơ cấu chấp hành: LED (GPIO/PWM qua trở hạn dòng), động cơ DC (PWM + cầu H <code>L298</code>/<code>DRV8833</code>), servo (xung 50 Hz, độ rộng <code>1–2 ms</code>, chu kỳ <code>20 ms</code>).</li></ul>
+<h3>6.3. Kiểm thử vs Gỡ lỗi <em>(s35–s36)</em></h3>
+<ul><li><strong>Kiểm thử (Test):</strong> Phát hiện <strong>sự tồn tại</strong> của lỗi (có kế hoạch, lặp lại được, kết quả đạt/không đạt).</li><li><strong>Gỡ lỗi (Debug):</strong> Tìm <strong>nguyên nhân và vị trí</strong> lỗi (khám phá).</li><li>Gỡ lỗi nhúng khó vì ít khả năng quan sát, lỗi phụ thuộc thời gian/ngắt, <em>heisenbug</em>, lỗi HW/SW lẫn lộn.</li><li><strong>Tiến trình gỡ lỗi 5 bước:</strong> (1) Tái hiện lỗi → (2) Thu hẹp phạm vi (<code>git bisect</code>, tắt từng module) → (3) Lập giả thuyết → (4) Kiểm chứng bằng đo (ST-LINK/GDB, UART/SWO, toggle GPIO + logic analyzer) → (5) Sửa nguyên nhân &amp; thêm test hồi quy.</li></ul>
+<hr />
+<h2>7. Ví dụ giải từng bước (bài tập Tuần 4) <em>(s38)</em></h2>
+<h3>Ví dụ 1 (Bài 4): Bảng bus, tần số bus và TIMCLK</h3>
+<table><thead><tr><th style="text-align:left">Ngoại vi</th><th style="text-align:center">Bus</th><th style="text-align:center">Tần số bus</th><th style="text-align:center">TIMCLK</th></tr></thead><tbody><tr><td style="text-align:left"><code>USART1</code></td><td style="text-align:center">APB2</td><td style="text-align:center">84 MHz</td><td style="text-align:center">—</td></tr><tr><td style="text-align:left"><code>USART2</code></td><td style="text-align:center">APB1</td><td style="text-align:center">42 MHz</td><td style="text-align:center">—</td></tr><tr><td style="text-align:left"><code>TIM3</code></td><td style="text-align:center">APB1</td><td style="text-align:center">42 MHz</td><td style="text-align:center"><strong>84 MHz</strong> (<code>42 × 2</code>)</td></tr><tr><td style="text-align:left"><code>TIM1</code></td><td style="text-align:center">APB2</td><td style="text-align:center">84 MHz</td><td style="text-align:center"><strong>168 MHz</strong> (<code>84 × 2</code>)</td></tr><tr><td style="text-align:left"><code>SPI1</code></td><td style="text-align:center">APB2</td><td style="text-align:center">84 MHz</td><td style="text-align:center">—</td></tr><tr><td style="text-align:left"><code>ADC1</code></td><td style="text-align:center">APB2</td><td style="text-align:center">84 MHz</td><td style="text-align:center">—</td></tr></tbody></table>
+<h3>Ví dụ 2 (Bài 5): Tính <code>PSC</code> và <code>ARR</code> cho <code>TIM3</code> tạo PWM 20 kHz (độ phân giải ≥ 100 mức)</h3>
+<p><code>TIM3</code> nằm trên APB1 nên <code>TIMCLK = 84 MHz</code>. Ta cần:</p>
+<p>$$(\text{PSC} + 1)(\text{ARR} + 1) = \frac{84\,000\,000}{20\,000} = 4200, \qquad \text{ARR} + 1 \ge 100$$ Hai cặp hợp lệ:</p>
+<ul><li><strong>Cặp 1 (độ phân giải cao nhất):</strong> <code>PSC = 0</code> (<code>PSC + 1 = 1</code>) → <code>ARR = 4199</code> (<code>ARR + 1 = 4200</code> mức duty).</li><li><strong>Cặp 2:</strong> <code>PSC = 20</code> (<code>PSC + 1 = 21</code>) → <code>ARR = 199</code> (<code>ARR + 1 = 200</code> mức duty).</li></ul>
+<hr />
+<h2>8. Lỗi hay nhầm</h2>
+<ol><li><strong>Quên nhân đôi clock cho Timer trên APB:</strong> <code>TIM3</code> ở APB1 (42 MHz) nhưng <code>TIMCLK = 84 MHz</code>, dẫn đến tính sai <code>f_PWM</code> đi 2 lần.</li><li><strong>Dùng DMA với CCM RAM:</strong> <code>CCM 64 KB</code> chỉ nối vào D-bus của CPU, DMA không thể đọc/ghi vào vùng này.</li><li><strong>Quên bật clock ngoại vi (<code>RCC-&gt;AHB1ENR</code>):</strong> Sau reset, mọi clock ngoại vi đều tắt.</li><li><strong>Dùng <code>ODR</code> thay vì <code>BSRR</code> trong hệ có ngắt:</strong> <code>ODR |= ...</code> là thao tác đọc-sửa-ghi không nguyên tử, có thể gây race condition.</li><li><strong>Nhầm <code>.bss</code> chiếm chỗ Flash:</strong> <code>.bss</code> chỉ có kích thước để <code>Reset_Handler</code> xóa 0 trong SRAM, <strong>không</strong> tốn bộ nhớ Flash.</li><li><strong>Quên <code>volatile</code> cho con trỏ thanh ghi ngoại vi hoặc biến dùng chung với ISR.</strong></li></ol>
+<hr />
+<h2>9. Tóm tắt công thức</h2>
+<ul><li>Số vị trí địa chỉ với $N$ bit bus địa chỉ: $2^N$.</li><li>Định luật Ohm hạn dòng LED: $I = \dfrac{V_{DD} - V_{\text{LED}}}{R}$, công suất $P = V \cdot I$.</li><li>Tần số PWM trên STM32: $f_{\text{PWM}} = \dfrac{\text{TIMCLK}}{(\text{PSC} + 1)(\text{ARR} + 1)}$.</li><li>Chu kỳ làm việc PWM: $\text{Duty} = \dfrac{\text{CCR}}{\text{ARR} + 1}$.</li><li><code>TIMCLK</code> khi prescaler APB &gt; 1: $\text{TIMCLK} = 2 \times f_{\text{APB}}$ (APB1: 84 MHz, APB2: 168 MHz).</li></ul>
+  </main>
+</body>
+</html>

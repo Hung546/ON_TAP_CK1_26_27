@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 5: Thủ tục x86-64, Đệ quy &amp; Dịch ngược (Reverse Engineering)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 5: Thủ tục x86-64, Đệ quy &amp; Dịch ngược (Reverse Engineering)</h1>
+<p><strong>Nguồn:</strong> <code>Tuan07-8-9-procedure64-reverse.pdf</code> (57 trang — ThS. Đỗ Thị Thu Hiền, <code>hiendtt@uit.edu.vn</code>). <strong>Cú pháp slide:</strong> <strong>AT&amp;T syntax</strong> — phần x86-64 procedure &amp; <code>pcount_r</code> 64-bit dùng <strong>x86-64</strong>; phần <code>pcount_r</code> 32-bit và Bài tập 1–3 (<code>fgets</code>/<code>printf</code>/<code>scanf</code>) dùng <strong>IA32</strong>.</p>
+<h2>1. Mục tiêu chương</h2>
+<ul><li>So sánh rõ cơ chế gọi hàm <strong>x86-64 (System V AMD64)</strong> với <strong>IA32</strong> (thanh ghi truyền tham số, bỏ <code>%rbp</code>, cấp phát stack một lần) (<code>Tuan07-8-9</code>, tr. 5–13, 25–26).</li><li>Đọc hiểu các ví dụ x86-64 tiêu biểu: <code>swap_l</code>, <code>incr</code>, <code>swap_a</code> (mảng cục bộ dưới <code>%rsp</code>), <code>call_incr</code>, <code>swap_ele_su</code> (callee-saved <code>%rbx</code>, <code>%rbp</code> + biến toàn cục <code>sum(%rip)</code>) (<code>Tuan07-8-9</code>, tr. 14–24).</li><li>Phân tích hàm <strong>đệ quy <code>pcount_r</code></strong> trên cả IA32 và x86-64 (<code>Tuan07-8-9</code>, tr. 28–40).</li><li>Giải bài tập dựng stack frame gọi hàm thư viện IA32 (<code>fgets</code>, <code>printf</code>, <code>scanf</code>) (<code>Tuan07-8-9</code>, tr. 42–46).</li><li>Nắm quy trình và công cụ <strong>dịch ngược (Reverse Engineering)</strong>: <code>objdump</code>, <code>GDB</code>, <code>IDA Pro</code> (<code>Tuan07-8-9</code>, tr. 48–54; liên hệ thêm <code>3-GHN</code>, tr. 41, 45).</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm ★ (dễ thi)</h2>
+<p>Căn cứ <code>DeCuong</code> (<code>G3.1</code>, <code>G3.2</code>, Buổi 8 &amp; Lab 3–4 Bomb Lab) và bài tập <code>Tuan07-8-9</code>:</p>
+<ol><li>★ <strong>Thứ tự 6 thanh ghi truyền tham số System V AMD64:</strong> <code>%rdi, %rsi, %rdx, %rcx, %r8, %r9</code> (tham số $\ge 7$ qua stack); trả về <code>%rax</code> (<code>Tuan07-8-9</code>, tr. 8–10).</li><li>★ <strong>Phân biệt Caller-saved vs Callee-saved x86-64:</strong> callee-saved là <code>%rbx, %rbp, %r12–%r15</code> (+ <code>%rsp</code> đặc biệt) (<code>Tuan07-8-9</code>, tr. 10–12).</li><li>★ <strong>Cấp phát &amp; truy xuất stack theo <code>%rsp</code></strong> không cần <code>%rbp</code>, và <strong>red zone</strong> (vd <code>swap_a</code> ghi <code>-16(%rsp)</code>, <code>-24(%rsp)</code> không cần <code>subq</code>) (<code>Tuan07-8-9</code>, tr. 16–24).</li><li>★ <strong>Đệ quy <code>pcount_r</code>:</strong> vì sao phải lưu giá trị <code>x</code> (hoặc <code>x &amp; 1</code>) vào thanh ghi callee-saved <code>%ebx</code>/<code>%rbx</code> trước lệnh <code>call pcount_r</code> (<code>Tuan07-8-9</code>, tr. 28–40).</li><li>★ <strong>Vẽ stack frame khi gọi <code>fgets</code> / <code>scanf</code></strong> (Bài tập 1–3, <code>Tuan07-8-9</code>, tr. 42–46).</li><li>★ <strong>So sánh công cụ dịch ngược:</strong> <code>objdump</code> (tĩnh, AT&amp;T) vs <code>GDB</code> (động, AT&amp;T) vs <code>IDA Pro</code> (tĩnh + động, Intel, GUI/decompiler) (<code>Tuan07-8-9</code>, tr. 50–52).</li></ol>
+<hr />
+<h2>3. Cơ chế &amp; phương pháp</h2>
+<h3>3.1. So sánh gọi hàm IA32 vs x86-64 (System V AMD64) (<code>Tuan07-8-9</code>, tr. 5–13, 25–26)</h3>
+<figure><img src="../hinh/ch05_x86_64_stack_and_call.png" alt="Stack x86-64 call_incr và bảng so sánh IA32 vs x86-64" loading="lazy" /><figcaption>Stack x86-64 call_incr và bảng so sánh IA32 vs x86-64</figcaption></figure>
+<p><em>Cách đọc hình:</em> Phần A theo dõi stack của <code>call_incr()</code> qua 3 mốc: vào hàm (<code>%rsp</code> trỏ return address), sau <code>subq $16, %rsp</code> + gán <code>v1 = 15213</code> tại <code>8(%rsp)</code>, và sau khi <code>incr(&amp;v1, 3000)</code> sửa <code>v1</code> thành <code>18213</code> và trả về <code>15213</code> trong <code>%rax</code>. Phần B tóm tắt 8 khác biệt cốt lõi giữa IA32 và x86-64.</p>
+<ul><li><strong>Điểm giống:</strong> đều dùng stack và <code>call</code>/<code>ret</code> để lưu/lấy <strong>return address</strong> (nhưng trên IA32 là <strong>4 byte</strong>, x86-64 là <strong>8 byte</strong>).</li><li><strong>Truyền tham số x86-64:</strong> 6 tham số đầu qua <code>%rdi, %rsi, %rdx, %rcx, %r8, %r9</code>. Nếu $&gt;6$ tham số, tham số 7 trở đi đẩy qua stack.</li><li><strong>Tối ưu stack frame x86-64:</strong><ul><li>Hàm lá (leaf function) đơn giản có thể <strong>không cần stack frame</strong> (vd <code>swap_l</code>, <code>incr</code>).</li><li>Cấp phát <strong>cả frame một lần</strong> bằng <code>subq $N, %rsp</code> ở đầu hàm, thu hồi bằng <code>addq $N, %rsp</code> ở cuối hàm.</li><li>Bỏ qua frame pointer <code>%rbp</code> khi không cần (mọi truy xuất dùng offset dương theo <code>%rsp</code>).</li><li><strong><code>swap_a</code> (<code>Tuan07-8-9</code>, tr. 16):</strong> minh họa vùng nhớ nhỏ ngay dưới <code>%rsp</code> (<strong>red zone</strong> — theo System V AMD64 là 128 byte không bị signal handler ghi đè ở leaf function) dùng lưu mảng cục bộ <code>loc[0]</code>, <code>loc[1]</code> tại <code>-24(%rsp)</code>, <code>-16(%rsp)</code> mà không cần <code>subq</code>.</li></ul></li><li><strong>Đối chiếu nhanh Microsoft x64 ABI (Windows):</strong> xem <strong>Chương 2, mục 3.6</strong> (<code>3-GHN</code>, tr. 34, 40) — dùng <code>RCX, RDX, R8, R9</code> + bắt buộc <strong>32-byte shadow space</strong>.</li></ul>
+<h3>3.2. Truy cập biến toàn cục trên x86-64 (<code>Tuan07-8-9</code>, tr. 22–23)</h3>
+<p>Trong <code>swap_ele_su</code>: <code>addq %rax, sum(%rip)</code> dùng chế độ <strong>RIP-relative addressing</strong> để tham chiếu biến toàn cục <code>sum</code> (hỗ trợ PIE / mã độc lập vị trí).</p>
+<h3>3.3. Dịch ngược (Reverse Engineering) (<code>Tuan07-8-9</code>, tr. 48–52; <code>3-GHN</code>, tr. 41, 45)</h3>
+<ul><li><strong>Khái niệm:</strong> chuyển từ file thực thi (machine code / binary) về hợp ngữ để đọc hiểu logic khi không có mã nguồn.</li><li><strong>So sánh 3 công cụ chính trong slide:</strong></li></ul>
+<table><thead><tr><th style="text-align:left">Công cụ</th><th style="text-align:left">Loại phân tích</th><th style="text-align:left">Giao diện</th><th style="text-align:left">Cú pháp mặc định</th><th style="text-align:left">Điểm mạnh / Hạn chế</th></tr></thead><tbody><tr><td style="text-align:left"><strong><code>objdump</code></strong></td><td style="text-align:left">Tĩnh (static)</td><td style="text-align:left">CLI (Linux)</td><td style="text-align:left">AT&amp;T (<code>-M intel</code> để đổi)</td><td style="text-align:left">Nhẹ, nhanh; chỉ liệt kê asm, không có phân tích nâng cao</td></tr><tr><td style="text-align:left"><strong><code>GDB</code></strong></td><td style="text-align:left">Động (dynamic)</td><td style="text-align:left">CLI (Linux)</td><td style="text-align:left">AT&amp;T</td><td style="text-align:left">Phải chạy chương trình; xem trực tiếp thanh ghi, bộ nhớ, stack, breakpoint</td></tr><tr><td style="text-align:left"><strong><code>IDA Pro</code></strong></td><td style="text-align:left">Tĩnh + Động</td><td style="text-align:left">GUI (Windows/...)</td><td style="text-align:left">Intel</td><td style="text-align:left">Nhiều cửa sổ phân tích control flow, cross-ref, có thể sinh mã giả C</td></tr></tbody></table>
+<ul><li><strong>Chiến lược đọc Assembly 6 bước</strong> (<code>3-GHN</code>, tr. 45): (1) Xác định kiến trúc &amp; định dạng file → (2) Tìm entry point / ranh giới hàm → (3) Tìm strings, imports, references → (4) Nhận diện calling convention → (5) Đọc basic blocks &amp; control flow → (6) Theo dõi data flow qua thanh ghi/bộ nhớ (tập trung trả lời: <em>&quot;hàm này nhận gì, làm gì, trả gì?&quot;</em>).</li></ul>
+<hr />
+<h2>4. Ví dụ giải từng bước &amp; đối chiếu <code>gcc</code>/<code>objdump</code></h2>
+<h3>Ví dụ 1: <code>swap_l</code>, <code>incr</code> &amp; <code>call_incr</code> (<code>Tuan07-8-9</code>, tr. 14–21)</h3>
+<pre><code class="language-asm"># Kết quả objdump -d thực tế (gcc 15.2.0 -O1, x86-64):
+&lt;swap_l&gt;:
+  11d4: endbr64
+  11d8: mov  (%rdi),%rax     # t0 = *xp
+  11db: mov  (%rsi),%rdx     # t1 = *yp
+  11de: mov  %rdx,(%rdi)     # *xp = t1
+  11e1: mov  %rax,(%rsi)     # *yp = t0
+  11e4: ret                  # không cần stack frame!
+
+&lt;incr&gt;:
+  11e5: endbr64
+  11e9: mov  (%rdi),%rax     # x = *p (lưu luôn làm return value!)
+  11ec: add  %rax,%rsi       # y = val + x
+  11ef: mov  %rsi,(%rdi)     # *p = y
+  11f2: ret
+
+&lt;call_incr&gt;:
+  11f3: endbr64
+  11f7: mov  $0x8292,%eax    # 0x8292 = 33426!
+  11fc: ret</code></pre>
+<p><em>Ghi chú khác biệt quan trọng với slide:</em></p>
+<ul><li>Với <strong><code>gcc -O1</code></strong>, trình biên dịch tự <strong>inline <code>incr</code></strong> và gập hằng (<strong>constant folding</strong>) toàn bộ <code>call_incr()</code> thành đúng 1 lệnh <code>mov $0x8292, %eax</code> (<code>15213 + 18213 = 33426</code>).</li><li>Với <strong><code>gcc -Og</code></strong>, <code>call_incr()</code> vẫn cấp phát stack (<code>sub $0x18, %rsp</code>), nhưng Ubuntu GCC bật mặc định <strong>Stack Canary</strong> (<code>mov %fs:0x28, %rax</code> lưu ở <code>0x8(%rsp)</code> và kiểm tra <code>__stack_chk_fail@plt</code> trước <code>ret</code>). Slide dùng bản compiler cũ không bật canary nên chỉ <code>subq $16, %rsp</code>.</li></ul>
+<h3>Ví dụ 2: Đệ quy <code>pcount_r(unsigned long x)</code> (<code>Tuan07-8-9</code>, tr. 34–40)</h3>
+<pre><code class="language-c">long pcount_r(unsigned long x) {
+    if (x == 0) return 0;
+    else return (x &amp; 1) + pcount_r(x &gt;&gt; 1);
+}</code></pre>
+<pre><code class="language-asm"># gcc 15.2.0 -O1 (x86-64):
+&lt;pcount_r&gt;:
+  11fd: endbr64
+  1201: push %rbx            # lưu callee-saved %rbx cũ lên stack
+  1202: mov  %rdi,%rbx       # sao chép x vào %rbx (an toàn qua lời gọi đệ quy)
+  1205: test %rdi,%rdi       # kiểm tra x == 0?
+  1208: jne  120f            # nếu x != 0 thì đi đệ quy
+  120a: mov  %rbx,%rax       # base case: %rax = 0 (vì %rbx == %rdi == 0)
+  120d: pop  %rbx            # khôi phục %rbx
+  120e: ret
+  120f: shr  $1,%rdi         # tham số đệ quy: x &gt;&gt; 1
+  1212: call 11fd &lt;pcount_r&gt; # %rax = pcount_r(x &gt;&gt; 1)
+  1217: and  $0x1,%ebx       # lấy bit thấp (x &amp; 1) từ %rbx đã được bảo toàn
+  121a: add  %rax,%rbx       # %rbx = (x &amp; 1) + pcount_r(x &gt;&gt; 1)
+  121d: jmp  120a            # chuyển vào %rax, pop %rbx, ret</code></pre>
+<ul><li><strong>Tại sao không giữ <code>x</code> trong <code>%rdi</code>?</strong> Vì <code>%rdi</code> là <strong>caller-saved</strong>, lời gọi đệ quy <code>call pcount_r</code> sẽ ghi đè <code>%rdi</code> bằng <code>x &gt;&gt; 1</code>!</li><li>Kết quả chạy với <code>x = 0xB5</code> (<code>10110101₂</code>): <strong><code>5</code></strong>.</li><li><em>(Ghi chú nhỏ về slide tr. 34)</em>: slide có lệnh <code>rep; ret</code> cuối hàm (mẹo tối ưu branch predictor trên CPU AMD cũ); <code>gcc 15.2.0</code> không còn chèn <code>rep;</code> nữa mà chỉ dùng <code>ret</code>.</li></ul>
+<h3>Ví dụ 3: Bài tập 3 (<code>Tuan07-8-9</code>, tr. 44–46) — <code>scanf(&quot;%x %x&quot;, &amp;y, &amp;x)</code> (IA32)</h3>
+<p>Ban đầu khi vào <code>proc</code>: <code>%esp = 0x800040</code>, <code>%ebp = 0x800060</code>.</p>
+<ol><li><code>pushl %ebp</code> → <code>%esp = 0x80003C</code>, <code>Mem[0x80003C] = 0x800060</code>.</li><li><code>movl %esp, %ebp</code> → <strong><code>%ebp = 0x80003C</code></strong>.</li><li><code>subl $40, %esp</code> → <strong><code>%esp = 0x80003C - 0x28 = 0x800014</code></strong>.</li><li>Truyền 3 tham số cho <code>scanf</code> (qua <code>mov</code> vào <code>(%esp)</code>):<ul><li><code>(%esp)</code> = <code>.LC0</code> (chuỗi định dạng <code>&quot;%x %x&quot;</code> — tham số 1).</li><li><code>4(%esp)</code> = <code>%ebp - 8 = 0x800034</code> (<code>&amp;y</code> — tham số 2).</li><li><code>8(%esp)</code> = <code>%ebp - 4 = 0x800038</code> (<code>&amp;x</code> — tham số 3).</li></ul></li><li><code>call scanf</code> đẩy Return Address (4B) vào <code>0x800010</code> (<code>%esp</code> giảm còn <code>0x800010</code>).</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ul><li><strong>Nhầm thứ tự 6 thanh ghi tham số Linux x86-64:</strong> hay đổi <code>%rsi</code>/<code>%rdi</code> hoặc nhầm sang thứ tự Windows (<code>RCX, RDX, R8, R9</code>). Mẹo nhớ Linux: <strong>DI–SI–D–C–8–9</strong> (<code>%rdi, %rsi, %rdx, %rcx, %r8, %r9</code>).</li><li><strong>Tưởng x86-64 luôn có <code>pushq %rbp; movq %rsp, %rbp</code>:</strong> sai — GCC thường bỏ <code>%rbp</code> và truy xuất stack trực tiếp qua <code>%rsp</code>.</li><li><strong>Quên tính <code>call</code> làm giảm <code>%rsp</code> / <code>%esp</code>:</strong> trong Bài tập 2 (<code>Tuan07-8-9</code>, tr. 43), sau <code>call fgets</code>, <code>%esp</code> giảm thêm 4 byte từ <code>0x8000EC</code> xuống <code>0x8000E8</code> để chứa Return Address.</li><li><strong>Nhầm cú pháp mặc định của <code>objdump</code>/<code>GDB</code> vs <code>IDA Pro</code>:</strong> <code>objdump</code> và <code>GDB</code> mặc định <strong>AT&amp;T</strong>, còn <code>IDA Pro</code> mặc định <strong>Intel</strong>.</li></ul>
+<hr />
+<h2>6. Tóm tắt công thức / lệnh</h2>
+<ul><li>System V AMD64 args: <strong><code>%rdi</code>, <code>%rsi</code>, <code>%rdx</code>, <code>%rcx</code>, <code>%r8</code>, <code>%r9</code></strong> → arg 7+ trên stack; return: <strong><code>%rax</code></strong>.</li><li>Caller-saved (x64): <code>%rax, %rdi, %rsi, %rdx, %rcx, %r8, %r9, %r10, %r11</code>.</li><li>Callee-saved (x64): <strong><code>%rbx, %rbp, %r12, %r13, %r14, %r15</code></strong> (+ <code>%rsp</code> đặc biệt).</li><li>Red zone (System V AMD64): <strong>128 byte</strong> dưới <code>%rsp</code> (không bị ghi đè trong leaf function).</li><li>Biến toàn cục PIC: <code>symbol(%rip)</code>.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

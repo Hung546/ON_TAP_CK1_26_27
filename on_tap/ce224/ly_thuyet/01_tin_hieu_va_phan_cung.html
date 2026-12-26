@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhóm 1: Tín hiệu và Phần cứng (Chuyên đề 1–4)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <a class="action-btn" href="../tom_tat_nhanh.html">▶ Tóm tắt nhanh</a>
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Nhóm 1: Tín hiệu và Phần cứng <em>(Chuyên đề 1–4)</em></h1>
+<blockquote><p><strong>Nguồn duy nhất (theo dặn dò giảng viên):</strong> <code>CE224_On_tap.docx</code> (V5, Chuyên đề 1–4) và phạm vi câu hỏi <code>CE224_De_A.docx</code> (câu 1–8) &amp; <code>CE224_De_B.docx</code> (câu 1–8). <strong>Cấu trúc đề thi mới:</strong> <strong>75 phút</strong> · <em>Không sử dụng tài liệu, được dùng máy tính cầm tay</em> · <strong>30 câu trắc nghiệm (7,5 đ, 0,25 đ/câu) + 1 câu tự luận (2,5 đ)</strong>. <strong>Ghi chú:</strong> Toàn bộ tài liệu slide cũ đã được lưu trữ tách riêng tại <code>_luu_tru_slide_cu/</code> để bạn tập trung 100% vào phạm vi thi.</p></blockquote>
+<hr />
+<h2>Bản đồ chuyên đề Nhóm 1</h2>
+<table><thead><tr><th style="text-align:center">Chuyên đề</th><th style="text-align:left">Nội dung cốt lõi</th><th style="text-align:center">Đánh dấu</th></tr></thead><tbody><tr><td style="text-align:center"><strong>1</strong></td><td style="text-align:left">Từ yêu cầu đến sơ đồ khối · dải điện áp · lưu trữ Flash/SRAM · chống dội nút nhấn</td><td style="text-align:center">Trọng tâm</td></tr><tr><td style="text-align:center"><strong>2</strong></td><td style="text-align:left">ADC, mã số lượng tử hóa và dung lượng lưu trữ</td><td style="text-align:center">Trọng tâm</td></tr><tr><td style="text-align:center"><strong>3</strong></td><td style="text-align:left">Timer, chu kỳ, tần số, duty cycle và chụp modulo qua tràn</td><td style="text-align:center">Có phần <code>[MỞ RỘNG]</code></td></tr><tr><td style="text-align:center"><strong>4</strong></td><td style="text-align:left">Cache ánh xạ trực tiếp, cục bộ thời gian/không gian, hit/miss và AMAT</td><td style="text-align:center">Trọng tâm</td></tr></tbody></table>
+<hr />
+<h2>Chuyên đề 1. Từ yêu cầu đến sơ đồ khối (<code>CE224_On_tap.docx</code>, tr. 2–3)</h2>
+<h3>1.1. Ý tưởng cốt lõi ★</h3>
+<p>Luôn bắt đầu bằng <strong>3 câu hỏi thiết kế</strong>:</p>
+<ol><li><strong>Cần đo gì?</strong> <em>(đầu vào)</em></li><li><strong>Bộ điều khiển phải quyết định gì?</strong> <em>(xử lý)</em></li><li><strong>Thiết bị cần tác động ra sao?</strong> <em>(đầu ra)</em></li></ol>
+<table><thead><tr><th style="text-align:left">Loại tín hiệu đầu vào</th><th style="text-align:left">Khối ngoại vi tương ứng trên MCU</th></tr></thead><tbody><tr><td style="text-align:left">Điện áp analog</td><td style="text-align:left"><strong>ADC</strong></td></tr><tr><td style="text-align:left">Mức logic <code>0 / 1</code></td><td style="text-align:left"><strong>GPIO</strong> <em>(chú ý chống dội nếu là nút nhấn)</em></td></tr><tr><td style="text-align:left">Chuỗi xung</td><td style="text-align:left"><strong>Timer / Counter</strong> <em>(bộ đếm/chụp cạnh phần cứng)</em></td></tr><tr><td style="text-align:left">Bản tin số</td><td style="text-align:left">Giao tiếp <strong>UART / SPI / I2C</strong></td></tr></tbody></table>
+<figure><img src="../hinh/docx_cd01_so_do_khoi.png" alt="Đường tín hiệu và nguồn tải tách biệt" loading="lazy" /><figcaption>Đường tín hiệu và nguồn tải tách biệt</figcaption></figure>
+<p><em>Cách đọc hình:</em> Chuỗi xử lý đi một chiều từ trái sang phải; <strong>tầng công suất (nguồn tải 12 V)</strong> tách riêng khỏi chân logic của MCU.</p>
+<h3>1.2. Công thức &amp; quy tắc</h3>
+<p>$$\text{đầu vào} \longrightarrow \text{điều hòa tín hiệu / ADC} \longrightarrow \text{MCU} \longrightarrow \text{PWM / driver} \longrightarrow \text{tải}$$</p>
+<p>$$\text{cảm biến } 0{,}2\text{–}2{,}8\text{ V} \subset \text{dải ADC } 0\text{–}3{,}3\text{ V}$$</p>
+<h3>1.3. Ví dụ giải theo bước</h3>
+<ul><li><strong>Bài toán:</strong> Đèn sáng hơn khi môi trường tối. Cảm biến xuất <code>0,2–2,8 V</code> (nằm trong dải ADC <code>0–3,3 V</code>); đèn dùng nguồn <code>12 V</code> riêng.</li><li><strong>Lời giải:</strong> Nối cảm biến → <code>ADC</code> → <code>MCU</code> đổi số đo thành <code>duty PWM</code> → qua <strong>driver</strong> phù hợp để đóng/cắt nguồn tải <code>12 V</code>.</li><li><strong>Kiểm tra:</strong> Đối chiếu dải điện áp trước khi nối; che cảm biến từ từ và theo dõi đồng thời <code>số ADC – duty – độ sáng</code>.</li></ul>
+<h3>1.4. Tự luyện &amp; đáp số</h3>
+<ul><li><strong>Đề:</strong> Cảm biến xuất <code>0–5 V</code>, bộ chia lý tưởng có tỷ lệ <code>0,6</code> → dải vào ADC còn <code>0–3 V</code>. Nêu thêm 2 điều kiện phần cứng phải kiểm tra trước khi nối.</li><li><strong>Đáp số:</strong> <em>(Dải <code>0,2–2,8 V</code> ban đầu không cần giảm áp.)</em> Với bộ chia tỷ lệ <code>0,6</code> đưa về <code>0–3 V</code>, cần kiểm tra thêm: <strong>(1) sai số điện trở</strong>, <strong>(2) trở kháng nguồn</strong>, và <strong>(3) điện áp cực đại khi nguồn sai lệch</strong>.</li></ul>
+<h3>1.5. Điểm hay ra trắc nghiệm <em>(từ Đề A &amp; Đề B)</em> ★</h3>
+<ul><li><strong>Bộ nhớ không mất dữ liệu (Đề A câu 5):</strong> cần giữ mã nhận dạng khi tháo pin và ít ghi (1 lần/năm) → chọn <strong>Flash</strong> (không chọn SRAM, Cache hay thanh ghi CPU vì đều mất dữ liệu khi tắt nguồn).</li><li><strong>Chống dội nút nhấn (Đề A câu 2):</strong> nút dội trong <code>4 ms</code>, mỗi lần nhấn ổn định ít nhất <code>80 ms</code> → chờ mức ổn định khoảng <strong><code>8 ms</code></strong> (nằm giữa thời gian dội <code>4 ms</code> và thời gian giữ <code>80 ms</code>) rồi mới ghi nhận <strong>1 lần</strong>.</li><li><strong>Đọc thanh ghi / bit GPIO (Đề B câu 3):</strong> đánh số <strong>bit 0 ở bên phải</strong>. Ví dụ cổng GPIO có giá trị <code>10110010</code>:<ul><li><code>bit 7 = 1</code>, <code>bit 6 = 0</code>, <code>bit 5 = 1</code>, <code>bit 4 = 1</code>, <code>bit 3 = 0</code>, <code>bit 2 = 0</code>, <code>bit 1 = 1</code>, <code>bit 0 = 0</code> → các chân mức cao là <strong><code>1, 4, 5, 7</code></strong>.</li></ul></li><li><strong>Phát hiện xung ngắn bằng polling (Đề A câu 6):</strong> cảm biến phát xung dài <code>40 µs</code>, đọc chân mỗi <code>1 ms</code> → <strong>rủi ro xung nằm trọn giữa hai lần đọc</strong> (cả hai lần đọc đều thấy mức thấp); khắc phục bằng mạch chốt / <em>input capture</em> / <em>counter</em> phần cứng.</li><li><strong>Phát hiện mất tín hiệu / rút cảm biến (Đề B câu 5):</strong> dữ liệu hợp lệ cách nhau tối đa <code>15 ms</code>, cần báo trong <code>25 ms</code> → chọn ngưỡng <strong>im lặng <code>20 ms</code></strong> (nằm giữa <code>15 ms</code> và <code>25 ms</code>).</li></ul>
+<hr />
+<h2>Chuyên đề 2. ADC, mã số và dung lượng lưu (<code>CE224_On_tap.docx</code>, tr. 4–5)</h2>
+<h3>2.1. Ý tưởng cốt lõi ★</h3>
+<p>ADC lượng tử hóa điện áp liên tục thành một <strong>mã số nguyên</strong>. Với $N$ bit có $2^N$ mã, đánh số từ $0$ đến $2^N - 1$. Lưu ý phân biệt quy ước <strong>lấy phần nguyên</strong> ($\lfloor V_{\text{in}}/q \rfloor$) với quy ước làm tròn — luôn làm đúng quy định của đề.</p>
+<figure><img src="../hinh/docx_cd02_adc.png" alt="Minh họa lượng tử hóa ADC" loading="lazy" /><figcaption>Minh họa lượng tử hóa ADC</figcaption></figure>
+<p><em>Cách đọc hình:</em> Trục ngang là dải điện áp $0 \to V_{\text{ref}}$, mỗi bậc có độ rộng $q = V_{\text{ref}} / 2^N$ và ánh xạ vào một mã nguyên duy nhất.</p>
+<h3>2.2. Công thức</h3>
+<p>$$q = \frac{V_{\text{ref}}}{2^N}$$</p>
+<p>$$\text{code} = \text{clip}\!\left(\left\lfloor \frac{V_{\text{in}}}{q} \right\rfloor,\ 0,\ 2^N - 1\right)$$</p>
+<p>$$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc độ ghi (byte/s)} \times \text{thời gian (s)}$$</p>
+<blockquote><p><strong>Lưu ý từ Đề B câu 4:</strong> ADC 12-bit nhưng lưu mỗi mẫu trong ô <code>16 bit</code> (<code>2 byte</code>) thì dung lượng phải nhân <strong><code>2 byte/mẫu</code></strong>, <em>không</em> lấy <code>1,5 byte/mẫu</code>!</p></blockquote>
+<h3>2.3. Ví dụ giải theo bước</h3>
+<ul><li><strong>Dữ kiện:</strong> $V_{\text{ref}} = 4{,}096\text{ V}$, $N = 10$ bit, $V_{\text{in}} = 1{,}503\text{ V}$. Có <code>250 × 8 = 2000</code> mẫu, mỗi mẫu <code>2 byte</code>.</li><li><strong>Bước 1:</strong> $q = 4{,}096 / 2^{10} = 4{,}096 / 1024 = 0{,}004\text{ V} = 4\text{ mV}$.</li><li><strong>Bước 2:</strong> $V_{\text{in}} / q = 1{,}503 / 0{,}004 = 1503 / 4 = 375{,}75$ → lấy phần nguyên: <strong><code>code = 375</code></strong>.</li><li><strong>Bước 3 (kiểm tra ngược):</strong> Khoảng điện áp của mã <code>375</code> là $[375 \times 0{,}004;\ 376 \times 0{,}004) = [1{,}500\text{ V};\ 1{,}504\text{ V})$ — chứa đúng <code>1,503 V</code>.</li><li><strong>Bước 4:</strong> Dung lượng = $2000 \times 2 = \mathbf{4000\text{ byte}}$.</li></ul>
+<h3>2.4. Tự luyện &amp; đáp số</h3>
+<ul><li><strong>Đề:</strong> ADC 12-bit, $V_{\text{ref}} = 3{,}072\text{ V}$: tính $q$, số bước ứng với <code>3 mV</code>, và bộ nhớ cho <code>1200</code> mẫu <code>16 bit</code>.</li><li><strong>Đáp số:</strong> $q = 3{,}072 / 4096 = 0{,}00075\text{ V} = \mathbf{0{,}75\text{ mV}}$ · Số bước = $3 / 0{,}75 = \mathbf{4\text{ bước}}$ · Bộ nhớ = $1200 \times 2 = \mathbf{2400\text{ byte}}$.</li></ul>
+<h3>2.5. Dạng câu trong Đề A &amp; Đề B</h3>
+<ul><li><strong>Đề A câu 1:</strong> Ghi âm liên tục <code>6 giờ</code> — thông số còn thiếu để tính dung lượng là <strong>số byte ghi mỗi giây</strong> (<code>đổi 6 giờ = 21 600 s</code> rồi nhân tốc độ byte/s).</li><li><strong>Đề A câu 4:</strong> ADC <code>4096</code> mức trên <code>2,048 V</code> → $q = 0{,}5\text{ mV}$; nhiễu <code>2 mV</code> tương ứng $2/0{,}5 = \mathbf{4}$ <strong>bước lượng tử</strong>.</li><li><strong>Đề B câu 4:</strong> <code>150</code> mẫu <code>12-bit</code> lưu trong ô <code>16-bit</code> (<code>2 byte</code>) → <strong><code>300 byte</code></strong>.</li></ul>
+<hr />
+<h2>Chuyên đề 3. Timer, chu kỳ, duty và tràn <code>[MỞ RỘNG]</code> (<code>CE224_On_tap.docx</code>, tr. 6–7)</h2>
+<blockquote><p><strong>Lưu ý nhãn <code>[MỞ RỘNG]</code>:</strong> Phần chụp timer và phép modulo qua tràn được tài liệu đánh dấu <em>mở rộng</em> nếu buổi học chưa đi sâu; tuy nhiên phép <strong>đếm vòng modulo</strong> vẫn xuất hiện trực tiếp trong Đề A (câu 3) và Đề B (câu 17).</p></blockquote>
+<h3>3.1. Ý tưởng cốt lõi ★</h3>
+<ul><li><strong>Đo chu kỳ $T$:</strong> lấy hiệu giữa <strong>hai cạnh lên liên tiếp</strong> (hoặc hai cạnh cùng loại).</li><li><strong>Đo độ rộng mức cao $T_{\text{high}}$:</strong> lấy hiệu từ <strong>cạnh lên đến cạnh xuống kế tiếp</strong> (Đề B câu 2).</li><li><strong>Qua tràn 1 vòng:</strong> với bộ đếm $M$ trạng thái ($M = 2^N$, ví dụ 8-bit → $M = 256$), nếu xảy ra <strong>tối đa 1 lần tràn</strong> giữa hai lần chụp:</li></ul>
+<p>$$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$</p>
+<ul><li><em>Điều kiện biên:</em> Công thức chỉ đúng khi khoảng đo <strong>nhỏ hơn 1 vòng đếm đầy đủ</strong>; nếu nhiều vòng phải đếm thêm số lần tràn.</li></ul>
+<figure><img src="../hinh/docx_cd03_timer.png" alt="Minh họa chụp cạnh timer và tràn" loading="lazy" /><figcaption>Minh họa chụp cạnh timer và tràn</figcaption></figure>
+<p><em>Cách đọc hình:</em> Khoảng đo $T_{\text{high}}$ đi từ cạnh lên tới cạnh xuống; chu kỳ $T$ đi từ cạnh lên tới cạnh lên kế tiếp.</p>
+<h3>3.2. Công thức</h3>
+<p>$$T = \text{ticks} \times T_{\text{tick}} \qquad f = \frac{1}{T} \qquad D = \frac{T_{\text{high}}}{T}$$</p>
+<p>$$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$</p>
+<h3>3.3. Ví dụ giải theo bước</h3>
+<ul><li><strong>Dữ kiện:</strong> Timer 8-bit ($M = 256$), $T_{\text{tick}} = 2\ \mu\text{s}$. Cạnh lên ở <code>230</code>, cạnh xuống ở <code>4</code>, cạnh lên kế tiếp ở <code>74</code>.</li><li><strong>Bước 1:</strong> Từ <code>230</code> đến <code>4</code>: $(4 - 230) \bmod 256 = 26 + 4 = 30$ nhịp → $T_{\text{high}} = 30 \times 2 = \mathbf{60\ \mu\text{s}}$.</li><li><strong>Bước 2:</strong> Từ <code>230</code> đến <code>74</code>: $(74 - 230) \bmod 256 = 26 + 74 = 100$ nhịp → $T = 100 \times 2 = \mathbf{200\ \mu\text{s}}$.</li><li><strong>Bước 3:</strong> $f = 1 / 200\ \mu\text{s} = \mathbf{5\text{ kHz}}$ · $D = 60 / 200 = \mathbf{30\%}$.</li></ul>
+<h3>3.4. Tự luyện &amp; đáp số</h3>
+<ul><li><strong>Đề:</strong> Timer <code>2 MHz</code> ($T_{\text{tick}} = 0{,}5\ \mu\text{s}$), chu kỳ <code>800</code> nhịp, mức cao <code>300</code> nhịp. Tính $T, f, D$ và giải thích vì sao không cần giả định bộ đếm bắt đầu từ <code>0</code>.</li><li><strong>Đáp số:</strong> $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$ · $f = \mathbf{2{,}5\text{ kHz}}$ · $T_{\text{high}} = 300 \times 0{,}5 = 150\ \mu\text{s}$ → $D = 150/400 = \mathbf{37{,}5\%}$. Không cần bắt đầu từ <code>0</code> vì phép đo chỉ dùng <strong>hiệu</strong> giữa hai ảnh chụp (theo modulo $M$ nếu có 1 lần tràn).</li></ul>
+<h3>3.5. Dạng câu trong Đề A &amp; Đề B</h3>
+<ul><li><strong>Đề A câu 3:</strong> Bộ đếm 8-bit không dấu đang ở <code>253</code>, sau <code>6</code> xung tăng → $(253 + 6) \bmod 256 = 259 \bmod 256 = \mathbf{3}$.</li><li><strong>Đề B câu 6:</strong> Tick <code>2 µs</code>, hai mốc <code>140</code> và <code>365</code> không tràn → $(365 - 140) \times 2 = 225 \times 2 = \mathbf{450\ \mu\text{s}}$.</li></ul>
+<hr />
+<h2>Chuyên đề 4. Cache ánh xạ trực tiếp (<code>CE224_On_tap.docx</code>, tr. 8–9)</h2>
+<h3>4.1. Ý tưởng cốt lõi ★</h3>
+<ul><li>Cache lưu bản sao của các khối bộ nhớ. Đọc lại cùng địa chỉ sau vài lệnh là <strong>cục bộ thời gian</strong> (Đề A câu 7); đọc các phần tử liền kề mảng là <strong>cục bộ không gian</strong> (Đề B câu 7).</li><li><strong>Cẩn thận khái niệm:</strong> <em>Dòng cache (cache line)</em> là chỗ chứa; <em>khối bộ nhớ (memory block)</em> là dữ liệu đi vào chỗ chứa đó — hai khái niệm khác nhau!</li></ul>
+<figure><img src="../hinh/docx_cd04_cache.png" alt="Ánh xạ khối bộ nhớ vào dòng cache" loading="lazy" /><figcaption>Ánh xạ khối bộ nhớ vào dòng cache</figcaption></figure>
+<p><em>Cách đọc hình:</em> Khối <code>0</code> và khối <code>4</code> cùng ánh xạ vào dòng <code>0</code> ($0 \bmod 4 = 4 \bmod 4 = 0$), nên khối đến sau sẽ <strong>đá</strong> khối cũ ra khỏi dòng <code>0</code>.</p>
+<h3>4.2. Công thức</h3>
+<p>$$\text{memory\_block} = \left\lfloor \frac{\text{address}}{\text{block\_size}} \right\rfloor$$</p>
+<p>$$\text{cache\_line} = \text{memory\_block} \bmod \text{number\_of\_lines}$$</p>
+<p>$$\text{AMAT} = t_{\text{hit}} + \text{miss\_rate} \times \text{miss\_penalty}$$</p>
+<p>$$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}} = 1 - \text{miss\_rate}$$</p>
+<h3>4.3. Ví dụ giải theo bước</h3>
+<ul><li><strong>Dữ kiện:</strong> Block = <code>16 byte</code>, Cache có <code>4</code> dòng (ban đầu rỗng). Chuỗi truy cập: <code>2, 7, 18, 66, 2</code>. $t_{\text{hit}} = 2\text{ ns}$, miss penalty = <code>30 ns</code>.</li></ul>
+<table><thead><tr><th style="text-align:center">Lượt</th><th style="text-align:center">Địa chỉ</th><th style="text-align:center">Khối ($\lfloor a/16\rfloor$)</th><th style="text-align:center">Dòng ($\text{khối} \bmod 4$)</th><th style="text-align:left">Trước lượt</th><th style="text-align:center">Kết quả</th></tr></thead><tbody><tr><td style="text-align:center">1</td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:left">rỗng</td><td style="text-align:center"><strong>MISS</strong> (nạp khối <code>0</code>)</td></tr><tr><td style="text-align:center">2</td><td style="text-align:center"><code>7</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:left">khối <code>0</code></td><td style="text-align:center"><strong>HIT</strong></td></tr><tr><td style="text-align:center">3</td><td style="text-align:center"><code>18</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>1</code></td><td style="text-align:left">rỗng</td><td style="text-align:center"><strong>MISS</strong> (nạp khối <code>1</code>)</td></tr><tr><td style="text-align:center">4</td><td style="text-align:center"><code>66</code></td><td style="text-align:center"><code>4</code> <em>(64–79)</em></td><td style="text-align:center"><code>0</code></td><td style="text-align:left">khối <code>0</code></td><td style="text-align:center"><strong>MISS</strong> (thay khối <code>0</code> → <code>4</code>)</td></tr><tr><td style="text-align:center">5</td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:left">khối <code>4</code></td><td style="text-align:center"><strong>MISS</strong> (thay khối <code>4</code> → <code>0</code>)</td></tr></tbody></table>
+<ul><li><strong>Tổng kết:</strong> <code>4</code> miss / <code>5</code> lượt → $\text{miss\_rate} = 0{,}8$ → $\text{AMAT} = 2 + 0{,}8 \times 30 = \mathbf{26\text{ ns}}$.</li></ul>
+<h3>4.4. Tự luyện &amp; đáp số</h3>
+<ul><li><strong>Đề:</strong> Cùng cache rỗng trên, truy cập <code>14, 15, 16, 17, 14</code>.</li><li><strong>Đáp số:</strong> <code>14</code> (K0, D0 → <strong>MISS</strong>), <code>15</code> (K0, D0 → <strong>HIT</strong>), <code>16</code> (K1, D1 → <strong>MISS</strong>), <code>17</code> (K1, D1 → <strong>HIT</strong>), <code>14</code> (K0, D0 → <strong>HIT</strong>). Khối <code>1</code> vào dòng <code>1</code> nên <strong>không thay khối <code>0</code></strong> ở dòng <code>0</code>.</li></ul>
+<h3>4.5. Dạng câu trong Đề A &amp; Đề B</h3>
+<ul><li><strong>Đề A câu 8:</strong> Cache rỗng, dòng <code>16 byte</code>, đọc tuần tự <code>32 byte</code> từ biên dòng → $32 / 16 = \mathbf{2}$ lần trượt.</li><li><strong>Đề B câu 8:</strong> <code>500</code> lần đọc, <code>35</code> miss → hit = <code>465</code> → hit rate = $465/500 = \mathbf{93\%}$.</li></ul>
+<hr />
+<h2>Tóm tắt công thức Nhóm 1</h2>
+<table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th><th style="text-align:left">Lưu ý đơn vị / biên</th></tr></thead><tbody><tr><td style="text-align:left">Bước lượng tử ADC</td><td style="text-align:left">$q = V_{\text{ref}} / 2^N$</td><td style="text-align:left">Đổi <code>V</code> ↔ <code>mV</code> nhất quán</td></tr><tr><td style="text-align:left">Mã ADC (lấy phần nguyên)</td><td style="text-align:left">$\text{clip}(\lfloor V_{\text{in}}/q \rfloor, 0, 2^N - 1)$</td><td style="text-align:left">Đọc kỹ quy ước làm tròn hay cắt phần nguyên</td></tr><tr><td style="text-align:left">Dung lượng mẫu</td><td style="text-align:left">$\text{samples} \times \text{bytes\_per\_sample}$</td><td style="text-align:left">Mẫu 12-bit lưu ô 16-bit → <code>2 byte</code></td></tr><tr><td style="text-align:left">Thời gian &amp; Duty timer</td><td style="text-align:left">$T = \text{ticks}\cdot T_{\text{tick}},\ f=1/T,\ D=T_{\text{high}}/T$</td><td style="text-align:left">Hiệu modulo $M$ khi ≤ 1 lần tràn</td></tr><tr><td style="text-align:left">Ánh xạ cache trực tiếp</td><td style="text-align:left">$\text{block}=\lfloor a/B\rfloor,\ \text{line}=\text{block}\bmod N$</td><td style="text-align:left">Luôn ghi khối hiện tại trong dòng</td></tr><tr><td style="text-align:left">AMAT</td><td style="text-align:left">$t_{\text{hit}} + \text{miss\_rate}\times \text{miss\_penalty}$</td><td style="text-align:left">Miss rate tính theo <code>[0..1]</code></td></tr></tbody></table>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguồn tài liệu &amp; Nhật ký kiểm chứng — NT209 (Lập trình hệ thống)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Nguồn tài liệu &amp; Nhật ký kiểm chứng — NT209 (Lập trình hệ thống)</h1>
+<h2>1. Phạm vi &amp; thông tin đề cương</h2>
+<ul><li><strong>Môn học:</strong> NT209 — Lập trình hệ thống (<em>Computer System Programming</em>), 3 tín chỉ (2 LT + 1 TH), Khoa Mạng máy tính và Truyền thông (UIT, ĐHQG-HCM).</li><li><strong>Giảng viên biên soạn đề cương:</strong> TS. Phạm Văn Hậu (<code>haupv@uit.edu.vn</code>, 14/10/2022).</li><li><strong>Đánh giá:</strong> Giữa kỳ 30% (<code>A1</code>), Thực hành 20% (<code>A2</code> — Data Lab, Hợp ngữ cơ bản, Reverse Engineering, Bomb Lab, Bufferbomb Lab), Cuối kỳ 50% (<code>A3</code>).</li><li><strong>Giáo trình chính theo đề cương:</strong> Bryant &amp; O&#x27;Hallaron (2015), <em>Computer Systems: A Programmer&#x27;s Perspective</em> (3rd ed.); Eagle (2008), <em>The IDA Pro Book</em>; Eilam (2011), <em>Reversing</em>.</li><li><strong>Lưu ý quy tắc <code>PLAN.md</code>:</strong> <strong>CHỈ</strong> sử dụng 7 file PDF có sẵn trong <code>/home/hung/UIT/CK1/NT209/</code> (không dùng nguồn web). <strong>KHÔNG</strong> tạo đề thi luyện tập cho NT209.</li></ul>
+<h2>2. Danh sách nguồn gốc &amp; cú pháp hợp ngữ theo từng slide</h2>
+<table><thead><tr><th style="text-align:left">File PDF gốc</th><th style="text-align:left">Số trang</th><th style="text-align:left">Tác giả / Email</th><th style="text-align:left">Cú pháp hợp ngữ &amp; Kiến trúc</th><th style="text-align:left">Ánh xạ chương</th></tr></thead><tbody><tr><td style="text-align:left"><code>DeCuong.NT209-LapTrinhHeThong-LanDTH.pdf</code></td><td style="text-align:left">8</td><td style="text-align:left">TS. Phạm Văn Hậu</td><td style="text-align:left">— (đề cương môn học)</td><td style="text-align:left">Tổng quan (<code>nguon.md</code>)</td></tr><tr><td style="text-align:left"><code>C2 - Bieu dien DL.pdf</code></td><td style="text-align:left">23</td><td style="text-align:left">Thái Hùng Văn (<code>vanth@uit.edu.vn</code>)</td><td style="text-align:left">— (hệ số, bù 2, IEEE 754, NPU, ASCII/UTF)</td><td style="text-align:left"><strong>Chương 1</strong></td></tr><tr><td style="text-align:left"><code>3- GioiThieuHopNgu.pdf</code></td><td style="text-align:left">46</td><td style="text-align:left">Thái Hùng Văn (<code>vanth@uit.edu.vn</code>)</td><td style="text-align:left"><strong>Intel &amp; AT&amp;T song song</strong>, <strong>x86-64</strong> (có nhắc x86-32 <code>int 0x80</code>)</td><td style="text-align:left"><strong>Chương 2</strong></td></tr><tr><td style="text-align:left"><code>Tuan04-machine-control.pdf</code></td><td style="text-align:left">53</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, chủ yếu <strong>IA32</strong> (phần <code>setX</code>/<code>cmovX</code> dùng <strong>x86-64</strong>)</td><td style="text-align:left"><strong>Chương 3</strong></td></tr><tr><td style="text-align:left"><code>Tuan05-machine-exercise.pdf</code></td><td style="text-align:left">30</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>IA32</strong> (bổ sung addressing mode &amp; bài tập mới)</td><td style="text-align:left"><strong>Chương 2</strong> (tr. 6–12, 17) &amp; <strong>Chương 3</strong> (bài tập)</td></tr><tr><td style="text-align:left"><code>Tuan06-machine-procedure.pdf</code></td><td style="text-align:left">55</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>IA32</strong> (giới thiệu ngắn <code>%rsp</code> x86-64)</td><td style="text-align:left"><strong>Chương 4</strong></td></tr><tr><td style="text-align:left"><code>Tuan07-8-9-procedure64-reverse.pdf</code></td><td style="text-align:left">57</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>x86-64</strong> (<code>pcount_r</code> có cả IA32 &amp; x86-64; BT 1–3 là IA32)</td><td style="text-align:left"><strong>Chương 5</strong></td></tr></tbody></table>
+<p><strong>Tổng cộng:</strong> 7 file PDF, <strong>272 trang</strong>. Không có file gốc nào bị sửa, xóa hay đổi tên.</p>
+<h2>3. Thống kê sản phẩm đã tạo</h2>
+<table><thead><tr><th style="text-align:left">Chương</th><th style="text-align:left">File lý thuyết</th><th style="text-align:left">Số dòng</th><th style="text-align:left">Hình vẽ (<code>hinh/</code>)</th><th style="text-align:left">Trắc nghiệm JSON / HTML</th><th style="text-align:left">Số câu</th><th style="text-align:left">Mức độ (<code>NB / HAD / VD</code>)</th></tr></thead><tbody><tr><td style="text-align:left">Ch. 1</td><td style="text-align:left"><code>ly_thuyet/chuong_01_bieu_dien_dl.md</code></td><td style="text-align:left">176</td><td style="text-align:left"><code>ch01_endianness_ieee754.png</code></td><td style="text-align:left"><code>chuong_01.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 2</td><td style="text-align:left"><code>ly_thuyet/chuong_02_hop_ngu.md</code></td><td style="text-align:left">141</td><td style="text-align:left"><code>ch02_registers_hierarchy.png</code></td><td style="text-align:left"><code>chuong_02.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 3</td><td style="text-align:left"><code>ly_thuyet/chuong_03_dieu_khien.md</code></td><td style="text-align:left">175</td><td style="text-align:left"><code>ch03_control_flow.png</code></td><td style="text-align:left"><code>chuong_03.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 4</td><td style="text-align:left"><code>ly_thuyet/chuong_04_thu_tuc_stack.md</code></td><td style="text-align:left">135</td><td style="text-align:left"><code>ch04_ia32_stack_frame.png</code></td><td style="text-align:left"><code>chuong_04.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 5</td><td style="text-align:left"><code>ly_thuyet/chuong_05_proc64_reverse.md</code></td><td style="text-align:left">141</td><td style="text-align:left"><code>ch05_x86_64_stack_and_call.png</code></td><td style="text-align:left"><code>chuong_05.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left"><strong>Tổng</strong></td><td style="text-align:left"><strong>5 file Markdown</strong></td><td style="text-align:left"><strong>768</strong></td><td style="text-align:left"><strong>5 ảnh PNG</strong> (script: <code>hinh/script/make_diagrams.py</code>)</td><td style="text-align:left"><strong>5 JSON + 5 HTML</strong></td><td style="text-align:left"><strong>175</strong></td><td style="text-align:left"><strong>40% / 40% / 20%</strong></td></tr></tbody></table>
+<h2>4. Kết quả kiểm chứng</h2>
+<h3>4.1. Kiểm chứng <code>validate_json.py</code></h3>
+<p>Đã cập nhật <code>on_tap/scripts/validate_json.py</code> và <code>on_tap/scripts/build_html.py</code> để hỗ trợ mã môn <code>&quot;nt209&quot;</code> (bỏ mục đề luyện thi cho <code>nt209</code> trong <code>index.html</code>). Kết quả chạy trên cả 5 file JSON:</p>
+<ul><li><code>chuong_01.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_02.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_03.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_04.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_05.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li>Không có cảnh báo <code>longest-option bias</code> hay tham chiếu chữ cái <code>A/B/C/D</code> trong <code>explanation</code>.</li></ul>
+<h3>4.2. Kiểm chứng <code>gcc 15.2.0</code> &amp; <code>objdump</code> (x86-64 Linux)</h3>
+<p>Đã biên dịch và chạy thực tế bộ ví dụ C (<code>absdiff_c</code>, <code>pcount_do</code>, <code>pcount_while</code>, <code>mul12</code>, <code>fun2</code>, <code>func_add</code>, <code>swap_l</code>, <code>incr</code>, <code>call_incr</code>, <code>pcount_r</code>) với <code>-O1</code> và <code>-Og</code>:</p>
+<ul><li>Kết quả chạy: <code>absdiff(3,10)=7</code>, <code>pcount_do(0xB5)=5</code>, <code>pcount_while(0xB5)=5</code>, <code>mul12(7)=84</code>, <code>fun2(3,5,2)=28</code>, <code>func_add(5,6)=11</code>, <code>swap_l(15213,18243) -&gt; (18243,15213)</code>, <code>call_incr()=33426</code>, <code>pcount_r(0xB5)=5</code>.</li><li>Khác biệt chính so với slide cũ (CS:APP2e / GCC đời trước):<ol><li><code>gcc 15.2.0</code> chèn <strong><code>endbr64</code></strong> (Intel CET) đầu mỗi hàm.</li><li><code>objdump</code> mặc định lược bỏ hậu tố kích thước (<code>mov</code>, <code>sub</code>, <code>add</code>).</li><li><code>pcount_while</code> khớp hoàn toàn slide: <code>-Og</code> sinh <strong>jump-to-middle</strong>, <code>-O1</code> sinh <strong>guarded-do</strong>.</li><li><code>call_incr()</code> với <code>-O1</code> được <strong>inline &amp; gập hằng</strong> thành <code>mov $0x8292, %eax</code> (<code>33426</code>); với <code>-Og</code> Ubuntu GCC tự bật <strong>Stack Canary</strong> (<code>%fs:0x28</code>, <code>__stack_chk_fail@plt</code>).</li><li><code>pcount_r</code> không còn tiền tố <code>rep; ret</code> như slide cũ.</li><li><code>absdiff_c</code> dùng <code>cmovg</code> thay vì <code>cmovle</code> (chỉ đảo vai trò hai thanh ghi <code>%rax</code>/<code>%rdx</code>).</li></ol></li></ul>
+<h3>4.3. Kiểm chứng toán học bằng Python</h3>
+<p>Toàn bộ câu hỏi tính toán trong <code>chuong_01.json</code>..<code>chuong_05.json</code> (<code>verified_by_script: true</code>) đã được kiểm tra bằng Python (<code>struct.unpack</code>/<code>pack</code>, phép toán bit, mô phỏng bảng trace Assignment 3, vòng lặp <code>do-while</code>/<code>for</code>, offset stack frame).</p>
+<h2>5. Lưu ý, phần thiếu tài liệu &amp; lỗi in ấn phát hiện trong slide gốc</h2>
+<ol><li><strong>Thiếu slide <code>switch</code> / jump table:</strong> Đề cương (<code>DeCuong</code>, tr. 4) có nhắc cấu trúc <code>switch</code>, nhưng không có trong <code>Tuan04</code>/<code>Tuan05</code>. Chương 3 đã ghi chú rõ và bổ sung tóm tắt ngắn gắn nhãn <code>[Bổ sung]</code>.</li><li><strong>Thiếu slide các chương cuối đề cương:</strong> Đề cương có các buổi về <em>Mảng/Struct/Union (Ch. 3.4)</em>, <em>Buffer Overflow chuyên sâu (Ch. 3.5)</em>, <em>Linking/ELF (Ch. 4)</em>, <em>Cache/Memory hierarchy (Ch. 5)</em> nhưng thư mục <code>/home/hung/UIT/CK1/NT209/</code> hiện chỉ có 7 PDF (đến hết Tuần 7–9).</li><li><strong>Giới hạn môi trường <code>gcc -m32</code>:</strong> Máy thiếu gói multilib 32-bit (<code>bits/libc-header-start.h: No such file or directory</code>), nên các ví dụ IA32 được kiểm chứng logic/tay và đối chiếu qua bản x86-64 tương ứng.</li><li><strong>Lỗi in ấn trong slide gốc <code>C2 - Bieu dien DL.pdf</code></strong> (đã ghi rõ trong Chương 1, mục 5, không tự ý sửa ngầm):<ul><li>Tr. 7 (<code>DWord</code> Little-endian): in thiếu số <code>0</code> (<code>0x11C07EA</code> thay vì <code>0x011C07EA</code>).</li><li>Tr. 10 (bảng 3-bit cột <em>Quá K=2</em>): mâu thuẫn với phần lý thuyết đúng ở tr. 8.</li><li>Tr. 11 (Ví dụ 3 dấu–lượng của <code>-100d</code>): ghi đúng <code>100d = 64h</code> nhưng đáp án lại ghi nhầm <code>80000096h</code> thay vì <code>0x80000064</code>.</li></ul></li><li><strong>Lỗi cố ý trong bài tập <code>Tuan05</code>:</strong> Bài tập 7 (<code>func5</code>, tr. 23) sai <code>$0x48</code> thay vì <code>$0x30</code>, <code>movl (%eax), %al</code>, ghi đè <code>%eax</code>; Bài tập bonus (tr. 27) dùng <code>sall/sarl %ecx</code> thay vì <code>%cl</code>. Cả hai đã được giải thích chi tiết trong Chương 2 &amp; Chương 3.</li></ol>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

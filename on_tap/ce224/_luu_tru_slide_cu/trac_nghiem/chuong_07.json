@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "chapter_id": "chuong_07",
+    "title": "Chương 7: Đa vi xử lý (Multiprocessors)",
+    "source_files": [
+      "CE224 - Tuan 7.pptx"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "ce224_c07_q01",
+      "level": "nhan_biet",
+      "topic": "Động lực đa vi xử lý & tường công suất",
+      "slide_ref": "Tuần 7, s4",
+      "question": "Theo công thức công suất động CMOS P_dyn ∝ V²·f, vì sao trong hệ nhúng 2 lõi chạy ở 100 MHz thường tiết kiệm điện hơn 1 lõi chạy ở 200 MHz?",
+      "image": null,
+      "options": [
+        "Vì 2 lõi cho phép giảm điện áp cấp V trong khi giữ tổng tần số xử lý tương đương",
+        "Vì công suất động không phụ thuộc vào tần số xung nhịp f",
+        "Vì 2 lõi luôn có tổng số bóng bán dẫn ít hơn 1 lõi",
+        "Vì chế độ đa lõi tự động tắt toàn bộ bộ nhớ đệm cache"
+      ],
+      "answer_index": 0,
+      "explanation": "Khi hạ tần số mỗi lõi xuống một nửa, chip có thể chạy ổn định ở điện áp cấp V thấp hơn. Do công suất động tỷ lệ với bình phương điện áp (V²), việc giảm V mang lại lợi ích tiết kiệm điện lớn hơn so với chi phí nhân đôi số lõi.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q02",
+      "level": "nhan_biet",
+      "topic": "Định luật Amdahl",
+      "slide_ref": "Tuần 7, s5",
+      "question": "Trong định luật Amdahl, khi số lõi N tiến tới vô cùng (N → ∞), trần tăng tốc tối đa S_max được xác định bởi công thức nào (với P là tỷ lệ phần song song hoá được)?",
+      "image": "../hinh/c07_amdahl_speedup.png",
+      "options": [
+        "S_max = 1 / P",
+        "S_max = 1 / (1 - P)",
+        "S_max = P / (1 - P)",
+        "S_max = N · (1 - P)"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo định luật Amdahl, S(N) = 1 / ((1 - P) + P/N). Khi N tiến tới vô cùng, số hạng P/N tiến về 0, nên giới hạn trên của tăng tốc là 1 / (1 - P), bị chặn hoàn toàn bởi phần tuần tự (1 - P).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q03",
+      "level": "nhan_biet",
+      "topic": "Các mức độ song song",
+      "slide_ref": "Tuần 7, s6",
+      "question": "Kỹ thuật SIMD/vector (cùng một phép toán thực hiện đồng thời trên nhiều phần tử dữ liệu) thuộc mức độ song song nào?",
+      "image": null,
+      "options": [
+        "Mức bit (bit-level)",
+        "Mức tác vụ (task-level)",
+        "Mức dữ liệu (data-level)",
+        "Mức hệ thống (system-level)"
+      ],
+      "answer_index": 2,
+      "explanation": "Song song mức dữ liệu (data-level parallelism) áp dụng cùng một lệnh hoặc phép toán lên nhiều phần tử dữ liệu đồng thời, tiêu biểu là SIMD, vector processor và GPU.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q04",
+      "level": "nhan_biet",
+      "topic": "Concurrent vs Parallel",
+      "slide_ref": "Tuần 7, s7",
+      "question": "Phát biểu nào sau đây phân biệt đúng giữa đồng thời (concurrent) và song song (parallel)?",
+      "image": null,
+      "options": [
+        "Đồng thời bắt buộc phải có từ 2 lõi CPU trở lên",
+        "Song song là các tác vụ đan xen trên một lõi duy nhất",
+        "Đồng thời và song song là hai thuật ngữ hoàn toàn đồng nghĩa",
+        "Song song là thực thi đồng thời về mặt vật lý trên nhiều phần cứng riêng biệt; đồng thời là về mặt logic"
+      ],
+      "answer_index": 3,
+      "explanation": "Đồng thời (concurrent) mô tả các phần thực thi chồng lấn về mặt logic (có thể đan xen trên 1 CPU), còn song song (parallel) đòi hỏi thực thi cùng lúc về mặt vật lý trên nhiều đơn vị phần cứng. Vì vậy song song luôn là đồng thời, nhưng đồng thời trên 1 lõi thì không phải song song.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q05",
+      "level": "nhan_biet",
+      "topic": "Khái niệm phần cứng đa lõi",
+      "slide_ref": "Tuần 7, s8-9",
+      "question": "Thuật ngữ nào chỉ hệ thống đa lõi có các lõi không giống nhau về kiến trúc hoặc hiệu năng (ví dụ ARM big.LITTLE, Xilinx Zynq-7000, STM32H7 M7+M4)?",
+      "image": null,
+      "options": [
+        "Hệ thống không đồng nhất (heterogeneous)",
+        "Hệ thống đa xử lý đối xứng (SMP)",
+        "Hệ thống đồng nhất (homogeneous)",
+        "Đa luồng đồng thời (SMT)"
+      ],
+      "answer_index": 0,
+      "explanation": "Hệ thống không đồng nhất (heterogeneous) kết hợp các lõi khác loại (như Cortex-A9 + FPGA trên Zynq-7000 hoặc Cortex-M7 + Cortex-M4 trên STM32H7) nhằm tối ưu hiệu năng, năng lượng hoặc cách ly tác vụ thời gian thực.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q06",
+      "level": "nhan_biet",
+      "topic": "Kiến trúc kết nối UMA",
+      "slide_ref": "Tuần 7, s11",
+      "question": "Nhược điểm chính của kiến trúc UMA (Uniform Memory Access) dùng chung một bus là gì?",
+      "image": null,
+      "options": [
+        "Chi phí phần cứng cao nhất trong mọi cấu trúc liên kết",
+        "Dễ tranh chấp bus và nhanh chóng bão hoà khi số CPU tăng lên (khoảng 4–8 CPU nếu không có cache)",
+        "Mỗi CPU có không gian địa chỉ hoàn toàn tách biệt nhau",
+        "Không thể kết nối quá 2 thiết bị trên cùng một bus"
+      ],
+      "answer_index": 1,
+      "explanation": "UMA bus dùng chung có chi phí rẻ nhất nhưng tất cả CPU phải tranh chấp một bus duy nhất, nên khả năng mở rộng kém và dễ bão hoà chỉ với 4–8 CPU khi thiếu bộ nhớ đệm hiệu quả.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q07",
+      "level": "nhan_biet",
+      "topic": "Kiến trúc mạng đa tầng Omega",
+      "slide_ref": "Tuần 7, s13",
+      "question": "Mạng chuyển mạch đa tầng Omega kết nối n ngõ vào tới n ngõ ra cần bao nhiêu chuyển mạch 2×2 và độ trễ bao nhiêu tầng?",
+      "image": null,
+      "options": [
+        "n² chuyển mạch, độ trễ n tầng",
+        "n·log₂(n) chuyển mạch, độ trễ n/2 tầng",
+        "(n/2)·log₂(n) chuyển mạch, độ trễ log₂(n) tầng",
+        "2(√n - 1) chuyển mạch, độ trễ √n tầng"
+      ],
+      "answer_index": 2,
+      "explanation": "Mạng Omega gồm log₂(n) tầng, mỗi tầng có n/2 chuyển mạch 2×2, do đó tổng số chuyển mạch là (n/2)·log₂(n) và tín hiệu đi qua log₂(n) tầng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q08",
+      "level": "nhan_biet",
+      "topic": "Kiến trúc NUMA",
+      "slide_ref": "Tuần 7, s14",
+      "question": "Đặc điểm cốt lõi của kiến trúc NUMA / CC-NUMA so với UMA là gì?",
+      "image": null,
+      "options": [
+        "Mọi truy cập bộ nhớ đều có thời gian trễ bằng nhau tuyệt đối",
+        "Không sử dụng chung không gian địa chỉ giữa các nút",
+        "Chỉ dùng được tối đa 2 vi xử lý trong một hệ thống",
+        "Mỗi nút có bộ nhớ cục bộ truy cập nhanh; truy cập bộ nhớ từ xa chậm hơn 2–10 lần nhưng vẫn chung không gian địa chỉ"
+      ],
+      "answer_index": 3,
+      "explanation": "Trong NUMA (Non-Uniform Memory Access), tất cả các nút chia sẻ cùng một không gian địa chỉ nhưng thời gian truy cập không đồng đều: bộ nhớ cục bộ nhanh hơn đáng kể so với bộ nhớ ở nút khác. CC-NUMA bổ sung cơ chế giữ đồng nhất cache bằng thư mục (directory).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q09",
+      "level": "nhan_biet",
+      "topic": "Đồng bộ hoá đa lõi",
+      "slide_ref": "Tuần 7, s17-18",
+      "question": "Trên kiến trúc ARM Cortex, cặp lệnh nào được dùng để cài đặt spinlock không cần khoá bus?",
+      "image": null,
+      "options": [
+        "LDREX và STREX",
+        "PUSH và POP",
+        "CPSID và CPSIE",
+        "MOV và NOP"
+      ],
+      "answer_index": 0,
+      "explanation": "LDREX (load-exclusive) và STREX (store-exclusive) cho phép thực hiện đọc–sửa–ghi nguyên tử dựa trên bộ theo dõi độc quyền (exclusive monitor) mà không cần khoá cứng toàn bộ bus hệ thống.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q10",
+      "level": "nhan_biet",
+      "topic": "Giao thức đồng nhất cache MESI",
+      "slide_ref": "Tuần 7, s19",
+      "question": "Trong giao thức MESI, trạng thái E (Exclusive) có ý nghĩa gì?",
+      "image": null,
+      "options": [
+        "Khối dữ liệu đã bị sửa đổi (dirty) và khác bộ nhớ chính",
+        "Khối dữ liệu sạch (giống bộ nhớ chính) và chỉ cache hiện tại đang giữ bản sao duy nhất",
+        "Khối dữ liệu sạch và đang có nhiều cache khác cùng giữ bản sao",
+        "Khối dữ liệu không hợp lệ và bắt buộc phải nạp lại"
+      ],
+      "answer_index": 1,
+      "explanation": "Trạng thái Exclusive (E) cho biết dữ liệu giống với bộ nhớ chính (clean) và chỉ duy nhất cache này đang lưu giữ nó. Khi CPU ghi vào khối E, nó có thể chuyển thẳng sang M mà không cần phát thông điệp vô hiệu hoá ra bus.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q11",
+      "level": "nhan_biet",
+      "topic": "Mô hình hệ điều hành đa xử lý",
+      "slide_ref": "Tuần 7, s22",
+      "question": "Trong 3 mô hình hệ điều hành đa xử lý, mô hình nào chỉ có một bản sao nhân duy nhất và CPU nào cũng có thể thực thi mã nhân?",
+      "image": null,
+      "options": [
+        "Chủ – tớ (master–slave)",
+        "Mỗi CPU một hệ điều hành riêng",
+        "Đa xử lý đối xứng (SMP)",
+        "Điều khiển trực tiếp không có hệ điều hành (bare-metal)"
+      ],
+      "answer_index": 2,
+      "explanation": "Đa xử lý đối xứng (SMP) dùng chung một bản nhân duy nhất trên tất cả các CPU, giúp cân bằng tải tốt nhất nhưng đòi hỏi cơ chế khoá (lock) để bảo vệ cấu trúc dữ liệu nhân.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q12",
+      "level": "nhan_biet",
+      "topic": "Chiến lược định thời đa xử lý",
+      "slide_ref": "Tuần 7, s24",
+      "question": "Chiến lược định thời đa xử lý nào đảm bảo các luồng thuộc cùng một ứng dụng luôn chạy đồng thời trong các khe thời gian (time slot) đồng bộ trên toàn hệ thống?",
+      "image": null,
+      "options": [
+        "Chia sẻ thời gian (time sharing)",
+        "Chia sẻ không gian (space sharing)",
+        "Phân chia tĩnh (static partitioning)",
+        "Định thời theo nhóm (gang scheduling)"
+      ],
+      "answer_index": 3,
+      "explanation": "Định thời theo nhóm (gang scheduling) sắp xếp để toàn bộ các luồng phối hợp chặt chẽ của cùng một ứng dụng được cấp phát CPU cùng lúc trong các khe thời gian đồng bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q13",
+      "level": "nhan_biet",
+      "topic": "Định thời mức Hu",
+      "slide_ref": "Tuần 7, s25",
+      "question": "Trong thuật toán định thời mức Hu (Hu's level scheduling), mức (level) của một tác vụ τ_i được định nghĩa như thế nào?",
+      "image": null,
+      "options": [
+        "Tổng thời gian thực thi lớn nhất trên một đường đi từ τ_i đến tác vụ lá",
+        "Số lượng tác vụ phụ thuộc trực tiếp vào τ_i",
+        "Thời gian thực thi nhỏ nhất của tác vụ τ_i",
+        "Thứ tự xuất hiện của τ_i trong mã nguồn"
+      ],
+      "answer_index": 0,
+      "explanation": "Mức Hu là tổng thời gian thực thi lớn nhất tính từ tác vụ τ_i đi xuống tới tác vụ lá (tác vụ không còn hậu duệ). Tác vụ có mức càng lớn sẽ được ưu tiên cấp cho lõi rảnh trước.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q14",
+      "level": "nhan_biet",
+      "topic": "Đa master trên STM32F407",
+      "slide_ref": "Tuần 7, s30-31",
+      "question": "Vùng nhớ CCM RAM 64 KB trên vi điều khiển STM32F407 có đặc điểm truy cập nào cần đặc biệt lưu ý?",
+      "image": null,
+      "options": [
+        "Cả CPU và DMA đều truy cập được với tốc độ như nhau",
+        "Chỉ CPU truy cập được, DMA không thể truy cập vùng CCM RAM",
+        "Chỉ dùng để lưu trữ mã bootloader của nhà sản xuất",
+        "Chỉ giao tiếp được qua bus ngoại vi APB1"
+      ],
+      "answer_index": 1,
+      "explanation": "Vùng CCM (Core Coupled Memory) 64 KB trên STM32F407 nối trực tiếp với CPU và không nằm trên đường truy cập của DMA, nên buffer DMA bắt buộc phải đặt ở SRAM thường.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Amdahl",
+      "slide_ref": "Tuần 7, s5, s34",
+      "question": "Một chương trình có P = 85% song song hoá được. Theo định luật Amdahl, hệ số tăng tốc S(4) khi chạy trên 4 lõi xấp xỉ bằng bao nhiêu?",
+      "image": "../hinh/c07_amdahl_speedup.png",
+      "options": [
+        "1.74×",
+        "3.40×",
+        "2.76×",
+        "4.00×"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp dụng S(N) = 1 / ((1 - P) + P/N) với P = 0.85 và N = 4: S(4) = 1 / (0.15 + 0.85/4) = 1 / 0.3625 ≈ 2.76×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Amdahl",
+      "slide_ref": "Tuần 7, s5, s34",
+      "question": "Một chương trình có P = 75% song song hoá được. Hệ số tăng tốc S(4) trên 4 lõi là bao nhiêu?",
+      "image": null,
+      "options": [
+        "1.80×",
+        "3.00×",
+        "3.50×",
+        "2.29×"
+      ],
+      "answer_index": 3,
+      "explanation": "Ta có 1 - P = 0.25 và P/4 = 0.1875. Do đó S(4) = 1 / (0.25 + 0.1875) = 1 / 0.4375 = 16/7 ≈ 2.29×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Amdahl",
+      "slide_ref": "Tuần 7, s5",
+      "question": "Nếu một ứng dụng nhúng có 20% thời gian thực thi bắt buộc phải chạy tuần tự, tăng tốc tối đa dù có hàng nghìn lõi là bao nhiêu?",
+      "image": null,
+      "options": [
+        "5.0×",
+        "4.0×",
+        "8.0×",
+        "20.0×"
+      ],
+      "answer_index": 0,
+      "explanation": "Phần tuần tự là 1 - P = 0.20, nên trần tăng tốc tối đa theo định luật Amdahl là S_max = 1 / 0.20 = 5.0×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Phụ thuộc dữ liệu",
+      "slide_ref": "Tuần 7, s7",
+      "question": "Xét hai đoạn lệnh:\n(1) piSquared = pi * pi; piCubed = pi * pi * pi;\n(2) piSquared = pi * pi; piCubed = piSquared * pi;\nNhận xét nào đúng về khả năng chạy song song?",
+      "image": null,
+      "options": [
+        "Cả hai đoạn đều chạy song song được hoàn toàn",
+        "Đoạn (1) độc lập dữ liệu nên chạy song song được; đoạn (2) có phụ thuộc dữ liệu nên phải chạy tuần tự",
+        "Đoạn (2) chạy song song được còn đoạn (1) bắt buộc tuần tự",
+        "Cả hai đoạn đều không thể chạy song song vì dùng chung biến pi"
+      ],
+      "answer_index": 1,
+      "explanation": "Trong đoạn (1), hai phép tính chỉ đọc biến pi không đổi nên độc lập và có thể thực thi song song. Trong đoạn (2), lệnh tính piCubed cần giá trị piSquared do lệnh trước sinh ra nên tồn tại phụ thuộc dữ liệu (RAW) và buộc phải chạy tuần tự.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Chi phí mạng Crossbar vs Omega",
+      "slide_ref": "Tuần 7, s12-13",
+      "question": "Để kết nối 8 bộ xử lý với 8 ngân hàng bộ nhớ (n = 8), số điểm giao của Crossbar và số chuyển mạch 2×2 của mạng Omega lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "64 và 24",
+        "32 và 12",
+        "64 và 12",
+        "16 và 8"
+      ],
+      "answer_index": 2,
+      "explanation": "Với n = 8: Crossbar cần n² = 64 điểm giao; mạng Omega cần (n/2)·log₂(n) = 4 × 3 = 12 chuyển mạch 2×2 qua 3 tầng.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Đường kính mạng Mesh 2D",
+      "slide_ref": "Tuần 7, s15",
+      "question": "Một NoC có cấu trúc lưới 2D (Mesh 2D) gồm 16 nút (4×4) có đường kính mạng (khoảng cách xa nhất giữa 2 nút) bằng bao nhiêu bước?",
+      "image": null,
+      "options": [
+        "4 bước",
+        "8 bước",
+        "12 bước",
+        "6 bước"
+      ],
+      "answer_index": 3,
+      "explanation": "Đường kính của Mesh 2D kích thước √n × √n là 2(√n - 1). Với n = 16, đường kính bằng 2 × (4 - 1) = 6 bước.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Spinlock LDREX/STREX",
+      "slide_ref": "Tuần 7, s18",
+      "question": "Trong hàm spin_lock trên ARM Cortex dùng CMSIS (__LDREXW / __STREXW), giá trị trả về nào của __STREXW(1, lock) cho biết việc giành khoá đã thành công?",
+      "image": null,
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "Giá trị cũ của biến lock"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo đặc tả kiến trúc ARM, lệnh STREX trả về 0 khi ghi độc quyền thành công và trả về 1 khi thất bại (do bị lõi khác hoặc ngắt can thiệp làm mất trạng thái exclusive). Vì vậy vòng lặp do...while kiểm tra điều kiện status != 0.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Từ khoá volatile trong đa lõi",
+      "slide_ref": "Tuần 7, s17",
+      "question": "Vì sao khai báo biến khoá là volatile uint32_t lock; vẫn KHÔNG đủ để đảm bảo an toàn khi nhiều lõi cùng chiếm khoá?",
+      "image": null,
+      "options": [
+        "Vì volatile chỉ hoạt động với kiểu dữ liệu 8-bit",
+        "Vì volatile chỉ ngăn trình biên dịch tối ưu hoá lệnh đọc/ghi, không tạo tính nguyên tử và không tạo rào cản bộ nhớ (memory barrier)",
+        "Vì volatile làm vô hiệu hoá toàn bộ ngắt trên mọi lõi",
+        "Vì volatile chỉ có tác dụng trong vùng nhớ Flash"
+      ],
+      "answer_index": 1,
+      "explanation": "Hai lõi vẫn có thể cùng đọc thấy lock == 0 rồi cùng ghi 1 vào biến volatile do thao tác đọc–kiểm tra–ghi không mang tính nguyên tử; đồng thời CPU/bus vẫn có thể sắp xếp lại thứ tự truy cập bộ nhớ nếu thiếu __DMB().",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Giao thức MESI & False sharing",
+      "slide_ref": "Tuần 7, s19",
+      "question": "Hiện tượng false sharing xảy ra khi nào trên hệ thống đa lõi có cache?",
+      "image": null,
+      "options": [
+        "Khi hai lõi truy cập cùng một địa chỉ biến toàn cục có bảo vệ bằng mutex",
+        "Khi cache quá nhỏ khiến lệnh chương trình bị nạp đi nạp lại",
+        "Khi hai biến độc lập nằm chung một dòng cache, khiến hai lõi liên tục vô hiệu hoá dòng cache của nhau dù không dùng chung dữ liệu",
+        "Khi bus địa chỉ bị ngắn mạch giữa hai module bộ nhớ"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì giao thức MESI quản lý đồng nhất theo đơn vị cả dòng cache (cache line), nên hai biến khác nhau nhưng nằm chung một dòng sẽ khiến mỗi lần một lõi ghi vào biến của mình, dòng cache bên lõi kia vẫn bị chuyển sang trạng thái Invalid (I).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Chuyển trạng thái MESI",
+      "slide_ref": "Tuần 7, s19",
+      "question": "Khi một lõi CPU thực hiện thao tác GHI vào một khối dữ liệu đang ở trạng thái S (Shared) trong cache của nó, điều gì xảy ra theo giao thức MESI?",
+      "image": null,
+      "options": [
+        "Ghi trực tiếp mà không cần thông báo cho các cache khác",
+        "Giữ nguyên trạng thái S và sao chép dữ liệu sang tất cả các cache khác",
+        "Xoá ngay khối dữ liệu ở cache hiện tại sang trạng thái I",
+        "Phát thông điệp vô hiệu hoá (invalidate) để các bản sao khác sang trạng thái I, rồi chuyển khối của nó sang trạng thái M"
+      ],
+      "answer_index": 3,
+      "explanation": "Trước khi ghi vào khối ở trạng thái S, cache phải gửi tín hiệu invalidate để loại bỏ mọi bản sao ở các cache khác (chuyển chúng sang I), đảm bảo chỉ còn bản sao duy nhất trước khi chuyển sang Modified (M).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Khoá nhân OS đa xử lý",
+      "slide_ref": "Tuần 7, s23",
+      "question": "Nhược điểm lớn nhất của mô hình khoá nhân duy nhất (BKL — Big Kernel Lock) trên hệ điều hành SMP là gì?",
+      "image": null,
+      "options": [
+        "Tuần tự hoá mọi lời gọi hệ thống, làm giảm khả năng mở rộng khi số lõi tăng",
+        "Dễ gây deadlock hơn rất nhiều so với khoá mịn (fine-grained locking)",
+        "Không thể bảo vệ được dữ liệu toàn cục trong nhân",
+        "Chỉ dùng được trên hệ thống đơn lõi"
+      ],
+      "answer_index": 0,
+      "explanation": "BKL rất đơn giản vì chỉ dùng một spinlock toàn cục cho cả nhân, nhưng tại một thời điểm chỉ duy nhất một lõi được chạy trong nhân, khiến các lời gọi hệ thống bị tuần tự hoá.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Bất thường Richard (Graham)",
+      "slide_ref": "Tuần 7, s26",
+      "question": "Trong ví dụ Định lý 7.4 về bất thường Richard (Graham) trên hệ 3 vi xử lý (makespan gốc = 12), điều nào sau đây minh hoạ tính không đơn điệu của định thời đa xử lý?",
+      "image": null,
+      "options": [
+        "Giảm thời gian thực thi của mọi tác vụ luôn làm giảm makespan đúng bằng mức giảm đó",
+        "Giảm mọi thời gian thực thi đi 1 đơn vị, thêm vi xử lý thứ 4, hoặc bỏ bớt ràng buộc ưu tiên đều có thể làm makespan tăng lên",
+        "Bỏ ràng buộc ưu tiên luôn đảm bảo makespan giảm tối thiểu 25%",
+        "Thêm vi xử lý thứ 4 chỉ giữ nguyên makespan chứ không bao giờ làm tăng makespan"
+      ],
+      "answer_index": 1,
+      "explanation": "Bất thường Richard (Graham) cho thấy định thời đa xử lý là không đơn điệu: trong ví dụ chuẩn (makespan = 12), giảm mọi tác vụ đi 1 đơn vị làm makespan tăng lên 13, thêm lõi thứ 4 tăng lên 15, và bỏ bớt ràng buộc ưu tiên tăng lên 16.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Định thời mức Hu",
+      "slide_ref": "Tuần 7, s25, s34",
+      "question": "Xét đồ thị tác vụ τ1 → {τ2, τ3}, τ2 → {τ4, τ5}, τ3 → τ6 với mọi thời gian thực thi e_i = 1. Mức Hu của τ1, τ2, τ3 lần lượt là:",
+      "image": "../hinh/c07_hu_scheduling.png",
+      "options": [
+        "L(τ1) = 1, L(τ2) = 2, L(τ3) = 2",
+        "L(τ1) = 4, L(τ2) = 3, L(τ3) = 2",
+        "L(τ1) = 3, L(τ2) = 2, L(τ3) = 2",
+        "L(τ1) = 6, L(τ2) = 3, L(τ3) = 2"
+      ],
+      "answer_index": 2,
+      "explanation": "Tính ngược từ lá: L(τ4)=L(τ5)=L(τ6)=1. Suy ra L(τ2)=1+max(1,1)=2, L(τ3)=1+1=2, và L(τ1)=1+max(2,2)=3.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Mẫu song song Timer + ADC + DMA",
+      "slide_ref": "Tuần 7, s31",
+      "question": "Khi dùng kỹ thuật double buffering với ADC + DMA trên STM32F407, hai hàm callback nào giúp CPU xử lý nửa buffer này trong khi DMA đang ghi vào nửa buffer kia?",
+      "image": null,
+      "options": [
+        "HAL_UART_TxCpltCallback và HAL_UART_RxCpltCallback",
+        "HAL_TIM_PeriodElapsedCallback và HAL_GPIO_EXTI_Callback",
+        "vTaskSuspend và vTaskResume",
+        "HAL_ADC_ConvHalfCpltCallback và HAL_ADC_ConvCpltCallback"
+      ],
+      "answer_index": 3,
+      "explanation": "DMA ở chế độ circular phát ngắt nửa bộ đệm (HalfCplt) để CPU xử lý nửa đầu trong lúc DMA tiếp tục ghi nửa sau, và phát ngắt đầy bộ đệm (Cplt) để CPU xử lý nửa sau trong lúc DMA quay về ghi nửa đầu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q29",
+      "level": "van_dung",
+      "topic": "Định luật Amdahl — tính ngược P",
+      "slide_ref": "Tuần 7, s5, s34",
+      "question": "Để đạt được hệ số tăng tốc S(16) = 10× trên hệ thống 16 lõi theo định luật Amdahl, tỷ lệ phần chương trình song song hoá được P phải đạt tối thiểu bao nhiêu?",
+      "image": "../hinh/c07_amdahl_speedup.png",
+      "options": [
+        "96%",
+        "85%",
+        "90%",
+        "62.5%"
+      ],
+      "answer_index": 0,
+      "explanation": "Từ 1 / ((1 - P) + P/16) = 10 suy ra 1 - (15/16)P = 0.1, do đó (15/16)P = 0.9 và P = 0.9 × 16 / 15 = 0.96 = 96%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q30",
+      "level": "van_dung",
+      "topic": "Định luật Amdahl — tính tốc độ",
+      "slide_ref": "Tuần 7, s5",
+      "question": "Một thuật toán xử lý ảnh có P = 90% song song hoá được. Khi mở rộng từ 1 lõi lên 10 lõi, tăng tốc S(10) xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "9.00×",
+        "5.26×",
+        "10.00×",
+        "3.50×"
+      ],
+      "answer_index": 1,
+      "explanation": "Với P = 0.90 và N = 10: S(10) = 1 / ((1 - 0.90) + 0.90/10) = 1 / (0.10 + 0.09) = 1 / 0.19 ≈ 5.26×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q31",
+      "level": "van_dung",
+      "topic": "Tường công suất CMOS",
+      "slide_ref": "Tuần 7, s4",
+      "question": "So sánh 1 lõi chạy ở 200 MHz với điện áp 1.0 V và 2 lõi chạy ở 100 MHz với điện áp 0.8 V (giả sử cùng điện dung đóng cắt mỗi lõi). Tỷ số công suất động P_2lõi / P_1lõi bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "1.00",
+        "0.80",
+        "0.64",
+        "0.50"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo P_dyn ∝ V²·f: P_1lõi ∝ 1 × (1.0)² × 200 = 200; P_2lõi ∝ 2 × (0.8)² × 100 = 128. Tỷ số là 128 / 200 = 0.64 (giảm 36% công suất động).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q32",
+      "level": "van_dung",
+      "topic": "Đồng bộ hoá spinlock & WFE/SEV",
+      "slide_ref": "Tuần 7, s18",
+      "question": "Trong hàm spin_unlock() trên ARM Cortex, thứ tự đúng giữa ba thao tác __DMB(), *lock = 0 và __SEV() là gì?",
+      "image": null,
+      "options": [
+        "__SEV(), rồi __DMB(), rồi *lock = 0",
+        "*lock = 0, rồi __DMB(), rồi __SEV()",
+        "__DMB(), rồi __SEV(), rồi *lock = 0",
+        "__DMB(), rồi *lock = 0, rồi __SEV()"
+      ],
+      "answer_index": 3,
+      "explanation": "Cần gọi __DMB() trước để đảm bảo mọi thao tác ghi dữ liệu trong vùng tới hạn đã hoàn tất và hiển thị với lõi khác, sau đó mới ghi *lock = 0 để nhả khoá, và cuối cùng gọi __SEV() để đánh thức các lõi đang ngủ ở __WFE().",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c07_q33",
+      "level": "van_dung",
+      "topic": "Chi phí mạng Omega & Crossbar",
+      "slide_ref": "Tuần 7, s12-13",
+      "question": "So sánh số phần tử chuyển mạch của mạng Crossbar 16×16 và mạng đa tầng Omega 16×16, mạng Omega tiết kiệm hơn bao nhiêu lần?",
+      "image": null,
+      "options": [
+        "8 lần (32 so với 256)",
+        "4 lần (64 so với 256)",
+        "2 lần (128 so với 256)",
+        "16 lần (16 so với 256)"
+      ],
+      "answer_index": 0,
+      "explanation": "Với n = 16: Crossbar cần n² = 256 điểm giao; mạng Omega cần (n/2)·log₂(n) = 8 × 4 = 32 chuyển mạch 2×2. Tỷ số là 256 / 32 = 8 lần (đổi lại Omega có thể bị chặn — blocking).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q34",
+      "level": "van_dung",
+      "topic": "Định thời mức Hu trên 2 và 3 lõi",
+      "slide_ref": "Tuần 7, s25, s34",
+      "question": "Với đồ thị tác vụ τ1 → {τ2, τ3}, τ2 → {τ4, τ5}, τ3 → τ6 (mọi e_i = 1), makespan tối ưu theo định thời mức Hu trên 2 vi xử lý và 3 vi xử lý lần lượt là bao nhiêu?",
+      "image": "../hinh/c07_hu_scheduling.png",
+      "options": [
+        "3 và 3",
+        "4 và 3",
+        "4 và 4",
+        "5 và 3"
+      ],
+      "answer_index": 1,
+      "explanation": "Trên 2 vi xử lý, tầng lá có 3 tác vụ (τ4, τ5, τ6) nên cần 2 chu kỳ để chạy hết, tổng makespan là 4. Trên 3 vi xử lý, cả 3 tác vụ lá chạy đồng thời ở [2,3), nên makespan giảm xuống 3 (bằng đúng độ dài đường găng).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c07_q35",
+      "level": "van_dung",
+      "topic": "Lựa chọn mô hình đồng bộ",
+      "slide_ref": "Tuần 7, s18",
+      "question": "Trong tình huống nào trên hệ nhúng đa lõi ta nên dùng mutex của RTOS thay vì spinlock?",
+      "image": null,
+      "options": [
+        "Khi vùng tới hạn chỉ gồm 1 lệnh cộng biến đếm cực ngắn",
+        "Khi không có bất kỳ hệ điều hành nào chạy trên chip",
+        "Khi vùng tới hạn dài hoặc có thể chờ ngoại vi, vì spinlock sẽ quay vòng đốt CPU và điện năng",
+        "Khi cần chạy mã bên trong trình phục vụ ngắt (ISR)"
+      ],
+      "answer_index": 2,
+      "explanation": "Spinlock chỉ hiệu quả khi vùng tới hạn rất ngắn (vài chục chu kỳ). Với vùng tới hạn dài, việc quay vòng (busy-wait) gây lãng phí CPU và năng lượng; khi đó nên dùng mutex của OS để chặn (block) tác vụ chờ và nhường CPU cho tác vụ khác.",
+      "verified_by_script": false
+    }
+  ]
+}

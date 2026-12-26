@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "course": "ce118",
+    "course_name": "CE118 — Thiết kế luận lý số",
+    "chapter_id": "chuong_04",
+    "title": "Chương 4: Thiết kế bộ xử lý (ISA, Addressing Modes, CISC/RISC, Forwarding & Branch Prediction)",
+    "source_files": [
+      "Chapter04_ProcessorDesign.pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce118_c04_q01",
+      "level": "nhan_biet",
+      "topic": "ASIC vs ASIP",
+      "slide_ref": "Ch.4, p4",
+      "question": "ASIP (Application-Specific Instruction Processor) khác gì so với ASIC?",
+      "image": null,
+      "options": [
+        "ASIP là bộ xử lý có bổ sung tập lệnh chuyên biệt cho một nhóm ứng dụng, còn ASIC là đồng xử lý tăng tốc cứng",
+        "ASIP là mạch cứng không thể lập trình được, còn ASIC chạy được hệ điều hành đa dụng",
+        "Cả ASIP và ASIC đều có cấu trúc tập lệnh hoàn toàn giống bộ xử lý máy tính để bàn",
+        "ASIC là một dạng bộ nhớ RAM tĩnh chuyên dụng dùng để lưu trữ chương trình nhúng"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo slide p4, ASIC là co-processor/accelerator thực thi tác vụ cố định nhanh hơn; ASIP là processor có tập lệnh chuyên biệt.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q02",
+      "level": "nhan_biet",
+      "topic": "Cấu trúc lệnh",
+      "slide_ref": "Ch.4, p6",
+      "question": "Một lệnh máy (instruction) thường được chia thành các nhóm bit (trường) cơ bản nào?",
+      "image": null,
+      "options": [
+        "Chỉ chứa duy nhất một trường địa chỉ nguồn mà không cần mã lệnh",
+        "Op-code, instruction type và các trường địa chỉ (addressing fields)",
+        "Chỉ chứa tên biến và tên hàm được mã hóa bằng chuỗi ký tự ASCII",
+        "Trường thông số tần số clock và điện áp cấp nguồn cho khối ALU"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide p6 mô tả lệnh là chuỗi bit gồm op-code, instruction types và addressing fields.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q03",
+      "level": "nhan_biet",
+      "topic": "4 nhóm lệnh",
+      "slide_ref": "Ch.4, p7",
+      "question": "Lệnh rẽ nhánh có điều kiện Beq R2, R3, A thuộc nhóm lệnh nào?",
+      "image": null,
+      "options": [
+        "Register instructions",
+        "Move (load/store) instructions",
+        "Control instructions",
+        "Miscellaneous instructions"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo slide p7, Jump/Branch (như Beq) thuộc nhóm Control instructions.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q04",
+      "level": "nhan_biet",
+      "topic": "Chế độ Immediate",
+      "slide_ref": "Ch.4, p14",
+      "question": "Trong chế độ định địa chỉ Immediate, toán hạng dữ liệu nằm ở đâu?",
+      "image": null,
+      "options": [
+        "Tại ô nhớ có địa chỉ lưu trong thanh ghi chỉ số",
+        "Bên trong ngăn xếp (Stack) ở bộ nhớ ngoài",
+        "Tại ô nhớ gián tiếp Mem[Mem[Addr]]",
+        "Nằm ngay bên trong chính lệnh đó (hằng số)"
+      ],
+      "answer_index": 3,
+      "explanation": "Immediate lưu trực tiếp giá trị hằng số ngay trong trường lệnh, thường dùng tăng vòng lặp, chỉ số mảng hoặc hệ số.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q05",
+      "level": "nhan_biet",
+      "topic": "Chế độ Indirect",
+      "slide_ref": "Ch.4, p14",
+      "question": "Chế độ định địa chỉ gián tiếp (Indirect) lấy toán hạng theo biểu thức nào?",
+      "image": null,
+      "options": [
+        "Mem[Mem[Address]]",
+        "Mem[Address] (trực tiếp)",
+        "PC + Offset (tương đối)",
+        "RF[Index] + Base (chỉ số)"
+      ],
+      "answer_index": 0,
+      "explanation": "Với Indirect (vd lệnh Lind R2, A ở p8), lệnh trỏ tới ô nhớ chứa địa chỉ hiệu dụng nên toán hạng là Mem[Mem[Address]].",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q06",
+      "level": "nhan_biet",
+      "topic": "Chế độ Implied",
+      "slide_ref": "Ch.4, p14",
+      "question": "Chế độ định địa chỉ Implied thường được dùng cho các thao tác nào?",
+      "image": null,
+      "options": [
+        "Truy cập các phần tử của mảng nhiều chiều lưu trữ trong bộ nhớ chính",
+        "Đặt hoặc xóa ngầm định thanh ghi ACC / thanh ghi trạng thái Status",
+        "Tính toán địa chỉ đích tuyệt đối của các lệnh rẽ nhánh và Jump xa",
+        "Nạp trực tiếp các hằng số nguyên 32-bit vào mảng thanh ghi Register-file"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide p14 ghi chú Implied dùng cho thao tác set/reset ACC hoặc thanh ghi Status (toán hạng ngầm định).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q07",
+      "level": "nhan_biet",
+      "topic": "Đặc điểm CISC",
+      "slide_ref": "Ch.4, p18",
+      "question": "Nhận định nào sau đây mô tả đúng về kiến trúc CISC (Complex Instruction Set)?",
+      "image": null,
+      "options": [
+        "Tập lệnh rất đơn giản và cố định nên chương trình luôn dài hơn kiến trúc RISC",
+        "Chu kỳ xung nhịp rất ngắn và hoạt động pipeline đạt hiệu quả tăng tốc tối ưu",
+        "Lệnh mạnh giúp mã ngắn hơn, nhưng datapath/control phức tạp và pipeline kém",
+        "Mọi lệnh kể cả lệnh truy cập bộ nhớ đều hoàn tất trong đúng 1 chu kỳ clock"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo slide p18, CISC có lệnh mạnh (chương trình ngắn) nhưng kéo theo datapath phức tạp, nhiều chu kỳ/lệnh, clock dài và pipeline kém.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q08",
+      "level": "nhan_biet",
+      "topic": "Đặc điểm RISC",
+      "slide_ref": "Ch.4, p18, p30",
+      "question": "Kiến trúc RISC 32-bit được trình bày ở slide p30 hỗ trợ hai chế độ định địa chỉ nào cho lệnh bộ nhớ?",
+      "image": null,
+      "options": [
+        "Direct (trực tiếp) và Indirect (gián tiếp qua con trỏ)",
+        "Implied (ngầm định) và Indexed (theo thanh ghi chỉ số)",
+        "Direct (trực tiếp) và Indexed (theo thanh ghi chỉ số)",
+        "Immediate và Relative"
+      ],
+      "answer_index": 3,
+      "explanation": "Slide p30 ghi rõ: 2 addressing modes là Immediate và Relative.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q09",
+      "level": "nhan_biet",
+      "topic": "Vai trò thanh ghi AR, DR",
+      "slide_ref": "Ch.4, p25",
+      "question": "Trong thiết kế bộ xử lý CISC 16-bit (slide p25), lý do chính để thêm thanh ghi địa chỉ AR và thanh ghi dữ liệu DR là gì?",
+      "image": null,
+      "options": [
+        "Để rút ngắn chu kỳ clock và cải thiện hiệu năng bộ xử lý",
+        "Để mở rộng trực tiếp dung lượng bộ nhớ từ 64K lên mức 4GB",
+        "Để loại bỏ hoàn toàn thanh ghi đếm chương trình Program Counter (PC)",
+        "Để thay thế hoàn toàn chức năng tính toán của khối số học ALSU"
+      ],
+      "answer_index": 0,
+      "explanation": "Slide p25 nêu rõ: AR và DR cần thiết nhằm rút ngắn chu kỳ clock (clock period) và nâng cao hiệu năng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q10",
+      "level": "nhan_biet",
+      "topic": "Số tầng pipeline RISC",
+      "slide_ref": "Ch.4, p29, p32",
+      "question": "Bộ xử lý RISC 32-bit trong Chương 4 sử dụng pipeline gồm bao nhiêu tầng?",
+      "image": null,
+      "options": [
+        "2 tầng",
+        "4 tầng",
+        "5 tầng",
+        "8 tầng"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide p29 và p32 thiết kế RISC với 4 tầng pipeline: Stage 1 (IF), Stage 2 (ID/RF), Stage 3 (EX/EA), Stage 4 (WB/MEM).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q11",
+      "level": "nhan_biet",
+      "topic": "Tách bộ nhớ trong RISC",
+      "slide_ref": "Ch.4, p32",
+      "question": "Trong sơ đồ khối RISC 4 tầng (slide p32), bộ nhớ lệnh (Instruction memory) và bộ nhớ dữ liệu (Data memory) được tổ chức như thế nào?",
+      "image": null,
+      "options": [
+        "Gộp chung bộ nhớ lệnh và dữ liệu trên cùng 1 cổng để tiết kiệm dây",
+        "Không cần bộ nhớ dữ liệu riêng vì CPU chỉ dùng 4 thanh ghi nội bộ",
+        "Tách riêng biệt (separate instruction and data memories)",
+        "Chỉ cho phép đọc lệnh mới sau khi lệnh trước kết thúc hoàn toàn tầng WB"
+      ],
+      "answer_index": 2,
+      "explanation": "Slide p32 nêu rõ: Separate instruction and data memories (kiến trúc Harvard) để không xung đột truy cập bộ nhớ khi pipeline.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q12",
+      "level": "nhan_biet",
+      "topic": "Quy trình thiết kế processor",
+      "slide_ref": "Ch.4, p17",
+      "question": "Thứ tự các bước trong quy trình thiết kế bộ xử lý (slide p17) là gì?",
+      "image": null,
+      "options": [
+        "Schematic → ASM chart → Instruction Set → IS flowchart",
+        "ASM chart → Schematic → IS flowchart → Instruction Set",
+        "IS flowchart → Instruction Set → Schematic → ASM chart",
+        "IS → IS flowchart → ASM chart → Datapath"
+      ],
+      "answer_index": 3,
+      "explanation": "Slide p17 quy định đúng 4 bước lặp được: Instruction Set (IS) → IS flowchart → ASM chart → Design datapath.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Relative vs Indexed",
+      "slide_ref": "Ch.4, p15",
+      "question": "Khác biệt điển hình về ứng dụng giữa chế độ địa chỉ Relative và Indexed (slide p15) là gì?",
+      "image": null,
+      "options": [
+        "Relative thường dùng cho nhánh (branch)/tra bảng, còn Indexed dùng duyệt mảng/stack/queue",
+        "Relative chỉ dùng cho phép cộng hai thanh ghi, còn Indexed chỉ dùng cho lệnh No-op",
+        "Indexed không hề sử dụng thanh ghi nào, còn Relative luôn cần 2 lần truy cập RAM",
+        "Hai chế độ hoàn toàn trùng khớp nhau cả về cách tính địa chỉ lẫn ứng dụng thực tế"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo slide p15, Relative gắn với branch instructions/table look-ups; Indexed gắn với truy cập mảng, stack hoặc queue.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Truy cập RAM của Register-file",
+      "slide_ref": "Ch.4, p12–p13",
+      "question": "Khi tính C = (a+b)(a−b), vì sao dùng Register-file lưu biến tạm giảm mạnh số lần truy cập bộ nhớ dữ liệu so với 2-address bộ nhớ?",
+      "image": null,
+      "options": [
+        "Vì Register-file cho phép bỏ qua hoàn toàn phép nhân",
+        "Chỉ cần 3 lần truy cập dữ liệu (2 Load, 1 Store)",
+        "Vì không cần nạp lệnh từ bộ nhớ nữa",
+        "Vì Register-file tự động tăng tốc độ bus RAM lên 10 lần"
+      ],
+      "answer_index": 1,
+      "explanation": "So sánh slide p10 (13 truy cập dữ liệu) với p12–p13 (chỉ 3 truy cập dữ liệu: 2 Load + 1 Store).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Gộp chu trình lệnh RISC",
+      "slide_ref": "Ch.4, p29",
+      "question": "RISC rút gọn chu trình thực thi lệnh xuống còn 4 bước bằng cách chia sẻ/gộp những công việc nào?",
+      "image": null,
+      "options": [
+        "Gộp chung giai đoạn nạp lệnh mới với giai đoạn ghi kết quả về thanh ghi",
+        "Loại bỏ hoàn toàn giai đoạn giải mã lệnh ra khỏi chu trình xử lý",
+        "Gộp lấy toán hạng với lấy địa chỉ; gộp thực thi phép toán với tính địa chỉ hiệu dụng (EA)",
+        "Gộp bốn lệnh liên tiếp thành một lệnh CISC lớn để giảm số lần nạp"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo slide p29, RISC chia sẻ operand fetch với address fetch, và chia sẻ operand execution với effective address computation.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Tác hại phụ thuộc dữ liệu",
+      "slide_ref": "Ch.4, p34",
+      "question": "Trong ví dụ RISC không có data-forwarding cho 'sum = a+b; total = sum+c' (slide p34), nguyên nhân phải chèn 5 lệnh No-op là gì?",
+      "image": null,
+      "options": [
+        "Do bộ nhớ lệnh quá nhỏ không đủ dung lượng chứa hết toàn bộ chương trình",
+        "Do lệnh Store luôn tốn số chu kỳ thực thi chậm hơn các lệnh khác đúng 5 lần",
+        "Do bộ xử lý RISC chưa được trang bị thanh ghi đếm chương trình PC",
+        "Do phụ thuộc dữ liệu (data dependence): lệnh sau cần giá trị chưa kịp ghi xong vào RF"
+      ],
+      "answer_index": 3,
+      "explanation": "Khi không có đường chuyển tiếp, lệnh Add/Store phải đợi lệnh trước hoàn tất ghi vào RF (tầng WB) nên phải chèn 5 No-op.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Đường F1 và F2 forwarding",
+      "slide_ref": "Ch.4, p32, p35–p36",
+      "question": "Trong kiến trúc RISC 4 tầng có Data-Forwarding (slide p32, p36), hai đường F1 và F2 có chức năng gì?",
+      "image": null,
+      "options": [
+        "F1 chuyển tiếp kết quả cách 1 tầng, F2 chuyển tiếp kết quả cách 2 tầng để tránh chờ WB",
+        "F1 và F2 dùng để nạp trước các lệnh rẽ nhánh từ bộ nhớ phụ bên ngoài",
+        "F1 và F2 chỉ được dùng để gửi tín hiệu làm tươi định kỳ cho bộ nhớ DRAM",
+        "F1 và F2 chỉ được kích hoạt mỗi khi bộ xử lý thực thi gặp lệnh No-op"
+      ],
+      "answer_index": 0,
+      "explanation": "F1 (1-stage forward path) và F2 (2-stage forward path) đưa trực tiếp kết quả đang ở tầng sau quay về đầu vào tầng trước.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Pipeline flush",
+      "slide_ref": "Ch.4, p32, p38",
+      "question": "Trong pipeline RISC có dự đoán nhánh (branch prediction), khi nào xảy ra 'pipeline flush'?",
+      "image": null,
+      "options": [
+        "Mỗi khi mọi lệnh số học cộng, trừ và dịch bit thực thi bình thường trên ALU",
+        "Khi lệnh rẽ nhánh hoặc Jump làm thay đổi PC khác với chuỗi lệnh đã nạp trước đó",
+        "Mỗi khi bộ nhớ lệnh đã nạp đầy toàn bộ các thanh ghi bên trong CPU",
+        "Mỗi khi một toán hạng được chuyển tiếp trực tiếp qua đường bypass F1"
+      ],
+      "answer_index": 1,
+      "explanation": "Khi dự đoán sai (nhánh thực tế taken thay vì not taken) hoặc khi thực thi Jump, các lệnh nạp sai phải bị hủy (pipeline flush).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Định dạng lệnh 16-bit CISC",
+      "slide_ref": "Ch.4, p19",
+      "question": "Với tập lệnh CISC 16-bit ở slide p19, các lệnh có truy cập bộ nhớ (như Load/Store trực tiếp) chiếm bao nhiêu từ 16-bit?",
+      "image": null,
+      "options": [
+        "1 từ (16 bit), địa chỉ được mã hóa gọn trong 4 bit cuối của lệnh",
+        "1,5 từ (24 bit), chia làm 2 phần không đều nhau trong bộ nhớ",
+        "2 từ (32 bit), trong đó từ thứ 2 chứa địa chỉ 16-bit cho không gian 64K",
+        "4 từ (64 bit), gồm 1 từ opcode và 3 từ dự phòng mở rộng"
+      ],
+      "answer_index": 2,
+      "explanation": "Slide p19 ghi rõ: lệnh không truy cập bộ nhớ dài 1 word 16-bit; lệnh truy cập bộ nhớ dài 2 words 16-bit (word 2 cho địa chỉ 64K).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Lệnh L immU / L immL",
+      "slide_ref": "Ch.4, p30",
+      "question": "Vì sao tập lệnh RISC 32-bit ở slide p30 có cặp lệnh L immU Dest và L immL Dest?",
+      "image": null,
+      "options": [
+        "Vì CPU 32-bit không thể lưu số nguyên lớn hơn 8 bit",
+        "Để thực hiện phép nhân hai số 16-bit nhanh hơn",
+        "Để xóa toàn bộ thanh ghi RF về 0",
+        "Để nạp 16 bit cao (31..16) và 16 bit thấp (15..0) của một hằng số 32-bit qua các lệnh cố định"
+      ],
+      "answer_index": 3,
+      "explanation": "L immU nạp Offset vào RF[Dest(31..16)] và L immL nạp vào RF[Dest(15..0)] giúp nạp đủ hằng số 32-bit bằng định dạng lệnh gọn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Lệnh Call và Return CISC",
+      "slide_ref": "Ch.4, p20",
+      "question": "Trong tập lệnh CISC 16-bit (slide p20), thanh ghi RF[Src1] trong lệnh Call/Return đóng vai trò như thế nào?",
+      "image": null,
+      "options": [
+        "Con trỏ ngăn xếp (stack pointer) lưu địa chỉ trả về PC+1",
+        "Thanh ghi tạm chuyên chứa kết quả dư của các phép chia số nguyên",
+        "Bộ đếm tự động theo dõi tổng số lần truy cập bộ nhớ RAM",
+        "Thanh ghi lưu các cờ trạng thái so sánh của đơn vị Status"
+      ],
+      "answer_index": 0,
+      "explanation": "Call lưu PC+1 vào Mem[RF[Src1]] rồi tăng RF[Src1]; Return giảm RF[Src1] rồi khôi phục PC từ Mem[RF[Src1]].",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q22",
+      "level": "hieu_ap_dung",
+      "topic": "So sánh không dự đoán nhánh",
+      "slide_ref": "Ch.4, p37",
+      "question": "Ở đoạn chương trình if (a ≥ b) không dùng branch prediction (slide p37), để tránh chạy sai lệnh sau Bgoeq và Jump, trình biên dịch phải chèn bao nhiêu lệnh No-op?",
+      "image": null,
+      "options": [
+        "1 No-op sau Bgoeq và 1 No-op sau Jump",
+        "3 No-op sau Bgoeq, 3 sau Jump",
+        "Không cần No-op nào cả",
+        "Chỉ 2 No-op ở cuối chương trình"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo slide p37, mã hợp ngữ chèn 3 No-op ở địa chỉ 101–103 và 3 No-op ở địa chỉ 107–109.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q23",
+      "level": "hieu_ap_dung",
+      "topic": "IS Flowchart",
+      "slide_ref": "Ch.4, p22",
+      "question": "Phát biểu nào sau đây đúng về mục đích của IS Flowchart trong thiết kế bộ xử lý (slide p22)?",
+      "image": null,
+      "options": [
+        "Đã cố định hoàn toàn số lượng thanh ghi và độ rộng bus",
+        "Chỉ dùng để đo công suất tiêu thụ của chip",
+        "Mô tả chính xác thứ tự thao tác từng lệnh mà chưa giả định chi tiết datapath hay clock cycle",
+        "Thay thế hoàn toàn bước vẽ schematic"
+      ],
+      "answer_index": 2,
+      "explanation": "Slide p22 nêu rõ: IS flowchart không giả định chi tiết kiến trúc/datapath/timing, chỉ mô tả thứ tự thao tác của từng lệnh.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Thanh ghi điều khiển pipeline",
+      "slide_ref": "Ch.4, p32",
+      "question": "Lý do phải đặt thanh ghi điều khiển (control register) và thanh ghi dữ liệu ở giữa mỗi tầng pipeline RISC là gì?",
+      "image": null,
+      "options": [
+        "Để biến bộ nhớ RAM thành SRAM",
+        "Để giảm số lượng lệnh trong chương trình hợp ngữ",
+        "Để bỏ qua tầng ghi lại (Writeback)",
+        "Để giữ ổn định dữ liệu và tín hiệu điều khiển của từng lệnh đang đi qua các tầng khác nhau cùng lúc"
+      ],
+      "answer_index": 3,
+      "explanation": "Vì mỗi tầng xử lý một lệnh khác nhau trong cùng 1 chu kỳ, thanh ghi pipeline ngăn cách dữ liệu và control word tương ứng của từng lệnh.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c04_q25",
+      "level": "van_dung",
+      "topic": "Số chu kỳ pipeline lý tưởng",
+      "slide_ref": "Ch.4, p33",
+      "question": "Một chương trình gồm n = 20 lệnh độc lập chạy trên bộ xử lý RISC 4 tầng pipeline. Tổng số chu kỳ thực thi tuần tự (không pipeline) và có pipeline lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "80 chu kỳ và 23 chu kỳ",
+        "80 chu kỳ và 24 chu kỳ",
+        "60 chu kỳ và 23 chu kỳ",
+        "20 chu kỳ và 23 chu kỳ"
+      ],
+      "answer_index": 0,
+      "explanation": "Tuần tự = 4n = 4 × 20 = 80 chu kỳ; Pipeline 4 tầng = n + 3 = 20 + 3 = 23 chu kỳ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c04_q26",
+      "level": "van_dung",
+      "topic": "Hệ số tăng tốc pipeline",
+      "slide_ref": "Ch.4, p33",
+      "question": "Với n = 12 lệnh độc lập chạy trên RISC 4 tầng pipeline (không stall), hệ số tăng tốc (Speedup) so với chạy tuần tự là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4,00×",
+        "3,20×",
+        "3,00×",
+        "2,40×"
+      ],
+      "answer_index": 1,
+      "explanation": "Speedup = 4n / (n + 3) = (4 × 12) / (12 + 3) = 48 / 15 = 3,20×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c04_q27",
+      "level": "van_dung",
+      "topic": "Tỷ lệ No-op không forwarding",
+      "slide_ref": "Ch.4, p34",
+      "question": "Trong chương trình 11 lệnh ở slide p34 (không có data-forwarding), có 5 lệnh No-op. Nếu bổ sung data-forwarding đầy đủ (slide p35), số chu kỳ thực thi giảm từ bao nhiêu xuống bao nhiêu?",
+      "image": null,
+      "options": [
+        "Từ 12 chu kỳ xuống 6 chu kỳ",
+        "Từ 11 chu kỳ xuống 8 chu kỳ",
+        "Từ 14 chu kỳ xuống 9 chu kỳ",
+        "Từ 20 chu kỳ xuống 10 chu kỳ"
+      ],
+      "answer_index": 2,
+      "explanation": "Không forwarding: hoàn tất hết chu kỳ 13 (14 chu kỳ); có forwarding: hoàn tất hết chu kỳ 8 (9 chu kỳ), nhanh hơn ≈ 1,56×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c04_q28",
+      "level": "van_dung",
+      "topic": "Tốc độ tăng tốc data-forwarding",
+      "slide_ref": "Ch.4, p34–p35",
+      "question": "Tính hệ số tăng tốc đạt được nhờ bổ sung Data-forwarding trên ví dụ 'sum = a + b; total = sum + c' (14 chu kỳ so với 9 chu kỳ).",
+      "image": null,
+      "options": [
+        "1,25×",
+        "2,00×",
+        "1,80×",
+        "1,56×"
+      ],
+      "answer_index": 3,
+      "explanation": "Speedup = 14 / 9 ≈ 1,5556 ≈ 1,56×.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c04_q29",
+      "level": "van_dung",
+      "topic": "Branch prediction taken vs not taken",
+      "slide_ref": "Ch.4, p38",
+      "question": "Trong ví dụ branch prediction (dự đoán luôn NOT taken) ở slide p38, tổng số chu kỳ cần thiết khi dự đoán ĐÚNG (not taken) và khi dự đoán SAI (taken) lần lượt tương ứng tới hết chu kỳ nào?",
+      "image": null,
+      "options": [
+        "8 chu kỳ khi đúng, 9 chu kỳ khi sai",
+        "10 chu kỳ (0..9) cho cả hai trường hợp",
+        "5 chu kỳ khi đúng, 12 chu kỳ khi sai",
+        "9 chu kỳ khi đúng, 8 chu kỳ khi sai"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo biểu đồ timing p38: khi NOT taken, lệnh 106 được nạp ở chu kỳ 7 (tổng 8 chu kỳ); khi TAKEN phải flush sau Bgoeq và hoàn tất hết chu kỳ 8 (tổng 9 chu kỳ).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c04_q30",
+      "level": "van_dung",
+      "topic": "Số bit trường địa chỉ 3-address",
+      "slide_ref": "Ch.4, p9",
+      "question": "Theo ví dụ ở slide p9, nếu một bộ nhớ có 64 triệu từ (64M words), mỗi trường địa chỉ trong lệnh 3-address cần tối thiểu bao nhiêu bit?",
+      "image": null,
+      "options": [
+        "24 bit",
+        "26 bit",
+        "28 bit",
+        "32 bit"
+      ],
+      "answer_index": 1,
+      "explanation": "64M = 2^6 × 2^20 = 2^26, do đó mỗi trường địa chỉ cần tối thiểu 26 bit (nằm trong khoảng 24–28 bit mà slide p9 nêu).",
+      "verified_by_script": true
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE118 — Chương 1: Mạch tuần tự nâng cao (Latch/FF, FSM, Implication Table &amp; Encoding)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --hieu-bg: #e0e7ff;
+      --hieu-fg: #3730a3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #f1f5f9;
+      --opt-bg: #ffffff;
+      --track-bg: #e5e7eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #162033;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --hieu-bg: rgba(129, 140, 248, 0.18);
+      --hieu-fg: #c7d2fe;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --code-bg: #0b1220;
+      --opt-bg: #0f172a;
+      --track-bg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: var(--hieu-bg); color: var(--hieu-fg); }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce118", "course_name": "CE118 — Thiết kế luận lý số", "chapter_id": "chuong_01", "title": "Chương 1: Mạch tuần tự nâng cao (Latch/FF, FSM, Implication Table & Encoding)", "source_files": ["Chapter01_Sequential Logic-advanced .pdf"], "total_questions": 30}, "questions": [{"id": "ce118_c01_q01", "level": "nhan_biet", "topic": "Khái niệm mạch tuần tự", "slide_ref": "Ch.1, p6", "question": "Đặc điểm nào phân biệt mạch tuần tự (sequential circuit) với mạch tổ hợp?", "image": null, "options": ["Chứa phần tử nhớ nên ngõ ra phụ thuộc trạng thái hiện tại", "Chỉ sử dụng cổng AND và OR mà không cần nguồn cấp", "Ngõ ra chỉ phụ thuộc tức thời vào tổ hợp đầu vào hiện tại", "Không bao giờ sử dụng tín hiệu đồng hồ (clock)"], "answer_index": 0, "explanation": "Mạch tuần tự chứa phần tử nhớ (latch/flip-flop), nên ngõ ra phụ thuộc vào trạng thái lưu trữ và/hoặc đầu vào hiện tại.", "verified_by_script": false}, {"id": "ce118_c01_q02", "level": "nhan_biet", "topic": "Thông số tín hiệu clock", "slide_ref": "Ch.1, p7", "question": "Hệ số chu kỳ (duty cycle) của một tín hiệu xung nhịp (clock) được định nghĩa là gì?", "image": null, "options": ["Tích giữa độ rộng xung và tần số xung nhịp", "Tỉ số giữa độ rộng xung (clock width) và chu kỳ (clock period)", "Nghịch đảo của chu kỳ xung nhịp tính bằng Hz", "Hiệu giữa thời gian lên và thời gian xuống của cạnh xung"], "answer_index": 1, "explanation": "Theo slide p7, duty cycle là tỉ số giữa khoảng thời gian clock bằng 1 (clock width) chia cho chu kỳ clock (clock period).", "verified_by_script": false}, {"id": "ce118_c01_q03", "level": "nhan_biet", "topic": "SR-Latch (NOR)", "slide_ref": "Ch.1, p8", "question": "Với SR-latch xây dựng bằng cổng NOR (mức tích cực cao), khi S = 1 và R = 0 thì ngõ ra Q mang giá trị nào?", "image": null, "options": ["Q = 0 (trạng thái Reset)", "Q giữ nguyên giá trị cũ", "Q = 1 (trạng thái Set)", "Q dao động không xác định"], "answer_index": 2, "explanation": "SR-latch bằng cổng NOR có S = 1, R = 0 sẽ thiết lập (Set) ngõ ra Q = 1.", "verified_by_script": false}, {"id": "ce118_c01_q04", "level": "nhan_biet", "topic": "Latch vs Flip-Flop", "slide_ref": "Ch.1, p12", "question": "Nhận định nào sau đây mô tả đúng sự khác biệt giữa Latch và Flip-Flop?", "image": null, "options": ["Latch rẻ hơn nhưng chỉ thay đổi tại cạnh lên xung nhịp", "Flip-Flop nhạy mức còn Latch nhạy cạnh xung nhịp", "Latch chỉ có đầu vào bất đồng bộ nên không dùng làm bộ nhớ", "Latch nhạy mức (level-sensitive), Flip-Flop nhạy cạnh (edge-triggered/MS)"], "answer_index": 3, "explanation": "Latch phản ứng suốt thời gian độ rộng xung clock (level-sensitive), còn Flip-Flop chỉ phản ứng khi clock đổi trạng thái (chuyển cạnh hoặc master-slave).", "verified_by_script": false}, {"id": "ce118_c01_q05", "level": "nhan_biet", "topic": "Setup time", "slide_ref": "Ch.1, p11", "question": "Thời gian thiết lập (setup time, t_su) của Gated D-latch là gì?", "image": null, "options": ["Thời gian tối thiểu ngõ vào D phải ổn định trước cạnh lấy mẫu của tín hiệu điều khiển", "Thời gian tối thiểu ngõ vào D phải ổn định sau cạnh lấy mẫu của tín hiệu điều khiển", "Độ trễ từ lúc thay đổi D đến lúc ngõ ra Q thay đổi xong", "Độ rộng tối thiểu của một chu kỳ xung nhịp toàn hệ thống"], "answer_index": 0, "explanation": "Setup time là khoảng thời gian tối thiểu trước cạnh lấy mẫu (ví dụ cạnh xuống của C ở gated D-latch) mà đầu vào D phải giữ ổn định.", "verified_by_script": false}, {"id": "ce118_c01_q06", "level": "nhan_biet", "topic": "Hold time", "slide_ref": "Ch.1, p11", "question": "Thời gian giữ (hold time, t_h) được định nghĩa là khoảng thời gian nào?", "image": null, "options": ["Khoảng thời gian clock giữ nguyên ở mức 1 trong một chu kỳ", "Thời gian tối thiểu ngõ vào phải ổn định sau cạnh lấy mẫu", "Thời gian tối thiểu giữa hai lần Reset bất đồng bộ liên tiếp", "Độ trễ truyền lan lớn nhất từ mức thấp lên mức cao (t_PLH)"], "answer_index": 1, "explanation": "Hold time là thời gian tối thiểu đầu vào phải tiếp tục ổn định ngay sau cạnh lấy mẫu để chốt đúng dữ liệu.", "verified_by_script": false}, {"id": "ce118_c01_q07", "level": "nhan_biet", "topic": "Kiểu Flip-Flop", "slide_ref": "Ch.1, p12", "question": "Hai kiểu kiến trúc Flip-Flop chính được trình bày trong slide Chương 1 là gì?", "image": null, "options": ["Ripple và Synchronous", "Static và Dynamic", "Master-Slave (MS) và Edge-Triggered (ET)", "Moore và Mealy"], "answer_index": 2, "explanation": "Slide p12 nêu rõ hai kiểu Flip-Flop là Master-Slave (MS) và Edge-Triggered (ET).", "verified_by_script": false}, {"id": "ce118_c01_q08", "level": "nhan_biet", "topic": "Mô hình FSM", "slide_ref": "Ch.1, p27", "question": "Trong mô hình FSM bộ 5 phần tử <S, I, O, f, h>, hàm ngõ ra h của máy Mealy có dạng nào?", "image": null, "options": ["h : S → O", "h : I → O", "h : S × O → I", "h : S × I → O"], "answer_index": 3, "explanation": "Với máy Mealy, ngõ ra phụ thuộc cả trạng thái hiện tại S và đầu vào I nên h : S × I → O; còn Moore là h : S → O.", "verified_by_script": false}, {"id": "ce118_c01_q09", "level": "nhan_biet", "topic": "FSM Moore", "slide_ref": "Ch.1, p28", "question": "Với bộ đếm Modulo-4 kiểu Moore ở slide p28, phương trình ngõ ra Y là gì?", "image": null, "options": ["Y = Q0 · Q1", "Y = Q0 · Q1 · Cnt", "Y = Q0 + Q1", "Y = Q0' · Q1'"], "answer_index": 0, "explanation": "Trong máy Moore (p28), ngõ ra chỉ phụ thuộc trạng thái hiện tại nên Y = Q0·Q1; còn máy Mealy (p30) là Y = Q0·Q1·Cnt.", "verified_by_script": false}, {"id": "ce118_c01_q10", "level": "nhan_biet", "topic": "Heuristic mã hóa trạng thái", "slide_ref": "Ch.1, p45", "question": "Ba phương pháp heuristic mã hóa trạng thái (state encoding) được giới thiệu trong Chương 1 là gì?", "image": null, "options": ["Binary, BCD và Excess-3", "Minimum-bit-change, Prioritized adjacency và One-hot", "ASAP, ALAP và List scheduling", "Left-edge, Compatibility graph và Pipelining"], "answer_index": 1, "explanation": "Slide p45 liệt kê 3 heuristic mã hóa trạng thái: minimum-bit-change, prioritized adjacency và one-hot (hot-one) encoding.", "verified_by_script": false}, {"id": "ce118_c01_q11", "level": "nhan_biet", "topic": "One-hot encoding", "slide_ref": "Ch.1, p49", "question": "Mã hóa One-hot (Hot-one) cho một FSM có 6 trạng thái cần sử dụng bao nhiêu Flip-Flop?", "image": null, "options": ["3 Flip-Flop", "4 Flip-Flop", "6 Flip-Flop", "12 Flip-Flop"], "answer_index": 2, "explanation": "One-hot encoding dùng 1 Flip-Flop cho mỗi trạng thái (tại mọi thời điểm chỉ 1 FF bằng 1), do đó 6 trạng thái cần 6 Flip-Flop.", "verified_by_script": false}, {"id": "ce118_c01_q12", "level": "nhan_biet", "topic": "Chọn loại Flip-Flop", "slide_ref": "Ch.1, p58", "question": "Loại Flip-Flop nào chỉ có 1 đường nối đầu vào và đặc biệt phù hợp cho các mạch đếm?", "image": null, "options": ["SR Flip-Flop", "JK Flip-Flop", "D Flip-Flop", "T Flip-Flop"], "answer_index": 3, "explanation": "Theo slide p58, D và T đều chỉ cần 1 kết nối mỗi FF, nhưng T-FF phù hợp nhất cho chức năng đếm vì tự đảo trạng thái khi T = 1.", "verified_by_script": false}, {"id": "ce118_c01_q13", "level": "hieu_ap_dung", "topic": "Lỗi shifting với D-latch", "slide_ref": "Ch.1, p13", "question": "Vì sao dùng Gated D-latch mắc nối tiếp dễ gây lỗi dịch sai (erroneous shifting) hơn Master-Slave D-FF?", "image": null, "options": ["Vì khi clock ở mức 1, tín hiệu có thể truyền xuyên qua nhiều latch liên tiếp nếu trễ không đều", "Vì Gated D-latch không có chân Reset bất đồng bộ", "Vì Gated D-latch luôn có trễ từ cao xuống thấp lớn hơn từ thấp lên cao", "Vì Gated D-latch chỉ lấy mẫu dữ liệu tại cạnh xuống của clock"], "answer_index": 0, "explanation": "Do latch trong suốt suốt thời gian clock = 1 và trễ t_PLH ≠ t_PHL (vd 4.0 ns vs 3.0 ns ở p13), dữ liệu có thể chạy xuyên qua tầng sau gây dịch sai.", "verified_by_script": false}, {"id": "ce118_c01_q14", "level": "hieu_ap_dung", "topic": "Bảng kích thích JK-FF", "slide_ref": "Ch.1, p59", "question": "Để Flip-Flop JK chuyển trạng thái từ Q = 1 sang Q_next = 0, cặp giá trị (J, K) cần đặt là gì?", "image": null, "options": ["J = 0, K = X", "J = X, K = 1", "J = 1, K = X", "J = X, K = 0"], "answer_index": 1, "explanation": "Với JK-FF, muốn chuyển 1 → 0 có thể dùng Reset (J=0, K=1) hoặc Toggle (J=1, K=1), gộp lại thành J = X, K = 1.", "verified_by_script": false}, {"id": "ce118_c01_q15", "level": "hieu_ap_dung", "topic": "Bảng kích thích SR-FF", "slide_ref": "Ch.1, p59", "question": "Để Flip-Flop SR giữ nguyên trạng thái Q = 0 sang Q_next = 0, cặp giá trị (S, R) cần đặt là gì?", "image": null, "options": ["S = 1, R = 0", "S = X, R = 0", "S = 0, R = X", "S = 0, R = 1"], "answer_index": 2, "explanation": "Với SR-FF, để giữ 0 → 0 có thể giữ (0, 0) hoặc Reset (0, 1), nên S = 0, R = X.", "verified_by_script": false}, {"id": "ce118_c01_q16", "level": "hieu_ap_dung", "topic": "Phân tích mạch tuần tự", "slide_ref": "Ch.1, p22–p26", "question": "Trong quy trình phân tích mạch tuần tự từ sơ đồ logic, bước nào được thực hiện ngay trước khi lập bảng chuyển trạng thái?", "image": null, "options": ["Vẽ giản đồ xung (timing diagram)", "Chạy Implication Table rút gọn trạng thái", "Chọn heuristic mã hóa trạng thái One-hot", "Suy ra phương trình trạng thái kế tiếp (next-state equations) và ngõ ra"], "answer_index": 3, "explanation": "Quy trình chuẩn: sơ đồ logic → phương trình kích thích → phương trình trạng thái kế tiếp & ngõ ra → bảng trạng thái → giản đồ trạng thái → timing.", "verified_by_script": false}, {"id": "ce118_c01_q17", "level": "hieu_ap_dung", "topic": "Điều kiện tương đương trạng thái", "slide_ref": "Ch.1, p40", "question": "Hai trạng thái s_j và s_k trong FSM được xem là tương đương khi thỏa điều kiện nào với mọi đầu vào i?", "image": null, "options": ["h(s_j, i) = h(s_k, i) và f(s_j, i) tương đương f(s_k, i)", "Chỉ cần có cùng số cạnh đi ra khỏi trạng thái", "Chỉ cần h(s_j, i) = h(s_k, i) mà không cần xét trạng thái kế tiếp", "Chỉ cần có cùng mã hóa nhị phân trên các Flip-Flop"], "answer_index": 0, "explanation": "Theo slide p40, hai trạng thái tương đương khi cho cùng ngõ ra h và chuyển đến các trạng thái kế tiếp tương đương f với mọi đầu vào i.", "verified_by_script": false}, {"id": "ce118_c01_q18", "level": "hieu_ap_dung", "topic": "Prioritized adjacency", "slide_ref": "Ch.1, p47", "question": "Trong heuristic Prioritized adjacency, mức ưu tiên cao nhất (Priority 1) khi gán mã kề nhau là cho cặp trạng thái nào?", "image": null, "options": ["Các trạng thái có cùng ngõ ra với cùng đầu vào", "Các trạng thái có cùng trạng thái kế tiếp với cùng một đầu vào", "Các trạng thái có số cạnh tự lặp nhiều nhất", "Các trạng thái được đặt tên liên tiếp theo bảng chữ cái"], "answer_index": 1, "explanation": "Slide p47 quy định Priority 1: cùng next-state với cùng đầu vào; Priority 2: các next-state của cùng một trạng thái; Priority 3: cùng output.", "verified_by_script": false}, {"id": "ce118_c01_q19", "level": "hieu_ap_dung", "topic": "Minimum-bit-change", "slide_ref": "Ch.1, p46", "question": "Theo ví dụ bộ đếm nhị phân 2-bit ở slide p46, mã hóa Minimum-bit-change (mã Gray) đạt tổng trọng số số bit thay đổi bằng bao nhiêu so với mã nhị phân thẳng?", "image": null, "options": ["Tổng trọng số 2 thay vì 4", "Tổng trọng số 5 thay vì 7", "Tổng trọng số 4 thay vì 6", "Tổng trọng số 6 thay vì 8"], "answer_index": 2, "explanation": "Trên 4 cạnh chuyển vòng của bộ đếm 2-bit, mã Gray mỗi cạnh đổi đúng 1 bit (tổng = 4), trong khi mã nhị phân thẳng đổi 1+2+1+2 = 6 bit.", "verified_by_script": false}, {"id": "ce118_c01_q20", "level": "hieu_ap_dung", "topic": "Đặc điểm Moore vs Mealy", "slide_ref": "Ch.1, p28–p32", "question": "So với máy Moore tương đương, máy Mealy thường có đặc điểm nào sau đây?", "image": null, "options": ["Luôn cần nhiều Flip-Flop hơn vì ngõ ra phụ thuộc thêm đầu vào", "Ngõ ra không bị ảnh hưởng khi đầu vào thay đổi giữa chu kỳ clock", "Không thể biểu diễn bằng bảng chuyển trạng thái", "Thường ít trạng thái hơn và phản ứng ngõ ra nhanh hơn theo đầu vào"], "answer_index": 3, "explanation": "Vì ngõ ra Mealy gắn trên cung chuyển (phụ thuộc S và I), nó phản ứng ngay khi đầu vào đổi và thường cần ít trạng thái hơn máy Moore.", "verified_by_script": false}, {"id": "ce118_c01_q21", "level": "hieu_ap_dung", "topic": "Don't care trên K-map", "slide_ref": "Ch.1, p52", "question": "Khi mã hóa bộ đếm Modulo-3 bằng 2 Flip-Flop (S0=00, S1=01, S2=10), tổ hợp trạng thái Q1Q0 = 11 nên được điền giá trị gì trên bìa Karnaugh?", "image": null, "options": ["Điền don't care (X) để tối giản biểu thức logic", "Bắt buộc điền toàn bộ số 1", "Bắt buộc điền toàn bộ số 0", "Xóa bỏ cả hàng 11 khỏi bìa Karnaugh"], "answer_index": 0, "explanation": "Vì trạng thái 11 không được dùng trong hoạt động hợp lệ, ta điền X (don't care) để có thể gom nhóm lớn hơn và rút gọn phương trình kích thích.", "verified_by_script": false}, {"id": "ce118_c01_q22", "level": "hieu_ap_dung", "topic": "Chi phí FF trong Modulo-3", "slide_ref": "Ch.1, p60–p63", "question": "Trên cùng Encoding A của bộ đếm Modulo-3 (slide p60–p63), loại Flip-Flop nào cho tổng cost mạch kích thích thấp nhất?", "image": null, "options": ["D Flip-Flop (cost = 48)", "JK Flip-Flop (cost = 24)", "T Flip-Flop (cost = 44)", "SR Flip-Flop (cost = 44)"], "answer_index": 1, "explanation": "Theo p61, dùng JK-FF đạt J1=12, K1=0 (K1=C), J0=12, K0=0 (K0=C) nên tổng cost chỉ 24 và delay 2.4 ns — thấp nhất trong 4 loại.", "verified_by_script": false}, {"id": "ce118_c01_q23", "level": "hieu_ap_dung", "topic": "Phương trình đặc trưng T-FF", "slide_ref": "Ch.1, p18", "question": "Với T Flip-Flop, nếu hiện tại Q = 1 và đặt đầu vào T = 1 thì trạng thái kế tiếp Q_next bằng bao nhiêu?", "image": null, "options": ["Giữ nguyên 1", "Không xác định (X)", "Đảo thành 0", "Phụ thuộc giá trị xung nhịp trước đó"], "answer_index": 2, "explanation": "Phương trình đặc trưng của T-FF là Q_next = T ⊕ Q = 1 ⊕ 1 = 0.", "verified_by_script": false}, {"id": "ce118_c01_q24", "level": "hieu_ap_dung", "topic": "Số cách mã hóa trạng thái", "slide_ref": "Ch.1, p45", "question": "Với một FSM có 4 trạng thái phân biệt, slide p45 chỉ ra có bao nhiêu cách gán 4 mã 2-bit khác nhau cho 4 trạng thái?", "image": null, "options": ["8 cách", "12 cách", "16 cách", "24 cách"], "answer_index": 3, "explanation": "Số hoán vị gán 4 mã cho 4 trạng thái là 4! = 24 cách.", "verified_by_script": false}, {"id": "ce118_c01_q25", "level": "van_dung", "topic": "Implication Table (p44)", "slide_ref": "Ch.1, p44", "question": "Cho FSM 6 trạng thái {u0, u1, u2, d0, d1, d2} ở slide p44 (bảng Implication Table). Sau khi rút gọn, còn lại bao nhiêu trạng thái tối thiểu?", "image": null, "options": ["4 trạng thái: ⟨u0,d0⟩, ⟨u1⟩, ⟨d1⟩, ⟨u2,d2⟩", "3 trạng thái: ⟨u0,d0⟩, ⟨u1,d1⟩, ⟨u2,d2⟩", "5 trạng thái (chỉ gộp được ⟨u0,d0⟩)", "2 trạng thái (chỉ còn u và d)"], "answer_index": 0, "explanation": "Cặp (u1, d1) phụ thuộc (u0, d2) đã bị đánh X nên cũng bị loại; chỉ giữ được ⟨u0, d0⟩ và ⟨u2, d2⟩, còn 4 trạng thái tối thiểu.", "verified_by_script": true}, {"id": "ce118_c01_q26", "level": "van_dung", "topic": "So sánh Encoding A/B/C", "slide_ref": "Ch.1, p53, p55, p57", "question": "Trong ví dụ bộ đếm Modulo-3 up/down (slide p53, p55, p57), phương án mã hóa nào có Total Cost nhỏ nhất và phương án nào có Max Input Delay nhỏ nhất?", "image": null, "options": ["Nhỏ nhất về cost: Encoding A (66); nhỏ nhất về input delay: Encoding B (4.0 ns)", "Nhỏ nhất về cost: Encoding B (64); nhỏ nhất về input delay: Encoding C One-hot (3.6 ns)", "Nhỏ nhất về cost: Encoding C (82); nhỏ nhất về input delay: Encoding A (4.0 ns)", "Cả cost và input delay đều nhỏ nhất ở Encoding A"], "answer_index": 1, "explanation": "Theo số liệu slide: Encoding A (cost 66, input delay 4.0 ns), Encoding B (cost 64, input delay 4.0 ns), Encoding C (cost 82, input delay 3.6 ns).", "verified_by_script": true}, {"id": "ce118_c01_q27", "level": "van_dung", "topic": "Tính số Flip-Flop", "slide_ref": "Ch.1, p27, p49", "question": "Một FSM có 10 trạng thái. Nếu dùng mã hóa nhị phân tối thiểu và nếu dùng mã hóa One-hot, số Flip-Flop cần thiết lần lượt là bao nhiêu?", "image": null, "options": ["3 FF và 10 FF", "4 FF và 4 FF", "4 FF và 10 FF", "5 FF và 10 FF"], "answer_index": 2, "explanation": "Mã hóa nhị phân tối thiểu cần ⌈log2(10)⌉ = 4 FF (2^4 = 16 ≥ 10); mã hóa One-hot cần đúng 10 FF.", "verified_by_script": true}, {"id": "ce118_c01_q28", "level": "van_dung", "topic": "Chu kỳ và tần số clock", "slide_ref": "Ch.1, p7", "question": "Một tín hiệu xung nhịp có chu kỳ T = 25 ns và độ rộng xung mức 1 là t_w = 10 ns. Tần số f và duty cycle của xung nhịp lần lượt là bao nhiêu?", "image": null, "options": ["f = 25 MHz, duty cycle = 40%", "f = 40 MHz, duty cycle = 25%", "f = 50 MHz, duty cycle = 50%", "f = 40 MHz, duty cycle = 40%"], "answer_index": 3, "explanation": "f = 1 / (25 × 10^-9 s) = 40 MHz; duty cycle = t_w / T = 10 / 25 = 40%.", "verified_by_script": true}, {"id": "ce118_c01_q29", "level": "van_dung", "topic": "Rút gọn K-map ngõ ra Y", "slide_ref": "Ch.1, p52", "question": "Trên Encoding A của bộ đếm Modulo-3 (S0=00, S1=01, S2=10, 11=X), ngõ ra Y = 1 tại (Q1Q0=00, CD=11) và (Q1Q0=10, CD=10). Biểu thức rút gọn tối giản của Y là gì?", "image": null, "options": ["Y = Q1·C·D' + Q1'·Q0'·C·D", "Y = Q1·Q0'·C·D' + Q1'·Q0'·C·D", "Y = Q0·C·D + Q1·C·D'", "Y = C·D + C·D'"], "answer_index": 0, "explanation": "Gom ô (10, 10) với don't care (11, 10) được Q1·C·D'; ô (00, 11) không kề ô 1/X nào nên giữ nguyên Q1'·Q0'·C·D.", "verified_by_script": true}, {"id": "ce118_c01_q30", "level": "van_dung", "topic": "Bảng kích thích D-FF vs T-FF", "slide_ref": "Ch.1, p59, p62", "question": "Với chuỗi chuyển trạng thái của 1 bit Q lần lượt là 0→1, 1→1, 1→0, 0→0, chuỗi đầu vào T cần cung cấp cho T-FF là gì?", "image": null, "options": ["1, 1, 1, 0", "1, 0, 1, 0", "0, 1, 0, 1", "1, 0, 0, 1"], "answer_index": 1, "explanation": "T = Q ⊕ Q_next: (0⊕1=1), (1⊕1=0), (1⊕0=1), (0⊕0=0) ⇒ chuỗi T là 1, 0, 1, 0.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_ce118_chuong_01";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</html>

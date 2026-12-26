@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "course": "ce118",
+    "course_name": "CE118 — Thiết kế luận lý số",
+    "chapter_id": "chuong_01",
+    "title": "Chương 1: Mạch tuần tự nâng cao (Latch/FF, FSM, Implication Table & Encoding)",
+    "source_files": [
+      "Chapter01_Sequential Logic-advanced .pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce118_c01_q01",
+      "level": "nhan_biet",
+      "topic": "Khái niệm mạch tuần tự",
+      "slide_ref": "Ch.1, p6",
+      "question": "Đặc điểm nào phân biệt mạch tuần tự (sequential circuit) với mạch tổ hợp?",
+      "image": null,
+      "options": [
+        "Chứa phần tử nhớ nên ngõ ra phụ thuộc trạng thái hiện tại",
+        "Chỉ sử dụng cổng AND và OR mà không cần nguồn cấp",
+        "Ngõ ra chỉ phụ thuộc tức thời vào tổ hợp đầu vào hiện tại",
+        "Không bao giờ sử dụng tín hiệu đồng hồ (clock)"
+      ],
+      "answer_index": 0,
+      "explanation": "Mạch tuần tự chứa phần tử nhớ (latch/flip-flop), nên ngõ ra phụ thuộc vào trạng thái lưu trữ và/hoặc đầu vào hiện tại.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q02",
+      "level": "nhan_biet",
+      "topic": "Thông số tín hiệu clock",
+      "slide_ref": "Ch.1, p7",
+      "question": "Hệ số chu kỳ (duty cycle) của một tín hiệu xung nhịp (clock) được định nghĩa là gì?",
+      "image": null,
+      "options": [
+        "Tích giữa độ rộng xung và tần số xung nhịp",
+        "Tỉ số giữa độ rộng xung (clock width) và chu kỳ (clock period)",
+        "Nghịch đảo của chu kỳ xung nhịp tính bằng Hz",
+        "Hiệu giữa thời gian lên và thời gian xuống của cạnh xung"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo slide p7, duty cycle là tỉ số giữa khoảng thời gian clock bằng 1 (clock width) chia cho chu kỳ clock (clock period).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q03",
+      "level": "nhan_biet",
+      "topic": "SR-Latch (NOR)",
+      "slide_ref": "Ch.1, p8",
+      "question": "Với SR-latch xây dựng bằng cổng NOR (mức tích cực cao), khi S = 1 và R = 0 thì ngõ ra Q mang giá trị nào?",
+      "image": null,
+      "options": [
+        "Q = 0 (trạng thái Reset)",
+        "Q giữ nguyên giá trị cũ",
+        "Q = 1 (trạng thái Set)",
+        "Q dao động không xác định"
+      ],
+      "answer_index": 2,
+      "explanation": "SR-latch bằng cổng NOR có S = 1, R = 0 sẽ thiết lập (Set) ngõ ra Q = 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q04",
+      "level": "nhan_biet",
+      "topic": "Latch vs Flip-Flop",
+      "slide_ref": "Ch.1, p12",
+      "question": "Nhận định nào sau đây mô tả đúng sự khác biệt giữa Latch và Flip-Flop?",
+      "image": null,
+      "options": [
+        "Latch rẻ hơn nhưng chỉ thay đổi tại cạnh lên xung nhịp",
+        "Flip-Flop nhạy mức còn Latch nhạy cạnh xung nhịp",
+        "Latch chỉ có đầu vào bất đồng bộ nên không dùng làm bộ nhớ",
+        "Latch nhạy mức (level-sensitive), Flip-Flop nhạy cạnh (edge-triggered/MS)"
+      ],
+      "answer_index": 3,
+      "explanation": "Latch phản ứng suốt thời gian độ rộng xung clock (level-sensitive), còn Flip-Flop chỉ phản ứng khi clock đổi trạng thái (chuyển cạnh hoặc master-slave).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q05",
+      "level": "nhan_biet",
+      "topic": "Setup time",
+      "slide_ref": "Ch.1, p11",
+      "question": "Thời gian thiết lập (setup time, t_su) của Gated D-latch là gì?",
+      "image": null,
+      "options": [
+        "Thời gian tối thiểu ngõ vào D phải ổn định trước cạnh lấy mẫu của tín hiệu điều khiển",
+        "Thời gian tối thiểu ngõ vào D phải ổn định sau cạnh lấy mẫu của tín hiệu điều khiển",
+        "Độ trễ từ lúc thay đổi D đến lúc ngõ ra Q thay đổi xong",
+        "Độ rộng tối thiểu của một chu kỳ xung nhịp toàn hệ thống"
+      ],
+      "answer_index": 0,
+      "explanation": "Setup time là khoảng thời gian tối thiểu trước cạnh lấy mẫu (ví dụ cạnh xuống của C ở gated D-latch) mà đầu vào D phải giữ ổn định.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q06",
+      "level": "nhan_biet",
+      "topic": "Hold time",
+      "slide_ref": "Ch.1, p11",
+      "question": "Thời gian giữ (hold time, t_h) được định nghĩa là khoảng thời gian nào?",
+      "image": null,
+      "options": [
+        "Khoảng thời gian clock giữ nguyên ở mức 1 trong một chu kỳ",
+        "Thời gian tối thiểu ngõ vào phải ổn định sau cạnh lấy mẫu",
+        "Thời gian tối thiểu giữa hai lần Reset bất đồng bộ liên tiếp",
+        "Độ trễ truyền lan lớn nhất từ mức thấp lên mức cao (t_PLH)"
+      ],
+      "answer_index": 1,
+      "explanation": "Hold time là thời gian tối thiểu đầu vào phải tiếp tục ổn định ngay sau cạnh lấy mẫu để chốt đúng dữ liệu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q07",
+      "level": "nhan_biet",
+      "topic": "Kiểu Flip-Flop",
+      "slide_ref": "Ch.1, p12",
+      "question": "Hai kiểu kiến trúc Flip-Flop chính được trình bày trong slide Chương 1 là gì?",
+      "image": null,
+      "options": [
+        "Ripple và Synchronous",
+        "Static và Dynamic",
+        "Master-Slave (MS) và Edge-Triggered (ET)",
+        "Moore và Mealy"
+      ],
+      "answer_index": 2,
+      "explanation": "Slide p12 nêu rõ hai kiểu Flip-Flop là Master-Slave (MS) và Edge-Triggered (ET).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q08",
+      "level": "nhan_biet",
+      "topic": "Mô hình FSM",
+      "slide_ref": "Ch.1, p27",
+      "question": "Trong mô hình FSM bộ 5 phần tử <S, I, O, f, h>, hàm ngõ ra h của máy Mealy có dạng nào?",
+      "image": null,
+      "options": [
+        "h : S → O",
+        "h : I → O",
+        "h : S × O → I",
+        "h : S × I → O"
+      ],
+      "answer_index": 3,
+      "explanation": "Với máy Mealy, ngõ ra phụ thuộc cả trạng thái hiện tại S và đầu vào I nên h : S × I → O; còn Moore là h : S → O.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q09",
+      "level": "nhan_biet",
+      "topic": "FSM Moore",
+      "slide_ref": "Ch.1, p28",
+      "question": "Với bộ đếm Modulo-4 kiểu Moore ở slide p28, phương trình ngõ ra Y là gì?",
+      "image": null,
+      "options": [
+        "Y = Q0 · Q1",
+        "Y = Q0 · Q1 · Cnt",
+        "Y = Q0 + Q1",
+        "Y = Q0' · Q1'"
+      ],
+      "answer_index": 0,
+      "explanation": "Trong máy Moore (p28), ngõ ra chỉ phụ thuộc trạng thái hiện tại nên Y = Q0·Q1; còn máy Mealy (p30) là Y = Q0·Q1·Cnt.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q10",
+      "level": "nhan_biet",
+      "topic": "Heuristic mã hóa trạng thái",
+      "slide_ref": "Ch.1, p45",
+      "question": "Ba phương pháp heuristic mã hóa trạng thái (state encoding) được giới thiệu trong Chương 1 là gì?",
+      "image": null,
+      "options": [
+        "Binary, BCD và Excess-3",
+        "Minimum-bit-change, Prioritized adjacency và One-hot",
+        "ASAP, ALAP và List scheduling",
+        "Left-edge, Compatibility graph và Pipelining"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide p45 liệt kê 3 heuristic mã hóa trạng thái: minimum-bit-change, prioritized adjacency và one-hot (hot-one) encoding.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q11",
+      "level": "nhan_biet",
+      "topic": "One-hot encoding",
+      "slide_ref": "Ch.1, p49",
+      "question": "Mã hóa One-hot (Hot-one) cho một FSM có 6 trạng thái cần sử dụng bao nhiêu Flip-Flop?",
+      "image": null,
+      "options": [
+        "3 Flip-Flop",
+        "4 Flip-Flop",
+        "6 Flip-Flop",
+        "12 Flip-Flop"
+      ],
+      "answer_index": 2,
+      "explanation": "One-hot encoding dùng 1 Flip-Flop cho mỗi trạng thái (tại mọi thời điểm chỉ 1 FF bằng 1), do đó 6 trạng thái cần 6 Flip-Flop.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q12",
+      "level": "nhan_biet",
+      "topic": "Chọn loại Flip-Flop",
+      "slide_ref": "Ch.1, p58",
+      "question": "Loại Flip-Flop nào chỉ có 1 đường nối đầu vào và đặc biệt phù hợp cho các mạch đếm?",
+      "image": null,
+      "options": [
+        "SR Flip-Flop",
+        "JK Flip-Flop",
+        "D Flip-Flop",
+        "T Flip-Flop"
+      ],
+      "answer_index": 3,
+      "explanation": "Theo slide p58, D và T đều chỉ cần 1 kết nối mỗi FF, nhưng T-FF phù hợp nhất cho chức năng đếm vì tự đảo trạng thái khi T = 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Lỗi shifting với D-latch",
+      "slide_ref": "Ch.1, p13",
+      "question": "Vì sao dùng Gated D-latch mắc nối tiếp dễ gây lỗi dịch sai (erroneous shifting) hơn Master-Slave D-FF?",
+      "image": null,
+      "options": [
+        "Vì khi clock ở mức 1, tín hiệu có thể truyền xuyên qua nhiều latch liên tiếp nếu trễ không đều",
+        "Vì Gated D-latch không có chân Reset bất đồng bộ",
+        "Vì Gated D-latch luôn có trễ từ cao xuống thấp lớn hơn từ thấp lên cao",
+        "Vì Gated D-latch chỉ lấy mẫu dữ liệu tại cạnh xuống của clock"
+      ],
+      "answer_index": 0,
+      "explanation": "Do latch trong suốt suốt thời gian clock = 1 và trễ t_PLH ≠ t_PHL (vd 4.0 ns vs 3.0 ns ở p13), dữ liệu có thể chạy xuyên qua tầng sau gây dịch sai.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Bảng kích thích JK-FF",
+      "slide_ref": "Ch.1, p59",
+      "question": "Để Flip-Flop JK chuyển trạng thái từ Q = 1 sang Q_next = 0, cặp giá trị (J, K) cần đặt là gì?",
+      "image": null,
+      "options": [
+        "J = 0, K = X",
+        "J = X, K = 1",
+        "J = 1, K = X",
+        "J = X, K = 0"
+      ],
+      "answer_index": 1,
+      "explanation": "Với JK-FF, muốn chuyển 1 → 0 có thể dùng Reset (J=0, K=1) hoặc Toggle (J=1, K=1), gộp lại thành J = X, K = 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Bảng kích thích SR-FF",
+      "slide_ref": "Ch.1, p59",
+      "question": "Để Flip-Flop SR giữ nguyên trạng thái Q = 0 sang Q_next = 0, cặp giá trị (S, R) cần đặt là gì?",
+      "image": null,
+      "options": [
+        "S = 1, R = 0",
+        "S = X, R = 0",
+        "S = 0, R = X",
+        "S = 0, R = 1"
+      ],
+      "answer_index": 2,
+      "explanation": "Với SR-FF, để giữ 0 → 0 có thể giữ (0, 0) hoặc Reset (0, 1), nên S = 0, R = X.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Phân tích mạch tuần tự",
+      "slide_ref": "Ch.1, p22–p26",
+      "question": "Trong quy trình phân tích mạch tuần tự từ sơ đồ logic, bước nào được thực hiện ngay trước khi lập bảng chuyển trạng thái?",
+      "image": null,
+      "options": [
+        "Vẽ giản đồ xung (timing diagram)",
+        "Chạy Implication Table rút gọn trạng thái",
+        "Chọn heuristic mã hóa trạng thái One-hot",
+        "Suy ra phương trình trạng thái kế tiếp (next-state equations) và ngõ ra"
+      ],
+      "answer_index": 3,
+      "explanation": "Quy trình chuẩn: sơ đồ logic → phương trình kích thích → phương trình trạng thái kế tiếp & ngõ ra → bảng trạng thái → giản đồ trạng thái → timing.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Điều kiện tương đương trạng thái",
+      "slide_ref": "Ch.1, p40",
+      "question": "Hai trạng thái s_j và s_k trong FSM được xem là tương đương khi thỏa điều kiện nào với mọi đầu vào i?",
+      "image": null,
+      "options": [
+        "h(s_j, i) = h(s_k, i) và f(s_j, i) tương đương f(s_k, i)",
+        "Chỉ cần có cùng số cạnh đi ra khỏi trạng thái",
+        "Chỉ cần h(s_j, i) = h(s_k, i) mà không cần xét trạng thái kế tiếp",
+        "Chỉ cần có cùng mã hóa nhị phân trên các Flip-Flop"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo slide p40, hai trạng thái tương đương khi cho cùng ngõ ra h và chuyển đến các trạng thái kế tiếp tương đương f với mọi đầu vào i.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Prioritized adjacency",
+      "slide_ref": "Ch.1, p47",
+      "question": "Trong heuristic Prioritized adjacency, mức ưu tiên cao nhất (Priority 1) khi gán mã kề nhau là cho cặp trạng thái nào?",
+      "image": null,
+      "options": [
+        "Các trạng thái có cùng ngõ ra với cùng đầu vào",
+        "Các trạng thái có cùng trạng thái kế tiếp với cùng một đầu vào",
+        "Các trạng thái có số cạnh tự lặp nhiều nhất",
+        "Các trạng thái được đặt tên liên tiếp theo bảng chữ cái"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide p47 quy định Priority 1: cùng next-state với cùng đầu vào; Priority 2: các next-state của cùng một trạng thái; Priority 3: cùng output.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Minimum-bit-change",
+      "slide_ref": "Ch.1, p46",
+      "question": "Theo ví dụ bộ đếm nhị phân 2-bit ở slide p46, mã hóa Minimum-bit-change (mã Gray) đạt tổng trọng số số bit thay đổi bằng bao nhiêu so với mã nhị phân thẳng?",
+      "image": null,
+      "options": [
+        "Tổng trọng số 2 thay vì 4",
+        "Tổng trọng số 5 thay vì 7",
+        "Tổng trọng số 4 thay vì 6",
+        "Tổng trọng số 6 thay vì 8"
+      ],
+      "answer_index": 2,
+      "explanation": "Trên 4 cạnh chuyển vòng của bộ đếm 2-bit, mã Gray mỗi cạnh đổi đúng 1 bit (tổng = 4), trong khi mã nhị phân thẳng đổi 1+2+1+2 = 6 bit.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Đặc điểm Moore vs Mealy",
+      "slide_ref": "Ch.1, p28–p32",
+      "question": "So với máy Moore tương đương, máy Mealy thường có đặc điểm nào sau đây?",
+      "image": null,
+      "options": [
+        "Luôn cần nhiều Flip-Flop hơn vì ngõ ra phụ thuộc thêm đầu vào",
+        "Ngõ ra không bị ảnh hưởng khi đầu vào thay đổi giữa chu kỳ clock",
+        "Không thể biểu diễn bằng bảng chuyển trạng thái",
+        "Thường ít trạng thái hơn và phản ứng ngõ ra nhanh hơn theo đầu vào"
+      ],
+      "answer_index": 3,
+      "explanation": "Vì ngõ ra Mealy gắn trên cung chuyển (phụ thuộc S và I), nó phản ứng ngay khi đầu vào đổi và thường cần ít trạng thái hơn máy Moore.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Don't care trên K-map",
+      "slide_ref": "Ch.1, p52",
+      "question": "Khi mã hóa bộ đếm Modulo-3 bằng 2 Flip-Flop (S0=00, S1=01, S2=10), tổ hợp trạng thái Q1Q0 = 11 nên được điền giá trị gì trên bìa Karnaugh?",
+      "image": null,
+      "options": [
+        "Điền don't care (X) để tối giản biểu thức logic",
+        "Bắt buộc điền toàn bộ số 1",
+        "Bắt buộc điền toàn bộ số 0",
+        "Xóa bỏ cả hàng 11 khỏi bìa Karnaugh"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì trạng thái 11 không được dùng trong hoạt động hợp lệ, ta điền X (don't care) để có thể gom nhóm lớn hơn và rút gọn phương trình kích thích.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Chi phí FF trong Modulo-3",
+      "slide_ref": "Ch.1, p60–p63",
+      "question": "Trên cùng Encoding A của bộ đếm Modulo-3 (slide p60–p63), loại Flip-Flop nào cho tổng cost mạch kích thích thấp nhất?",
+      "image": null,
+      "options": [
+        "D Flip-Flop (cost = 48)",
+        "JK Flip-Flop (cost = 24)",
+        "T Flip-Flop (cost = 44)",
+        "SR Flip-Flop (cost = 44)"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo p61, dùng JK-FF đạt J1=12, K1=0 (K1=C), J0=12, K0=0 (K0=C) nên tổng cost chỉ 24 và delay 2.4 ns — thấp nhất trong 4 loại.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Phương trình đặc trưng T-FF",
+      "slide_ref": "Ch.1, p18",
+      "question": "Với T Flip-Flop, nếu hiện tại Q = 1 và đặt đầu vào T = 1 thì trạng thái kế tiếp Q_next bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "Giữ nguyên 1",
+        "Không xác định (X)",
+        "Đảo thành 0",
+        "Phụ thuộc giá trị xung nhịp trước đó"
+      ],
+      "answer_index": 2,
+      "explanation": "Phương trình đặc trưng của T-FF là Q_next = T ⊕ Q = 1 ⊕ 1 = 0.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Số cách mã hóa trạng thái",
+      "slide_ref": "Ch.1, p45",
+      "question": "Với một FSM có 4 trạng thái phân biệt, slide p45 chỉ ra có bao nhiêu cách gán 4 mã 2-bit khác nhau cho 4 trạng thái?",
+      "image": null,
+      "options": [
+        "8 cách",
+        "12 cách",
+        "16 cách",
+        "24 cách"
+      ],
+      "answer_index": 3,
+      "explanation": "Số hoán vị gán 4 mã cho 4 trạng thái là 4! = 24 cách.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c01_q25",
+      "level": "van_dung",
+      "topic": "Implication Table (p44)",
+      "slide_ref": "Ch.1, p44",
+      "question": "Cho FSM 6 trạng thái {u0, u1, u2, d0, d1, d2} ở slide p44 (bảng Implication Table). Sau khi rút gọn, còn lại bao nhiêu trạng thái tối thiểu?",
+      "image": null,
+      "options": [
+        "4 trạng thái: ⟨u0,d0⟩, ⟨u1⟩, ⟨d1⟩, ⟨u2,d2⟩",
+        "3 trạng thái: ⟨u0,d0⟩, ⟨u1,d1⟩, ⟨u2,d2⟩",
+        "5 trạng thái (chỉ gộp được ⟨u0,d0⟩)",
+        "2 trạng thái (chỉ còn u và d)"
+      ],
+      "answer_index": 0,
+      "explanation": "Cặp (u1, d1) phụ thuộc (u0, d2) đã bị đánh X nên cũng bị loại; chỉ giữ được ⟨u0, d0⟩ và ⟨u2, d2⟩, còn 4 trạng thái tối thiểu.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c01_q26",
+      "level": "van_dung",
+      "topic": "So sánh Encoding A/B/C",
+      "slide_ref": "Ch.1, p53, p55, p57",
+      "question": "Trong ví dụ bộ đếm Modulo-3 up/down (slide p53, p55, p57), phương án mã hóa nào có Total Cost nhỏ nhất và phương án nào có Max Input Delay nhỏ nhất?",
+      "image": null,
+      "options": [
+        "Nhỏ nhất về cost: Encoding A (66); nhỏ nhất về input delay: Encoding B (4.0 ns)",
+        "Nhỏ nhất về cost: Encoding B (64); nhỏ nhất về input delay: Encoding C One-hot (3.6 ns)",
+        "Nhỏ nhất về cost: Encoding C (82); nhỏ nhất về input delay: Encoding A (4.0 ns)",
+        "Cả cost và input delay đều nhỏ nhất ở Encoding A"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo số liệu slide: Encoding A (cost 66, input delay 4.0 ns), Encoding B (cost 64, input delay 4.0 ns), Encoding C (cost 82, input delay 3.6 ns).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c01_q27",
+      "level": "van_dung",
+      "topic": "Tính số Flip-Flop",
+      "slide_ref": "Ch.1, p27, p49",
+      "question": "Một FSM có 10 trạng thái. Nếu dùng mã hóa nhị phân tối thiểu và nếu dùng mã hóa One-hot, số Flip-Flop cần thiết lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "3 FF và 10 FF",
+        "4 FF và 4 FF",
+        "4 FF và 10 FF",
+        "5 FF và 10 FF"
+      ],
+      "answer_index": 2,
+      "explanation": "Mã hóa nhị phân tối thiểu cần ⌈log2(10)⌉ = 4 FF (2^4 = 16 ≥ 10); mã hóa One-hot cần đúng 10 FF.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c01_q28",
+      "level": "van_dung",
+      "topic": "Chu kỳ và tần số clock",
+      "slide_ref": "Ch.1, p7",
+      "question": "Một tín hiệu xung nhịp có chu kỳ T = 25 ns và độ rộng xung mức 1 là t_w = 10 ns. Tần số f và duty cycle của xung nhịp lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "f = 25 MHz, duty cycle = 40%",
+        "f = 40 MHz, duty cycle = 25%",
+        "f = 50 MHz, duty cycle = 50%",
+        "f = 40 MHz, duty cycle = 40%"
+      ],
+      "answer_index": 3,
+      "explanation": "f = 1 / (25 × 10^-9 s) = 40 MHz; duty cycle = t_w / T = 10 / 25 = 40%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c01_q29",
+      "level": "van_dung",
+      "topic": "Rút gọn K-map ngõ ra Y",
+      "slide_ref": "Ch.1, p52",
+      "question": "Trên Encoding A của bộ đếm Modulo-3 (S0=00, S1=01, S2=10, 11=X), ngõ ra Y = 1 tại (Q1Q0=00, CD=11) và (Q1Q0=10, CD=10). Biểu thức rút gọn tối giản của Y là gì?",
+      "image": null,
+      "options": [
+        "Y = Q1·C·D' + Q1'·Q0'·C·D",
+        "Y = Q1·Q0'·C·D' + Q1'·Q0'·C·D",
+        "Y = Q0·C·D + Q1·C·D'",
+        "Y = C·D + C·D'"
+      ],
+      "answer_index": 0,
+      "explanation": "Gom ô (10, 10) với don't care (11, 10) được Q1·C·D'; ô (00, 11) không kề ô 1/X nào nên giữ nguyên Q1'·Q0'·C·D.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c01_q30",
+      "level": "van_dung",
+      "topic": "Bảng kích thích D-FF vs T-FF",
+      "slide_ref": "Ch.1, p59, p62",
+      "question": "Với chuỗi chuyển trạng thái của 1 bit Q lần lượt là 0→1, 1→1, 1→0, 0→0, chuỗi đầu vào T cần cung cấp cho T-FF là gì?",
+      "image": null,
+      "options": [
+        "1, 1, 1, 0",
+        "1, 0, 1, 0",
+        "0, 1, 0, 1",
+        "1, 0, 0, 1"
+      ],
+      "answer_index": 1,
+      "explanation": "T = Q ⊕ Q_next: (0⊕1=1), (1⊕1=0), (1⊕0=1), (0⊕0=0) ⇒ chuỗi T là 1, 0, 1, 0.",
+      "verified_by_script": true
+    }
+  ]
+}

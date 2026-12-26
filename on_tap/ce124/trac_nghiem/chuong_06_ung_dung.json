@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "CE124 — Các thiết bị và mạch điện tử",
+    "chapter_id": "chuong_06_ung_dung",
+    "title": "Chương 6 (Phần 2): Ứng dụng Op-Amp, mạch đa hài và dao động",
+    "source_files": [
+      "Buổi 10. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf",
+      "Buổi 11. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf",
+      "Buổi 12 - Ôn tập chương 6.pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce124_c06ud_q01",
+      "level": "nhan_biet",
+      "topic": "Mạch so sánh vòng hở",
+      "slide_ref": "Buổi 10, tr. 4–5",
+      "question": "Trong mạch so sánh vòng hở (comparator) dùng Op-Amp, khi điện áp ngõ vào V+ lớn hơn V− thì ngõ ra ở trạng thái nào?",
+      "image": null,
+      "options": [
+        "Bão hòa ở mức dương +V_MAX",
+        "Bão hòa ở mức âm −V_MAX",
+        "Bằng đúng hiệu số V+ − V−",
+        "Bằng đúng 0 V (đất ảo)"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì không có hồi tiếp, mạch so sánh đẩy ngõ ra lên bão hòa +V_MAX khi V+ > V− và xuống −V_MAX khi V+ < V−.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q02",
+      "level": "nhan_biet",
+      "topic": "Loại hồi tiếp của Schmitt Trigger",
+      "slide_ref": "Buổi 10, tr. 6–8",
+      "question": "Mạch tạo trễ Schmitt Trigger sử dụng loại hồi tiếp nào và nhằm mục đích gì?",
+      "image": null,
+      "options": [
+        "Hồi tiếp âm để giữ mạch khuếch đại tuyến tính",
+        "Hồi tiếp dương để tạo hai ngưỡng kích UTP, LTP chống nhiễu",
+        "Hồi tiếp âm để biến sóng vuông thành sóng sin",
+        "Không dùng hồi tiếp để giảm độ dốc điện áp ngõ ra"
+      ],
+      "answer_index": 1,
+      "explanation": "Schmitt Trigger hồi tiếp một phần ngõ ra về chân (+) (hồi tiếp dương) để tạo hai ngưỡng UTP và LTP, giúp chống nhiễu quanh ngưỡng chuyển mạch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q03",
+      "level": "nhan_biet",
+      "topic": "Mạch chặn áp bằng 1 Diode Zener",
+      "slide_ref": "Buổi 10, tr. 9–10",
+      "question": "Trong mạch so sánh có gắn 1 diode Zener trong nhánh hồi tiếp để kẹp ngõ ra (với diode Si), hai mức kẹp của ngõ ra là gì?",
+      "image": null,
+      "options": [
+        "+V_CC và −V_CC",
+        "+0.7 V và −0.7 V",
+        "+V_Z và −0.7 V (hoặc ngược lại tùy chiều lắp)",
+        "+2·V_Z và −2·V_Z"
+      ],
+      "answer_index": 2,
+      "explanation": "1 diode Zener dẫn đánh thủng ngược ở mức V_Z và dẫn thuận ở mức 0.7 V, nên kẹp ngõ ra ở +V_Z và −0.7 V (tùy chiều mắc).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q04",
+      "level": "nhan_biet",
+      "topic": "Cấu tạo mạch tích phân Op-Amp",
+      "slide_ref": "Buổi 10, tr. 15–16",
+      "question": "Trong mạch tích phân (integrator) dùng Op-Amp, vị trí của điện trở R và tụ điện C được bố trí như thế nào?",
+      "image": null,
+      "options": [
+        "Tụ C ở ngõ vào (−) và điện trở R ở nhánh hồi tiếp",
+        "Cả R và C đều mắc song song ở ngõ vào không đảo (+)",
+        "Cả R và C đều mắc nối tiếp ở phía ngõ ra của Op-Amp",
+        "Điện trở R ở ngõ vào (−) và tụ điện C ở nhánh hồi tiếp"
+      ],
+      "answer_index": 3,
+      "explanation": "Mạch tích phân đặt R ở ngõ vào đảo (−) và C ở nhánh hồi tiếp; ngược lại, mạch vi phân đặt C ở ngõ vào (−) và R ở nhánh hồi tiếp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q05",
+      "level": "nhan_biet",
+      "topic": "Đáp ứng dạng sóng của mạch tích phân",
+      "slide_ref": "Buổi 10, tr. 15–16",
+      "question": "Khi đưa tín hiệu sóng vuông đối xứng vào ngõ vào của mạch tích phân Op-Amp lý tưởng, dạng sóng ngõ ra thu được là gì?",
+      "image": null,
+      "options": [
+        "Sóng tam giác (tuyến tính theo thời gian)",
+        "Sóng xung kim tại các sườn lên và xuống",
+        "Sóng một chiều không đổi bằng 0 V",
+        "Sóng sin có tần số tăng gấp đôi"
+      ],
+      "answer_index": 0,
+      "explanation": "Tích phân của một hằng số theo thời gian là hàm bậc nhất (đường dốc thẳng), nên sóng vuông đi qua mạch tích phân biến thành sóng tam giác.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q06",
+      "level": "nhan_biet",
+      "topic": "Nguyên tắc mạch đa hài 2 transistor",
+      "slide_ref": "Buổi 11, tr. 3–7",
+      "question": "Trong mạch đa hài dùng hai transistor BJT Q1 và Q2, trạng thái hoạt động đúng của hai transistor là gì?",
+      "image": null,
+      "options": [
+        "Cả Q1 và Q2 luôn cùng làm việc ở vùng tuyến tính",
+        "Khi Q1 ngưng (off) thì Q2 dẫn bão hòa (sat) và ngược lại",
+        "Cả Q1 và Q2 luôn cùng ngưng dẫn trong mọi chu kỳ",
+        "Chỉ Q1 đóng mở còn Q2 luôn giữ ở trạng thái bão hòa"
+      ],
+      "answer_index": 1,
+      "explanation": "Mạch đa hài tạo xung vuông bằng hai trạng thái đối nghịch: một transistor ngưng (off) thì transistor còn lại dẫn bão hòa (saturation).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q07",
+      "level": "nhan_biet",
+      "topic": "Phân loại mạch đa hài phi ổn",
+      "slide_ref": "Buổi 11, tr. 5–7",
+      "question": "Mạch đa hài nào không có trạng thái bền và tự động phát ra chuỗi xung vuông liên tục nhờ quá trình nạp/xả tụ?",
+      "image": null,
+      "options": [
+        "Mạch đa hài lưỡng ổn (Bistable)",
+        "Mạch đa hài đơn ổn (Monostable)",
+        "Mạch đa hài phi ổn (Astable)",
+        "Mạch so sánh mức không (Zero detector)"
+      ],
+      "answer_index": 2,
+      "explanation": "Mạch đa hài phi ổn (astable multivibrator) không có trạng thái bền, hai transistor tự luân phiên đóng/cắt nhờ nạp xả tụ C1, C2.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q08",
+      "level": "nhan_biet",
+      "topic": "Mạch đa hài lưỡng ổn (Bistable)",
+      "slide_ref": "Buổi 11, tr. 4",
+      "question": "Đặc điểm của mạch đa hài lưỡng ổn (Bistable multivibrator) là gì?",
+      "image": null,
+      "options": [
+        "Không có trạng thái bền và tự dao động sóng sin",
+        "Có 1 trạng thái bền và tự quay về sau một khoảng thời gian",
+        "Luôn tạo ra sóng tam giác đối xứng không cần xung kích",
+        "Có 2 trạng thái bền và chỉ đổi trạng thái khi có xung kích ngoài"
+      ],
+      "answer_index": 3,
+      "explanation": "Mạch lưỡng ổn (còn gọi là flip-flop) có hai trạng thái bền và giữ nguyên trạng thái cho đến khi có xung kích ngoài.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q09",
+      "level": "nhan_biet",
+      "topic": "Điều kiện dao động Barkhausen",
+      "slide_ref": "Buổi 11, tr. 10, 12",
+      "question": "Hai điều kiện Barkhausen để một mạch dao động hồi tiếp duy trì dao động ổn định là gì?",
+      "image": null,
+      "options": [
+        "Độ lệch pha vòng kín bằng 0° (hoặc bội 360°) và |A_v · B| = 1",
+        "Độ lệch pha vòng kín bằng 180° và |A_v · B| = 0",
+        "Độ lệch pha vòng kín bằng 90° và |A_v · B| < 1",
+        "Độ lệch pha vòng kín bằng 0° và |A_v · B| = 3"
+      ],
+      "answer_index": 0,
+      "explanation": "Để duy trì dao động ổn định, vòng hồi tiếp phải đồng pha (0° hoặc 360°) và độ lợi vòng kín |A_v · B| = 1 (khi khởi động cần > 1).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q10",
+      "level": "nhan_biet",
+      "topic": "Dạng sóng mạch dao động cầu Wien",
+      "slide_ref": "Buổi 11, tr. 13–17",
+      "question": "Mạch dao động cầu Wien (Wien-Bridge Oscillator) được dùng để phát ra dạng sóng nào?",
+      "image": null,
+      "options": [
+        "Sóng vuông tần số cao trên 100 MHz",
+        "Sóng sin tần số thấp (thường dưới 1 MHz)",
+        "Sóng tam giác có độ dốc không đổi",
+        "Xung kim đồng bộ cho mạch đếm"
+      ],
+      "answer_index": 1,
+      "explanation": "Mạch dao động cầu Wien dùng mạng RC Lead–Lag và Op-Amp để phát sóng sin tần số thấp (< 1 MHz).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q11",
+      "level": "nhan_biet",
+      "topic": "Cấu tạo mạch dao động tích thoát",
+      "slide_ref": "Buổi 11, tr. 18–19",
+      "question": "Quan sát Hình 6.2 (phải), mạch dao động tích thoát (relaxation oscillator) tạo đồng thời sóng vuông và tam giác nhờ ghép hai khối nào?",
+      "image": "../hinh/ch06_schmitt_wien.png",
+      "options": [
+        "Mạch lọc thông thấp và mạch lọc thông cao",
+        "Mạch cộng đảo và mạch theo điện áp",
+        "Mạch Schmitt Trigger và mạch tích phân",
+        "Hai mạch vi phân mắc song song nhau"
+      ],
+      "answer_index": 2,
+      "explanation": "Mạch dao động tích thoát ghép nối tiếp Schmitt Trigger (tạo sóng vuông V_out1) và mạch tích phân (tạo sóng tam giác V_out2).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q12",
+      "level": "nhan_biet",
+      "topic": "Trọng số điện trở DAC 4-bit",
+      "slide_ref": "Buổi 10, tr. 13–14",
+      "question": "Trong mạch cộng đảo có trọng số dùng làm bộ chuyển đổi DAC nhị phân 4-bit, tỉ lệ các điện trở ngõ vào là dãy nào?",
+      "image": null,
+      "options": [
+        "R, R, R, R",
+        "R, 3R, 5R, 7R",
+        "R, 2R, 3R, 4R",
+        "R, 2R, 4R, 8R"
+      ],
+      "answer_index": 3,
+      "explanation": "Các điện trở tỉ lệ R, 2R, 4R, 8R tương ứng với trọng số nhị phân 1, 1/2, 1/4, 1/8 trong mạch cộng đảo.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06ud_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Tính UTP, LTP mạch Schmitt Trigger",
+      "slide_ref": "Buổi 10, tr. 6–8",
+      "question": "Quan sát Hình 6.2 (trái), mạch Schmitt Trigger đảo có R1 = 10 kΩ, R2 = 30 kΩ và bão hòa ±V_MAX = ±12 V. Hệ số B và hai ngưỡng (UTP, LTP) là gì?",
+      "image": "../hinh/ch06_schmitt_wien.png",
+      "options": [
+        "B = 0.25; UTP = +3 V, LTP = −3 V",
+        "B = 0.75; UTP = +9 V, LTP = −9 V",
+        "B = 0.33; UTP = +4 V, LTP = −4 V",
+        "B = 0.50; UTP = +6 V, LTP = −6 V"
+      ],
+      "answer_index": 0,
+      "explanation": "B = R1 / (R1 + R2) = 10 / (10 + 30) = 0.25. Suy ra UTP = +0.25 × 12 = +3 V và LTP = −3 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Độ rộng trễ Hysteresis",
+      "slide_ref": "Buổi 10, tr. 6–8",
+      "question": "Một mạch Schmitt Trigger có UTP = +3 V và LTP = −3 V. Độ rộng trễ V_H (hysteresis) bằng bao nhiêu?",
+      "image": "../hinh/ch06_schmitt_wien.png",
+      "options": [
+        "0 V",
+        "6 V",
+        "3 V",
+        "12 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Độ rộng trễ V_H = UTP − LTP = 3 − (−3) = 6 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Mạch cộng đảo đơn giản",
+      "slide_ref": "Buổi 10, tr. 12–14",
+      "question": "Cho mạch cộng đảo 3 ngõ vào với R1 = R2 = R3 = R_f = 10 kΩ. Nếu V1 = 1 V, V2 = 2 V và V3 = −0.5 V thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "+2.5 V",
+        "−3.5 V",
+        "−2.5 V",
+        "+3.5 V"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi các điện trở bằng nhau: V_out = −(V1 + V2 + V3) = −(1 + 2 − 0.5) = −2.5 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_out mạch cộng có trọng số",
+      "slide_ref": "Buổi 10, tr. 12–14",
+      "question": "Mạch cộng đảo có R_f = 20 kΩ, R1 = 10 kΩ, R2 = 20 kΩ. Khi V1 = 1.5 V và V2 = 2.0 V thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−3.5 V",
+        "+5.0 V",
+        "−4.0 V",
+        "−5.0 V"
+      ],
+      "answer_index": 3,
+      "explanation": "V_out = −[(20/10)×1.5 + (20/20)×2.0] = −[3.0 + 2.0] = −5.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Tần số dao động cầu Wien",
+      "slide_ref": "Buổi 11, tr. 13–17",
+      "question": "Một mạch dao động cầu Wien có R = 10 kΩ và C = 10 nF. Tần số dao động cộng hưởng f_r xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "1591.55 Hz",
+        "159.15 Hz",
+        "3183.10 Hz",
+        "795.77 Hz"
+      ],
+      "answer_index": 0,
+      "explanation": "f_r = 1 / (2πRC) = 1 / (2π × 10⁴ × 10⁻⁸) ≈ 1591.55 Hz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Điều kiện độ lợi cầu Wien",
+      "slide_ref": "Buổi 11, tr. 15–17",
+      "question": "Trong mạch dao động cầu Wien (B = 1/3 tại f_r), nếu dùng Op-Amp không đảo với R4 = 10 kΩ thì điện trở R3 phải bằng bao nhiêu để duy trì dao động?",
+      "image": null,
+      "options": [
+        "10 kΩ",
+        "20 kΩ",
+        "30 kΩ",
+        "5 kΩ"
+      ],
+      "answer_index": 1,
+      "explanation": "Cần A_v = 1 + R3 / R4 = 3 → R3 / R4 = 2 → R3 = 2 × 10 kΩ = 20 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Độ dốc ngõ ra mạch tích phân",
+      "slide_ref": "Buổi 12, tr. 13",
+      "question": "Cho mạch tích phân có R = 10 kΩ, C = 10 nF và ngõ vào là điện áp không đổi V_in = 2 V. Tốc độ biến thiên ΔV_out / Δt của ngõ ra là bao nhiêu?",
+      "image": null,
+      "options": [
+        "+20 V/ms",
+        "−2 V/ms",
+        "−20 V/ms",
+        "−200 V/ms"
+      ],
+      "answer_index": 2,
+      "explanation": "ΔV_out / Δt = −V_in / (RC) = −2 / (10⁴ × 10⁻⁸) = −20 000 V/s = −20 V/ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Mức kẹp của 2 Diode Zener ngược chiều",
+      "slide_ref": "Buổi 10, tr. 9–10",
+      "question": "Mạch so sánh gắn 2 diode Zener (V_Z = 5.1 V, V_γ = 0.7 V) mắc nối tiếp ngược chiều nhau trong nhánh hồi tiếp. Ngõ ra bị kẹp ở hai mức nào?",
+      "image": null,
+      "options": [
+        "+5.1 V và −5.1 V",
+        "+4.4 V và −4.4 V",
+        "+5.1 V và −0.7 V",
+        "+5.8 V và −5.8 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Mỗi bán chu kỳ có 1 diode dẫn thuận (0.7 V) và 1 diode đánh thủng ngược (5.1 V) nên mức kẹp là ±(5.1 + 0.7) = ±5.8 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Ngõ ra mạch vi phân",
+      "slide_ref": "Buổi 10, tr. 15–16",
+      "question": "Một mạch vi phân Op-Amp có R = 10 kΩ, C = 0.1 µF. Nếu tín hiệu vào tăng đều với độ dốc dV_in / dt = +500 V/s thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−0.5 V",
+        "+0.5 V",
+        "−5.0 V",
+        "−0.05 V"
+      ],
+      "answer_index": 0,
+      "explanation": "V_out = −R · C · (dV_in / dt) = −(10⁴ × 10⁻⁷) × 500 = −10⁻³ × 500 = −0.5 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Tính UTP/LTP khi thay đổi V_MAX",
+      "slide_ref": "Buổi 10, tr. 6–8",
+      "question": "Một mạch Schmitt Trigger đảo có R1 = 1 kΩ, R2 = 9 kΩ và ngõ ra bão hòa ±15 V. Hai ngưỡng kích UTP và LTP là bao nhiêu?",
+      "image": null,
+      "options": [
+        "+3.0 V và −3.0 V",
+        "+1.5 V và −1.5 V",
+        "+13.5 V và −13.5 V",
+        "+0.15 V và −0.15 V"
+      ],
+      "answer_index": 1,
+      "explanation": "B = R1 / (R1 + R2) = 1 / (1 + 9) = 0.1. Suy ra UTP = +0.1 × 15 = +1.5 V và LTP = −1.5 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Trạng thái ngõ ra của Comparator",
+      "slide_ref": "Buổi 10, tr. 4–5",
+      "question": "Một mạch so sánh non-zero detector đặt V_ref = +2 V ở chân (+) và tín hiệu V_in ở chân (−), bão hòa ±12 V. Khi V_in = +3.5 V thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "+12 V",
+        "−1.5 V",
+        "−12 V",
+        "+1.5 V"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì V+ = +2 V < V− = +3.5 V nên ngõ ra chuyển xuống mức bão hòa âm −12 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Tính tụ C cho cầu Wien theo f_r",
+      "slide_ref": "Buổi 11, tr. 13–17",
+      "question": "Cần thiết kế mạch dao động cầu Wien ở tần số f_r = 1 kHz với R = 15.92 kΩ. Giá trị tụ điện C xấp xỉ cần chọn là bao nhiêu?",
+      "image": null,
+      "options": [
+        "1 nF",
+        "100 nF",
+        "1 µF",
+        "10 nF"
+      ],
+      "answer_index": 3,
+      "explanation": "C = 1 / (2π · R · f_r) = 1 / (2π × 15 920 × 1000) ≈ 10 nF.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q25",
+      "level": "van_dung",
+      "topic": "Thiết kế mạch cộng có trọng số",
+      "slide_ref": "Buổi 12, tr. 12",
+      "question": "Thiết kế mạch cộng đảo đạt |V_out| = 0.1·V1 + 0.2·V2 + 0.3·V3 + 0.4·V4 với R_f = 10 kΩ. Bộ giá trị điện trở (R1, R2, R3, R4) xấp xỉ là gì?",
+      "image": null,
+      "options": [
+        "100 kΩ, 50 kΩ, 33.33 kΩ, 25 kΩ",
+        "1 kΩ, 2 kΩ, 3 kΩ, 4 kΩ",
+        "10 kΩ, 20 kΩ, 30 kΩ, 40 kΩ",
+        "25 kΩ, 33.33 kΩ, 50 kΩ, 100 kΩ"
+      ],
+      "answer_index": 0,
+      "explanation": "Từ w_k = R_f / R_k → R_k = R_f / w_k: R1 = 10/0.1 = 100 kΩ, R2 = 10/0.2 = 50 kΩ, R3 = 10/0.3 ≈ 33.33 kΩ, R4 = 10/0.4 = 25 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q26",
+      "level": "van_dung",
+      "topic": "Biên độ ngõ ra mạch tích phân sau Δt",
+      "slide_ref": "Buổi 12, tr. 13",
+      "question": "Mạch tích phân (R = 10 kΩ, C = 10 nF) đang có V_out = 0 V. Cấp xung vuông V_in = +2 V trong khoảng thời gian Δt = 0.2 ms. Giá trị V_out ở cuối xung là bao nhiêu?",
+      "image": null,
+      "options": [
+        "+4.0 V",
+        "−4.0 V",
+        "−2.0 V",
+        "−0.4 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Độ dốc ΔV_out / Δt = −2 / (10⁴ × 10⁻⁸) = −20 V/ms. Sau Δt = 0.2 ms thì V_out = −20 × 0.2 = −4.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q27",
+      "level": "van_dung",
+      "topic": "Thiết kế Schmitt Trigger theo UTP",
+      "slide_ref": "Buổi 10, tr. 6–8",
+      "question": "Cần thiết kế mạch Schmitt Trigger đảo có UTP = +2 V, LTP = −2 V khi V_MAX = ±10 V. Nếu chọn R1 = 10 kΩ thì phải chọn R2 bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "10 kΩ",
+        "20 kΩ",
+        "40 kΩ",
+        "50 kΩ"
+      ],
+      "answer_index": 2,
+      "explanation": "Cần B = UTP / V_MAX = 2 / 10 = 0.2 = R1 / (R1 + R2). Thay R1 = 10 kΩ được 10 + R2 = 50 kΩ → R2 = 40 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q28",
+      "level": "van_dung",
+      "topic": "Chuyển đổi DAC nhị phân 4-bit",
+      "slide_ref": "Buổi 10, tr. 13–14",
+      "question": "Bộ DAC cộng đảo 4-bit có R_f = 10 kΩ, các điện trở (R3, R2, R1, R0) lần lượt là (10, 20, 40, 80) kΩ; mức logic 1 là 5 V, logic 0 là 0 V. Với từ mã 1010, V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−5.00 V",
+        "−7.50 V",
+        "−2.50 V",
+        "−6.25 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Từ mã 1010 bật bit MSB (R3 = 10 kΩ) và bit thứ 2 (R1 = 40 kΩ): V_out = −[(10/10)×5 + (10/40)×5] = −(5 + 1.25) = −6.25 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q29",
+      "level": "van_dung",
+      "topic": "Cộng đảo kết hợp mức bão hòa",
+      "slide_ref": "Buổi 10, tr. 12–14",
+      "question": "Mạch cộng đảo (R_f = 30 kΩ, R1 = 10 kΩ, R2 = 15 kΩ) có bão hòa ±12 V. Khi V1 = 3 V và V2 = 2 V thì giá trị V_out thực tế là bao nhiêu?",
+      "image": null,
+      "options": [
+        "−12 V (do bị bão hòa)",
+        "−13 V (chưa bão hòa)",
+        "−5 V (lấy trung bình)",
+        "+12 V (đảo dấu)"
+      ],
+      "answer_index": 0,
+      "explanation": "Tính lý thuyết: V_out = −[(30/10)×3 + (30/15)×2] = −(9 + 4) = −13 V, vượt mức bão hòa nên thực tế ngõ ra bị kẹp ở −12 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06ud_q30",
+      "level": "van_dung",
+      "topic": "Độ nhạy cầu Wien theo giá trị điện trở",
+      "slide_ref": "Buổi 11, tr. 13–17",
+      "question": "Một mạch dao động cầu Wien đang phát sóng sin tần số 2 kHz. Nếu giữ nguyên C và tăng cả hai điện trở R lên gấp đôi thì tần số dao động mới là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4 kHz",
+        "1 kHz",
+        "2 kHz",
+        "0.5 kHz"
+      ],
+      "answer_index": 1,
+      "explanation": "Từ f_r = 1 / (2πRC), tần số dao động tỉ lệ nghịch với R. Khi R tăng 2 lần thì f_r giảm 2 lần còn 1 kHz.",
+      "verified_by_script": true
+    }
+  ]
+}

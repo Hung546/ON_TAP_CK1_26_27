@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "course": "nt209",
+    "course_name": "NT209 — Lập trình hệ thống",
+    "chapter_id": "chuong_05",
+    "title": "Chương 5: Thủ tục x86-64, Đệ quy & Dịch ngược",
+    "source_files": [
+      "Tuan07-8-9-procedure64-reverse.pdf"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "nt209_c05_q01",
+      "level": "nhan_biet",
+      "topic": "Số thanh ghi x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 7",
+      "question": "Kiến trúc x86-64 có bao nhiêu thanh ghi đa dụng (GPR) 64-bit?",
+      "image": null,
+      "options": [
+        "16 thanh ghi",
+        "8 thanh ghi",
+        "12 thanh ghi",
+        "32 thanh ghi"
+      ],
+      "answer_index": 0,
+      "explanation": "x86-64 mở rộng 8 thanh ghi cũ (%rax..%rsp) và thêm 8 thanh ghi mới (%r8..%r15), tổng cộng 16 GPR.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q02",
+      "level": "nhan_biet",
+      "topic": "Tham số System V AMD64",
+      "slide_ref": "Tuan07-8-9, tr. 8–10",
+      "question": "Thứ tự 6 thanh ghi truyền tham số đầu tiên trong Linux x86-64 (System V AMD64) là:",
+      "image": null,
+      "options": [
+        "%rdi,%rdx,%rsi,%rcx,%r8,%r9",
+        "%rdi,%rsi,%rdx,%rcx,%r8,%r9",
+        "%rcx,%rdx,%r8,%r9,%rdi,%rsi",
+        "%rax,%rbx,%rcx,%rdx,%rsi,%rdi"
+      ],
+      "answer_index": 1,
+      "explanation": "Quy ước System V AMD64 dùng thứ tự DI–SI–D–C–8–9; từ tham số thứ 7 trở đi mới truyền qua stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q03",
+      "level": "nhan_biet",
+      "topic": "Tham số thứ 7+",
+      "slide_ref": "Tuan07-8-9, tr. 8–9",
+      "question": "Trên Linux x86-64, nếu một hàm có 8 tham số thì tham số thứ 7 và 8 được truyền qua đâu?",
+      "image": null,
+      "options": [
+        "%r12 và %r13",
+        "%rbx và %rbp",
+        "Stack",
+        "%r10 và %r11"
+      ],
+      "answer_index": 2,
+      "explanation": "Chỉ có 6 thanh ghi dành cho tham số; mọi tham số từ thứ 7 trở đi đều phải truyền qua stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q04",
+      "level": "nhan_biet",
+      "topic": "Giá trị trả về x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 9–10",
+      "question": "Thanh ghi chuẩn lưu giá trị trả về của hàm trên x86-64 là:",
+      "image": null,
+      "options": [
+        "%rdi",
+        "%rbx",
+        "%r8",
+        "%rax"
+      ],
+      "answer_index": 3,
+      "explanation": "%rax lưu return value (đồng thời thuộc nhóm caller-saved).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q05",
+      "level": "nhan_biet",
+      "topic": "Callee-saved x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 12",
+      "question": "Nhóm thanh ghi Callee-saved thông thường trên Linux x86-64 gồm:",
+      "image": null,
+      "options": [
+        "%rbx, %rbp, %r12–%r15",
+        "%rdi, %rsi, %rdx, %rcx",
+        "%rax, %r10, %r11",
+        "%r8, %r9, %r10, %r11"
+      ],
+      "answer_index": 0,
+      "explanation": "Callee phải bảo toàn %rbx, %rbp, %r12, %r13, %r14, %r15 (và khôi phục %rsp về đúng giá trị cũ).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q06",
+      "level": "nhan_biet",
+      "topic": "Caller-saved x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 11",
+      "question": "Hai thanh ghi tạm %r10 và %r11 trên Linux x86-64 thuộc nhóm quy ước nào?",
+      "image": null,
+      "options": [
+        "Stack pointer",
+        "Caller-saved",
+        "Callee-saved",
+        "Frame pointer"
+      ],
+      "answer_index": 1,
+      "explanation": "%r10 và %r11 là caller-saved temporaries, cùng với %rax và 6 thanh ghi tham số.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q07",
+      "level": "nhan_biet",
+      "topic": "Return addr x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 5–6",
+      "question": "Kích thước địa chỉ trả về (return address) được đẩy vào stack bởi lệnh call trên x86-64 là:",
+      "image": null,
+      "options": [
+        "2 byte",
+        "16 byte",
+        "8 byte",
+        "4 byte"
+      ],
+      "answer_index": 2,
+      "explanation": "Trên x86-64 mỗi địa chỉ rộng 64 bit = 8 byte (lệnh push/pop thay đổi %rsp ±8 byte).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q08",
+      "level": "nhan_biet",
+      "topic": "Frame pointer x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 8, 25",
+      "question": "Phát biểu nào đúng về việc dùng frame pointer %rbp trong các hàm x86-64?",
+      "image": null,
+      "options": [
+        "Luôn bắt buộc pushq %rbp đầu hàm",
+        "%rbp chỉ dùng để chứa return value",
+        "x86-64 không có thanh ghi %rbp",
+        "Tùy chọn; hay dùng trực tiếp %rsp"
+      ],
+      "answer_index": 3,
+      "explanation": "Khác IA32, x86-64 thường bỏ %rbp và cấp phát/thu hồi toàn bộ stack frame một lần qua %rsp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q09",
+      "level": "nhan_biet",
+      "topic": "Dịch ngược (RE)",
+      "slide_ref": "Tuan07-8-9, tr. 48–49",
+      "question": "Mục tiêu chính của kỹ thuật dịch ngược (Reverse Engineering) là:",
+      "image": null,
+      "options": [
+        "Chuyển binary về asm để hiểu logic",
+        "Chuyển C thành mã máy chạy nhanh",
+        "Nén file thực thi cho nhỏ hơn",
+        "Tự động sửa lỗi cú pháp C"
+      ],
+      "answer_index": 0,
+      "explanation": "Reverse Engineering đi ngược từ executable/binary về hợp ngữ (hoặc mã giả) để phân tích hoạt động chương trình.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q10",
+      "level": "nhan_biet",
+      "topic": "Công cụ objdump",
+      "slide_ref": "Tuan07-8-9, tr. 50",
+      "question": "Đặc điểm nào mô tả đúng công cụ objdump trên Linux?",
+      "image": null,
+      "options": [
+        "Decompile tự động ra mã nguồn C",
+        "CLI, phân tích tĩnh, mặc định AT&T",
+        "GUI, phân tích động, mặc định Intel",
+        "Bắt buộc chạy chương trình mới xem"
+      ],
+      "answer_index": 1,
+      "explanation": "objdump là công cụ dòng lệnh phân tích tĩnh mặc định cú pháp AT&T (có thể thêm -M intel).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q11",
+      "level": "nhan_biet",
+      "topic": "Công cụ GDB",
+      "slide_ref": "Tuan07-8-9, tr. 51",
+      "question": "Đặc điểm nào mô tả đúng trình gỡ lỗi GDB trên Linux?",
+      "image": null,
+      "options": [
+        "Không xem được giá trị thanh ghi",
+        "Chỉ chạy được trên Windows",
+        "CLI, phân tích động, mặc định AT&T",
+        "GUI, chỉ phân tích tĩnh, Intel"
+      ],
+      "answer_index": 2,
+      "explanation": "GDB là dynamic debugger dòng lệnh mặc định AT&T, cho phép chạy từng lệnh và soi thanh ghi/stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q12",
+      "level": "nhan_biet",
+      "topic": "Công cụ IDA Pro",
+      "slide_ref": "Tuan07-8-9, tr. 52",
+      "question": "Điểm mạnh nổi bật của IDA Pro so với objdump là:",
+      "image": null,
+      "options": [
+        "Chỉ chạy dòng lệnh trên Linux",
+        "Không hỗ trợ phân tích tĩnh",
+        "Chỉ xem được file nguồn .c",
+        "GUI, tĩnh+động, mặc định Intel"
+      ],
+      "answer_index": 3,
+      "explanation": "IDA Pro hỗ trợ cả phân tích tĩnh lẫn động trên giao diện đồ họa, hiển thị mặc định Intel syntax và đồ thị luồng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q13",
+      "level": "nhan_biet",
+      "topic": "Biến toàn cục x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 22–23",
+      "question": "Trong 'addq %rax, sum(%rip)', cách đánh địa chỉ sum(%rip) dùng để:",
+      "image": null,
+      "options": [
+        "Truy cập biến toàn cục theo PC",
+        "Đọc biến cục bộ trên stack",
+        "Lấy tham số thứ 1 của hàm",
+        "Gọi hàm đệ quy"
+      ],
+      "answer_index": 0,
+      "explanation": "RIP-relative addressing cho phép truy cập biến toàn cục/tĩnh độc lập vị trí (PIE).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q14",
+      "level": "nhan_biet",
+      "topic": "Chiến lược đọc Assembly",
+      "slide_ref": "3-GHN, tr. 45",
+      "question": "Bước đầu tiên được khuyến nghị trong chiến lược đọc Assembly khi dịch ngược là:",
+      "image": null,
+      "options": [
+        "Xóa hết nhãn tên hàm",
+        "Xác định kiến trúc và file format",
+        "Dịch từng dòng sang C ngay lập tức",
+        "Bỏ qua strings và imports"
+      ],
+      "answer_index": 1,
+      "explanation": "Trước khi đọc logic chi tiết, cần xác định rõ kiến trúc (x86/x64/ARM), định dạng (ELF/PE) và calling convention.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q15",
+      "level": "hieu_ap_dung",
+      "topic": "swap_l không cần stack",
+      "slide_ref": "Tuan07-8-9, tr. 14",
+      "question": "Vì sao hàm swap_l(long *xp, long *yp) trên x86-64 không cần thao tác stack frame?",
+      "image": null,
+      "options": [
+        "Vì x86-64 không có stack",
+        "Vì GCC tự xóa hàm swap_l",
+        "Tham số và biến tạm vừa thanh ghi",
+        "Vì hàm có kiểu trả về void"
+      ],
+      "answer_index": 2,
+      "explanation": "xp ở %rdi, yp ở %rsi, hai biến tạm t0/t1 dùng caller-saved %rdx/%rax nên không cần dùng bộ nhớ stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Red zone trong swap_a",
+      "slide_ref": "Tuan07-8-9, tr. 16",
+      "question": "Trong swap_a, mảng cục bộ loc[2] lưu tại -24(%rsp) và -16(%rsp) mà không gọi 'subq' nhờ cơ chế nào?",
+      "image": null,
+      "options": [
+        "Shadow space 32B của Linux",
+        "Stack tự động mở rộng khi ghi",
+        "Vùng nhớ Heap",
+        "Red zone 128B dưới %rsp"
+      ],
+      "answer_index": 3,
+      "explanation": "System V AMD64 quy định 128 byte ngay dưới %rsp là red zone an toàn cho hàm lá (leaf function) dùng mà không cần chỉnh %rsp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Truyền địa chỉ biến cục bộ",
+      "slide_ref": "Tuan07-8-9, tr. 17–18",
+      "question": "Trong call_incr(), vì sao biến cục bộ v1 phải lưu trên stack (8(%rsp)) thay vì chỉ để trong thanh ghi?",
+      "image": null,
+      "options": [
+        "Vì cần lấy địa chỉ &v1 truyền đi",
+        "Vì 15213 vượt quá 64 bit",
+        "Vì %rdi không chứa được số",
+        "Vì x86-64 cấm lưu long ở reg"
+      ],
+      "answer_index": 0,
+      "explanation": "Hàm incr(&v1, 3000) yêu cầu con trỏ bộ nhớ, mà thanh ghi không có địa chỉ nên v1 bắt buộc phải nằm trên stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Lưu callee-saved ở swap_ele_su",
+      "slide_ref": "Tuan07-8-9, tr. 22–24",
+      "question": "Trong swap_ele_su, tại sao &a[i+1] và &a[i] được lưu trong %rbx và %rbp?",
+      "image": null,
+      "options": [
+        "Để tránh tràn biến sum",
+        "Cần dùng lại sau lệnh call swap",
+        "%rbx và %rbp là tham số 1 và 2",
+        "Tăng tốc độ phép nhân imulq"
+      ],
+      "answer_index": 1,
+      "explanation": "Sau khi gọi swap(), %rdi và %rsi (caller-saved) có thể bị đổi; lưu ở callee-saved %rbx/%rbp đảm bảo an toàn khi nhân.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Đệ quy pcount_r x86-64",
+      "slide_ref": "Tuan07-8-9, tr. 34–38",
+      "question": "Trong pcount_r(unsigned long x), vì sao phải 'pushq %rbx' và sao chép x sang %rbx trước khi gọi đệ quy?",
+      "image": null,
+      "options": [
+        "Chứa giá trị trả về của hàm",
+        "Tăng tốc lệnh shrq",
+        "Giữ bit (x & 1) an toàn qua call",
+        "Truyền x qua %rbx thay cho %rdi"
+      ],
+      "answer_index": 2,
+      "explanation": "%rdi là caller-saved và bị ghi đè thành (x >> 1) cho lời gọi đệ quy; %rbx được bảo toàn qua từng tầng đệ quy.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Lệnh movslq",
+      "slide_ref": "Tuan07-8-9, tr. 23",
+      "question": "Trong swap_ele_su(long a[], int i), lệnh 'movslq %esi, %rax' có tác dụng gì?",
+      "image": null,
+      "options": [
+        "Nhân i với 8",
+        "Xóa sạch 32 bit cao về 0",
+        "Đọc giá trị a[i] từ RAM",
+        "Mở rộng có dấu i 32→64 bit"
+      ],
+      "answer_index": 3,
+      "explanation": "i là kiểu int (32-bit) ở %esi, cần sign-extend lên 64-bit (%rax) để tính địa chỉ (%rdi,%rax,8).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Tham số hàm fgets IA32",
+      "slide_ref": "Tuan07-8-9, tr. 42",
+      "question": "Trong Bài tập 1 gọi fgets(buf, 50, stdin) trên IA32, giá trị tại (%esp), 4(%esp), 8(%esp) lần lượt là:",
+      "image": null,
+      "options": [
+        "&buf, 50 (0x32), stdin",
+        "stdin, 50, &buf",
+        "50, &buf, stdin",
+        "&buf, stdin, 50"
+      ],
+      "answer_index": 0,
+      "explanation": "Thứ tự tham số của fgets: arg1 (&buf) ở (%esp), arg2 (50 = 0x32) ở 4(%esp), arg3 (stdin) ở 8(%esp).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Tham số hàm printf IA32",
+      "slide_ref": "Tuan07-8-9, tr. 42",
+      "question": "Trong Bài tập 1 gọi printf(\"\\n[buf]: %s\\n\", buf), tham số tại (%esp) và 4(%esp) là:",
+      "image": null,
+      "options": [
+        "0x04030201, 0",
+        "Địa chỉ chuỗi định dạng, &buf",
+        "&buf, địa chỉ chuỗi định dạng",
+        "Độ dài buf, stdin"
+      ],
+      "answer_index": 1,
+      "explanation": "Tham số 1 tại (%esp) là con trỏ chuỗi format (0x08048610), tham số 2 tại 4(%esp) là địa chỉ buf.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q23",
+      "level": "hieu_ap_dung",
+      "topic": "So sánh x64 gọi bằng mov vs push",
+      "slide_ref": "Tuan07-8-9, tr. 42–44",
+      "question": "Trong Bài tập 1 và 3 (IA32), compiler dùng 'mov %eax, 4(%esp)' thay cho 'pushl' sau 'subl $0x40,%esp' để:",
+      "image": null,
+      "options": [
+        "Giảm kích thước code gấp 4 lần",
+        "Chuyển sang quy ước x86-64",
+        "Giữ %esp cố định khi chuẩn bị args",
+        "Tránh dùng thanh ghi %ebp"
+      ],
+      "answer_index": 2,
+      "explanation": "Cấp phát trước không gian stack rồi ghi tham số theo offset dương của %esp giúp tránh cộng/trừ %esp liên tục.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Constant folding gcc -O1",
+      "slide_ref": "Tuan07-8-9, tr. 17; đối chiếu gcc",
+      "question": "Khi biên dịch call_incr() bằng gcc 15.2.0 -O1, vì sao kết quả chỉ còn 'mov $0x8292, %eax; ret'?",
+      "image": null,
+      "options": [
+        "Hàm call_incr bị lỗi biên dịch",
+        "gcc -O1 không hỗ trợ biến cục bộ",
+        "Do lệnh endbr64 xóa phần stack",
+        "Compiler inline và gập hằng số"
+      ],
+      "answer_index": 3,
+      "explanation": "Biết trước v1=15213 và val=3000, gcc -O1 inline incr() và tính luôn 15213+18213 = 33426 (0x8292) lúc biên dịch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Stack canary gcc -Og",
+      "slide_ref": "đối chiếu gcc 15.2.0",
+      "question": "Lệnh 'mov %fs:0x28, %rax' và lời gọi '__stack_chk_fail@plt' do gcc Ubuntu tự chèn nhằm mục đích gì?",
+      "image": null,
+      "options": [
+        "Bảo vệ chống tràn bộ đệm stack",
+        "Tính nhanh giá trị hàm băm",
+        "Khởi tạo con trỏ stdin",
+        "Chuyển sang chế độ kernel mode"
+      ],
+      "answer_index": 0,
+      "explanation": "Đây là cơ chế Stack Canary: giá trị bí mật lấy từ %fs:0x28 đặt trước return address, kiểm tra lại trước ret để phát hiện overflow.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Dấu hiệu endbr64",
+      "slide_ref": "đối chiếu gcc 15.2.0",
+      "question": "Lệnh 'endbr64' xuất hiện đầu mỗi hàm khi biên dịch bằng gcc 15 trên Ubuntu có ý nghĩa gì?",
+      "image": null,
+      "options": [
+        "Xóa thanh ghi %rax về 0",
+        "Bảo vệ nhảy gián tiếp (Intel CET)",
+        "Bắt buộc để kết thúc hàm",
+        "Tăng kích thước thanh ghi lên 64B"
+      ],
+      "answer_index": 1,
+      "explanation": "endbr64 là landing pad hợp lệ cho nhánh gián tiếp (Intel CET), chống tấn công JOP/ROP.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Đọc vị trí x, y trong scanf",
+      "slide_ref": "Tuan07-8-9, tr. 44–45",
+      "question": "Trong Bài tập 3 gọi scanf(\"%x %x\", &y, &x), tham số tại 4(%esp) và 8(%esp) tương ứng với:",
+      "image": null,
+      "options": [
+        "Chuỗi format và &y",
+        "&x và chuỗi format",
+        "&y (4(%esp)) và &x (8(%esp))",
+        "&x (4(%esp)) và &y (8(%esp))"
+      ],
+      "answer_index": 2,
+      "explanation": "Tham số 1 (.LC0) ở (%esp), tham số 2 (&y = %ebp-8) ở 4(%esp), tham số 3 (&x = %ebp-4) ở 8(%esp).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Giải thích rep; ret",
+      "slide_ref": "Tuan07-8-9, tr. 34",
+      "question": "Cụm lệnh 'rep; ret' cuối hàm pcount_r trên slide cũ (GCC cũ) nhằm mục đích gì?",
+      "image": null,
+      "options": [
+        "Lặp lại lệnh ret 2 lần",
+        "Xóa thanh ghi %rcx về 0",
+        "Bắt buộc trong chuẩn System V",
+        "Tránh lỗi branch predictor AMD cũ"
+      ],
+      "answer_index": 3,
+      "explanation": "Trên một số CPU AMD cũ, lệnh nhảy thẳng tới ret bị suy giảm hiệu năng; chèn tiền tố rep giúp tránh vấn đề này (GCC mới đã bỏ).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c05_q29",
+      "level": "van_dung",
+      "topic": "Tính kết quả call_incr()",
+      "slide_ref": "Tuan07-8-9, tr. 17–21",
+      "question": "Giá trị trả về của hàm call_incr() (v1=15213; v2=incr(&v1, 3000); return v1+v2;) là:",
+      "image": null,
+      "options": [
+        "33426 (0x8292)",
+        "18213 (0x4725)",
+        "30426 (0x76DA)",
+        "15213 (0x3B6D)"
+      ],
+      "answer_index": 0,
+      "explanation": "incr trả về giá trị cũ v2 = 15213 và cập nhật *p = v1 = 18213. Tổng v1 + v2 = 18213 + 15213 = 33426 = 0x8292.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q30",
+      "level": "van_dung",
+      "topic": "Trace %ebp/%esp Bài tập 3",
+      "slide_ref": "Tuan07-8-9, tr. 44",
+      "question": "Vào proc() có %esp=0x800040, %ebp=0x800060. Sau 'pushl %ebp; movl %esp,%ebp; subl $40,%esp', giá trị (%ebp, %esp) là:",
+      "image": null,
+      "options": [
+        "(0x800038, 0x800010)",
+        "(0x80003C, 0x800014)",
+        "(0x800040, 0x800018)",
+        "(0x80003C, 0x80001C)"
+      ],
+      "answer_index": 1,
+      "explanation": "pushl %ebp → esp=0x80003C; ebp=0x80003C; subl $40 (0x28) → esp=0x80003C-0x28 = 0x800014.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q31",
+      "level": "van_dung",
+      "topic": "Địa chỉ x và y Bài tập 3",
+      "slide_ref": "Tuan07-8-9, tr. 45–46",
+      "question": "Tiếp tục Bài tập 3 (%ebp = 0x80003C). Địa chỉ biến x (%ebp-4) và y (%ebp-8) lần lượt là:",
+      "image": null,
+      "options": [
+        "0x800040 và 0x800044",
+        "0x800038 và 0x800030",
+        "0x800038 và 0x800034",
+        "0x800034 và 0x800038"
+      ],
+      "answer_index": 2,
+      "explanation": "x ở 0x80003C - 4 = 0x800038; y ở 0x80003C - 8 = 0x800034.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q32",
+      "level": "van_dung",
+      "topic": "Trace %esp sau call fgets",
+      "slide_ref": "Tuan07-8-9, tr. 43",
+      "question": "Trong Bài tập 2, trước lệnh 'call fgets' có %esp = 0x8000EC. Ngay sau 'call fgets', %esp trỏ tới Return Address ở:",
+      "image": null,
+      "options": [
+        "0x8000EC",
+        "0x8000F0",
+        "0x8000E4",
+        "0x8000E8"
+      ],
+      "answer_index": 3,
+      "explanation": "Lệnh call (IA32) đẩy 4 byte Return Address nên giảm %esp: 0x8000EC - 4 = 0x8000E8.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q33",
+      "level": "van_dung",
+      "topic": "Trace pcount_r(0xB5)",
+      "slide_ref": "Tuan07-8-9, tr. 34",
+      "question": "Hàm đệ quy pcount_r(0xB5) trả về giá trị nào trong thanh ghi %rax?",
+      "image": null,
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer_index": 0,
+      "explanation": "0xB5 = 10110101₂ có đúng 5 bit 1 nên pcount_r đệ quy cộng đủ 5 lần trả về 5.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q34",
+      "level": "van_dung",
+      "topic": "Đọc vị trí return của proc",
+      "slide_ref": "Tuan07-8-9, tr. 44",
+      "question": "Trong Bài tập 3, nếu người dùng nhập '53 46' cho scanf(\"%x %x\", &y, &x), hàm 'return x - y' trả về (hex):",
+      "image": null,
+      "options": [
+        "0x0",
+        "-0xD (0xFFFFFFF3)",
+        "0xD (13)",
+        "0x99"
+      ],
+      "answer_index": 1,
+      "explanation": "y = 0x53, x = 0x46 → x - y = 0x46 - 0x53 = -0x0D (-13 = 0xFFFFFFF3).",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c05_q35",
+      "level": "van_dung",
+      "topic": "Độ sâu stack pcount_r(0xB5)",
+      "slide_ref": "Tuan07-8-9, tr. 34",
+      "question": "Gọi pcount_r(0xB5) với 0xB5 = 10110101₂ (8 bit), tổng số lần hàm pcount_r được gọi (kể cả base case x=0) là:",
+      "image": null,
+      "options": [
+        "5 lần",
+        "6 lần",
+        "9 lần",
+        "8 lần"
+      ],
+      "answer_index": 2,
+      "explanation": "Mỗi lần dịch phải 1 bit: 8 lần với x != 0 cộng thêm 1 lần base case x == 0 → tổng cộng 9 lần gọi.",
+      "verified_by_script": true
+    }
+  ]
+}

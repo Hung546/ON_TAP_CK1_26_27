@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "CE124 — Các thiết bị và mạch điện tử",
+    "chapter_id": "chuong_03",
+    "title": "Chương 3: Transistor lưỡng cực (BJT)",
+    "source_files": [
+      "Buồi 03. Chương 03 - Transistor.pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce124_c03_q01",
+      "level": "nhan_biet",
+      "topic": "Cấu tạo BJT",
+      "slide_ref": "Buổi 03, tr. 8",
+      "question": "Vì sao transistor BJT được gọi là transistor lưỡng cực (Bipolar Junction Transistor)?",
+      "image": null,
+      "options": [
+        "Vì dòng điện bên trong gồm cả hai loại hạt tải là electron và lỗ trống",
+        "Vì BJT chỉ hoạt động được khi cấp đồng thời hai nguồn AC và DC",
+        "Vì BJT chỉ có hai chân cực ngoài nối ra mạch ứng dụng",
+        "Vì BJT được chế tạo bằng cách ghép hai lớp oxit cách điện"
+      ],
+      "answer_index": 0,
+      "explanation": "BJT là linh kiện lưỡng cực (bipolar) vì quá trình dẫn điện có sự tham gia của cả electron và lỗ trống.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q02",
+      "level": "nhan_biet",
+      "topic": "Đặc điểm ba vùng bán dẫn BJT",
+      "slide_ref": "Buổi 03, tr. 8–12",
+      "question": "Trong cấu tạo của một BJT, cực nào được chế tạo rất mỏng và pha tạp rất nhẹ?",
+      "image": null,
+      "options": [
+        "Cực Emitter (E)",
+        "Cực Base (B)",
+        "Cực Collector (C)",
+        "Cả ba cực đều như nhau"
+      ],
+      "answer_index": 1,
+      "explanation": "Cực Base (B) rất mỏng và pha tạp rất nhẹ để hạn chế tái hợp, giúp hầu hết hạt tải từ E đi thẳng sang C tạo dòng I_C >> I_B.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q03",
+      "level": "nhan_biet",
+      "topic": "Mối nối ở vùng tuyến tính",
+      "slide_ref": "Buổi 03, tr. 36–39",
+      "question": "Để BJT NPN hoạt động ở vùng tuyến tính (tác động / khuếch đại), hai mối nối B–E và B–C phải được phân cực như thế nào?",
+      "image": null,
+      "options": [
+        "Mối nối B–E nghịch và mối nối B–C nghịch",
+        "Mối nối B–E thuận và mối nối B–C thuận",
+        "Mối nối B–E thuận và mối nối B–C nghịch",
+        "Mối nối B–E nghịch và mối nối B–C thuận"
+      ],
+      "answer_index": 2,
+      "explanation": "Ở vùng tuyến tính (active), tiếp giáp B–E phân cực thuận (~0.7 V với Si) và tiếp giáp B–C phân cực nghịch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q04",
+      "level": "nhan_biet",
+      "topic": "BJT vùng bão hòa",
+      "slide_ref": "Buổi 03, tr. 36–39",
+      "question": "Đặc điểm của BJT Si khi làm việc trong vùng bão hòa (saturation) là gì?",
+      "image": null,
+      "options": [
+        "Cả hai mối nối đều nghịch và dòng I_C xấp xỉ bằng 0",
+        "Dòng I_C luôn tỉ lệ thuận chính xác với β · I_B",
+        "Điện áp V_CE luôn bằng đúng điện áp nguồn nuôi V_CC",
+        "Cả hai mối nối đều thuận và V_CE ≤ V_CE(sat) ≈ 0.2 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Khi bão hòa, hai mối nối B–E và B–C đều phân cực thuận, V_CE giảm còn khoảng 0.2 V và I_C không còn phụ thuộc I_B.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q05",
+      "level": "nhan_biet",
+      "topic": "BJT hoạt động như công tắc",
+      "slide_ref": "Buổi 03, tr. 57, 76–79",
+      "question": "Khi BJT chỉ chuyển đổi qua lại giữa hai vùng ngưng (cut-off) và bão hòa (saturation), nó được dùng làm gì?",
+      "image": null,
+      "options": [
+        "Công tắc điện tử (đóng/mở)",
+        "Bộ khuếch đại tín hiệu tuyến tính",
+        "Mạch lọc thông thấp bậc hai",
+        "Bộ tạo điện áp tham chiếu Zener"
+      ],
+      "answer_index": 0,
+      "explanation": "Ở vùng ngưng BJT giống công tắc MỞ (I_C ≈ 0), còn ở vùng bão hòa BJT giống công tắc ĐÓNG (V_CE ≈ 0.2 V).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q06",
+      "level": "nhan_biet",
+      "topic": "Độ lệch pha cấu hình CE",
+      "slide_ref": "Buổi 03, tr. 17–26",
+      "question": "Trong mạch khuếch đại BJT mắc cực phát chung (CE), quan hệ pha giữa tín hiệu ngõ ra và tín hiệu ngõ vào là gì?",
+      "image": null,
+      "options": [
+        "Cùng pha nhau (lệch pha 0°)",
+        "Ngược pha nhau (lệch pha 180°)",
+        "Ngõ ra sớm pha 90° so với ngõ vào",
+        "Ngõ ra trễ pha 90° so với ngõ vào"
+      ],
+      "answer_index": 1,
+      "explanation": "Cấu hình CE (Common Emitter) có độ lợi áp và độ lợi dòng cao, đặc biệt tín hiệu ngõ ra ngược pha 180° so với ngõ vào.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q07",
+      "level": "nhan_biet",
+      "topic": "Cấu hình CC (Emitter Follower)",
+      "slide_ref": "Buổi 03, tr. 24–26",
+      "question": "Đặc điểm nổi bật của mạch BJT mắc cực thu chung (CC) là gì?",
+      "image": null,
+      "options": [
+        "Độ lợi áp rất lớn và ngược pha 180°",
+        "Trở kháng vào rất nhỏ và độ lợi dòng bằng 1",
+        "Độ lợi áp xấp xỉ 1 và trở kháng vào lớn",
+        "Trở kháng ra rất lớn và không khuếch đại dòng"
+      ],
+      "answer_index": 2,
+      "explanation": "Mạch CC có độ lợi điện áp A_v ≈ 1 (cùng pha), trở kháng vào lớn và độ lợi dòng cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q08",
+      "level": "nhan_biet",
+      "topic": "Cấu hình CB (Common Base)",
+      "slide_ref": "Buổi 03, tr. 21–23",
+      "question": "Ở dạng mắc cực nền chung (CB), cực nào đóng vai trò ngõ vào và ngõ ra tín hiệu?",
+      "image": null,
+      "options": [
+        "Vào ở Base và lấy ra ở Collector",
+        "Vào ở Base và lấy ra ở Emitter",
+        "Vào ở Collector và lấy ra ở Base",
+        "Vào ở Emitter và lấy ra ở Collector"
+      ],
+      "answer_index": 3,
+      "explanation": "Trong cấu hình CB, cực Base nối chung, tín hiệu đưa vào cực Emitter (E–B) và lấy ra ở cực Collector (C–B).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q09",
+      "level": "nhan_biet",
+      "topic": "Vị trí điểm Q tối ưu",
+      "slide_ref": "Buổi 03, tr. 49–53",
+      "question": "Quan sát Hình 3.1, để mạch khuếch đại tuyến tính có biên độ dao động AC tối đa không méo xén, điểm tĩnh Q nên được đặt ở đâu trên đường tải DC?",
+      "image": "../hinh/ch03_bjt_loadline.png",
+      "options": [
+        "Gần chính giữa đường tải DC (V_CEQ ≈ V_CC / 2)",
+        "Sát điểm ngưng M (V_CEQ ≈ V_CC, I_CQ ≈ 0)",
+        "Sát điểm bão hòa N (V_CEQ ≈ 0.2 V)",
+        "Nằm phía bên ngoài hoàn toàn đường tải DC"
+      ],
+      "answer_index": 0,
+      "explanation": "Đặt Q ở giữa đường tải DC giúp tín hiệu ngõ ra có thể dao động đối xứng về cả hai phía mà không chạm vùng ngưng hay vùng bão hòa.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q10",
+      "level": "nhan_biet",
+      "topic": "Kiểu phân cực ổn định nhất",
+      "slide_ref": "Buổi 03, tr. 71",
+      "question": "Trong các kiểu phân cực BJT thông dụng, kiểu nào ổn định nhiệt tốt nhất và được dùng phổ biến nhất?",
+      "image": null,
+      "options": [
+        "Phân cực cố định (Fixed-bias)",
+        "Phân cực cầu chia áp (Voltage-divider bias)",
+        "Phân cực trực tiếp không có điện trở",
+        "Phân cực bằng tụ điện nối tầng"
+      ],
+      "answer_index": 1,
+      "explanation": "Phân cực cầu chia áp kết hợp điện trở cực phát R_E giúp điểm tĩnh Q ổn định nhất trước sự thay đổi nhiệt độ và β.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q11",
+      "level": "nhan_biet",
+      "topic": "Quan hệ dòng điện BJT",
+      "slide_ref": "Buổi 03, tr. 13, 15",
+      "question": "Hệ thức cơ bản liên hệ ba dòng điện I_E, I_B và I_C trong BJT là gì?",
+      "image": null,
+      "options": [
+        "I_C = I_E + I_B",
+        "I_B = I_E + I_C",
+        "I_E = I_B + I_C",
+        "I_E = I_C − I_B"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo KCL cho toàn bộ linh kiện BJT, dòng phát luôn bằng tổng dòng nền và dòng thu: I_E = I_B + I_C.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q12",
+      "level": "nhan_biet",
+      "topic": "Định nghĩa hệ số β và α",
+      "slide_ref": "Buổi 03, tr. 15, 20",
+      "question": "Công thức đúng liên hệ giữa hệ số khuếch đại dòng β và hệ số α là gì?",
+      "image": null,
+      "options": [
+        "β = α · (1 − α)",
+        "β = (1 − α) / α",
+        "α = β / (β − 1)",
+        "β = α / (1 − α)"
+      ],
+      "answer_index": 3,
+      "explanation": "Từ α = I_C / I_E và β = I_C / I_B với I_E = I_B + I_C, ta suy ra β = α / (1 − α) và α = β / (β + 1).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c03_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Đổi giữa α và β",
+      "slide_ref": "Buổi 03, tr. 20",
+      "question": "Một BJT có hệ số α_DC = 0.98. Hệ số khuếch đại dòng β_DC tương ứng là bao nhiêu?",
+      "image": null,
+      "options": [
+        "49",
+        "98",
+        "50",
+        "100"
+      ],
+      "answer_index": 0,
+      "explanation": "Áp dụng công thức β = α / (1 − α) = 0.98 / (1 − 0.98) = 0.98 / 0.02 = 49.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Tính I_C và I_E từ I_B",
+      "slide_ref": "Buổi 03, tr. 15",
+      "question": "Biết BJT làm việc ở vùng tuyến tính có β_DC = 100 và dòng nền I_B = 50 µA. Dòng I_C và I_E lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "50 mA và 50.05 mA",
+        "5.00 mA và 5.05 mA",
+        "0.50 mA và 0.55 mA",
+        "5.00 mA và 4.95 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "I_C = β · I_B = 100 × 0.05 mA = 5.00 mA. I_E = I_B + I_C = 0.05 + 5.00 = 5.05 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Đầu mút đường tải DC",
+      "slide_ref": "Buổi 03, tr. 41–48",
+      "question": "Một mạch BJT mắc CE (không có R_E) có V_CC = 12 V và R_C = 2 kΩ. Hai đầu mút M (ngưng) và N (bão hòa) của đường tải DC có tọa độ (V_CE, I_C) lần lượt là gì?",
+      "image": "../hinh/ch03_bjt_loadline.png",
+      "options": [
+        "(6 V, 0 mA) và (0 V, 12 mA)",
+        "(12 V, 6 mA) và (0 V, 0 mA)",
+        "(12 V, 0 mA) và (0 V, 6 mA)",
+        "(0 V, 12 mA) và (6 V, 0 mA)"
+      ],
+      "answer_index": 2,
+      "explanation": "Điểm ngưng M (I_C = 0): V_CE = V_CC = 12 V. Điểm bão hòa N (V_CE = 0): I_C(sat) = V_CC / R_C = 12 V / 2 kΩ = 6 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Tính I_C(sat) khi có R_E",
+      "slide_ref": "Buổi 03, tr. 63–68",
+      "question": "Mạch phân cực cầu chia áp (Hình 3.2) có V_CC = 10 V, R_C = 1.0 kΩ, R_E = 560 Ω. Dòng bão hòa lý tưởng I_C(sat) xấp xỉ bằng bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "10.00 mA",
+        "17.86 mA",
+        "4.85 mA",
+        "6.41 mA"
+      ],
+      "answer_index": 3,
+      "explanation": "Khi có R_E, dòng bão hòa lý tưởng là I_C(sat) = V_CC / (R_C + R_E) = 10 / (1000 + 560) ≈ 6.41 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Phân cực cố định hai nguồn — I_B",
+      "slide_ref": "Buổi 03, tr. 32",
+      "question": "Mạch phân cực cố định hai nguồn có V_BB = 6 V, R_B = 22 kΩ, V_BE = 0.7 V. Dòng nền I_B xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.241 mA",
+        "0.273 mA",
+        "0.150 mA",
+        "0.305 mA"
+      ],
+      "answer_index": 0,
+      "explanation": "Áp dụng KVL vòng ngõ vào: I_B = (V_BB − V_BE) / R_B = (6 − 0.7) / 22 kΩ ≈ 0.241 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Phân cực cố định hai nguồn — V_CE",
+      "slide_ref": "Buổi 03, tr. 32",
+      "question": "Tiếp nối mạch trên (V_CC = 9 V, R_C = 220 Ω, β_DC = 90, I_B = 0.2409 mA). Điện áp V_CE xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "3.53 V",
+        "4.23 V",
+        "4.77 V",
+        "5.47 V"
+      ],
+      "answer_index": 1,
+      "explanation": "I_C = 90 × 0.2409 = 21.68 mA. V_CE = V_CC − I_C · R_C = 9 − 0.02168 × 220 ≈ 4.23 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Xác định vùng làm việc qua áp",
+      "slide_ref": "Buổi 03, tr. 36–39",
+      "question": "Đo một BJT NPN Si đang gắn trên mạch thu được V_B = 2.7 V, V_E = 2.0 V và V_C = 6.5 V. Transistor đang hoạt động ở vùng nào?",
+      "image": null,
+      "options": [
+        "Vùng ngưng (cut-off)",
+        "Vùng bão hòa (saturation)",
+        "Vùng tuyến tính (active)",
+        "Vùng đánh thủng ngược"
+      ],
+      "answer_index": 2,
+      "explanation": "Ta có V_BE = 2.7 − 2.0 = 0.7 V (thuận) và V_CE = 6.5 − 2.0 = 4.5 V > V_CE(sat), V_C > V_B (B–C nghịch) nên BJT ở vùng tuyến tính.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Kiểm tra V_B trong cầu chia áp",
+      "slide_ref": "Buổi 03, tr. 72",
+      "question": "Trong mạch cầu chia áp Hình 3.2 (V_CC = 10 V, R1 = 10 kΩ, R2 = 5.6 kΩ), điện áp V_B tính theo cách gần đúng (bỏ qua I_B) xấp xỉ bằng bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "6.41 V",
+        "5.00 V",
+        "2.89 V",
+        "3.59 V"
+      ],
+      "answer_index": 3,
+      "explanation": "V_B = V_CC · R2 / (R1 + R2) = 10 × 5.6 / (10 + 5.6) ≈ 3.59 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_CB từ V_CE và V_BE",
+      "slide_ref": "Buổi 03, tr. 32",
+      "question": "Một BJT NPN Si đang ở vùng tuyến tính có V_CE = 4.23 V và V_BE = 0.7 V. Điện áp V_CB bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "3.53 V",
+        "4.93 V",
+        "−3.53 V",
+        "2.12 V"
+      ],
+      "answer_index": 0,
+      "explanation": "Ta có V_CB = V_C − V_B = (V_C − V_E) − (V_B − V_E) = V_CE − V_BE = 4.23 − 0.7 = 3.53 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Mạch cố định 1 nguồn V_CC",
+      "slide_ref": "Buổi 03, tr. 59–62",
+      "question": "Mạch phân cực cố định có V_CC = 12 V, R_B = 226 kΩ, R_C = 1 kΩ, β_DC = 100, V_BE = 0.7 V. Dòng I_C xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.05 mA",
+        "5.00 mA",
+        "12.00 mA",
+        "2.50 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "I_B = (12 − 0.7) / 226 kΩ = 0.05 mA = 50 µA. Suy ra I_C = β · I_B = 100 × 0.05 = 5.00 mA (< I_C(sat) = 12 mA).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Tính R_TH của cầu chia áp",
+      "slide_ref": "Buổi 03, tr. 73",
+      "question": "Trong mạch cầu chia áp Hình 3.2 (R1 = 10 kΩ, R2 = 5.6 kΩ), điện trở tương đương Thevenin R_TH nhìn từ cực Base có giá trị đúng là bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "3.59 Ω",
+        "15.60 kΩ",
+        "3.59 kΩ",
+        "4.40 kΩ"
+      ],
+      "answer_index": 2,
+      "explanation": "R_TH = R1 // R2 = (10 × 5.6) / (10 + 5.6) ≈ 3.59 kΩ (chú ý đơn vị là kΩ, không phải Ω).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Kiểm tra điều kiện BJT bão hòa",
+      "slide_ref": "Buổi 03, tr. 39, 57",
+      "question": "Một mạch CE có V_CC = 10 V, R_C = 1 kΩ, β = 100. Nếu tăng dòng I_B lên 0.2 mA thì dòng I_C thực tế đạt khoảng bao nhiêu?",
+      "image": null,
+      "options": [
+        "20.0 mA vì I_C = β · I_B",
+        "5.0 mA vì điểm Q luôn ở giữa",
+        "0.2 mA vì dòng I_C bằng I_B",
+        "Khoảng 9.8–10 mA vì BJT đã bão hòa"
+      ],
+      "answer_index": 3,
+      "explanation": "Giá trị tính thử β · I_B = 20 mA > I_C(sat) = 10 V / 1 kΩ = 10 mA nên BJT bị bão hòa; thực tế I_C bị giới hạn quanh I_C(sat) ≈ (10 − 0.2) / 1 kΩ = 9.8 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q25",
+      "level": "van_dung",
+      "topic": "Cầu chia áp — cách gần đúng",
+      "slide_ref": "Buổi 03, tr. 72",
+      "question": "Với mạch cầu chia áp Hình 3.2 (V_CC = 10 V, R1 = 10 kΩ, R2 = 5.6 kΩ, R_C = 1 kΩ, R_E = 560 Ω, V_BE = 0.7 V), tính theo cách gần đúng được (I_C, V_CE) là bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "5.16 mA và 1.95 V",
+        "4.80 mA và 2.48 V",
+        "6.41 mA và 0.20 V",
+        "2.89 mA và 5.49 V"
+      ],
+      "answer_index": 0,
+      "explanation": "V_B ≈ 3.59 V → V_E = 3.59 − 0.7 = 2.89 V → I_C ≈ I_E = 2.89 / 560 ≈ 5.16 mA → V_CE = 10 − 5.16×10⁻³ × 1560 ≈ 1.95 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q26",
+      "level": "van_dung",
+      "topic": "Cầu chia áp — cách chính xác Thevenin",
+      "slide_ref": "Buổi 03, tr. 73",
+      "question": "Giải chính xác bằng định lý Thevenin mạch Hình 3.2 (β_DC = 100), giá trị I_B và I_C lần lượt xấp xỉ là bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "51.6 µA và 5.16 mA",
+        "48.0 µA và 4.80 mA",
+        "35.9 µA và 3.59 mA",
+        "64.1 µA và 6.41 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "V_TH = 3.5897 V, R_TH = 3589.7 Ω. I_B = (3.5897 − 0.7) / (3589.7 + 101 × 560) ≈ 48.04 µA. Suy ra I_C = 100 · I_B ≈ 4.80 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q27",
+      "level": "van_dung",
+      "topic": "Phân cực ổn định cực phát (Emitter-bias)",
+      "slide_ref": "Buổi 03, tr. 63–65",
+      "question": "Mạch Emitter-bias có V_CC = 20 V, R_B = 430 kΩ, R_C = 2 kΩ, R_E = 1 kΩ, β = 50, V_BE = 0.7 V. Dòng I_C xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.04 mA",
+        "3.99 mA",
+        "2.01 mA",
+        "6.67 mA"
+      ],
+      "answer_index": 2,
+      "explanation": "I_B = (20 − 0.7) / (430 kΩ + 51 × 1 kΩ) = 19.3 / 481 kΩ ≈ 40.12 µA. I_C = 50 · I_B ≈ 2.01 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q28",
+      "level": "van_dung",
+      "topic": "Tính V_CE mạch Emitter-bias",
+      "slide_ref": "Buổi 03, tr. 63–65",
+      "question": "Tiếp nối mạch Emitter-bias trên (V_CC = 20 V, R_C = 2 kΩ, R_E = 1 kΩ, I_C = 2.01 mA), điện áp V_CE xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "15.98 V",
+        "17.99 V",
+        "10.00 V",
+        "13.98 V"
+      ],
+      "answer_index": 3,
+      "explanation": "V_CE ≈ V_CC − I_C(R_C + R_E) = 20 − 2.01 mA × (2 + 1) kΩ ≈ 13.98 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q29",
+      "level": "van_dung",
+      "topic": "Hồi tiếp áp Collector (Collector-feedback)",
+      "slide_ref": "Buổi 03, tr. 69–70",
+      "question": "Mạch hồi tiếp Collector có V_CC = 12 V, R_B = 250 kΩ, R_C = 4.7 kΩ, R_E = 1.2 kΩ, β = 90, V_BE = 0.7 V. Dòng I_B xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "14.47 µA",
+        "45.20 µA",
+        "28.94 µA",
+        "1.30 mA"
+      ],
+      "answer_index": 0,
+      "explanation": "I_B = (V_CC − V_BE) / [R_B + β(R_C + R_E)] = (12 − 0.7) / [250 + 90 × (4.7 + 1.2)] kΩ = 11.3 / 781 kΩ ≈ 14.47 µA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c03_q30",
+      "level": "van_dung",
+      "topic": "Tính V_CE mạch cầu chia áp Thevenin",
+      "slide_ref": "Buổi 03, tr. 73",
+      "question": "Từ kết quả Thevenin ở Hình 3.2 (V_CC = 10 V, R_C = 1 kΩ, R_E = 560 Ω, I_C = 4.804 mA, I_E = 4.852 mA), giá trị chính xác của V_CE là bao nhiêu?",
+      "image": "../hinh/ch03_bjt_voltage_divider.png",
+      "options": [
+        "1.95 V",
+        "2.48 V",
+        "5.20 V",
+        "3.59 V"
+      ],
+      "answer_index": 1,
+      "explanation": "V_CE = V_CC − I_C · R_C − I_E · R_E = 10 − (4.804×10⁻³ × 1000) − (4.852×10⁻³ × 560) ≈ 2.48 V.",
+      "verified_by_script": true
+    }
+  ]
+}

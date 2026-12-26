@@ -1,0 +1,9 @@
+pymupdf
+python-pptx
+python-docx
+matplotlib
+numpy
+schemdraw
+networkx
+graphviz
+pillow

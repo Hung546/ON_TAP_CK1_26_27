@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 2: Tổ chức Hệ thống nhúng</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_02.md</span>
+      <a href="chuong_02.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 2: Tổ chức Hệ thống nhúng</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>Chuong 2 - To chuc He thong nhung (CE224).pptx.pdf</code> (64 trang, gồm 4 tiết) — CE224 Thiết kế hệ thống nhúng, UIT. <strong>Tham chiếu chéo để tránh lặp ý:</strong> Một số nội dung chuyên sâu về bus AHB/APB, bản đồ bộ nhớ STM32F407, UART/PWM/GPIO chi tiết và giao tiếp nối tiếp/song song nâng cao được trình bày đầy đủ ở <strong>Chương 3</strong>, <strong>Chương 4</strong>, <strong>Chương 6</strong> và <strong>Chương 8</strong>. Chương này tập trung vào nền tảng tổ chức kiến trúc, phân loại IC, Von Neumann vs Harvard, ROM/RAM, giao tiếp I/O cơ bản, cô lập điện và kỹ thuật kiểm thử/gỡ lỗi.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương (<code>tr.1, 16, 32, 48, 64</code>)</h2>
+<p>Sau khi học xong chương này, người học cần:</p>
+<ol><li>Trình bày được 3 loại yếu tố cấu thành kiến trúc hệ thống (<strong>Module</strong>, <strong>Component &amp; Connector</strong>, <strong>Allocation</strong>), 5 thành phần cơ sở của board nhúng và mô hình phân lớp.</li><li>Phân biệt các mức độ tích hợp IC (<strong>SSI, MSI, LSI, VLSI, ULSI</strong>) và 4 dạng đóng gói IC phổ biến (<strong>SIP, DIP, Flat pack, QFN</strong>).</li><li>So sánh kiến trúc <strong>Von Neumann</strong> và <strong>Harvard</strong>, giải thích <strong>nút thắt cổ chai Von Neumann</strong>.</li><li>Phân biệt các loại bộ nhớ chương trình (<strong>PROM, EPROM, EEPROM, Flash</strong>) và bộ nhớ dữ liệu (<strong>DRAM, SRAM</strong>), nắm bản đồ bộ nhớ (<strong>Memory Map</strong>) và 3 trục bus (<strong>Address, Data, Control</strong>).</li><li>Phân biệt <strong>Serial I/O</strong> (3 chế độ: Simplex, Half-duplex, Full-duplex) và <strong>Parallel I/O</strong>, hiểu <strong>PWM</strong>, <strong>GPIO</strong>, nhiễu điện và giải pháp cô lập điện bằng <strong>Opto-isolator</strong>.</li><li>Phân biệt <strong>Testing</strong> và <strong>Debugging</strong>, nhận diện các loại bug kinh điển (kể cả <strong>Heisenbug</strong>, <strong>Concurrency/Deadlock</strong>), áp dụng <strong>Design for Debug</strong>, <strong>Fault Injection</strong> và tiến trình Debug 4 bước.</li></ol>
+<hr />
+<h2>2. Tiết 1 — Các yếu tố kiến trúc &amp; Phân loại vi mạch (<code>tr.2–16</code>)</h2>
+<h3>2.1. Ba loại yếu tố cấu thành kiến trúc hệ thống (<code>tr.3–7</code>) ★</h3>
+<p>Các yếu tố cơ bản thường gặp trong kiến trúc gồm: <code>Class</code>, <code>Layer</code>, <code>Kernel</code>, <code>Client/Server</code>, <code>Process</code>, <code>Memory</code> (<code>tr.3</code>). Ở mức khái quát, chúng được nhóm thành <strong>3 loại</strong>:</p>
+<table><thead><tr><th style="text-align:left">Loại yếu tố</th><th style="text-align:left">Định nghĩa ngắn</th><th style="text-align:left">Ví dụ điển hình</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Module</strong> (<code>tr.4–5</code>)</td><td style="text-align:left">Đơn vị hạ tầng cơ bản (cả phần cứng lẫn phần mềm) mà hệ thống cần để chạy đúng</td><td style="text-align:left">Chip vi điều khiển, tệp mã nguồn, thư viện driver</td></tr><tr><td style="text-align:left"><strong>Component &amp; Connector</strong> (<code>tr.4, 6</code>)</td><td style="text-align:left">Các thành phần thực thi (<em>component</em>) nối với nhau qua kênh liên lạc (<em>connector</em>)</td><td style="text-align:left">Bộ xử lý / tiến trình / JVM ↔ Bus / <em>Message passing</em></td></tr><tr><td style="text-align:left"><strong>Allocation</strong> (<code>tr.4, 7</code>)</td><td style="text-align:left">Sự <strong>phân bổ / ánh xạ</strong> các khối phần mềm xuống phần cứng hoặc ngoại vi cụ thể</td><td style="text-align:left">Task điều khiển động cơ chạy trên MCU lõi ARM, dùng timer/PWM phần cứng</td></tr></tbody></table>
+<h3>2.2. Năm thành phần cơ sở của board nhúng &amp; Kiến trúc phân lớp (<code>tr.8–10</code>)</h3>
+<ul><li><strong>5 thành phần cơ sở (<code>tr.8</code>):</strong> <code>CPU</code>, <code>Bộ nhớ</code> (<em>Memory</em>), <code>Bus hệ thống</code> (<em>System Bus</em>), <code>Thiết bị vào</code> (<em>Input</em>), <code>Thiết bị ra</code> (<em>Output</em>).</li><li><strong>Kiến trúc phân lớp (<code>tr.9</code>):</strong></li><li><strong>Hardware Layer</strong> <em>(bắt buộc)</em> — phần cứng nền tảng.</li><li><strong>System Software Layer</strong> <em>(tùy chọn)</em> — trình điều khiển, bootloader, RTOS/OS.</li><li><strong>Application Software Layer</strong> <em>(tùy chọn)</em> — logic ứng dụng.</li><li><strong>Bo mạch tham chiếu (<em>Reference Boards</em>, <code>tr.10</code>):</strong> Nhà sản xuất chip cung cấp sẵn thiết kế chuẩn để kỹ sư tham khảo. Ví dụ trong slide: <code>AMD x86 (Geode)</code>, <code>Net Silicon ARM7</code>, <code>Ampro MIPS</code>, <code>Ampro PowerPC</code>.</li></ul>
+<h3>2.3. Mức độ tích hợp và đóng gói vi mạch (IC) (<code>tr.11–15</code>) ★</h3>
+<ul><li><strong>Phân loại IC theo mức độ tích hợp (<code>tr.12–13</code>):</strong></li><li><em>Giai đoạn đầu (<code>tr.12</code>):</em> <strong>SSI</strong> (~10 linh kiện/cổng) → <strong>MSI</strong> (~100) → <strong>LSI</strong> (~1.000).</li><li><em>Hiện đại (<code>tr.13</code>):</em> <strong>LSI</strong> (~1.000) → <strong>VLSI</strong> (~10.000) → <strong>ULSI</strong> (~100.000+).</li><li><strong>4 dạng đóng gói IC phổ biến (<code>tr.14</code>):</strong></li></ul>
+<table><thead><tr><th style="text-align:left">Dạng đóng gói</th><th style="text-align:left">Đặc điểm nhận dạng</th><th style="text-align:left">Gắn mạch</th></tr></thead><tbody><tr><td style="text-align:left"><strong>SIP</strong> (<em>Single Inline Package</em>)</td><td style="text-align:left">1 hàng chân duy nhất</td><td style="text-align:left">Xuyên lỗ (hoặc cắm đế)</td></tr><tr><td style="text-align:left"><strong>DIP</strong> (<em>Dual Inline Package</em>)</td><td style="text-align:left">2 hàng chân song song</td><td style="text-align:left">Xuyên lỗ</td></tr><tr><td style="text-align:left"><strong>Flat pack</strong></td><td style="text-align:left">Chân dẹt ở 2 cạnh</td><td style="text-align:left">Gắn bề mặt (SMD)</td></tr><tr><td style="text-align:left"><strong>QFN</strong> (<em>Quad Flat No-leads</em>)</td><td style="text-align:left">Chân dẹt ở 4 cạnh, không có chân lộ ra ngoài</td><td style="text-align:left">Gắn bề mặt (SMD), gọn nhẹ</td></tr></tbody></table>
+<ul><li><strong>Case study năng lượng cực thấp (<code>tr.15</code>):</strong> Bo mạch <code>TI MSP430 Experimenter&#x27;s Board</code>.</li></ul>
+<hr />
+<h2>3. Tiết 2 — Kiến trúc Von Neumann, Harvard &amp; Tổ chức bộ nhớ (<code>tr.17–32</code>)</h2>
+<h3>3.1. ★ Von Neumann vs Harvard (<code>tr.18–21</code>) — <em>rất dễ thi</em></h3>
+<figure><img src="../hinh/c02_von_neumann_harvard.png" alt="So sánh kiến trúc Von Neumann và Harvard" loading="lazy" /><figcaption>So sánh kiến trúc Von Neumann và Harvard</figcaption></figure>
+<p><em>Cách đọc hình:</em> Hình A dùng chung một đường bus giữa CPU và bộ nhớ duy nhất nên lệnh và dữ liệu phải tranh nhau băng thông. Hình B tách hai bus riêng biệt cho bộ nhớ lệnh và bộ nhớ dữ liệu nên hai thao tác diễn ra song song.</p>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Von Neumann (<code>tr.18–20</code>)</th><th style="text-align:left">Harvard (<code>tr.18, 21</code>)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Không gian bộ nhớ</strong></td><td style="text-align:left">Code và Data <strong>chung</strong> một không gian địa chỉ</td><td style="text-align:left">Code và Data <strong>tách biệt</strong> hai không gian nhớ</td></tr><tr><td style="text-align:left"><strong>Hệ thống bus</strong></td><td style="text-align:left"><strong>1 bus</strong> dùng chung</td><td style="text-align:left"><strong>2 bus</strong> tách biệt (bus lệnh &amp; bus dữ liệu)</td></tr><tr><td style="text-align:left"><strong>Nút thắt cổ chai</strong></td><td style="text-align:left">Có (<em>Von Neumann bottleneck</em>): không thể vừa nạp lệnh vừa đọc/ghi dữ liệu cùng lúc</td><td style="text-align:left">Khắc phục được: nạp lệnh và truy xuất dữ liệu song song</td></tr><tr><td style="text-align:left"><strong>Ví dụ trong slide</strong></td><td style="text-align:left">Máy tính đa dụng cổ điển</td><td style="text-align:left"><code>Harvard Mark I</code> (và nhiều vi điều khiển/DSP)</td></tr></tbody></table>
+<h3>3.2. ★ Phân loại bộ nhớ chương trình (ROM) và bộ nhớ dữ liệu (RAM) (<code>tr.22–26</code>)</h3>
+<p><strong>Bộ nhớ không mất dữ liệu (ROM — <em>Non-volatile</em>):</strong></p>
+<table><thead><tr><th style="text-align:left">Loại</th><th style="text-align:left">Cách lập trình / xóa</th><th style="text-align:left">Đặc điểm chính</th></tr></thead><tbody><tr><td style="text-align:left"><strong>PROM</strong> (<code>tr.22</code>)</td><td style="text-align:left">Nạp <strong>một lần</strong> (<em>one-time programmable</em>)</td><td style="text-align:left">Không xóa để nạp lại được</td></tr><tr><td style="text-align:left"><strong>EPROM</strong> (<code>tr.22</code>)</td><td style="text-align:left">Xóa bằng <strong>tia UV</strong> qua cửa sổ thạch anh</td><td style="text-align:left">Phải tháo/chiếu tia cực tím để xóa toàn bộ</td></tr><tr><td style="text-align:left"><strong>EEPROM</strong> (<code>tr.23</code>)</td><td style="text-align:left">Xóa <strong>từng byte</strong> bằng điện</td><td style="text-align:left">Linh hoạt cho dữ liệu cấu hình nhỏ, ghi chậm hơn</td></tr><tr><td style="text-align:left"><strong>Flash</strong> (<code>tr.23</code>)</td><td style="text-align:left">Xóa theo <strong>Sector / Block</strong> bằng điện</td><td style="text-align:left">Nhanh hơn EEPROM, mật độ cao, dùng phổ biến lưu firmware</td></tr></tbody></table>
+<p><strong>Bộ nhớ dữ liệu (RAM — <em>Volatile</em>, mất dữ liệu khi cúp điện):</strong></p>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">DRAM (<em>Dynamic RAM</em>, <code>tr.24–26</code>)</th><th style="text-align:left">SRAM (<em>Static RAM</em>, <code>tr.26</code>)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Cấu tạo 1 ô nhớ</strong></td><td style="text-align:left"><strong>1 transistor + 1 tụ điện</strong> (1T1C)</td><td style="text-align:left">Mạch <strong>Flip-Flop gồm 6 transistor</strong> (6T)</td></tr><tr><td style="text-align:left"><strong>Cần làm tươi (<em>Refresh</em>)?</strong></td><td style="text-align:left"><strong>Có</strong> — vì tụ điện bị rò rỉ điện tích theo chu kỳ (<code>Write → Leak → Refresh → Read</code>, <code>tr.25</code>)</td><td style="text-align:left"><strong>Không</strong> — giữ trạng thái chừng nào còn cấp nguồn</td></tr><tr><td style="text-align:left"><strong>Tốc độ &amp; mật độ</strong></td><td style="text-align:left">Chậm hơn, nhỏ gọn hơn, giá rẻ hơn</td><td style="text-align:left">Nhanh hơn, chiếm diện tích lớn hơn, đắt hơn</td></tr></tbody></table>
+<h3>3.3. Không gian bộ nhớ (Memory Map) &amp; Ba trục Bus (<code>tr.27–31</code>)</h3>
+<ul><li><strong>Memory Map (<code>tr.27–28</code>):</strong> Minh họa trên <code>ARM Cortex-M3</code> (Lee &amp; Seshia, Hình 9.1, tr.244):</li><li><code>0x00000000 – 0x1FFFFFFF</code> (0,5 GB): bộ nhớ chương trình (<em>Flash</em>).</li><li><code>0x20000000 – 0x3FFFFFFF</code> (0,5 GB): bộ nhớ dữ liệu (<em>SRAM</em>).</li><li><code>0x40000000 – 0x5FFFFFFF</code> (0,5 GB): ngoại vi (<em>memory-mapped registers</em>).</li><li><code>0x60000000 – 0x9FFFFFFF</code> (1,0 GB): bộ nhớ dữ liệu ngoài (<em>DRAM</em>).</li><li><code>0xA0000000 – 0xDFFFFFFF</code> (1,0 GB): thiết bị ngoài (<em>memory-mapped</em>).</li><li><code>0xE0000000 – 0xFFFFFFFF</code> (0,5 GB): <em>private peripheral bus</em> &amp; ngoại vi hệ thống.</li><li><em>Lưu ý vùng phân lô (<code>tr.28</code>):</em> Các vùng phải <strong>tách biệt rõ ràng</strong> để tránh xung đột địa chỉ; nếu <strong>chồng lấn (<em>overlapped</em>)</strong> có thể gây xung đột truy cập. <em>(Xem thêm Memory Map cụ thể của STM32F407 tại <strong>Chương 4, mục 2.3</strong>.)</em></li><li><strong>Cấu trúc 3 trục Bus cơ bản (<code>tr.29–31</code>):</strong> <em>(Xem thêm hình phần A bên dưới)</em></li><li><strong>Address Bus (<code>tr.30</code>):</strong> Truyền địa chỉ tham chiếu bộ nhớ, <strong>1 chiều</strong> (chỉ từ CPU phát ra). Với $N$ bit địa chỉ, CPU quản lý tối đa: $$\text{Số ô nhớ} = 2^N$$</li><li><strong>Data Bus (<code>tr.31</code>):</strong> Truyền dữ liệu, <strong>2 chiều</strong>, độ rộng phổ biến <code>8 / 16 / 32-bit</code>.</li><li><strong>Control Bus (<code>tr.31</code>):</strong> Truyền các tín hiệu điều khiển dạng xung như <code>Read</code>, <code>Write</code>, <code>Interrupt</code>.</li></ul>
+<hr />
+<h2>4. Tiết 3 — Kiến trúc giao tiếp ngoại vi I/O &amp; Cô lập điện (<code>tr.33–48</code>)</h2>
+<h3>4.1. Serial I/O vs Parallel I/O (<code>tr.34–40</code>)</h3>
+<table><thead><tr><th style="text-align:left">Đặc điểm</th><th style="text-align:left">Serial I/O (Nối tiếp)</th><th style="text-align:left">Parallel I/O (Song song)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Số dây dữ liệu</strong> (<code>tr.35</code>)</td><td style="text-align:left">Ít (1 dây/đường truyền chuỗi bit nối tiếp)</td><td style="text-align:left">Nhiều dây (các bit truyền đồng thời)</td></tr><tr><td style="text-align:left"><strong>Ưu điểm</strong> (<code>tr.38</code>)</td><td style="text-align:left">Truyền xa, ít dây, dễ nối mạng &amp; hỗ trợ cắm nóng (<em>hot plug</em>)</td><td style="text-align:left">Thông lượng tức thời cao ở cự ly ngắn</td></tr><tr><td style="text-align:left"><strong>Ví dụ / minh họa</strong></td><td style="text-align:left">UART, SPI, I²C <em>(xem chi tiết <strong>Chương 8</strong>)</em></td><td style="text-align:left">IC <code>Intel D8255 PPI</code> (<code>tr.40</code>)</td></tr></tbody></table>
+<ul><li><strong>3 chế độ của truyền thông nối tiếp (<code>tr.37</code>):</strong></li><li><strong>Simplex:</strong> truyền <strong>1 chiều</strong> duy nhất.</li><li><strong>Half-duplex:</strong> truyền <strong>2 chiều nhưng luân phiên</strong> (không đồng thời).</li><li><strong>Full-duplex:</strong> truyền <strong>2 chiều đồng thời</strong>.</li></ul>
+<h3>4.2. Điều chế độ rộng xung PWM &amp; Kiến trúc chân GPIO (<code>tr.41–44</code>)</h3>
+<ul><li><strong>PWM (<em>Pulse Width Modulation</em>, <code>tr.41–42</code>):</strong> Giải pháp để CPU số (chỉ xuất mức <code>0 V</code> hoặc <code>V_DD</code>) điều khiển mượt độ sáng LED hoặc tốc độ động cơ bằng cách băm xung liên tục ở tần số cao:</li><li><strong>Period ($T$):</strong> Chu kỳ lặp lại của xung.</li><li><strong>Pulse Width ($T_{\text{on}}$):</strong> Độ rộng mức cao (thời gian bật).</li><li><strong>Duty Cycle ($D$):</strong> Tỷ lệ phần trăm mức cao trên tổng chu kỳ: $$D = \frac{T_{\text{on}}}{T} \times 100\%$$ <em>(Xem thêm cách tính bộ đếm Timer/PWM và ví dụ STM32 tại <strong>Chương 4</strong>.)</em></li><li><strong>GPIO (<em>General Purpose I/O</em>, <code>tr.43–44</code>):</strong></li><li><em>Input mode:</em> đọc mức điện áp <code>V_DD</code> (logic <code>1</code>) hoặc <code>GND</code> (logic <code>0</code>).</li><li><em>Output mode:</em> xuất mức điện áp <code>V_DD</code> (<code>1</code>) hoặc <code>GND</code> (<code>0</code>).</li><li><em>Khả năng cấp dòng (<code>tr.44</code>):</em> Slide minh họa mạch <strong>open-collector</strong> cho chân GPIO (Lee &amp; Seshia, Hình 10.2, tr.266) — cần chú ý giới hạn dòng điện của chân vi điều khiển để không làm hỏng cổng.</li></ul>
+<h3>4.3. Nhiễu điện &amp; Cô lập điện bằng Opto-isolator (<code>tr.45–47</code>) ★</h3>
+<figure><img src="../hinh/c02_bus_opto.png" alt="Hệ thống 3 trục Bus và cô lập điện bằng Opto-isolator" loading="lazy" /><figcaption>Hệ thống 3 trục Bus và cô lập điện bằng Opto-isolator</figcaption></figure>
+<p><em>Cách đọc hình:</em> Phần A tóm tắt hướng tín hiệu của 3 trục bus. Phần B cho thấy <strong>Opto-isolator</strong> ngăn cách về mặt điện giữa vùng áp thấp nhạy cảm (MCU/GPIO) và vùng công suất cao (động cơ, rơ-le) bằng đường truyền ánh sáng nội bộ.</p>
+<ul><li><strong>Vấn đề (<code>tr.45</code>):</strong> Thiết bị công suất (động cơ, rơ-le) tạo ra xung nhiễu điện áp rất lớn khi đóng/ngắt, có thể khiến CPU hoạt động sai hoặc <strong>reset liên tục</strong>.</li><li><strong>Giải pháp (<code>tr.46–47</code>):</strong> Dùng <strong>Opto-isolator</strong> (cách ly quang) gồm:</li><li><strong>LED hồng ngoại</strong> (phía mạch vi xử lý — phát sáng khi có tín hiệu), và</li><li><strong>Phototransistor</strong> (phía mạch công suất — thu sáng và đóng/ngắt tải).</li><li>Hai phía <strong>không nối điện trực tiếp</strong>, giúp bảo vệ vi xử lý khỏi nhiễu và điện áp ngược.</li></ul>
+<hr />
+<h2>5. Tiết 4 — Kỹ thuật kiểm thử, gỡ lỗi (Test &amp; Debug) (<code>tr.49–64</code>)</h2>
+<h3>5.1. Phân biệt Testing vs Debugging &amp; Đặc thù trong hệ thống nhúng (<code>tr.51–55</code>)</h3>
+<ul><li><strong>Testing (<code>tr.52–53</code>):</strong> Hoạt động <strong>tìm lỗi</strong>, nên được thực hiện với <strong>vai trò kiểm thử độc lập</strong> (tách khỏi người viết code để tránh thiên kiến chủ quan).</li><li><strong>Debugging (<code>tr.51–52</code>):</strong> Hoạt động <strong>dò tìm nguyên nhân và vá lỗi (bug)</strong>. Slide nhấn mạnh <em>không có một phương pháp chính tắc nào trị bách bệnh</em>.</li><li><strong>3 lý do khiến Debug trong hệ nhúng đặc biệt khó (<code>tr.54–55</code>):</strong></li><li>Không có mối quan hệ trực tiếp rõ ràng giữa biểu hiện bên ngoài (màn hình chớp tắt) và nguyên nhân bên trong (tràn con trỏ bộ nhớ).</li><li>Triệu chứng và nguyên nhân thường nằm ở <strong>các module tách rời nhau</strong>.</li><li><strong>Heisenbug:</strong> lỗi xảy ra có vẻ ngẫu nhiên, cực kỳ khó lặp lại để khoanh vùng (đặc biệt khi hành vi thay đổi dưới công cụ gỡ lỗi).</li></ul>
+<h3>5.2. Thiết kế hướng tới Debug, Ép lỗi &amp; Phân loại Bugs kinh điển (<code>tr.56–60</code>)</h3>
+<ul><li><strong>Design for Debug (<code>tr.56</code>):</strong> Dự trù sẵn điểm kiểm tra (<em>Logs / Prints</em>) và viết <em>test cases</em> ngay từ lúc bắt đầu viết code.</li><li><strong>Fault Injection (<em>Ép lỗi</em>, <code>tr.57</code>):</strong> Chủ động tạo ra điều kiện bất thường (hết bộ nhớ, mất sóng, điện áp sụt...) để ép hệ thống lộ ra các bug hiếm gặp.</li><li><strong>Phân loại 5 nhóm bug kinh điển (<code>tr.58–60</code>):</strong></li><li><strong>Compile-time:</strong> lỗi cú pháp do trình biên dịch phát hiện ngay.</li><li><strong>Design:</strong> chương trình chạy bình thường nhưng kết quả sai so với thiết kế.</li><li><strong>Program Logic:</strong> vòng lặp vô hạn, rẽ nhánh sai.</li><li><strong>Memory:</strong> con trỏ <code>NULL</code>, tràn mảng → dẫn tới sập hệ thống (<em>crash</em>).</li><li><strong>Concurrency (Lỗi đồng thời):</strong> ví dụ <strong>Deadlock</strong> — Tiến trình A giữ tài nguyên X chờ Y, trong khi Tiến trình B giữ Y chờ X (<code>tr.60</code>). <em>(Xem thêm 4 điều kiện deadlock tại <strong>Chương 6</strong>.)</em></li></ul>
+<h3>5.3. Tiến trình Debug 4 bước &amp; Công cụ Debugger (<code>tr.61–63</code>) ★</h3>
+<figure><img src="../hinh/c02_debug_flow.png" alt="Tiến trình Debug 4 bước" loading="lazy" /><figcaption>Tiến trình Debug 4 bước</figcaption></figure>
+<p><em>Cách đọc hình:</em> Thực hiện tuần tự từ trái sang phải; không bỏ qua bước 4 (<em>regression test</em>) để đảm bảo bản vá không sinh thêm lỗi mới.</p>
+<ul><li><strong>4 bước chuẩn (<code>tr.61</code>):</strong> <code>1. Reproduce (tái hiện lỗi)</code> → <code>2. Cách ly module</code> → <code>3. So sánh &amp; sửa code</code> → <code>4. Regression test (kiểm thử hồi quy)</code>.</li><li><strong>Debugger vs IDE (<code>tr.62–63</code>):</strong></li><li><strong>Debugger:</strong> hỗ trợ chạy từng bước lệnh (<em>step-by-step</em>), soi trực tiếp thanh ghi và biến trong chip.</li><li><strong>JTAG / SWD:</strong> mạch nạp/gỡ lỗi phần cứng giao tiếp trực tiếp với chip nhúng.</li><li><strong>IDE:</strong> phần mềm chạy trên máy tính giúp biên tập, biên dịch và điều khiển phiên gỡ lỗi.</li></ul>
+<hr />
+<h2>6. Ví dụ tính toán nhanh (theo công thức Chương 2)</h2>
+<ol><li><strong>Không gian địa chỉ từ Address Bus (<code>tr.30</code>):</strong></li><li>Một CPU có <code>Address Bus</code> rộng <code>24 bit</code>, mỗi ô nhớ 1 byte.</li><li>Số ô nhớ tối đa: $2^{24} = 16\,777\,216 \text{ byte} = 16 \text{ MiB}$.</li><li>Nếu là MCU 32-bit (<code>N = 32</code>): $2^{32} = 4 \text{ GiB}$ (khớp tổng dung lượng <code>0x00000000</code>–<code>0xFFFFFFFF</code> trên ARM Cortex-M3 ở <code>tr.27</code>).</li><li><strong>Duty Cycle của PWM (<code>tr.42</code>):</strong></li><li>Tín hiệu PWM có chu kỳ $T = 20\text{ ms}$ (tần số $f = 50\text{ Hz}$), độ rộng mức cao $T_{\text{on}} = 1{,}5\text{ ms}$ (xung điều khiển servo giữa).</li><li>$$D = \frac{1{,}5}{20} \times 100\% = 7{,}5\%$$</li></ol>
+<hr />
+<h2>7. Lỗi hay nhầm</h2>
+<ul><li><strong>Nhầm giữa SRAM và DRAM:</strong> <em>SRAM</em> (6T flip-flop) <strong>không</strong> cần làm tươi (<em>refresh</em>) và nhanh hơn; <em>DRAM</em> (1T1C) <strong>cần</strong> refresh định kỳ do rò rỉ điện tích tụ điện.</li><li><strong>Nhầm cách xóa EEPROM và Flash:</strong> <em>EEPROM</em> xóa theo <strong>byte</strong>; <em>Flash</em> xóa theo <strong>sector/block</strong> (nên nhanh hơn cho firmware).</li><li><strong>Nhầm chiều Address Bus:</strong> Address Bus luôn <strong>1 chiều</strong> từ CPU phát ra; Data Bus mới là <strong>2 chiều</strong>.</li><li><strong>Nhầm Testing và Debugging:</strong> Testing để <strong>tìm lỗi</strong> (nên độc lập với người viết code); Debugging để <strong>tìm nguyên nhân và sửa lỗi</strong>.</li><li><strong>Nhầm JTAG/SWD là phần mềm:</strong> JTAG/SWD là giao diện/mạch nạp–gỡ lỗi <strong>phần cứng</strong>, còn IDE là phần mềm trên máy tính.</li></ul>
+<hr />
+<h2>8. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Công thức</th><th style="text-align:left">Ý nghĩa</th><th style="text-align:center">Tham chiếu</th></tr></thead><tbody><tr><td style="text-align:left">$\text{Số ô nhớ} = 2^N$</td><td style="text-align:left">Dung lượng không gian địa chỉ với $N$ bit Address Bus</td><td style="text-align:center"><code>tr.30</code></td></tr><tr><td style="text-align:left">$D = \dfrac{T_{\text{on}}}{T} \times 100\%$</td><td style="text-align:left">Hệ số công tác (<em>Duty Cycle</em>) của tín hiệu PWM</td><td style="text-align:center"><code>tr.42</code></td></tr><tr><td style="text-align:left">$f = \dfrac{1}{T}$</td><td style="text-align:left">Tần số xung PWM từ chu kỳ $T$</td><td style="text-align:center"><code>tr.42</code></td></tr></tbody></table>
+  </main>
+</body>
+</html>

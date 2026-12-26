@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 4: Thiết kế bộ xử lý (Processor Design)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 4: Thiết kế bộ xử lý (Processor Design)</h1>
+<blockquote><p><strong>Nguồn slide:</strong> <code>Chapter04_ProcessorDesign.pdf</code> (39 trang). <strong>Tham chiếu chéo:</strong> Nguyên lý Pipelining mức Datapath/Control xem <a href="chuong_03.html#33-chaining-multicycling-và-pipelining-p3-p3p15">Chương 3, mục 3.3</a>; mô hình Datapath 3-port RF xem <a href="chuong_02.html#35-datapath-và-controller--ví-dụ-ones-counter-p2-p3p11">Chương 2, mục 3.5</a>.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Phân biệt <strong>Processor</strong>, <strong>ASIC</strong> (bộ tăng tốc chuyên dụng) và <strong>ASIP</strong> (bộ xử lý có tập lệnh chuyên biệt). (p4)</li><li>So sánh hiệu năng và kích thước mã theo số trường địa chỉ (<strong>3-address, 2-address, 1-address, Register-Register</strong>). (p9–p13)</li><li>Phân biệt <strong>6 chế độ định địa chỉ</strong> (<em>Addressing modes</em>): Implied, Immediate, Direct, Indirect, Relative, Indexed. (p14–p15)</li><li>Nắm quy trình thiết kế bộ xử lý từ <strong>Instruction Set → IS flowchart → Component allocation → ASM chart → Schematic</strong>. (p17–p28)</li><li>So sánh <strong>CISC 16-bit</strong> vs <strong>RISC 32-bit</strong> và tính toán chu kỳ thực thi trên <strong>RISC 4-stage pipeline</strong> có/không <strong>Data-forwarding</strong> và <strong>Branch prediction</strong>. (p18, p29–p38)</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm (★ Dễ thi)</h2>
+<table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:center">Mức độ</th><th style="text-align:left">Căn cứ từ slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>★ Số trường địa chỉ &amp; số lần truy cập bộ nhớ</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">p9–p13; ví dụ tính <code>C = (a+b)(a−b)</code> cho cả 5 kiểu mã lệnh</td></tr><tr><td style="text-align:left"><strong>★ 6 chế độ định địa chỉ (Addressing modes)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p14–p15; đặc biệt phân biệt <code>Relative</code> và <code>Indexed</code></td></tr><tr><td style="text-align:left"><strong>★ So sánh CISC vs RISC</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p18; đánh đổi giữa kích thước mã và độ phức tạp/pipeline</td></tr><tr><td style="text-align:left"><strong>★ Pipeline RISC 4 tầng: <code>4n</code> vs <code>n + 3</code> chu kỳ</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p29, p32–p33</td></tr><tr><td style="text-align:left"><strong>★ Data-forwarding (F1, F2) &amp; giảm No-op</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p34–p36; <code>sum = a + b; total = sum + c</code> (14 chu kỳ vs 9 chu kỳ)</td></tr><tr><td style="text-align:left"><strong>★ Branch prediction &amp; Pipeline flush</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p37–p38; so sánh nhánh taken / not taken</td></tr></tbody></table>
+<hr />
+<h2>3. Cơ chế và phương pháp</h2>
+<h3>3.1. Phân loại bộ xử lý và Tập lệnh (ISA, p4–p13)</h3>
+<ul><li><strong>Processor (p4):</strong> điều khiển toàn hệ thống, đồng bộ I/O và thực hiện tác vụ tính toán.</li><li><strong>ASIC (Application-Specific Integrated Circuit):</strong> bộ đồng xử lý/tăng tốc (<em>accelerator</em>) chạy tác vụ chuyên biệt nhanh hơn nhiều so với CPU đa dụng.</li><li><strong>ASIP (Application-Specific Instruction Processor):</strong> bộ xử lý có bổ sung tập lệnh chuyên biệt cho một nhóm ứng dụng.</li><li><strong>4 nhóm lệnh tiêu biểu (p7–p8):</strong> <em>Register</em> (số học, logic, dịch bit), <em>Move</em> (<code>Load</code>/<code>Store</code>), <em>Control</em> (<code>Jump</code>/<code>Branch</code>), và <em>Miscellaneous</em> (<code>No-op</code>, <code>Clear</code>, <code>Status</code>).</li></ul>
+<h4>So sánh số trường địa chỉ trên biểu thức <code>C = (a + b)(a − b)</code> (p9–p13)</h4>
+<table><thead><tr><th style="text-align:left">Kiểu tập lệnh</th><th style="text-align:center">Số lệnh</th><th style="text-align:center">Truy cập lệnh (fetch)</th><th style="text-align:center">Truy cập dữ liệu (data)</th><th style="text-align:left">Nhận xét chính</th></tr></thead><tbody><tr><td style="text-align:left"><strong>3-address (bộ nhớ)</strong> (p9)</td><td style="text-align:center">3</td><td style="text-align:center">9 <em>(giả sử mỗi lệnh 3 từ)</em></td><td style="text-align:center">9</td><td style="text-align:left">Mã rất ngắn nhưng độ dài bit lệnh lớn (80–90 bit)</td></tr><tr><td style="text-align:left"><strong>2-address (bộ nhớ)</strong> (p10)</td><td style="text-align:center">5</td><td style="text-align:center">10</td><td style="text-align:center">13</td><td style="text-align:left">Cần biến tạm <code>X</code> trong RAM</td></tr><tr><td style="text-align:left"><strong>1-address (Accumulator)</strong> (p11)</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:left">Lưu tạm trong thanh ghi <code>ACC</code></td></tr><tr><td style="text-align:left"><strong>2-address (Register-file)</strong> (p12)</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:center"><strong>3</strong> (<code>2 Load + 1 Store</code>)</td><td style="text-align:left">Giảm mạnh truy cập bộ nhớ dữ liệu</td></tr><tr><td style="text-align:left"><strong>3-address reg + 2-address mem</strong> (p13)</td><td style="text-align:center">6</td><td style="text-align:center">6</td><td style="text-align:center"><strong>3</strong> (<code>2 Load + 1 Store</code>)</td><td style="text-align:left">Cân bằng tốt nhất giữa số lệnh và truy cập RAM</td></tr></tbody></table>
+<hr />
+<h3>3.2. Các chế độ định địa chỉ — Addressing Modes (p14–p15)</h3>
+<figure><img src="../hinh/c04_addressing_modes.png" alt="6 chế độ định địa chỉ trong CE118" loading="lazy" /><figcaption>6 chế độ định địa chỉ trong CE118</figcaption></figure>
+<p><em>Cách đọc hình:</em> Phân biệt điểm dễ nhầm nhất (slide p15):</p>
+<ul><li><strong>Relative:</strong> địa chỉ hiệu dụng = <code>PC + Offset</code> (dùng cho lệnh rẽ nhánh <code>Branch</code>) hoặc <code>Base + Offset</code> (tra bảng).</li><li><strong>Indexed:</strong> địa chỉ hiệu dụng = <code>Base + RF[Index]</code> (dùng duyệt mảng, truy cập <code>stack</code>/<code>queue</code>).</li></ul>
+<hr />
+<h3>3.3. Quy trình thiết kế bộ xử lý &amp; So sánh CISC vs RISC (p17–p32)</h3>
+<p>Quy trình 4 bước (lặp được nhiều lần, p17):</p>
+<ol><li><strong>Instruction Set (IS):</strong> xác định thao tác và định dạng bit từng lệnh.</li><li><strong>IS Flowchart:</strong> mô tả chính xác trình tự thao tác của từng lệnh (chưa phụ thuộc phần cứng/clock).</li><li><strong>ASM Chart (scheduled IS chart):</strong> phân chia thao tác từng lệnh vào các chu kỳ clock cụ thể.</li><li><strong>Design Datapath / Schematic:</strong> cấp phát linh kiện (Memory, RF, ALSU, <code>IR</code>, <code>PC</code>, <code>AR</code>, <code>DR</code>, <code>Status</code>, CU) và nối dây/MUX theo ASM chart.</li></ol>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">CISC (vd 16-bit, p18–p28)</th><th style="text-align:left">RISC (vd 32-bit, p18, p29–p32)</th></tr></thead><tbody><tr><td style="text-align:left">Tập lệnh</td><td style="text-align:left">Phức tạp, mạnh, nhiều chế độ địa chỉ</td><td style="text-align:left">Đơn giản, cố định (chỉ Immediate &amp; Relative)</td></tr><tr><td style="text-align:left">Kích thước chương trình</td><td style="text-align:left">Ngắn hơn</td><td style="text-align:left">Dài hơn</td></tr><tr><td style="text-align:left">Datapath &amp; Control Unit</td><td style="text-align:left">Phức tạp</td><td style="text-align:left">Đơn giản</td></tr><tr><td style="text-align:left">Số chu kỳ / lệnh</td><td style="text-align:left">Nhiều chu kỳ</td><td style="text-align:left">Gần 1 chu kỳ (nhờ pipeline)</td></tr><tr><td style="text-align:left">Chu kỳ clock</td><td style="text-align:left">Dài hơn</td><td style="text-align:left">Ngắn hơn</td></tr><tr><td style="text-align:left">Hiệu quả Pipeline</td><td style="text-align:left">Kém</td><td style="text-align:left"><strong>Rất tốt</strong></td></tr></tbody></table>
+<blockquote><p><strong>Vai trò của <code>AR</code> và <code>DR</code> (p25):</strong> trong CISC 16-bit, thêm thanh ghi địa chỉ <code>AR</code> và thanh ghi dữ liệu <code>DR</code> giúp <em>rút ngắn chu kỳ clock</em> và tăng hiệu năng bộ xử lý.</p></blockquote>
+<figure><img src="../hinh/c04_instruction_cycle.png" alt="Pipeline 4 tầng của bộ xử lý RISC 32-bit" loading="lazy" /><figcaption>Pipeline 4 tầng của bộ xử lý RISC 32-bit</figcaption></figure>
+<p><em>Cách đọc hình:</em> RISC gộp chung bước lấy toán hạng với lấy địa chỉ, gộp thực thi phép toán với tính địa chỉ hiệu dụng → rút chu trình lệnh còn <strong>4 tầng</strong>: <code>IF → ID/RF → EX/EA → WB/MEM</code> (p29). Với <code>n</code> lệnh độc lập:</p>
+<ul><li>Không pipeline (tuần tự): <strong><code>4n</code> chu kỳ</strong>.</li><li>Pipeline 4 tầng lý tưởng: <strong><code>n + 3</code> chu kỳ</strong>. (p33)</li></ul>
+<hr />
+<h3>3.4. Data-Forwarding (p34–p36)</h3>
+<p>Khi lệnh sau dùng ngay kết quả của lệnh trước (<strong>data dependency</strong> / phụ thuộc dữ liệu RAW):</p>
+<ul><li>Nếu <strong>không có Data-Forwarding (p34):</strong> phải chèn các lệnh <strong><code>No-op</code></strong> để chờ lệnh trước ghi xong vào Register-file (<code>WB</code>).</li><li>Nếu <strong>có Data-Forwarding (p35–p36):</strong> bổ sung 2 đường chuyển tiếp (bypass) trực tiếp từ đầu ra tầng sau quay về đầu vào tầng trước:<ul><li><strong>F1 (1-stage forward path):</strong> chuyển tiếp kết quả cách 1 tầng.</li><li><strong>F2 (2-stage forward path):</strong> chuyển tiếp kết quả cách 2 tầng.</li></ul></li></ul>
+<figure><img src="../hinh/c04_risc_pipeline_forwarding.png" alt="So sánh pipeline RISC có và không có Data-Forwarding" loading="lazy" /><figcaption>So sánh pipeline RISC có và không có Data-Forwarding</figcaption></figure>
+<p><em>Cách đọc hình:</em> Trên đoạn lệnh <code>sum = a + b; total = sum + c</code>:</p>
+<ul><li><strong>Không forwarding (p34):</strong> có <strong>11 lệnh</strong> (gồm <strong>5 lệnh <code>No-op</code></strong>, chiếm <code>5/11 ≈ 45%</code>), hoàn tất hết chu kỳ 13 (<strong>14 chu kỳ</strong>: <code>0..13</code>).</li><li><strong>Có forwarding (p35–p36):</strong> chỉ <strong>6 lệnh</strong> (<code>0 No-op</code>), hoàn tất hết chu kỳ 8 (<strong>9 chu kỳ</strong>: <code>0..8</code>), tăng tốc <code>14 / 9 ≈ 1.56×</code>.</li></ul>
+<hr />
+<h3>3.5. Branch Prediction &amp; Pipeline Flush (p37–p38)</h3>
+<p>Khi gặp lệnh rẽ nhánh có điều kiện (<code>Bgoeq a, b, +offset</code>), ở chu kỳ nạp tiếp theo chưa có kết quả so sánh (đến tầng <code>EX</code>/chu kỳ 2 mới có <code>Status</code>):</p>
+<ul><li><strong>Không dự đoán nhánh (p37):</strong> chèn <strong>3 lệnh <code>No-op</code></strong> sau <code>Bgoeq</code> và <strong>3 lệnh <code>No-op</code></strong> sau <code>Jump</code>. Tổng cộng dù nhánh <em>not taken</em> hay <em>taken</em> đều mất đến chu kỳ 10 để nạp lệnh đích <code>112</code>.</li><li><strong>Có dự đoán nhánh — luôn dự đoán NOT taken (p38):</strong> bỏ hết <code>No-op</code>, cứ nạp tuần tự các lệnh sau <code>Bgoeq</code>:<ul><li>Nếu <strong>đoán ĐÚNG (NOT taken, <code>a &lt; b</code>):</strong> chỉ tốn <strong>1 flush</strong> sau lệnh <code>Jump</code> → nạp lệnh kế tiếp (<code>106</code>) ở chu kỳ 7 (8 chu kỳ).</li><li>Nếu <strong>đoán SAI (TAKEN, <code>a ≥ b</code>):</strong> phải <strong>pipeline flush</strong> 2 lệnh đã nạp sai sau <code>Bgoeq</code> → hoàn tất ở chu kỳ 8 (9 chu kỳ).</li></ul></li></ul>
+<figure><img src="../hinh/c04_risc_branch_prediction.png" alt="Hiệu quả Branch Prediction trên đoạn if (a &gt;= b)" loading="lazy" /><figcaption>Hiệu quả Branch Prediction trên đoạn if (a &gt;= b)</figcaption></figure>
+<hr />
+<h2>4. Ví dụ giải từng bước</h2>
+<h3>Ví dụ: Tính số chu kỳ thực thi &amp; tốc độ tăng tốc (Speedup)</h3>
+<p>Cho chương trình gồm <code>n = 20</code> lệnh độc lập chạy trên bộ xử lý RISC 4 tầng pipeline:</p>
+<ol><li>Chạy tuần tự (không pipeline): <code>T_seq = 4 × n = 4 × 20 = 80</code> chu kỳ.</li><li>Chạy pipeline lý tưởng: <code>T_pipe = n + 3 = 20 + 3 = 23</code> chu kỳ.</li><li>Hệ số tăng tốc (Speedup): <code>S = 80 / 23 ≈ 3.48×</code> (tiệm cận <code>4×</code> khi <code>n → ∞</code>).</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ol><li><strong>Nhầm <code>Indirect</code> và <code>Direct</code>:</strong> <code>Direct</code> lấy <code>Mem[Addr]</code>; <code>Indirect</code> lấy <strong><code>Mem[Mem[Addr]]</code></strong> (2 lần truy cập bộ nhớ cho dữ liệu).</li><li><strong>Nhầm công thức <code>n + 3</code> thành <code>n + 4</code>:</strong> pipeline <code>k</code> tầng cho <code>n</code> lệnh độc lập tốn <strong><code>n + k − 1</code></strong> chu kỳ; với <code>k = 4</code> là <code>n + 3</code> (tính từ chu kỳ 0 thì kết thúc ở cuối chu kỳ <code>n + 2</code>).</li><li><strong>Nghĩ Data-forwarding giảm được độ dài chương trình về 0 stall trong mọi trường hợp:</strong> nó chỉ loại bỏ các <code>No-op</code> do phụ thuộc dữ liệu từ ALU/RF có đường bypass; với <em>branch hazard</em> vẫn cần <em>branch prediction</em> hoặc <em>pipeline flush</em>.</li><li><strong>Nhầm <code>ASIC</code> và <code>ASIP</code>:</strong> <code>ASIC</code> là mạch cứng chuyên dụng (bộ tăng tốc offload tác vụ); <code>ASIP</code> vẫn là một <em>processor</em> lập trình được nhưng có thêm lệnh chuyên biệt.</li></ol>
+<hr />
+<h2>6. Tóm tắt công thức</h2>
+<ul><li>Thời gian chạy <code>n</code> lệnh độc lập trên RISC <code>k = 4</code> tầng:<ul><li>Tuần tự: <code>T_seq = 4n</code> chu kỳ. (p33)</li><li>Pipeline lý tưởng: <code>T_pipe = n + k − 1 = n + 3</code> chu kỳ. (p33)</li><li>Speedup: <code>S = T_seq / T_pipe = 4n / (n + 3)</code> → tiệm cận <code>4</code> khi <code>n</code> lớn.</li></ul></li><li>Tỷ lệ <code>No-op</code> trong ví dụ không forwarding (p34): <code>5 / 11 ≈ 45.5%</code>.</li><li>Speedup ví dụ Data-forwarding (p34–p35): <code>14 / 9 ≈ 1.56×</code>.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

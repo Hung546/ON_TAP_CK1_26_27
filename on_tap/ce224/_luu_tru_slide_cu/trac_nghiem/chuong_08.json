@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "chapter_id": "chuong_08",
+    "title": "Chương 8 (Tuần 8): Mạng và giao tiếp trong hệ thống nhúng",
+    "source_files": [
+      "CE224 - Tuan 8.pptx"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "ce224_c08_q01",
+      "level": "nhan_biet",
+      "topic": "Hệ thống nhúng phân tán",
+      "slide_ref": "Tuần 8, s4",
+      "question": "Trong hệ thống nhúng phân tán, các nút (node) trao đổi dữ liệu với nhau chủ yếu bằng cơ chế nào?",
+      "image": null,
+      "options": [
+        "Truyền thông điệp (message) qua mạng",
+        "Dùng chung một vùng bộ nhớ SRAM vật lý duy nhất",
+        "Ghi trực tiếp vào thanh ghi của CPU khác",
+        "Truyền qua cùng một đường xung nhịp nội"
+      ],
+      "answer_index": 0,
+      "explanation": "Trong hệ thống nhúng phân tán không có bộ nhớ chung; mọi trao đổi giữa các nút đều được thực hiện qua thông điệp trên mạng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q02",
+      "level": "nhan_biet",
+      "topic": "Hệ thống nhúng phân tán",
+      "slide_ref": "Tuần 8, s4, s6",
+      "question": "Đâu KHÔNG phải là một trong bốn thách thức cốt lõi của hệ thống nhúng phân tán?",
+      "image": null,
+      "options": [
+        "Trễ truyền và mất gói",
+        "Đồng bộ thời gian giữa các nút",
+        "Tăng dung lượng bộ nhớ Flash nội trên mỗi nút",
+        "Phát hiện và chịu lỗi khi một nút chết"
+      ],
+      "answer_index": 2,
+      "explanation": "Bốn thách thức cốt lõi là: trễ truyền và mất gói, đồng bộ thời gian, phát hiện và chịu lỗi, và năng lượng/băng thông hữu hạn. Tăng dung lượng Flash không nằm trong nhóm này.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q03",
+      "level": "nhan_biet",
+      "topic": "Hệ thống nhúng phân tán",
+      "slide_ref": "Tuần 8, s7",
+      "question": "Loại mạng nhúng nào tự tổ chức, không cần hạ tầng cố định và cho phép các nút tham gia/rời mạng tuỳ ý?",
+      "image": null,
+      "options": [
+        "Mạng bus có dây cố định",
+        "Mạng điểm–điểm (point-to-point)",
+        "Mạng ad hoc",
+        "Mạng token ring công nghiệp"
+      ],
+      "answer_index": 2,
+      "explanation": "Mạng ad hoc có đặc điểm tự tổ chức, không hạ tầng cố định và các nút có thể tham gia hoặc rời mạng tuỳ ý (volatile).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q04",
+      "level": "nhan_biet",
+      "topic": "Mô hình OSI",
+      "slide_ref": "Tuần 8, s9",
+      "question": "Trong mô hình OSI 7 lớp, đơn vị dữ liệu ở lớp Liên kết dữ liệu (Data Link) được gọi là gì?",
+      "image": null,
+      "options": [
+        "Bit",
+        "Khung (frame)",
+        "Gói (packet)",
+        "Đoạn (segment)"
+      ],
+      "answer_index": 1,
+      "explanation": "Lớp 1 dùng bit, lớp 2 (Liên kết dữ liệu) dùng khung (frame), lớp 3 dùng gói (packet) và lớp 4 dùng đoạn (segment).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q05",
+      "level": "nhan_biet",
+      "topic": "Mô hình OSI",
+      "slide_ref": "Tuần 8, s9–s10",
+      "question": "Các chuẩn giao tiếp nối tiếp như UART, SPI, I²C và CAN thường chỉ hiện thực đến lớp nào của mô hình OSI?",
+      "image": null,
+      "options": [
+        "Lớp 5–6 (Phiên và Trình diễn)",
+        "Lớp 3–4 (Mạng và Giao vận)",
+        "Lớp 1–2 (Vật lý và Liên kết dữ liệu)",
+        "Đầy đủ cả 7 lớp"
+      ],
+      "answer_index": 2,
+      "explanation": "Trong hệ thống nhúng, UART/SPI/I²C/CAN dừng ở lớp 1–2; muốn lên tới lớp 7 cần các ngăn xếp như TCP/IP (LwIP) kết hợp MQTT/HTTP.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q06",
+      "level": "nhan_biet",
+      "topic": "Mô hình OSI",
+      "slide_ref": "Tuần 8, s10",
+      "question": "Trên vi điều khiển STM32F407, ngăn xếp mạng LwIP tương ứng chủ yếu với những lớp nào trong mô hình OSI?",
+      "image": null,
+      "options": [
+        "Lớp 1–2",
+        "Lớp 3–4",
+        "Lớp 5–6",
+        "Chỉ lớp 7"
+      ],
+      "answer_index": 1,
+      "explanation": "Trên MCU, HAL/driver ngoại vi tương ứng lớp 1–2, LwIP (IP, TCP, UDP) tương ứng lớp 3–4, và MQTT tương ứng lớp 7.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q07",
+      "level": "nhan_biet",
+      "topic": "Kiến trúc mạng",
+      "slide_ref": "Tuần 8, s12–s15",
+      "question": "Kiến trúc phần cứng mạng nào có độ phức tạp phần cứng O(n²) và không gây chặn (non-blocking)?",
+      "image": null,
+      "options": [
+        "Bus chia sẻ",
+        "Point-to-point",
+        "Crossbar",
+        "Multistage"
+      ],
+      "answer_index": 2,
+      "explanation": "Crossbar là ma trận chuyển mạch n×n cho phép nhiều kết nối đồng thời (non-blocking) với chi phí phần cứng O(n²), ví dụ ma trận AHB 8×7 trên STM32F407.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q08",
+      "level": "nhan_biet",
+      "topic": "Phân xử bus",
+      "slide_ref": "Tuần 8, s14",
+      "question": "Cơ chế phân xử bus nào yêu cầu một nút phải giữ thẻ (token) thì mới được phép truyền dữ liệu?",
+      "image": null,
+      "options": [
+        "CSMA",
+        "TDMA",
+        "Bus arbiter",
+        "Token ring"
+      ],
+      "answer_index": 3,
+      "explanation": "Token ring quy định chỉ nút đang giữ token mới được truyền trên bus, giúp tránh xung đột truy cập.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q09",
+      "level": "nhan_biet",
+      "topic": "UART",
+      "slide_ref": "Tuần 8, s20",
+      "question": "Trong chuẩn giao tiếp nối tiếp RS-232, mức điện áp nào biểu diễn bit logic 0 và bit logic 1?",
+      "image": null,
+      "options": [
+        "0 V = 0; +3,3 V = 1",
+        "+3…+15 V = 0; −3…−15 V = 1",
+        "−3…−15 V = 0; +3…+15 V = 1",
+        "0 V = 0; +5 V = 1"
+      ],
+      "answer_index": 1,
+      "explanation": "RS-232 dùng điện áp lưỡng cực và đảo mức: +3…+15 V là bit 0, −3…−15 V là bit 1. Vì vậy không được nối thẳng vào chân TTL 3,3 V của MCU mà phải qua IC chuyển mức MAX232.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q10",
+      "level": "nhan_biet",
+      "topic": "SPI",
+      "slide_ref": "Tuần 8, s22",
+      "question": "Trong SPI Mode 0 (CPOL=0, CPHA=0), trạng thái nghỉ của chân SCK và cạnh lấy mẫu dữ liệu là gì?",
+      "image": null,
+      "options": [
+        "SCK nghỉ ở mức 0, lấy mẫu ở cạnh lên",
+        "SCK nghỉ ở mức 0, lấy mẫu ở cạnh xuống",
+        "SCK nghỉ ở mức 1, lấy mẫu ở cạnh lên",
+        "SCK nghỉ ở mức 1, lấy mẫu ở cạnh xuống"
+      ],
+      "answer_index": 0,
+      "explanation": "CPOL=0 nghĩa là SCK nghỉ ở mức thấp (0); CPHA=0 nghĩa là lấy mẫu dữ liệu ở cạnh đầu tiên (cạnh lên khi SCK nghỉ ở 0).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q11",
+      "level": "nhan_biet",
+      "topic": "I²C",
+      "slide_ref": "Tuần 8, s26–s27",
+      "question": "Trên bus I²C, điều kiện START được xác định như thế nào?",
+      "image": null,
+      "options": [
+        "SDA chuyển từ 1 xuống 0 khi SCL = 1",
+        "SDA chuyển từ 0 lên 1 khi SCL = 1",
+        "SCL chuyển từ 1 xuống 0 khi SDA = 1",
+        "SCL chuyển từ 0 lên 1 khi SDA = 0"
+      ],
+      "answer_index": 0,
+      "explanation": "Trên bus I²C, START là khi SDA kéo xuống 0 trong lúc SCL giữ ở 1; STOP là khi SDA nhả lên 1 trong lúc SCL giữ ở 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q12",
+      "level": "nhan_biet",
+      "topic": "CAN",
+      "slide_ref": "Tuần 8, s30",
+      "question": "Đặc điểm phân xử trên bus CAN là gì?",
+      "image": null,
+      "options": [
+        "Bit 1 luôn thắng bit 0 (ID lớn hơn được ưu tiên)",
+        "Chỉ nút có địa chỉ đích khớp mới được phép tham gia phân xử",
+        "Phân xử theo thứ tự luân phiên round-robin cố định",
+        "Bit 0 (bit trội) luôn thắng bit 1 (ID nhỏ hơn được ưu tiên)"
+      ],
+      "answer_index": 3,
+      "explanation": "CAN sử dụng phân xử bit trội (dominant-bit arbitration): bit 0 luôn thắng bit 1, nên khung tin có ID càng nhỏ thì độ ưu tiên càng cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q13",
+      "level": "nhan_biet",
+      "topic": "Không dây & IoT",
+      "slide_ref": "Tuần 8, s33",
+      "question": "Công nghệ không dây nào phù hợp nhất cho mạng cảm biến diện rộng (vài km), tốc độ thấp và chạy pin nhiều năm?",
+      "image": null,
+      "options": [
+        "Wi-Fi (ESP8266)",
+        "BLE (HM-10)",
+        "LoRa (SX1278)",
+        "NRF24L01"
+      ],
+      "answer_index": 2,
+      "explanation": "LoRa (SX1278) hoạt động ở 433/868/915 MHz, tốc độ 0,3–50 kb/s, tầm phủ vài km và tiêu thụ năng lượng rất thấp, phù hợp quan trắc diện rộng chạy pin lâu dài.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q14",
+      "level": "nhan_biet",
+      "topic": "Giao thức IoT",
+      "slide_ref": "Tuần 8, s34",
+      "question": "Giao thức tầng ứng dụng IoT nào sử dụng mô hình Publish/Subscribe qua broker trên nền TCP với header tối thiểu chỉ 2 byte?",
+      "image": null,
+      "options": [
+        "HTTP / REST",
+        "MQTT",
+        "CoAP",
+        "Modbus RTU"
+      ],
+      "answer_index": 1,
+      "explanation": "MQTT chạy trên TCP theo mô hình Publish/Subscribe qua broker, có header 2 byte gọn nhẹ và hỗ trợ QoS 0/1/2, retain, last will.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Cấu trúc gói tin",
+      "slide_ref": "Tuần 8, s11",
+      "question": "Một gói tin IoT gồm 6 byte header, 12 byte dữ liệu hữu ích và 2 byte CRC. Tỷ lệ overhead (byte điều khiển trên tổng số byte) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "30%",
+        "40%",
+        "50%",
+        "60%"
+      ],
+      "answer_index": 1,
+      "explanation": "Số byte điều khiển là 6 + 2 = 8 byte; tổng số byte là 6 + 12 + 2 = 20 byte. Do đó Overhead = 8 / 20 = 40%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Kiến trúc mạng",
+      "slide_ref": "Tuần 8, s12–s15",
+      "question": "So với mạng Crossbar 8×8 (n² điểm chuyển mạch), mạng Multistage với n = 8 có số phần tử chuyển mạch cỡ n·log₂(n) nhỏ hơn bao nhiêu?",
+      "image": null,
+      "options": [
+        "64 so với 16 (ít hơn 48)",
+        "64 so với 24 (ít hơn 40)",
+        "32 so với 24 (ít hơn 8)",
+        "64 so với 32 (ít hơn 32)"
+      ],
+      "answer_index": 1,
+      "explanation": "Với n = 8, crossbar cần n² = 64 điểm chuyển mạch; multistage cỡ n·log₂(n) = 8 × 3 = 24, ít hơn 40 đơn vị nhưng thường có thể bị blocking.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q17",
+      "level": "hieu_ap_dung",
+      "topic": "UART",
+      "slide_ref": "Tuần 8, s36",
+      "question": "Cấu hình UART 115200 baud, khung 8N1. Thời gian truyền 1 byte và thông lượng dữ liệu hữu ích lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "69,44 µs và 14 400 byte/s",
+        "95,49 µs và 10 472 byte/s",
+        "86,81 µs và 11 520 byte/s",
+        "104,17 µs và 9 600 byte/s"
+      ],
+      "answer_index": 2,
+      "explanation": "Khung 8N1 gồm 1 start + 8 data + 1 stop = 10 bit/byte. Thời gian 1 byte = 10 / 115200 ≈ 86,81 µs; thông lượng = 115200 / 10 = 11 520 byte/s.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q18",
+      "level": "hieu_ap_dung",
+      "topic": "UART",
+      "slide_ref": "Tuần 8, s36",
+      "question": "Nếu cấu hình UART ở mức 9600 baud, khung 8E2 (có bit chẵn lẻ và 2 stop bit), thông lượng dữ liệu hữu ích là bao nhiêu?",
+      "image": null,
+      "options": [
+        "960 byte/s",
+        "1 200 byte/s",
+        "800 byte/s",
+        "1 067 byte/s"
+      ],
+      "answer_index": 2,
+      "explanation": "Khung 8E2 gồm 1 start + 8 data + 1 parity + 2 stop = 12 bit/byte. Thông lượng = 9600 / 12 = 800 byte/s (mỗi byte mất 1,25 ms).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q19",
+      "level": "hieu_ap_dung",
+      "topic": "UART trên STM32",
+      "slide_ref": "Tuần 8, s21",
+      "question": "Trên STM32F407, nếu ngoại vi USART1 chạy với xung f_CK = 84 MHz, OVER8 = 0 và muốn đạt tốc độ 115200 baud thì giá trị USARTDIV xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "22,79",
+        "11,39",
+        "91,15",
+        "45,57"
+      ],
+      "answer_index": 3,
+      "explanation": "Áp dụng công thức USARTDIV = f_CK / (8 × (2 − OVER8) × Baud) = 84 000 000 / (16 × 115200) ≈ 45,57.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q20",
+      "level": "hieu_ap_dung",
+      "topic": "UART HAL",
+      "slide_ref": "Tuần 8, s21",
+      "question": "Khi dùng HAL_UART_Receive_IT() để nhận dữ liệu liên tục từng byte trên STM32, điều gì xảy ra nếu lập trình viên quên gọi lại hàm này trong HAL_UART_RxCpltCallback()?",
+      "image": null,
+      "options": [
+        "Chỉ nhận được đúng 1 byte đầu tiên rồi ngừng nhận",
+        "UART tự động chuyển sang chế độ DMA",
+        "Hệ thống bị HardFault ngay lập tức",
+        "Tốc độ baud bị giảm đi một nửa"
+      ],
+      "answer_index": 0,
+      "explanation": "Chế độ ngắt _IT chỉ kích hoạt nhận cho số byte đã yêu cầu; nếu không gọi lại HAL_UART_Receive_IT() trong callback, ngoại vi sẽ ngừng nhận sau lần hoàn tất đầu tiên.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q21",
+      "level": "hieu_ap_dung",
+      "topic": "SPI",
+      "slide_ref": "Tuần 8, s23",
+      "question": "Quan sát sơ đồ SPI nhiều slave dưới đây. Nếu một MCU làm master giao tiếp với 4 slave độc lập, tổng số dây tín hiệu tối thiểu cần dùng (không kể VCC/GND) là bao nhiêu?",
+      "image": "../hinh/c08_spi_multi_slave.png",
+      "options": [
+        "4 dây",
+        "7 dây",
+        "6 dây",
+        "8 dây"
+      ],
+      "answer_index": 1,
+      "explanation": "SPI dùng chung 3 dây SCK, MOSI, MISO cho mọi slave, cộng thêm mỗi slave 1 dây CS riêng: tổng cộng 3 + n = 3 + 4 = 7 dây.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q22",
+      "level": "hieu_ap_dung",
+      "topic": "SPI",
+      "slide_ref": "Tuần 8, s24",
+      "question": "Khi dùng HAL_SPI_TransmitReceive gửi mảng 4 byte {0x9F, 0xFF, 0xFF, 0xFF} để đọc JEDEC ID của Flash W25Q16, vì sao phải bỏ qua byte rx[0]?",
+      "image": null,
+      "options": [
+        "Vì SPI là giao tiếp song công nên rx[0] nhận về đồng thời lúc đang gửi byte lệnh 0x9F",
+        "Vì byte đầu tiên luôn là bit kiểm tra parity",
+        "Vì W25Q16 gửi lại mã địa chỉ chip ở rx[0]",
+        "Vì chân CS chưa được kéo xuống thấp ở byte đầu"
+      ],
+      "answer_index": 0,
+      "explanation": "Do SPI full-duplex, trong lúc master dịch ra lệnh 0x9F trên MOSI thì đồng thời đọc về 1 byte rác trên MISO vào rx[0]. Dữ liệu ID thực tế bắt đầu từ rx[1] (0xEF, 0x40, 0x15).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q23",
+      "level": "hieu_ap_dung",
+      "topic": "I²C",
+      "slide_ref": "Tuần 8, s26",
+      "question": "Vì sao cả hai đường tín hiệu SCL và SDA trên bus I²C đều phải dùng cấu hình open-drain kèm điện trở kéo lên (ví dụ 4,7 kΩ)?",
+      "image": "../hinh/c08_i2c_frame_timing.png",
+      "options": [
+        "Để tăng tốc độ truyền lên bằng SPI",
+        "Để thiết bị chỉ kéo bus xuống 0, tránh xung đột điện khi nhiều nút cùng truy cập",
+        "Để tự động chuyển mức điện áp sang RS-232",
+        "Để loại bỏ hoàn toàn bit ACK trong khung truyền"
+      ],
+      "answer_index": 1,
+      "explanation": "Open-drain kết hợp điện trở kéo lên tạo logic wired-AND: không thiết bị nào chủ động lái bus lên mức 1 nên tránh được chập mạch khi đa master cùng phát hoặc slave giữ clock stretching.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q24",
+      "level": "hieu_ap_dung",
+      "topic": "I²C HAL",
+      "slide_ref": "Tuần 8, s29",
+      "question": "Cảm biến MPU6050 có địa chỉ I²C 7 bit là 0x68. Khi gọi hàm HAL_I2C_Mem_Read() trên STM32, tham số địa chỉ thiết bị cần truyền vào là giá trị nào?",
+      "image": null,
+      "options": [
+        "0x34",
+        "0x68",
+        "0xD1",
+        "0xD0"
+      ],
+      "answer_index": 3,
+      "explanation": "Thư viện HAL yêu cầu địa chỉ 8 bit (địa chỉ 7 bit dịch trái 1 bit): 0x68 << 1 = 0xD0. Bit R/W sẽ được HAL tự động quản lý bên trong hàm đọc/ghi.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q25",
+      "level": "hieu_ap_dung",
+      "topic": "I²C",
+      "slide_ref": "Tuần 8, s27",
+      "question": "Khi master đang đọc nhiều byte liên tiếp từ slave qua I²C, master phải phát tín hiệu nào ngay sau byte dữ liệu cuối cùng để báo slave dừng gửi?",
+      "image": null,
+      "options": [
+        "ACK (kéo SDA xuống 0 ở xung thứ 9)",
+        "Clock stretching",
+        "Repeated START",
+        "NACK (giữ SDA ở mức 1 ở xung thứ 9)"
+      ],
+      "answer_index": 3,
+      "explanation": "Sau mỗi byte nhận được mà vẫn muốn đọc tiếp, master phát ACK; sau byte cuối cùng, master phát NACK rồi phát STOP để kết thúc phiên đọc.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Ethernet",
+      "slide_ref": "Tuần 8, s31",
+      "question": "Vì sao Ethernet truyền thống dùng CSMA/CD không đảm bảo tốt cho các hệ thống thời gian thực cứng (hard real-time) khi tải mạng cao?",
+      "image": null,
+      "options": [
+        "Vì khi xảy ra xung đột, nút phải chờ ngẫu nhiên theo backoff mũ nhị phân khiến QoS giảm phi tuyến",
+        "Vì tốc độ Ethernet tối đa chỉ đạt 10 kb/s",
+        "Vì Ethernet không hỗ trợ địa chỉ MAC",
+        "Vì Ethernet bắt buộc phải có điện trở kéo lên 4,7 kΩ"
+      ],
+      "answer_index": 0,
+      "explanation": "CSMA/CD phát hiện xung đột rồi chờ ngẫu nhiên (backoff mũ nhị phân) trước khi thử lại, nên thời gian trễ không bị chặn chặt khi mạng đông.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Giao thức IoT",
+      "slide_ref": "Tuần 8, s34",
+      "question": "Khi thiết kế một nút cảm biến tài nguyên hạn chế chạy trên mạng mất gói (lossy) như 6LoWPAN và muốn gói tin nhỏ nhất có thể trên nền UDP, giao thức nào phù hợp nhất?",
+      "image": null,
+      "options": [
+        "HTTP / REST",
+        "MQTT",
+        "Modbus TCP",
+        "CoAP"
+      ],
+      "answer_index": 3,
+      "explanation": "CoAP hoạt động theo mô hình REST trên UDP, có gói tin rất nhỏ và hỗ trợ observe, rất hợp cho mạng 6LoWPAN và môi trường mất gói.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Lập trình STM32F407",
+      "slide_ref": "Tuần 8, s26",
+      "question": "Trên board STM32F407VET6 Black, khi bật I2C1 ở chân PB6 (SCL) và PB7 (SDA), cần lưu ý xung đột phần cứng nào?",
+      "image": null,
+      "options": [
+        "Trùng với chân TX/RX của USART1",
+        "Trùng với chân RX/TX của CAN1",
+        "Trùng với chân D+/D− của USB OTG FS",
+        "Trùng với chân CE/CSN của header module NRF24L01"
+      ],
+      "answer_index": 3,
+      "explanation": "PB6 và PB7 vừa là chân I2C1 (SCL/SDA, AF4) vừa được nối với CE/CSN trên header NRF24L01 của board STM32F407 Black.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q29",
+      "level": "van_dung",
+      "topic": "Phân xử I²C",
+      "slide_ref": "Tuần 8, s36",
+      "question": "Hai master trên bus I²C cùng phát START: M1 gửi địa chỉ 7 bit 0x44, M2 gửi địa chỉ 7 bit 0x4C. Master nào thắng phân xử và tại bit địa chỉ thứ mấy (tính từ MSB là bit 1)?",
+      "image": null,
+      "options": [
+        "M2 thắng tại bit thứ 4",
+        "M1 thắng tại bit thứ 4",
+        "M1 thắng tại bit thứ 3",
+        "M2 thắng tại bit thứ 5"
+      ],
+      "answer_index": 1,
+      "explanation": "0x44 = 1000100₂ và 0x4C = 1001100₂. Ba bit đầu giống nhau (1, 0, 0). Tại bit thứ 4, M1 phát 0 còn M2 phát 1; nhờ wired-AND đường SDA ở mức 0 nên M2 thua và nhường bus cho M1.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q30",
+      "level": "van_dung",
+      "topic": "So sánh thời gian bus",
+      "slide_ref": "Tuần 8, s36",
+      "question": "Đọc 6 byte từ cảm biến bằng SPI 5 MHz (tổng 7 byte × 8 xung) và I²C 400 kHz (tối thiểu 9 byte × 9 xung kể cả ACK/NACK). Thời gian chiếm bus ước lượng lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "SPI: 11,2 µs; I²C: 202,5 µs",
+        "SPI: 9,6 µs; I²C: 162,0 µs",
+        "SPI: 11,2 µs; I²C: 180,0 µs",
+        "SPI: 22,4 µs; I²C: 202,5 µs"
+      ],
+      "answer_index": 0,
+      "explanation": "SPI cần 56 xung ở 5 MHz nên mất 56 / 5 = 11,2 µs. I²C cần 81 xung ở 400 kHz nên mất 81 / 0,4 = 202,5 µs (chậm hơn SPI khoảng 18 lần).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c08_q31",
+      "level": "van_dung",
+      "topic": "Lựa chọn chuẩn giao tiếp",
+      "slide_ref": "Tuần 8, s19–s31",
+      "question": "Một hệ thống điều khiển công nghiệp cần nối nhiều nút dọc theo dây cáp dài 300 m trong môi trường nhiễu điện từ mạnh, tốc độ 125 kb/s và phân xử theo mức độ ưu tiên bản tin. Nên chọn chuẩn nào?",
+      "image": null,
+      "options": [
+        "SPI",
+        "I²C",
+        "CAN",
+        "UART TTL"
+      ],
+      "answer_index": 2,
+      "explanation": "CAN dùng 2 dây vi sai CANH/CANL chống nhiễu tốt, đạt 125 kb/s ở cự ly tới 500 m và phân xử không phá huỷ theo bit trội (ID ưu tiên).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q32",
+      "level": "van_dung",
+      "topic": "Message-based + FreeRTOS",
+      "slide_ref": "Tuần 8, s16",
+      "question": "Khi thiết kế phần mềm nhận gói tin mạng trên STM32 chạy FreeRTOS theo kiểu non-blocking để tránh mất gói và không chặn tác vụ khác, kiến trúc nào đúng chuẩn?",
+      "image": null,
+      "options": [
+        "Dùng ISR nhận gói rồi gọi xQueueSendFromISR() đẩy vào Queue cho net_task xử lý bằng xQueueReceive()",
+        "Vòng lặp while(1) polling thanh ghi RX liên tục trong tác vụ có ưu tiên cao nhất",
+        "Xử lý toàn bộ việc parse JSON và gửi MQTT trực tiếp bên trong hàm ngắt ISR",
+        "Tắt ngắt toàn cục trong suốt thời gian chờ nhận gói tin"
+      ],
+      "answer_index": 0,
+      "explanation": "Giữ ISR ngắn gọn bằng cách đẩy dữ liệu vào Queue qua xQueueSendFromISR(); tác vụ net_task ngủ ở xQueueReceive(..., portMAX_DELAY) để tiết kiệm CPU và xử lý gói an toàn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q33",
+      "level": "van_dung",
+      "topic": "Cấu trúc gói tin & OSI",
+      "slide_ref": "Tuần 8, s9, s11",
+      "question": "Nếu một ứng dụng nhúng thay đổi kết nối vật lý từ Wi-Fi sang Ethernet có dây nhưng giữ nguyên mã nguồn gửi bản tin MQTT, nguyên lý nào của mô hình OSI giúp thực hiện điều này dễ dàng?",
+      "image": null,
+      "options": [
+        "Đóng gói dữ liệu không cần header ở các lớp dưới",
+        "Gộp toàn bộ 7 lớp vào chung một trình điều khiển HAL",
+        "Mỗi lớp chỉ sử dụng dịch vụ của lớp ngay dưới nó nên thay đổi lớp thấp không làm đổi lớp ứng dụng",
+        "Tự động bỏ qua lớp Mạng (IP) và lớp Giao vận (TCP)"
+      ],
+      "answer_index": 2,
+      "explanation": "Tính phân lớp của OSI giúp tách biệt trách nhiệm: thay đổi hiện thực ở lớp 1–2 (Wi-Fi ↔ Ethernet) không ảnh hưởng tới các lớp phía trên (TCP/IP, MQTT).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q34",
+      "level": "van_dung",
+      "topic": "Mức điện áp nối tiếp",
+      "slide_ref": "Tuần 8, s19–s20",
+      "question": "Một kỹ sư nối trực tiếp chân PA10 (USART1_RX) của STM32F407 vào chân TX cổng COM RS-232 của máy tính mà không qua mạch chuyển mức. Hậu quả nào dễ xảy ra nhất?",
+      "image": null,
+      "options": [
+        "Có thể làm hỏng chân GPIO/chip STM32 do điện áp RS-232 lưỡng cực tới ±15 V",
+        "Chỉ bị đảo thứ tự MSB/LSB của byte dữ liệu",
+        "Truyền thông hoạt động bình thường nhưng giảm một nửa tốc độ",
+        "Không có ảnh hưởng gì vì chân STM32 đều chịu được ±15 V"
+      ],
+      "answer_index": 0,
+      "explanation": "Chân MCU chỉ chịu mức TTL 3,3 V (một số chân chịu 5 V), trong khi RS-232 có điện áp ±3…±15 V và logic đảo mức. Bắt buộc phải dùng IC chuyển mức như MAX232.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c08_q35",
+      "level": "van_dung",
+      "topic": "I²C & Clock stretching",
+      "slide_ref": "Tuần 8, s28",
+      "question": "Trên bus I²C, một slave chậm cần thêm thời gian xử lý dữ liệu trước khi nhận/gửi byte tiếp theo. Nó có thể tạm dừng master bằng cơ chế nào?",
+      "image": null,
+      "options": [
+        "Phát liên tục điều kiện STOP",
+        "Chuyển bus sang chế độ RS-485 vi sai",
+        "Tăng tốc độ xung SCL lên 1 MHz",
+        "Kéo giữ đường SCL ở mức 0 (clock stretching) cho đến khi sẵn sàng"
+      ],
+      "answer_index": 3,
+      "explanation": "Nhờ đặc tính open-drain (wired-AND) của đường SCL, slave có thể giữ SCL = 0 (clock stretching) để buộc master chờ cho tới khi slave nhả SCL lên mức cao.",
+      "verified_by_script": false
+    }
+  ]
+}

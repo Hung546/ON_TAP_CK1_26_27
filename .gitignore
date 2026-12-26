@@ -1,0 +1,21 @@
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & Office temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 6 (Tuần 6): RTOS, FreeRTOS &amp; Định thời RM/EDF</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 248, 251, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: #e0e7ff; color: #3730a3; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a class="back" href="../../index.html">← Về trang chủ ôn tập</a></p>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "CE224 — Thiết kế hệ thống nhúng", "chapter_id": "chuong_06", "title": "Chương 6 (Tuần 6): RTOS, FreeRTOS & Định thời RM/EDF", "source_files": ["CE224 - Tuan 6.pptx"], "total_questions": 36}, "questions": [{"id": "ce224_c06_q01", "level": "nhan_biet", "topic": "Nhóm hệ điều hành nhúng", "slide_ref": "Tuần 6, s4", "question": "Nhóm hệ điều hành nào phù hợp nhất cho vi điều khiển STM32F407 (192 KB SRAM, không có MMU)?", "image": null, "options": ["Hệ điều hành thời gian thực (RTOS) như FreeRTOS", "Hệ điều hành nhúng rút gọn cần MMU như Linux nhúng", "Hệ điều hành hướng sự kiện riêng cho thẻ ngân hàng", "Hệ điều hành máy tính đa dụng như Windows Desktop"], "answer_index": 0, "explanation": "STM32F407 có tài nguyên nhỏ và không có MMU nên phù hợp với RTOS; nhân FreeRTOS chỉ tốn khoảng 6–12 KB Flash và ~1 KB RAM.", "verified_by_script": false}, {"id": "ce224_c06_q02", "level": "nhan_biet", "topic": "Nhóm hệ điều hành nhúng", "slide_ref": "Tuần 6, s4", "question": "TinyOS được thiết kế chuyên biệt cho loại hệ thống nào?", "image": null, "options": ["Router và camera IP cần bộ nhớ ảo lớn", "Nút cảm biến trong mạng cảm biến không dây", "Thẻ thông minh dùng máy ảo Java thu gọn", "Máy chủ lưu trữ đám mây đa bộ xử lý"], "answer_index": 1, "explanation": "TinyOS là hệ điều hành hướng sự kiện viết bằng nesC, tối ưu chế độ ngủ mặc định cho các nút cảm biến có RAM chỉ vài KB.", "verified_by_script": false}, {"id": "ce224_c06_q03", "level": "nhan_biet", "topic": "Khái niệm RTOS", "slide_ref": "Tuần 6, s6", "question": "Tính đúng đắn của một hệ thống thời gian thực đòi hỏi điều kiện nào?", "image": null, "options": ["Đạt thông lượng xử lý trung bình cao nhất có thể", "Sử dụng đầy đủ dung lượng bộ nhớ RAM sẵn có", "Đúng cả kết quả logic lẫn thời điểm tạo kết quả", "Chạy được đồng thời nhiều ứng dụng đồ họa nặng"], "answer_index": 2, "explanation": "Trong hệ thời gian thực, kết quả đúng logic nhưng trả về quá hạn (deadline) vẫn bị xem là sai.", "verified_by_script": false}, {"id": "ce224_c06_q04", "level": "nhan_biet", "topic": "RTOS vs HĐH đa dụng", "slide_ref": "Tuần 6, s7", "question": "So với hệ điều hành đa dụng (Windows/Linux), RTOS ưu tiên tối ưu hóa tiêu chí nào?", "image": null, "options": ["Thông lượng tổng thể và độ trễ trung bình", "Tính công bằng khi chia sẻ thời gian CPU", "Quản lý bộ nhớ ảo bằng phân trang và swap", "Thời gian thực thi xấu nhất (WCET) và đúng hạn"], "answer_index": 3, "explanation": "RTOS tối ưu WCET và tính đúng hạn với định thời ưu tiên cố định, trong khi HĐH đa dụng tối ưu thông lượng và tính công bằng.", "verified_by_script": false}, {"id": "ce224_c06_q05", "level": "nhan_biet", "topic": "Đa nhiệm", "slide_ref": "Tuần 6, s13", "question": "Trong đa nhiệm trưng dụng (preemptive multitasking), thành phần nào thường kích hoạt định kỳ bộ định thời (scheduler)?", "image": null, "options": ["Trình phục vụ ngắt định kỳ của timer (SysTick)", "Lời gọi hàm tự nguyện từ tác vụ đang chạy", "Bộ điều khiển DMA sau khi chép xong dữ liệu", "Mạch chống dội phần cứng của nút nhấn ngoài"], "answer_index": 0, "explanation": "Trong đa nhiệm trưng dụng, ISR định kỳ của timer (trên Cortex-M là SysTick tạo nhịp jiffy) gọi scheduler để chuyển tác vụ khi cần.", "verified_by_script": false}, {"id": "ce224_c06_q06", "level": "nhan_biet", "topic": "Deadlock & Coffman", "slide_ref": "Tuần 6, s15", "question": "Nhóm bốn điều kiện Coffman phải thỏa đồng thời để xảy ra tắc nghẽn (deadlock) gồm những điều kiện nào?", "image": null, "options": ["Loại trừ tương hỗ, ưu tiên động, không chờ, chia sẻ RAM", "Loại trừ tương hỗ, giữ và chờ, không trưng dụng, chờ vòng tròn", "Giữ và chờ, trưng dụng ngắt, chờ vòng tròn, phân trang bộ nhớ", "Không trưng dụng, đổi ngữ cảnh nhanh, tranh chấp, ưu tiên tĩnh"], "answer_index": 1, "explanation": "4 điều kiện Coffman gồm: loại trừ tương hỗ (mutual exclusion), giữ và chờ (hold and wait), không trưng dụng (no preemption), và chờ vòng tròn (circular wait).", "verified_by_script": false}, {"id": "ce224_c06_q07", "level": "nhan_biet", "topic": "Tiến trình vs Luồng", "slide_ref": "Tuần 6, s17", "question": "Vì sao FreeRTOS trên ARM Cortex-M4 dùng mô hình luồng (task) chia sẻ không gian bộ nhớ thay vì tiến trình cách ly hoàn toàn?", "image": null, "options": ["Vì ngôn ngữ C không hỗ trợ tạo nhiều tiến trình", "Vì bộ nhớ Flash không thể lưu bảng trang", "Vì Cortex-M4 không có MMU để ánh xạ bộ nhớ ảo", "Vì bộ đếm SysTick chỉ chạy được với một tiến trình"], "answer_index": 2, "explanation": "Tiến trình cần đơn vị quản lý bộ nhớ MMU để cách ly không gian địa chỉ; Cortex-M4 chỉ có MPU nên FreeRTOS dùng mô hình task chung không gian địa chỉ.", "verified_by_script": false}, {"id": "ce224_c06_q08", "level": "nhan_biet", "topic": "Trạng thái tác vụ", "slide_ref": "Tuần 6, s20", "question": "Trong mô hình trạng thái tác vụ của FreeRTOS, tác vụ đang chờ hết thời gian của vTaskDelay() nằm ở trạng thái nào?", "image": "../hinh/c06_task_fsm.png", "options": ["Trạng thái RUNNING", "Trạng thái READY", "Trạng thái TERMINATE", "Trạng thái BLOCKED / WAITING"], "answer_index": 3, "explanation": "Khi gọi vTaskDelay() hoặc chờ sự kiện từ queue/semaphore, tác vụ tự nguyện chuyển từ RUNNING sang BLOCKED/WAITING để nhường CPU cho tác vụ khác.", "verified_by_script": false}, {"id": "ce224_c06_q09", "level": "nhan_biet", "topic": "TCB & FreeRTOS", "slide_ref": "Tuần 6, s21", "question": "Trong FreeRTOS, mức độ ưu tiên nào là thấp nhất dành cho tác vụ nhàn rỗi (idle task)?", "image": null, "options": ["Mức 0", "Mức 1", "Mức 15", "Mức cao nhất configMAX_PRIORITIES"], "answer_index": 0, "explanation": "Trong FreeRTOS quy ước số càng lớn ưu tiên càng cao; mức 0 là mức ưu tiên thấp nhất.", "verified_by_script": false}, {"id": "ce224_c06_q10", "level": "nhan_biet", "topic": "Chuyển ngữ cảnh Cortex-M", "slide_ref": "Tuần 6, s22", "question": "Trên kiến trúc ARM Cortex-M khi chạy FreeRTOS, con trỏ stack nào được sử dụng cho các tác vụ người dùng?", "image": null, "options": ["MSP (Main Stack Pointer)", "PSP (Process Stack Pointer)", "LR (Link Register)", "PC (Program Counter)"], "answer_index": 1, "explanation": "Cortex-M tách biệt hai con trỏ ngăn xếp: MSP dùng cho nhân hệ điều hành và ISR, còn PSP dùng cho các tác vụ người dùng.", "verified_by_script": false}, {"id": "ce224_c06_q11", "level": "nhan_biet", "topic": "Chuyển ngữ cảnh Cortex-M", "slide_ref": "Tuần 6, s22", "question": "Trong cơ chế chuyển ngữ cảnh của FreeRTOS trên Cortex-M, ngoại lệ PendSV được đặt ở mức ưu tiên nào?", "image": null, "options": ["Mức ưu tiên cao nhất để ngắt mọi ngoại vi", "Cùng mức ưu tiên với ngắt UART và SPI", "Mức ưu tiên thấp nhất để chờ các ISR xong", "Không có mức ưu tiên vì chạy bằng phần mềm"], "answer_index": 2, "explanation": "PendSV được đặt ở mức ưu tiên thấp nhất để việc chuyển ngữ cảnh chỉ diễn ra sau khi mọi ISR ưu tiên cao hơn đã hoàn tất.", "verified_by_script": false}, {"id": "ce224_c06_q12", "level": "nhan_biet", "topic": "FreeRTOS API", "slide_ref": "Tuần 6, s24", "question": "Đặc điểm nào đúng với đối tượng Queue trong FreeRTOS?", "image": null, "options": ["Chỉ truyền được con trỏ tới biến cục bộ", "Không an toàn khi nhiều tác vụ cùng truy cập", "Chỉ dùng được để báo hiệu từ ISR sang task", "Sao chép dữ liệu vào hàng đợi, an toàn luồng"], "answer_index": 3, "explanation": "Queue của FreeRTOS hoạt động theo cơ chế sao chép giá trị (copy-by-value) vào vùng đệm an toàn luồng, tránh lỗi con trỏ trỏ tới biến cục bộ đã hủy.", "verified_by_script": false}, {"id": "ce224_c06_q13", "level": "nhan_biet", "topic": "Định thời RM", "slide_ref": "Tuần 6, s31", "question": "Trong thuật toán định thời Rate Monotonic (RM), độ ưu tiên của các tác vụ định kỳ được gán như thế nào?", "image": null, "options": ["Cố định: chu kỳ càng nhỏ ưu tiên càng cao", "Động: hạn chót (deadline) gần nhất ưu tiên cao nhất", "Cố định: thời gian chạy càng dài ưu tiên càng cao", "Ngẫu nhiên và đổi lại sau mỗi nhịp SysTick"], "answer_index": 0, "explanation": "Rate Monotonic (RM) gán ưu tiên cố định dựa theo tần suất kích hoạt: chu kỳ p_i càng nhỏ thì mức ưu tiên càng cao.", "verified_by_script": false}, {"id": "ce224_c06_q14", "level": "nhan_biet", "topic": "Đảo ngược ưu tiên", "slide_ref": "Tuần 6, s35", "question": "Sự cố reset liên tục trên tàu Mars Pathfinder năm 1997 là ví dụ kinh điển của hiện tượng nào?", "image": null, "options": ["Tràn bộ đệm hàng đợi (queue overflow)", "Đảo ngược ưu tiên (priority inversion)", "Tràn ngăn xếp của tác vụ nhàn rỗi", "Sai lệch tần số thạch anh ngoại vi"], "answer_index": 1, "explanation": "Trên Mars Pathfinder, tác vụ ưu tiên cao bị chặn do tác vụ trung bình chiếm CPU của tác vụ thấp đang giữ khóa bus — đó là hiện tượng đảo ngược ưu tiên.", "verified_by_script": false}, {"id": "ce224_c06_q15", "level": "hieu_ap_dung", "topic": "FreeRTOS Stack", "slide_ref": "Tuần 6, s24", "question": "Trên STM32F407 (Cortex-M4), khi gọi xTaskCreate() với tham số kích thước stack là 128 thì dung lượng stack được cấp là bao nhiêu byte?", "image": null, "options": ["128 byte", "256 byte", "512 byte", "1024 byte"], "answer_index": 2, "explanation": "Trên ARM Cortex-M, tham số kích thước stack của xTaskCreate() tính theo đơn vị word (4 byte). Do đó 128 words = 128 × 4 = 512 byte.", "verified_by_script": true}, {"id": "ce224_c06_q16", "level": "hieu_ap_dung", "topic": "FreeRTOS Stack", "slide_ref": "Tuần 6, s24", "question": "Nếu một tác vụ FreeRTOS trên Cortex-M4 cần 1024 byte stack, giá trị tham số usStackDepth cần truyền vào xTaskCreate() là bao nhiêu?", "image": null, "options": ["128", "512", "1024", "256"], "answer_index": 3, "explanation": "Vì mỗi word trên Cortex-M4 bằng 4 byte, nên 1024 byte tương ứng với 1024 / 4 = 256 words.", "verified_by_script": true}, {"id": "ce224_c06_q17", "level": "hieu_ap_dung", "topic": "Chuyển ngữ cảnh Cortex-M", "slide_ref": "Tuần 6, s22", "question": "Khi chuyển ngữ cảnh trên ARM Cortex-M, nhóm thanh ghi nào phải do phần mềm (trình xử lý PendSV) lưu và khôi phục thủ công?", "image": null, "options": ["Nhóm R4–R11 (và S16–S31 nếu dùng FPU)", "Nhóm R0–R3, R12, LR, PC và xPSR", "Chỉ duy nhất thanh ghi PC và SP", "Toàn bộ thanh ghi của bộ định thời SysTick"], "answer_index": 0, "explanation": "Phần cứng Cortex-M tự động xếp/lấy R0–R3, R12, LR, PC, xPSR khi vào/ra ngoại lệ; phần mềm FreeRTOS chỉ cần lưu/khôi phục R4–R11 (và S16–S31 nếu dùng FPU).", "verified_by_script": false}, {"id": "ce224_c06_q18", "level": "hieu_ap_dung", "topic": "Mutex vs Binary Semaphore", "slide_ref": "Tuần 6, s26", "question": "Điểm khác biệt cốt lõi giữa Mutex và Binary Semaphore trong FreeRTOS khi bảo vệ tài nguyên dùng chung (như UART) là gì?", "image": null, "options": ["Binary semaphore có thể dùng trong cả tác vụ và hàm return", "Mutex có cơ chế kế thừa ưu tiên để giảm đảo ngược ưu tiên", "Binary semaphore bắt buộc nhả bởi chính tác vụ đã lấy", "Mutex được phép gọi trực tiếp bên trong trình phục vụ ISR"], "answer_index": 1, "explanation": "Mutex của FreeRTOS hỗ trợ kế thừa ưu tiên (priority inheritance), phải được nhả bởi chính tác vụ đã lấy và không được dùng trong ISR; binary semaphore không có kế thừa ưu tiên.", "verified_by_script": false}, {"id": "ce224_c06_q19", "level": "hieu_ap_dung", "topic": "FreeRTOS trong ISR", "slide_ref": "Tuần 6, s27", "question": "Quy tắc nào bắt buộc phải tuân thủ khi gửi sự kiện từ một ISR sang tác vụ trong FreeRTOS?", "image": null, "options": ["Gọi hàm xSemaphoreTake() để khóa mutex trước khi đọc cờ", "Dùng hàm HAL_Delay(1) để chờ tác vụ nhận được dữ liệu", "Chỉ dùng API có hậu tố FromISR và cấu hình đúng ưu tiên ngắt", "Chạy vòng lặp while(1) trong ISR cho tới khi queue trống"], "answer_index": 2, "explanation": "Bên trong ISR chỉ được gọi các hàm có hậu tố FromISR (ví dụ xSemaphoreGiveFromISR), đồng thời mức ưu tiên logic của ngắt phải >= configMAX_SYSCALL_INTERRUPT_PRIORITY.", "verified_by_script": false}, {"id": "ce224_c06_q20", "level": "hieu_ap_dung", "topic": "vTaskDelay vs HAL_Delay", "slide_ref": "Tuần 6, s25", "question": "Khác biệt chính giữa vTaskDelay() và HAL_Delay() khi chạy nhiều tác vụ trong FreeRTOS là gì?", "image": null, "options": ["HAL_Delay() đưa tác vụ về BLOCKED còn vTaskDelay() quay vòng", "Cả hai đều khóa toàn bộ hệ thống và chặn ngắt SysTick", "HAL_Delay() chỉ dùng được cho các tác vụ ưu tiên 0", "vTaskDelay() nhường CPU còn HAL_Delay() chiếm CPU quay vòng"], "answer_index": 3, "explanation": "vTaskDelay() đưa tác vụ sang trạng thái BLOCKED để scheduler chạy tác vụ khác; HAL_Delay() là vòng lặp chờ bận (busy-wait) làm lãng phí CPU.", "verified_by_script": false}, {"id": "ce224_c06_q21", "level": "hieu_ap_dung", "topic": "Race condition & Mutex", "slide_ref": "Tuần 6, s14", "question": "Vì sao trong chương trình đa luồng đôi khi vẫn cần bọc mutex quanh thao tác chỉ đọc (read-only) một cấu trúc dữ liệu dùng chung?", "image": null, "options": ["Để tránh đọc phải trạng thái dở dang khi luồng khác đang ghi", "Để tăng tốc độ xung nhịp của bộ nhớ SRAM khi đọc dữ liệu", "Để trình biên dịch tự động cấp phát thêm dung lượng stack", "Để loại bỏ hoàn toàn yêu cầu sử dụng lệnh rẽ nhánh if"], "answer_index": 0, "explanation": "Nếu một luồng khác đang cập nhật dở cấu trúc dữ liệu chung, thao tác đọc không bảo vệ vẫn có thể đọc phải dữ liệu không nhất quán (race condition).", "verified_by_script": false}, {"id": "ce224_c06_q22", "level": "hieu_ap_dung", "topic": "Biến điều kiện", "slide_ref": "Tuần 6, s18", "question": "Trong bài toán Producer–Consumer, vì sao phải đặt pthread_cond_wait() bên trong vòng lặp while (size == 0) thay vì câu lệnh if?", "image": null, "options": ["Vì lệnh if không được trình biên dịch C hỗ trợ với mutex", "Vì khi thức dậy, điều kiện có thể đã đổi bởi luồng khác", "Vì vòng lặp while giúp giảm chi phí chuyển ngữ cảnh về 0", "Vì mutex sẽ tự động bị xóa sau mỗi lần gọi câu lệnh if"], "answer_index": 1, "explanation": "Sau khi được đánh thức (hoặc đánh thức giả - spurious wakeup), một luồng khác có thể đã lấy mất phần tử trong buffer nên cần kiểm tra lại điều kiện bằng while.", "verified_by_script": false}, {"id": "ce224_c06_q23", "level": "hieu_ap_dung", "topic": "Đa nhiệm hợp tác vs trưng dụng", "slide_ref": "Tuần 6, s13", "question": "Khi giảm chu kỳ jiffy (SysTick tick) xuống quá nhỏ trong hệ đa nhiệm trưng dụng, tác động chính là gì?", "image": null, "options": ["Các tác vụ không thể chuyển sang trạng thái WAITING nữa", "Dung lượng Flash của nhân FreeRTOS tăng lên gấp đôi", "Độ phân giải thời gian tăng nhưng tốn chi phí chuyển ngữ cảnh", "Hệ thống tự động chuyển sang cơ chế đa nhiệm hợp tác"], "answer_index": 2, "explanation": "Jiffy ngắn giúp đáp ứng thời gian chính xác hơn nhưng làm ngắt timer xảy ra thường xuyên hơn, tăng overhead CPU cho scheduler và chuyển ngữ cảnh.", "verified_by_script": false}, {"id": "ce224_c06_q24", "level": "hieu_ap_dung", "topic": "Ký hiệu định thời", "slide_ref": "Tuần 6, s29", "question": "Một job được phát hành tại r_i = 2, hoàn thành tại f_i = 12 và có hạn chót d_i = 11. Thời gian phản hồi (o_i) và độ trễ (f_i - d_i) lần lượt là bao nhiêu?", "image": null, "options": ["o_i = 12 và độ trễ = 2", "o_i = 9 và độ trễ = -1", "o_i = 11 và độ trễ = 1", "o_i = 10 và độ trễ = 1"], "answer_index": 3, "explanation": "Thời gian phản hồi o_i = f_i - r_i = 12 - 2 = 10; độ trễ (lateness) = f_i - d_i = 12 - 11 = 1 (trễ 1 đơn vị thời gian).", "verified_by_script": true}, {"id": "ce224_c06_q25", "level": "hieu_ap_dung", "topic": "Định thời RM", "slide_ref": "Tuần 6, s31", "question": "Giá trị ngưỡng đủ Liu & Layland của thuật toán RM đối với tập gồm n = 3 tác vụ định kỳ là xấp xỉ bao nhiêu?", "image": null, "options": ["0.7798", "0.8284", "0.6931", "0.9500"], "answer_index": 0, "explanation": "Theo công thức n(2^(1/n) - 1), với n = 3 ta có 3 × (2^(1/3) - 1) ≈ 0.7798 (n = 2 là 0.8284, n → ∞ là ln2 ≈ 0.6931).", "verified_by_script": true}, {"id": "ce224_c06_q26", "level": "hieu_ap_dung", "topic": "Định thời RM", "slide_ref": "Tuần 6, s31", "question": "Xét 3 tác vụ định kỳ T1(e=1, p=4), T2(e=2, p=5), T3(e=1, p=10). Kết luận nào đúng theo định lý Liu & Layland cho RM?", "image": null, "options": ["μ = 0.85 > 0.7798 nên chưa thể kết luận", "μ = 0.75 ≤ 0.7798 nên chắc chắn khả thi với RM", "μ = 0.75 > 0.6931 nên chắc chắn trễ hạn", "μ = 1.05 > 1 nên không khả thi với mọi thuật toán"], "answer_index": 1, "explanation": "Hiệu suất sử dụng CPU μ = 1/4 + 2/5 + 1/10 = 0.25 + 0.40 + 0.10 = 0.75. Vì 0.75 ≤ 3(2^(1/3) - 1) ≈ 0.7798 nên RM chắc chắn khả thi.", "verified_by_script": true}, {"id": "ce224_c06_q27", "level": "hieu_ap_dung", "topic": "Định thời EDF", "slide_ref": "Tuần 6, s33", "question": "Với tập tác vụ định kỳ có d_i = p_i, điều kiện để thuật toán EDF định thời khả thi là gì?", "image": null, "options": ["Điều kiện cần và đủ: μ ≤ ln2 ≈ 0.693", "Điều kiện đủ: μ ≤ n(2^(1/n) - 1)", "Điều kiện cần và đủ: μ ≤ 1", "Điều kiện đủ: số tác vụ n ≤ 4"], "answer_index": 2, "explanation": "Với tác vụ định kỳ d_i = p_i, EDF đạt hiệu suất tối đa 100% với điều kiện cần và đủ là μ = Σ(e_i/p_i) ≤ 1.", "verified_by_script": false}, {"id": "ce224_c06_q28", "level": "hieu_ap_dung", "topic": "Kế thừa ưu tiên vs Trần ưu tiên", "slide_ref": "Tuần 6, s36", "question": "Ưu điểm nổi bật của giao thức trần ưu tiên (Priority Ceiling) so với kế thừa ưu tiên (Priority Inheritance) là gì?", "image": null, "options": ["Không cần biết trước danh sách tác vụ dùng mỗi khóa", "Hoàn toàn không tốn chi phí cài đặt trong nhân RTOS", "Cho phép gọi mutex trực tiếp bên trong trình phục vụ ISR", "Ngăn được cả đảo ngược ưu tiên lẫn tắc nghẽn (deadlock)"], "answer_index": 3, "explanation": "Trần ưu tiên (Priority Ceiling) ngăn được chu trình chờ vòng tròn nên tránh được deadlock, còn kế thừa ưu tiên đơn thuần chỉ giảm/ngăn đảo ngược ưu tiên.", "verified_by_script": false}, {"id": "ce224_c06_q29", "level": "hieu_ap_dung", "topic": "Quá tải RM vs EDF", "slide_ref": "Tuần 6, s34", "question": "Khi hệ thống bị quá tải (μ > 1), hành vi của RM và EDF khác nhau như thế nào?", "image": null, "options": ["RM để tác vụ chu kỳ dài trễ trước; EDF dễ bị hiệu ứng domino", "EDF luôn bảo đảm mọi tác vụ chu kỳ ngắn đều đúng hạn", "RM làm sập toàn bộ các tác vụ có chu kỳ ngắn nhất trước", "Cả RM và EDF đều tự động tăng tần số xung nhịp CPU"], "answer_index": 0, "explanation": "Do ưu tiên cố định, khi quá tải RM vẫn bảo vệ các tác vụ chu kỳ ngắn và chỉ làm trễ tác vụ chu kỳ dài; EDF có thể tạo hiệu ứng domino khó dự đoán.", "verified_by_script": false}, {"id": "ce224_c06_q30", "level": "van_dung", "topic": "Phân tích RM biên", "slide_ref": "Tuần 6, s32", "question": "Xét tập tác vụ T1(e=1, p=2), T2(e=1, p=3). Kết luận đúng nhất khi áp dụng định thời RM trên siêu chu kỳ LCM(2, 3) = 6 là gì?", "image": "../hinh/c06_gantt_rm_edf.png", "options": ["μ = 0.8333 > 0.8284 nên chắc chắn RM không khả thi", "μ = 0.8333 > 0.8284 nhưng mô phỏng Gantt vẫn 0 trễ hạn", "μ = 0.7500 ≤ 0.8284 nên không cần mô phỏng Gantt", "T2 có chu kỳ lớn hơn nên được ưu tiên chạy tại [0, 1)"], "answer_index": 1, "explanation": "Vì ngưỡng Liu & Layland chỉ là điều kiện đủ, dù μ = 1/2 + 1/3 ≈ 0.8333 > 0.8284, mô phỏng Gantt [T1, T2, T1, T2, T1, IDLE] vẫn không có lần trễ hạn nào.", "verified_by_script": true}, {"id": "ce224_c06_q31", "level": "van_dung", "topic": "Phân tích EDF", "slide_ref": "Tuần 6, s33", "question": "Xét T1(e=1, p=4) và T2(e=7, p=10) định thời bằng EDF. Tại thời điểm t = 8, T1 mới đến (deadline 12) còn T2 đang còn 1 đơn vị chạy (deadline 10). Tác vụ nào chạy ở khoảng [8, 9)?", "image": "../hinh/c06_gantt_rm_edf.png", "options": ["T1 chạy vì có chu kỳ ngắn hơn T2", "Hệ thống IDLE để chờ đến t = 10", "T2 chạy vì có hạn chót 10 sớm hơn 12", "Cả hai chạy song song trên một lõi CPU"], "answer_index": 2, "explanation": "EDF luôn chọn tác vụ đã đến có hạn chót (deadline) tuyệt đối sớm nhất. Tại t = 8, T2 có d2 = 10 < d1 = 12 nên T2 chạy [8, 9) rồi T1 chạy [9, 10).", "verified_by_script": true}, {"id": "ce224_c06_q32", "level": "van_dung", "topic": "Kiểm tra khả định thời", "slide_ref": "Tuần 6, s31–s33", "question": "Cho 3 tác vụ định kỳ T1(e=2, p=5), T2(e=3, p=10), T3(e=2, p=10). Khẳng định nào chính xác?", "image": null, "options": ["μ = 0.90 nên không khả thi với cả RM và EDF", "μ = 0.70 ≤ 0.7798 nên chắc chắn khả thi với RM", "μ = 1.10 > 1 nên bắt buộc phải bỏ bớt một tác vụ", "μ = 0.90 nên chắc chắn khả thi với EDF, RM cần kiểm tra thêm"], "answer_index": 3, "explanation": "Ta có μ = 2/5 + 3/10 + 2/10 = 0.4 + 0.3 + 0.2 = 0.90. Vì 0.90 ≤ 1 nên EDF chắc chắn khả thi; còn 0.90 > 0.7798 nên RM chưa thể kết luận chỉ bằng ngưỡng.", "verified_by_script": true}, {"id": "ce224_c06_q33", "level": "van_dung", "topic": "Hệ thống quá tải", "slide_ref": "Tuần 6, s33", "question": "Một hệ đơn lõi có T1(e=2, p=4) và T2(e=4, p=6). Giải pháp nào đúng về khả năng định thời?", "image": null, "options": ["μ = 1.1667 > 1 nên không tồn tại lịch khả thi trên một lõi", "Đổi từ RM sang EDF sẽ giúp hệ thống hoàn toàn hết trễ hạn", "Giảm chu kỳ SysTick xuống 100 µs sẽ làm μ nhỏ hơn 1", "Dùng kế thừa ưu tiên cho mọi mutex sẽ giúp định thời được"], "answer_index": 0, "explanation": "Hiệu suất sử dụng CPU μ = 2/4 + 4/6 = 0.5 + 0.6667 = 1.1667 > 1. Không một thuật toán đơn lõi nào (kể cả EDF) có thể định thời khả thi tập tác vụ này.", "verified_by_script": true}, {"id": "ce224_c06_q34", "level": "van_dung", "topic": "Đảo ngược ưu tiên", "slide_ref": "Tuần 6, s35–s36", "question": "Trong tình huống đảo ngược ưu tiên kinh điển (H cao chờ mutex do L thấp giữ, M trung bình không dùng mutex), điều gì xảy ra ngay khi bật kế thừa ưu tiên?", "image": null, "options": ["M được nâng ưu tiên lên bằng H để chạy xong nhanh hơn", "L tạm nhận ưu tiên của H để sớm nhả khóa cho H chạy", "H tự động chiếm mutex mà không chờ L giải phóng", "L bị hủy bỏ ngay lập tức để giải phóng CPU cho H"], "answer_index": 1, "explanation": "Cơ chế kế thừa ưu tiên tạm thời nâng mức ưu tiên của L lên bằng H khi H đang chờ khóa do L giữ, giúp L không bị M trưng dụng và nhanh chóng nhả khóa.", "verified_by_script": false}, {"id": "ce224_c06_q35", "level": "van_dung", "topic": "Chuyển đổi trạng thái tác vụ", "slide_ref": "Tuần 6, s20", "question": "Tình huống nào sau đây là chuyển đổi trạng thái ép buộc (từ RUNNING sang READY) trong FreeRTOS?", "image": "../hinh/c06_task_fsm.png", "options": ["Tác vụ tự gọi vTaskDelay(100) để ngủ 100 ms", "Tác vụ gọi xQueueReceive() khi hàng đợi đang trống", "Tác vụ ưu tiên cao hơn vừa chuyển sang READY", "Tác vụ tự gọi vTaskSuspend(NULL) để tạm dừng"], "answer_index": 2, "explanation": "Khi một tác vụ ưu tiên cao hơn sẵn sàng (ví dụ được đánh thức từ ISR), scheduler ép tác vụ đang chạy quay về READY để nhường CPU ngay lập tức.", "verified_by_script": false}, {"id": "ce224_c06_q36", "level": "van_dung", "topic": "Phá bỏ Deadlock", "slide_ref": "Tuần 6, s15", "question": "Hai tác vụ T1 và T2 cùng cần lấy cả Mutex_A và Mutex_B để hoạt động. Quy ước nào phá bỏ điều kiện chờ vòng tròn (circular wait) hiệu quả nhất?", "image": null, "options": ["Cho phép cả hai tác vụ truy cập thẳng không cần mutex", "Dùng binary semaphore thay cho cả Mutex_A và Mutex_B", "Giảm kích thước stack của T1 và T2 xuống 64 words", "Bắt buộc mọi tác vụ đều lấy Mutex_A trước rồi mới Mutex_B"], "answer_index": 3, "explanation": "Áp đặt thứ tự lấy khóa toàn cục (luôn khóa Mutex_A trước Mutex_B) phá bỏ hoàn toàn chu trình chờ vòng tròn trong 4 điều kiện Coffman.", "verified_by_script": false}]};
+    const STORAGE_KEY = "ck1_quiz_ce224_chuong_06";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

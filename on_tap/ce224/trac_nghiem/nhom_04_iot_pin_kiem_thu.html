@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Nhóm 4: IoT, Pin và Kiểm thử (Chuyên đề 10–12)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --hieu-bg: #e0e7ff;
+      --hieu-fg: #3730a3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #f1f5f9;
+      --opt-bg: #ffffff;
+      --track-bg: #e5e7eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #162033;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --hieu-bg: rgba(129, 140, 248, 0.18);
+      --hieu-fg: #c7d2fe;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --code-bg: #0b1220;
+      --opt-bg: #0f172a;
+      --track-bg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: var(--hieu-bg); color: var(--hieu-fg); }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "CE224 — Thiết kế hệ thống nhúng", "chapter_id": "nhom_04_iot_pin_kiem_thu", "title": "Nhóm 4: IoT, Pin và Kiểm thử (Chuyên đề 10–12)", "source_files": ["CE224_On_tap.docx", "CE224_De_A.docx", "CE224_De_B.docx"], "total_questions": 32}, "questions": [{"id": "ce224_n4_q01", "level": "nhan_biet", "topic": "Điều kiện xả hết tồn đọng mạng (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Khi nút IoT kết nối lại mạng sau thời gian mất tín hiệu, điều kiện bắt buộc nào phải thỏa để lượng bản tin tồn đọng (backlog) có thể vơi dần về 0?", "image": "../hinh/docx_cd10_buffer.png", "options": ["Tốc độ gửi lại chỉ cần bằng đúng tốc độ sinh gói mới", "Phải tạm xóa toàn bộ các bản tin cũ trước khi gửi gói mới", "Chỉ cần tăng dung lượng bộ đệm RAM lên gấp đôi hiện tại", "Tốc độ gửi lại phải lớn hơn tốc độ sinh gói mới"], "answer_index": 3, "explanation": "Khi mạng hồi phục, gói mới vẫn tiếp tục sinh ra nên tốc độ giảm tồn ròng là send_rate - arrival_rate. Nếu send_rate ≤ arrival_rate thì tồn đọng không bao giờ tự giảm về 0.", "verified_by_script": false}, {"id": "ce224_n4_q02", "level": "nhan_biet", "topic": "Vai trò của Gateway nối tiếp–IP (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21); CE224_De_B.docx, câu 26", "question": "Một nhóm cảm biến trong nhà kho chỉ hỗ trợ giao tiếp nối tiếp cục bộ, không có ngăn xếp mạng IP. Thiết bị trung gian nào phù hợp nhất để đưa dữ liệu lên máy chủ IP?", "image": null, "options": ["Bộ chuyển mạch Ethernet thuần lớp 2 không có cổng nối tiếp", "Gateway có cả cổng nối tiếp cục bộ lẫn giao diện IP", "Một bộ định thời Timer phần cứng bên ngoài gắn cạnh cảm biến", "Cáp chuyển đổi điện áp chia áp thụ động bằng hai điện trở"], "answer_index": 1, "explanation": "Gateway đóng vai trò cầu nối giao thức nhờ sở hữu đồng thời cả hai giao diện (nối tiếp cục bộ phía cảm biến và mạng IP phía máy chủ).", "verified_by_script": false}, {"id": "ce224_n4_q03", "level": "nhan_biet", "topic": "Chống ghi trùng gói tin MQTT (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21); CE224_De_A.docx, câu 26", "question": "Do mất gói xác nhận trên mạng di động, nút cảm biến gửi lại cùng một phép đo MQTT lần thứ hai. Cách nào giúp máy chủ phát hiện và không lưu trùng bản ghi?", "image": null, "options": ["Gắn mã thiết bị kèm số thứ tự (sequence) duy nhất để lọc trùng", "Rút ngắn thời gian chờ gửi lại xuống còn 10 ms cho mỗi bản tin", "Bỏ hoàn toàn bước xác nhận và luôn xóa bản ghi cũ nhất trên máy chủ", "Thay đổi chu kỳ lấy mẫu cảm biến ngẫu nhiên sau mỗi lần gửi lại"], "answer_index": 0, "explanation": "Cặp định danh (device_id + sequence) duy nhất giúp máy chủ nhận ra bản tin gửi lại của cùng một phép đo và bỏ qua việc ghi trùng.", "verified_by_script": false}, {"id": "ce224_n4_q04", "level": "nhan_biet", "topic": "Vai trò dòng đỉnh và dòng trung bình (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Trong thiết kế nguồn cho thiết bị dùng pin, sự khác biệt chính giữa 'dòng đỉnh' và 'dòng trung bình' là gì?", "image": "../hinh/docx_cd11_pin.png", "options": ["Dòng đỉnh dùng tính dung lượng pin; dòng trung bình dùng chọn cầu chì tức thời", "Dòng đỉnh luôn nhỏ hơn dòng trung bình khi thiết bị có chế độ ngủ sâu", "Dòng đỉnh xét nguồn tức thời; dòng trung bình ước lượng thời gian pin", "Hai đại lượng hoàn toàn trùng nhau nếu chu kỳ hoạt động dài hơn 1 giây"], "answer_index": 2, "explanation": "Dòng đỉnh kiểm tra khả năng cung cấp tức thời (không sụt áp khi phát vô tuyến), còn dòng trung bình I_avg được dùng để ước lượng thời gian dùng pin lý tưởng.", "verified_by_script": false}, {"id": "ce224_n4_q05", "level": "nhan_biet", "topic": "Chênh lệch pin lý tưởng và pin thực tế (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Vì sao thời gian hoạt động thực tế của nút IoT dùng pin thường thấp hơn kết quả tính lý tưởng t = C / I_avg?", "image": null, "options": ["Vì công thức lý tưởng luôn quên đổi đơn vị mAh sang giây trước khi chia", "Do tổn hao chuyển đổi nguồn và phần dung lượng pin không dùng hết", "Vì chế độ ngủ sâu thực chất tiêu thụ nhiều điện lượng hơn lúc truyền vô tuyến", "Vì dòng điện trung bình luôn tự động giảm đi khi pin bắt đầu yếu dần"], "answer_index": 1, "explanation": "Công thức t_ideal = capacity / I_avg bỏ qua tổn hao hiệu suất mạch nguồn, sụt áp cắt ngưỡng và suy giảm dung lượng dùng được theo điều kiện thực tế.", "verified_by_script": false}, {"id": "ce224_n4_q06", "level": "nhan_biet", "topic": "Rủi ro làm mới watchdog trong ISR (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_A.docx, câu 27", "question": "Một kỹ sư đặt lệnh làm mới (kick) bộ đếm Watchdog ngay bên trong ngắt timer định kỳ. Nếu luồng xử lý chính bị treo cứng trong vòng lặp lỗi, rủi ro nghiêm trọng nhất là gì?", "image": null, "options": ["Watchdog sẽ lập tức reset thiết bị liên tục mỗi mili-giây", "Bộ định thời sẽ ngừng phát sinh ngắt do thiếu dung lượng RAM", "Tốc độ lấy mẫu của cảm biến tự động tăng gấp đôi bình thường", "Ngắt vẫn chạy nên Watchdog tiếp tục được kick, bỏ sót lỗi treo"], "answer_index": 3, "explanation": "Khi ngắt timer vẫn hoạt động bình thường dù vòng lặp chính đã chết, lệnh kick trong ISR khiến Watchdog tưởng hệ thống vẫn khỏe và không thực hiện khôi phục (reset).", "verified_by_script": false}, {"id": "ce224_n4_q07", "level": "nhan_biet", "topic": "Cô lập thay đổi khi so sánh firmware (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_A.docx, câu 29", "question": "Hai phiên bản firmware cho ra kết quả xử lý khác nhau ngoài hiện trường. Cách kiểm chứng nào giúp cô lập chính xác ảnh hưởng do thay đổi mã nguồn?", "image": null, "options": ["Chạy bản cũ ngoài trời nắng và chạy bản mới trong phòng thí nghiệm", "Đổi đồng thời cả cảm biến lẫn mạch nguồn khi chuyển sang bản mới", "Phát lại cùng chuỗi đầu vào chuẩn trên cùng một bo mạch", "Chỉ đọc lướt log thời gian trung bình của hai ngày hoạt động bất kỳ"], "answer_index": 2, "explanation": "Để cô lập đúng tác động của bản sửa mã, cần giữ nguyên mọi yếu tố khác: dùng cùng bo mạch và phát lại chính xác cùng chuỗi tín hiệu đầu vào.", "verified_by_script": false}, {"id": "ce224_n4_q08", "level": "nhan_biet", "topic": "Đo ảnh hưởng overhead của ghi log (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_B.docx, câu 21", "question": "Khi đo thời gian đáp ứng, nhóm phát hiện việc in nhật ký đồng bộ qua UART làm chu kỳ chạy kéo dài thêm. Nên làm thí nghiệm nào để ước lượng đúng overhead do ghi log gây ra?", "image": null, "options": ["So sánh trên cùng mức tải khi bật ghi log và khi tắt ghi log", "Tăng tốc độ CPU lên gấp đôi rồi chỉ đo riêng khi đang bật ghi log", "Xóa bớt một nửa tác vụ điều khiển rồi so sánh với kết quả ban đầu", "Đo khi không có bất kỳ dữ liệu đầu vào nào ở cả hai lần thử nghiệm"], "answer_index": 0, "explanation": "So sánh trực tiếp kết quả khi bật và tắt ghi log trên cùng kịch bản tải cho phép tách riêng phần thời gian phụ trội (overhead) của cơ chế ghi nhật ký.", "verified_by_script": false}, {"id": "ce224_n4_q09", "level": "nhan_biet", "topic": "Tiêu chí kiểm thử mất điện khi lưu cấu hình (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_B.docx, câu 29", "question": "Khi thử nghiệm ngắt nguồn đột ngột ngay giữa lúc thiết bị đang ghi tệp cấu hình mới vào bộ nhớ không khả biến, tiêu chí đạt chuẩn cho khả năng phục hồi là gì?", "image": null, "options": ["Thiết bị tự động xóa sạch toàn bộ cấu hình và dừng hẳn ở màn hình lỗi", "Chấp nhận tệp cấu hình chứa nửa dữ liệu cũ ghép với nửa dữ liệu mới", "Chỉ cần đèn báo nguồn sáng lại bình thường là đạt yêu cầu kiểm thử", "Khởi động lại với bản cũ hoặc bản mới hợp lệ (không có bản lai)"], "answer_index": 3, "explanation": "Một quy trình lưu an toàn khi mất điện phải đảm bảo tính nguyên vẹn: hệ thống luôn hồi phục về đúng bản cấu hình cũ hoặc bản mới hoàn chỉnh, tuyệt đối không chấp nhận dữ liệu lai nửa vời.", "verified_by_script": false}, {"id": "ce224_n4_q10", "level": "nhan_biet", "topic": "Đánh giá yêu cầu thời gian thực cứng (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_A.docx, câu 30", "question": "Một bản firmware mới giúp giảm thời gian đáp ứng trung bình từ 12 ms xuống còn 7 ms, nhưng trong 10 000 lần chạy vẫn có 2 lần vượt hạn cứng 15 ms. Kết luận nào đúng?", "image": null, "options": ["Chưa đạt vì hạn cứng không chấp nhận bất kỳ lần vượt hạn nào", "Đạt yêu cầu vì tỷ lệ vượt hạn chỉ chiếm 0,02% trên tổng số lần đo", "Đạt yêu cầu hoàn toàn vì thời gian trung bình đã giảm gần một nửa", "Chỉ cần bỏ qua 2 mẫu cực đại khi tính trung bình là có thể nghiệm thu"], "answer_index": 0, "explanation": "Với ràng buộc thời gian thực cứng (hard real-time), chỉ cần một lần vượt hạn là xem như thất bại. Giá trị trung bình tốt không bù đắp được cho việc trễ hạn cực đại.", "verified_by_script": false}, {"id": "ce224_n4_q11", "level": "nhan_biet", "topic": "Nhận diện yêu cầu kiểm thử đo được (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25); CE224_De_B.docx, câu 30", "question": "Trong bốn câu yêu cầu kỹ thuật dưới đây, câu nào đã được viết đúng chuẩn để có thể kiểm thử và đo lường trực tiếp?", "image": "../hinh/docx_cd12_kiem_thu.png", "options": ["Thiết bị phải phản hồi thật nhanh và hoạt động ổn định trong thời gian dài", "Pin của nút cảm biến phải rất tiết kiệm để người dùng dễ bảo trì thay thế", "Khi gửi 100 gói/s trong 10 phút, tối thiểu 99% gói phải phản hồi trong 50 ms", "Giao diện hiển thị lỗi cần đẹp mắt, hiện đại và tạo cảm giác tin cậy cao"], "answer_index": 2, "explanation": "Yêu cầu kiểm thử được phải thay các tính từ mơ hồ bằng tải cụ thể (100 gói/s), khoảng quan sát (10 phút), đại lượng đo (thời gian phản hồi) và ngưỡng chấp nhận (≥ 99% trong 50 ms).", "verified_by_script": false}, {"id": "ce224_n4_q12", "level": "nhan_biet", "topic": "Cách chọn tình huống biên cho lấy mẫu định kỳ (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25)", "question": "Để tìm cận trên độ trễ xấu nhất của hệ thống đọc nút nhấn theo chu kỳ cố định T_sample, ta phải đặt thời điểm xảy ra sự kiện ở đâu?", "image": null, "options": ["Đúng trùng khít ngay trước thời điểm lấy mẫu kế tiếp", "Sát ngay sau khi một lần lấy mẫu vừa hoàn tất", "Chính giữa hai lần lấy mẫu liên tiếp để lấy trung bình", "Sau khi đã hoàn tất bước xử lý và xuất tín hiệu ra tải"], "answer_index": 1, "explanation": "Đặt sự kiện sát ngay sau lần lấy mẫu vừa xong buộc hệ thống phải chờ gần trọn một chu kỳ T_sample trước khi thấy mẫu đầu tiên, tạo ra trường hợp trễ lớn nhất.", "verified_by_script": false}, {"id": "ce224_n4_q13", "level": "hieu_ap_dung", "topic": "Dung lượng bộ đệm khi mất mạng (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21); CE224_De_A.docx, câu 25", "question": "Một nút IoT đo môi trường sinh đều 4 bản ghi/s (mỗi bản ghi 25 byte). Nếu mất kết nối mạng đúng 45 giây và trước đó đệm rỗng, cần ít nhất bao nhiêu bản ghi và bao nhiêu byte trống?", "image": null, "options": ["180 bản ghi và 4500 byte", "180 bản ghi và 1800 byte", "120 bản ghi và 3000 byte", "200 bản ghi và 5000 byte"], "answer_index": 0, "explanation": "Số bản ghi phát sinh trong 45 s = 4 × 45 = 180 bản ghi. Tổng dung lượng cần thiết = 180 × 25 = 4500 byte.", "verified_by_script": true}, {"id": "ce224_n4_q14", "level": "hieu_ap_dung", "topic": "Phát hiện số bản tin bị mất theo sequence (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21); CE224_De_B.docx, câu 27", "question": "Một nút cảm biến gắn số thứ tự tăng liên tiếp 1 đơn vị (không quay vòng). Máy chủ nhận được các số 112, 113, 115, 118, 119 theo đúng thứ tự. Có tổng cộng bao nhiêu bản tin đã bị thiếu?", "image": null, "options": ["2 bản tin", "4 bản tin", "3 bản tin", "5 bản tin"], "answer_index": 2, "explanation": "Trong đoạn từ 112 đến 119 phải có đủ 8 số (112..119). Đã nhận 5 số nên bị thiếu 3 bản tin là các số 114, 116 và 117.", "verified_by_script": true}, {"id": "ce224_n4_q15", "level": "hieu_ap_dung", "topic": "Tổng tải nhận từ nhiều nút IoT (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21); CE224_De_B.docx, câu 28", "question": "Bốn nút cảm biến cùng gửi bản tin 60 byte cứ mỗi 250 ms về một gateway duy nhất. Mỗi giây gateway phải tiếp nhận tổng cộng bao nhiêu byte dữ liệu?", "image": null, "options": ["240 byte/s", "600 byte/s", "720 byte/s", "960 byte/s"], "answer_index": 3, "explanation": "Mỗi nút gửi 1000 / 250 = 4 gói/s. Tổng tải của 4 nút = 4 × 4 × 60 = 960 byte/s.", "verified_by_script": true}, {"id": "ce224_n4_q16", "level": "hieu_ap_dung", "topic": "Tính thời gian xả tồn đọng t_drain (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Khi có mạng trở lại, bộ đệm đang tồn 180 gói và nút vẫn tiếp tục sinh mới 2 gói/s. Nếu đường truyền gửi được 8 gói/s, cần bao lâu để dọn sạch hoàn toàn tồn đọng?", "image": null, "options": ["22,5 s", "30 s", "90 s", "45 s"], "answer_index": 1, "explanation": "Tốc độ dọn ròng là send_rate - arrival_rate = 8 - 2 = 6 gói/s. Do đó t_drain = 180 / 6 = 30 s.", "verified_by_script": true}, {"id": "ce224_n4_q17", "level": "hieu_ap_dung", "topic": "Tính dòng trung bình hai chế độ (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23); CE224_De_A.docx, câu 28", "question": "Một cảm biến không dây lặp lại chu kỳ 20 s: hoạt động tốn 30 mA trong 2 s và ngủ tốn 1 mA trong 18 s. Dòng điện trung bình I_avg của thiết bị là bao nhiêu?", "image": null, "options": ["15,5 mA", "4,8 mA", "3,9 mA", "3,0 mA"], "answer_index": 2, "explanation": "Điện lượng một chu kỳ = 30 × 2 + 1 × 18 = 60 + 18 = 78 mA·s. Dòng trung bình I_avg = 78 / 20 = 3,9 mA.", "verified_by_script": true}, {"id": "ce224_n4_q18", "level": "hieu_ap_dung", "topic": "Tính dòng trung bình tối đa từ dung lượng pin (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23); CE224_De_B.docx, câu 1", "question": "Một thiết bị đeo tay dùng pin lý tưởng 600 mAh và phải hoạt động liên tục tối thiểu 120 giờ giữa hai lần sạc. Dòng tiêu thụ trung bình tối đa cho phép là bao nhiêu?", "image": null, "options": ["10 mA", "5 mA", "6 mA", "4 mA"], "answer_index": 1, "explanation": "I_avg,max = 600 mAh / 120 h = 5 mA.", "verified_by_script": true}, {"id": "ce224_n4_q19", "level": "hieu_ap_dung", "topic": "Ước lượng thời gian pin ba chế độ (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Chu kỳ 10 s gồm: đo 10 mA (1 s), gửi 35 mA (1 s) và ngủ 0,5 mA (8 s). Với pin lý tưởng 980 mAh, thời gian hoạt động ước lượng là bao nhiêu giờ?", "image": null, "options": ["200 giờ", "196 giờ", "245 giờ", "180 giờ"], "answer_index": 0, "explanation": "Điện lượng mỗi chu kỳ = 10 × 1 + 35 × 1 + 0,5 × 8 = 49 mA·s. I_avg = 49 / 10 = 4,9 mA. Thời gian pin = 980 / 4,9 = 200 giờ.", "verified_by_script": true}, {"id": "ce224_n4_q20", "level": "hieu_ap_dung", "topic": "Tính cận trên trễ lấy mẫu định kỳ (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25)", "question": "Hệ thống đọc trạng thái cảm biến khói mỗi 15 ms, yêu cầu xác nhận 3 mẫu liên tiếp giống nhau, sau đó xử lý mất 4 ms và bật còi mất 2 ms. Cận trên thời gian phản hồi R_max bằng bao nhiêu?", "image": null, "options": ["45 ms", "47 ms", "36 ms", "51 ms"], "answer_index": 3, "explanation": "Áp dụng công thức R_max = T_sample × N_samples + T_proc + T_out = 15 × 3 + 4 + 2 = 45 + 6 = 51 ms.", "verified_by_script": true}, {"id": "ce224_n4_q21", "level": "hieu_ap_dung", "topic": "Tính lượng tồn sau mất mạng có sẵn backlog (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Trước khi mất mạng, nút IoT đã có sẵn 40 gói tồn trong bộ đệm. Mạng đứt đúng 50 s trong khi nút vẫn sinh đều 3 gói/s. Nếu mỗi gói dài 16 byte, lượng tồn ngay lúc có mạng lại là bao nhiêu?", "image": null, "options": ["150 gói (2400 byte)", "190 gói (3040 byte)", "120 gói (1920 byte)", "190 gói (1900 byte)"], "answer_index": 1, "explanation": "Tồn cuối = backlog_0 + r_in × t_off = 40 + 3 × 50 = 190 gói. Đổi ra byte: 190 × 16 = 3040 byte.", "verified_by_script": true}, {"id": "ce224_n4_q22", "level": "hieu_ap_dung", "topic": "Tính số bản tin mỗi phút khi tăng thời gian ngủ (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Một nút IoT đo 1 s, gửi 1 s rồi ngủ 13 s (mỗi chu kỳ gửi 1 bản tin). Trong một phút nút gửi bao nhiêu bản tin và tỷ lệ thời gian ở chế độ ngủ là bao nhiêu?", "image": null, "options": ["3 bản tin/phút và ngủ 80%", "5 bản tin/phút và ngủ 85%", "4 bản tin/phút và ngủ 86,7%", "4 bản tin/phút và ngủ 75%"], "answer_index": 2, "explanation": "Một chu kỳ dài 1 + 1 + 13 = 15 s. Số bản tin/phút = 60 / 15 = 4 bản tin. Tỷ lệ thời gian ngủ = 13 / 15 ≈ 86,7%.", "verified_by_script": true}, {"id": "ce224_n4_q23", "level": "hieu_ap_dung", "topic": "Kiểm tra điều kiện đạt hạn R_max ≤ D (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25)", "question": "Thiết bị đọc nút nhấn mỗi 25 ms, cần xác nhận 2 mẫu cùng mức, thời gian xử lý 5 ms và kích rơ-le 4 ms. Với hạn phản hồi D = 55 ms, kết luận nào chính xác?", "image": null, "options": ["Không đạt vì R_max = 59 ms, vượt hạn 4 ms", "Đạt vì R_max = 54 ms, còn dư 1 ms", "Đạt vì R_max = 50 ms, còn dư 5 ms", "Không đạt vì R_max = 64 ms, vượt hạn 9 ms"], "answer_index": 0, "explanation": "R_max = 25 × 2 + 5 + 4 = 59 ms. So với hạn D = 55 ms thì vượt hạn 4 ms nên chưa đạt.", "verified_by_script": true}, {"id": "ce224_n4_q24", "level": "hieu_ap_dung", "topic": "Số byte tồn đọng còn lại sau khi xả một phần (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Đệm đang chứa 150 gói tồn. Mạng có lại cho phép gửi 7 gói/s trong khi nút vẫn sinh 3 gói/s. Sau đúng 20 giây kể từ lúc có mạng lại, trong bộ đệm còn tồn bao nhiêu gói?", "image": null, "options": ["10 gói", "90 gói", "40 gói", "70 gói"], "answer_index": 3, "explanation": "backlog_final = backlog_initial + arrivals - sent = 150 + (3 × 20) - (7 × 20) = 150 + 60 - 140 = 70 gói.", "verified_by_script": true}, {"id": "ce224_n4_q25", "level": "van_dung", "topic": "Tính tốc độ gửi tối thiểu để xả hết tồn đọng (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Sau đợt mất mạng, nút IoT đang tồn 300 gói (mỗi gói 20 byte hữu ích). Cần xả sạch bộ đệm trong vòng 25 s trong khi vẫn tiếp tục sinh mới 4 gói/s. Tốc độ gửi hữu ích tối thiểu phải đạt là bao nhiêu?", "image": null, "options": ["12 gói/s (240 byte/s)", "14 gói/s (280 byte/s)", "16 gói/s (320 byte/s)", "20 gói/s (400 byte/s)"], "answer_index": 2, "explanation": "Tốc độ dọn ròng cần thiết = 300 / 25 = 12 gói/s. Cộng thêm tốc độ sinh mới 4 gói/s được 16 gói/s. Nhân 20 byte/gói thành 320 byte/s hữu ích.", "verified_by_script": true}, {"id": "ce224_n4_q26", "level": "van_dung", "topic": "So sánh hiệu quả tiết kiệm dòng gửi vs dòng ngủ (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Một nút IoT có chu kỳ 10 s: đo 10 mA (1 s), gửi 40 mA (1 s), ngủ 0,8 mA (8 s). Nếu giữ nguyên thời gian từng pha, so sánh việc cắt một nửa dòng gửi với cắt một nửa dòng ngủ cho kết quả nào?", "image": null, "options": ["Giảm nửa dòng gửi tiết kiệm 20 mA·s/chu kỳ, lớn hơn nhiều so với 3,2 mA·s của dòng ngủ", "Giảm nửa dòng ngủ tiết kiệm 20 mA·s/chu kỳ, lớn hơn nhiều so với 3,2 mA·s của dòng gửi", "Hai phương án tiết kiệm hoàn toàn bằng nhau là 6,4 mA·s mỗi chu kỳ", "Giảm nửa dòng gửi làm tăng dòng trung bình vì thời gian ngủ không đổi"], "answer_index": 0, "explanation": "Giảm nửa dòng gửi tiết kiệm (40 / 2) × 1 = 20 mA·s/chu kỳ. Giảm nửa dòng ngủ chỉ tiết kiệm (0,8 / 2) × 8 = 3,2 mA·s/chu kỳ.", "verified_by_script": true}, {"id": "ce224_n4_q27", "level": "van_dung", "topic": "Tối ưu dòng trung bình khi kéo dài thời gian ngủ (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Giữ nguyên pha đo 12 mA (1 s) và pha gửi 36 mA (1 s), còn pha ngủ dùng 0,5 mA. Nếu tăng thời gian ngủ từ 8 s lên 28 s (chu kỳ 30 s), dòng trung bình mới là bao nhiêu?", "image": null, "options": ["5,2 mA", "2,8 mA", "1,6 mA", "2,067 mA"], "answer_index": 3, "explanation": "Điện lượng chu kỳ 30 s = 12 × 1 + 36 × 1 + 0,5 × 28 = 12 + 36 + 14 = 62 mA·s. Suy ra I_avg = 62 / 30 ≈ 2,067 mA.", "verified_by_script": true}, {"id": "ce224_n4_q28", "level": "van_dung", "topic": "Tìm chu kỳ lấy mẫu nguyên lớn nhất để đạt hạn (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25)", "question": "Hệ thống an toàn cần xác nhận 3 mẫu cảm biến liên tiếp, thời gian xử lý là 6 ms và xuất tín hiệu mất 3 ms. Để đảm bảo cận trên R_max ≤ 60 ms, chu kỳ lấy mẫu nguyên lớn nhất có thể chọn là bao nhiêu?", "image": null, "options": ["16 ms", "17 ms", "18 ms", "20 ms"], "answer_index": 1, "explanation": "Giải bất đẳng thức 3 × T + 6 + 3 ≤ 60 ⇒ 3T ≤ 51 ⇒ T ≤ 17 ms. Giá trị nguyên lớn nhất là 17 ms.", "verified_by_script": true}, {"id": "ce224_n4_q29", "level": "van_dung", "topic": "Thiết kế chu kỳ lấy mẫu khi nghiệm lẻ (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12 (tr. 24–25)", "question": "Cần xác nhận 2 mẫu liên tiếp, xử lý 5 ms, bật đèn báo 4 ms và hạn phản hồi tối đa 48 ms. Chu kỳ lấy mẫu nguyên lớn nhất thỏa R_max ≤ D là bao nhiêu?", "image": null, "options": ["19 ms", "20 ms", "18 ms", "19,5 ms"], "answer_index": 0, "explanation": "Giải 2 × T + 5 + 4 ≤ 48 ⇒ 2T ≤ 39 ⇒ T ≤ 19,5 ms. Vì yêu cầu chu kỳ nguyên nên giá trị lớn nhất an toàn là 19 ms (cho R_max = 47 ms ≤ 48 ms).", "verified_by_script": true}, {"id": "ce224_n4_q30", "level": "van_dung", "topic": "Tổng hợp tải nhiều nút + mất mạng lên gateway (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Một gateway nhận dữ liệu từ 5 nút cảm biến, mỗi nút gửi 40 byte mỗi 500 ms. Nếu đường truyền từ gateway lên máy chủ đám mây bị ngắt trong 30 giây, bộ đệm trên gateway cần tối thiểu bao nhiêu byte để không mất dữ liệu mới đến?", "image": null, "options": ["6000 byte", "8000 byte", "12 000 byte", "24 000 byte"], "answer_index": 2, "explanation": "Mỗi nút gửi 2 gói/s nên 5 nút gửi 5 × 2 = 10 gói/s. Tốc độ byte vào gateway = 10 × 40 = 400 byte/s. Trong 30 s mất kết nối cần lưu 400 × 30 = 12 000 byte.", "verified_by_script": true}, {"id": "ce224_n4_q31", "level": "van_dung", "topic": "Phân tích kịch bản kết nối lại khi send_rate ≤ arrival_rate (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10 [MỞ RỘNG] (tr. 20–21)", "question": "Sau 40 s mất mạng (tồn 120 gói), mạng chập chờn chỉ cho gửi tối đa 2 gói/s trong khi nút vẫn sinh đều 3 gói/s. Sau 30 s ở trạng thái mạng chập chờn đó, điều gì xảy ra với lượng tồn?", "image": null, "options": ["Giảm xuống còn 60 gói vì đường truyền đã hoạt động lại", "Giảm xuống còn 90 gói do gửi được 60 gói trong 30 giây", "Giữ nguyên mức 120 gói vì có gửi đi liên tục", "Tăng lên 150 gói vì mỗi giây dư ròng thêm 1 gói"], "answer_index": 3, "explanation": "Mỗi giây có 3 gói vào nhưng chỉ 2 gói ra nên tồn đọng tăng ròng +1 gói/s. Sau 30 s: backlog = 120 + (3 - 2) × 30 = 150 gói.", "verified_by_script": true}, {"id": "ce224_n4_q32", "level": "van_dung", "topic": "Tích hợp dung lượng pin và thời gian gửi tối đa (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11 [MỞ RỘNG] (tr. 22–23)", "question": "Một nút IoT dùng pin lý tưởng 1200 mAh cần chạy tối thiểu 250 giờ (tương đương I_avg ≤ 4,8 mA). Mỗi chu kỳ 10 s gồm ngủ 0,8 mA suốt thời gian còn lại và phát vô tuyến 40 mA trong t_tx giây. Thời gian phát tối đa t_tx mỗi chu kỳ là bao nhiêu?", "image": null, "options": ["0,8 s", "1,02 s", "1,2 s", "1,5 s"], "answer_index": 1, "explanation": "Điện lượng tối đa cho phép trong chu kỳ 10 s là 4,8 × 10 = 48 mA·s. Ta có 40 × t_tx + 0,8 × (10 - t_tx) ≤ 48 ⇒ 39,2 × t_tx + 8 ≤ 48 ⇒ 39,2 × t_tx ≤ 40 ⇒ t_tx ≤ 40 / 39,2 ≈ 1,02 s.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_ce224_nhom_04_iot_pin_kiem_thu";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</html>

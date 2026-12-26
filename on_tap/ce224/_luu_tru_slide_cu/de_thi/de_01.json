@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "Thiết kế hệ thống nhúng",
+    "exam_id": "de_01",
+    "title": "Đề luyện thi số 01 — CE224",
+    "disclaimer": "Đề luyện tập do AI biên soạn",
+    "duration_minutes": 90,
+    "mc_points": 6,
+    "essay_points": 4
+  },
+  "multiple_choice": [
+    {
+      "id": "ce224_d01_q01",
+      "level": "nhan_biet",
+      "topic": "Hệ thống thời gian thực (Ch.1)",
+      "slide_ref": "Tuần 1, s8-s10",
+      "question": "Đặc điểm nào phân biệt rõ nhất hệ thống thời gian thực cứng (hard real-time) với hệ thống thời gian thực mềm (soft real-time)?",
+      "image": null,
+      "options": [
+        "Hệ cứng chỉ chạy trên vi điều khiển không có hệ điều hành",
+        "Hệ cứng bắt buộc hoàn thành trước hạn chót để tránh hậu quả nghiêm trọng",
+        "Hệ mềm luôn có tần số xung nhịp CPU cao hơn hệ cứng",
+        "Hệ mềm không cần sử dụng cơ chế ngắt từ thiết bị ngoại vi"
+      ],
+      "answer_index": 1,
+      "explanation": "Trong hệ thống thời gian thực cứng, việc trễ hạn chót (deadline) dẫn đến hỏng hệ thống hoặc mất an toàn nghiêm trọng, còn ở hệ mềm chỉ làm giảm chất lượng dịch vụ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q02",
+      "level": "hieu_ap_dung",
+      "topic": "Chuyển đổi ADC (Ch.1)",
+      "slide_ref": "Tuần 1, s17-s20",
+      "question": "Một bộ ADC 10-bit dùng điện áp tham chiếu Vref = 3,3 V đọc được mã số 620. Điện áp đầu vào xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "1,65 V",
+        "2,40 V",
+        "2,00 V",
+        "1,20 V"
+      ],
+      "answer_index": 2,
+      "explanation": "Với ADC 10-bit, độ phân giải là 3,3 / (1024 - 1) = 3,3 / 1023 ≈ 3,23 mV/mã. Do đó Vin ≈ 620 × 3,3 / 1023 ≈ 2,00 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q03",
+      "level": "nhan_biet",
+      "topic": "Polling vs Interrupt (Ch.1)",
+      "slide_ref": "Tuần 1, s28-s30",
+      "question": "Ưu điểm chính của cơ chế ngắt (interrupt) so với thăm dò (polling) khi xử lý sự kiện ngoại vi xảy ra thưa thớt là gì?",
+      "image": null,
+      "options": [
+        "Không cần cấu hình bất kỳ thanh ghi điều khiển nào",
+        "Giảm hoàn toàn độ phức tạp của mã nguồn chương trình",
+        "Cho phép CPU bỏ qua việc lưu ngữ cảnh khi chuyển hàm",
+        "CPU không lãng phí chu kỳ kiểm tra liên tục khi chờ sự kiện"
+      ],
+      "answer_index": 3,
+      "explanation": "Với polling, CPU phải lặp liên tục để kiểm tra cờ trạng thái dù chưa có dữ liệu; với interrupt, CPU chỉ tạm dừng để phục vụ khi phần cứng thực sự phát yêu cầu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q04",
+      "level": "nhan_biet",
+      "topic": "Pipeline Cortex-M4 (Ch.3)",
+      "slide_ref": "Tuần 3, s12-s15",
+      "question": "Bộ vi xử lý ARM Cortex-M4 sử dụng đường ống lệnh (pipeline) gồm 3 tầng nào?",
+      "image": null,
+      "options": [
+        "Fetch, Decode, Execute",
+        "Fetch, Execute, Write-back",
+        "Decode, Memory, Write-back",
+        "Issue, Execute, Retire"
+      ],
+      "answer_index": 0,
+      "explanation": "Đường ống cơ bản của ARM Cortex-M4 gồm 3 tầng nối tiếp là Fetch (nạp lệnh), Decode (giải mã) và Execute (thực thi).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q05",
+      "level": "nhan_biet",
+      "topic": "Tập lệnh Thumb-2 (Ch.3)",
+      "slide_ref": "Tuần 3, s8-s10",
+      "question": "Mục tiêu thiết kế chính của tập lệnh Thumb-2 trên dòng ARM Cortex-M là gì?",
+      "image": null,
+      "options": [
+        "Thay thế hoàn toàn thanh ghi 32-bit bằng thanh ghi 8-bit",
+        "Loại bỏ mọi lệnh rẽ nhánh có điều kiện trong mã máy",
+        "Cân bằng mật độ mã cao và hiệu năng xử lý 32-bit",
+        "Tăng dung lượng bộ nhớ Flash cần thiết cho mỗi hàm"
+      ],
+      "answer_index": 2,
+      "explanation": "Thumb-2 kết hợp linh hoạt lệnh 16-bit và 32-bit, giúp tiết kiệm bộ nhớ chương trình (mật độ mã cao) mà vẫn đạt hiệu năng gần tương đương tập lệnh ARM 32-bit.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q06",
+      "level": "van_dung",
+      "topic": "Ánh xạ địa chỉ Cache (Ch.3)",
+      "slide_ref": "Tuần 3, s32-s38",
+      "question": "Một bộ nhớ cache kết hợp tập hợp 2 đường (2-way set-associative) có dung lượng 16 KB, kích thước khối 32 byte, địa chỉ 32-bit. Số bit (Tag, Index, Offset) lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "18, 9, 5",
+        "19, 8, 5",
+        "20, 7, 5",
+        "19, 7, 6"
+      ],
+      "answer_index": 1,
+      "explanation": "Offset = log2(32) = 5 bit. Số tập hợp (set) = 16384 / (32 × 2) = 256 nên Index = log2(256) = 8 bit. Tag = 32 - 8 - 5 = 19 bit.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q07",
+      "level": "nhan_biet",
+      "topic": "Bus AMBA trên STM32F407 (Ch.4)",
+      "slide_ref": "Tuần 4, s10-s14",
+      "question": "Trong kiến trúc bus của STM32F407, cầu nối APB (Advanced Peripheral Bus) chủ yếu phục vụ nhóm khối nào?",
+      "image": null,
+      "options": [
+        "Kết nối trực tiếp lõi CPU với bộ nhớ Flash ở tốc độ tối đa",
+        "Truyền dữ liệu song song giữa các kênh DMA và SRAM chính",
+        "Cấp xung nhịp riêng cho bộ đồng xử lý dấu phẩy động FPU",
+        "Kết nối các ngoại vi tốc độ thấp như UART, I2C và Timer"
+      ],
+      "answer_index": 3,
+      "explanation": "APB là bus tốc độ thấp và tiết kiệm năng lượng hơn AHB, được dùng cho các ngoại vi như UART, I2C, SPI và Timer.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q08",
+      "level": "hieu_ap_dung",
+      "topic": "Tính thời gian truyền UART (Ch.4)",
+      "slide_ref": "Tuần 4, s28-s32",
+      "question": "Truyền 5760 byte dữ liệu qua giao tiếp UART cấu hình 115200 bps, định dạng khung 8N1 (1 start, 8 data, 0 parity, 1 stop) mất bao lâu?",
+      "image": null,
+      "options": [
+        "0,50 giây",
+        "0,40 giây",
+        "0,80 giây",
+        "1,00 giây"
+      ],
+      "answer_index": 0,
+      "explanation": "Mỗi byte ở chế độ 8N1 gồm 10 bit (1 start + 8 data + 1 stop). Tổng số bit = 5760 × 10 = 57600 bit. Thời gian truyền = 57600 / 115200 = 0,50 giây.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q09",
+      "level": "hieu_ap_dung",
+      "topic": "Chế độ GPIO Open-Drain (Ch.4)",
+      "slide_ref": "Tuần 4, s22-s25",
+      "question": "Tại sao chân GPIO cấu hình ngõ ra Open-Drain cần có điện trở kéo lên (pull-up resistor) để tạo mức logic cao?",
+      "image": null,
+      "options": [
+        "Vì transistor kéo lên bên trong luôn được dẫn liên tục",
+        "Vì ngõ ra chỉ có thể kéo xuống mass hoặc thả nổi trở kháng cao",
+        "Vì điện trở kéo lên giúp tăng gấp đôi điện áp nguồn cấp",
+        "Vì chế độ này không cho phép kết nối nhiều thiết bị chung đường"
+      ],
+      "answer_index": 1,
+      "explanation": "Ngõ ra Open-Drain chỉ có transistor kéo xuống (N-MOS) tới GND; khi ngắt dẫn, chân ở trạng thái trở kháng cao (Hi-Z) nên cần pull-up để kéo lên mức cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q10",
+      "level": "nhan_biet",
+      "topic": "Từ khóa volatile trong C nhúng (Ch.5)",
+      "slide_ref": "Tuần 5, s20-s22",
+      "question": "Từ khóa volatile trong ngôn ngữ C nhúng có tác dụng gì đối với trình biên dịch?",
+      "image": null,
+      "options": [
+        "Bắt buộc cấp phát biến nằm cố định trong vùng bộ nhớ Heap",
+        "Tự động khóa ngắt mỗi khi chương trình truy cập biến đó",
+        "Ngăn trình biên dịch tối ưu hóa bỏ qua lần đọc hoặc ghi biến",
+        "Nén kích thước biến xuống một nửa để tiết kiệm thanh ghi"
+      ],
+      "answer_index": 2,
+      "explanation": "volatile báo cho trình biên dịch rằng giá trị biến có thể thay đổi bất ngờ ngoài luồng code hiện tại (do phần cứng hoặc ISR), nên phải đọc/ghi trực tiếp bộ nhớ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q11",
+      "level": "nhan_biet",
+      "topic": "Toolchain biên dịch chéo (Ch.5)",
+      "slide_ref": "Tuần 5, s10-s13",
+      "question": "Trong quy trình biên dịch arm-none-eabi-gcc, giai đoạn nào tạo ra file thực thi chứa đầy đủ thông tin địa chỉ theo linker script?",
+      "image": null,
+      "options": [
+        "Tiền xử lý (Preprocessing) tạo file .i",
+        "Biên dịch (Compilation) tạo file .s",
+        "Hợp dịch (Assembly) tạo file .o",
+        "Liên kết (Linking) tạo file .elf"
+      ],
+      "answer_index": 3,
+      "explanation": "Linker kết hợp các file đối tượng (.o) và thư viện dựa trên linker script để ánh xạ vùng nhớ Flash/RAM, xuất ra file .elf.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q12",
+      "level": "hieu_ap_dung",
+      "topic": "Căn lề bộ nhớ struct (Ch.5)",
+      "slide_ref": "Tuần 5, s16-s18",
+      "question": "Trên kiến trúc ARM Cortex-M4 32-bit (int 4 byte, căn lề mặc định), kích thước của struct { char a; int b; char c; } là bao nhiêu byte?",
+      "image": null,
+      "options": [
+        "12 byte",
+        "6 byte",
+        "8 byte",
+        "9 byte"
+      ],
+      "answer_index": 0,
+      "explanation": "Trường a chiếm 1 byte kèm 3 byte padding để b bắt đầu ở địa chỉ chia hết cho 4; b chiếm 4 byte; c chiếm 1 byte kèm 3 byte padding cuối để tổng kích thước chia hết cho 4: 1 + 3 + 4 + 1 + 3 = 12 byte.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q13",
+      "level": "nhan_biet",
+      "topic": "RTOS & Chuyển ngữ cảnh (Ch.6)",
+      "slide_ref": "Tuần 6, s16-s19",
+      "question": "Cấu trúc dữ liệu TCB (Task Control Block) trong RTOS lưu trữ thông tin quan trọng nào của mỗi tác vụ?",
+      "image": null,
+      "options": [
+        "Toàn bộ mã nguồn C chưa qua biên dịch của tác vụ",
+        "Con trỏ ngăn xếp, trạng thái và mức ưu tiên của tác vụ",
+        "Bảng địa chỉ vật lý của tất cả ngoại vi trên chip",
+        "Số lượng chu kỳ xung nhịp trung bình của bộ nhớ Flash"
+      ],
+      "answer_index": 1,
+      "explanation": "TCB là hồ sơ quản lý của mỗi tác vụ, tối thiểu lưu con trỏ ngăn xếp (stack pointer), trạng thái hiện tại, mức ưu tiên và các tham số định thời.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Đảo ngược ưu tiên (Ch.6)",
+      "slide_ref": "Tuần 6, s35-s38",
+      "question": "Cơ chế kế thừa ưu tiên (priority inheritance) giải quyết hiện tượng đảo ngược ưu tiên bằng cách nào?",
+      "image": null,
+      "options": [
+        "Cấm hoàn toàn tác vụ ưu tiên cao sử dụng chung mutex",
+        "Chấm dứt ngay lập tức tác vụ ưu tiên thấp đang giữ tài nguyên",
+        "Tạm nâng ưu tiên tác vụ giữ khóa lên bằng tác vụ đang chờ",
+        "Chuyển tất cả tác vụ trong hệ thống sang chạy không chiếm quyền"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi tác vụ ưu tiên cao bị chặn bởi mutex mà tác vụ ưu tiên thấp đang giữ, tác vụ thấp tạm thời kế thừa mức ưu tiên cao để nhanh chóng nhả khóa, ngăn tác vụ trung bình chen ngang.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q15",
+      "level": "van_dung",
+      "topic": "Biên Liu-Layland RM (Ch.6)",
+      "slide_ref": "Tuần 6, s27-s30",
+      "question": "Ngưỡng sử dụng CPU đủ (sufficient bound) theo định lý Liu-Layland của định thời Rate Monotonic cho n = 4 tác vụ tuần hoàn xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "100,0%",
+        "69,3%",
+        "82,8%",
+        "75,7%"
+      ],
+      "answer_index": 3,
+      "explanation": "Công thức biên Liu-Layland là U(n) = n × (2^(1/n) - 1). Thay n = 4: 4 × (2^0,25 - 1) ≈ 0,7568 tức xấp xỉ 75,7%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q16",
+      "level": "nhan_biet",
+      "topic": "Phân biệt Parallel và Concurrent (Ch.7)",
+      "slide_ref": "Tuần 7, s10-s12",
+      "question": "Điểm khác biệt cốt lõi giữa thực thi song song (parallelism) và thực thi đồng thời (concurrency) là gì?",
+      "image": null,
+      "options": [
+        "Song song chạy thật trên nhiều lõi, đồng thời xen kẽ trên một lõi",
+        "Đồng thời bắt buộc dùng nhiều chip, song song chỉ cần một lõi",
+        "Song song không bao giờ xảy ra xung đột khi truy cập bộ nhớ chung",
+        "Đồng thời chỉ áp dụng được cho hệ thống nhúng không có RTOS"
+      ],
+      "answer_index": 0,
+      "explanation": "Parallelism yêu cầu nhiều đơn vị thực thi (nhiều lõi) làm việc cùng một thời điểm vật lý; concurrency có thể đạt được nhờ lập lịch xen kẽ nhiều tác vụ trên một lõi đơn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Giao thức nhất quán cache MESI (Ch.7)",
+      "slide_ref": "Tuần 7, s24-s27",
+      "question": "Trong giao thức MESI, khi một lõi muốn ghi vào dòng cache đang ở trạng thái Shared (S), lõi đó cần thực hiện hành động gì?",
+      "image": null,
+      "options": [
+        "Ghi trực tiếp mà không thông báo cho bất kỳ lõi nào khác",
+        "Phát yêu cầu vô hiệu hóa bản sao ở các lõi khác rồi chuyển Modified",
+        "Xóa toàn bộ bộ nhớ chính trước khi cập nhật dữ liệu mới",
+        "Chuyển dòng cache về trạng thái Exclusive rồi bỏ qua phép ghi"
+      ],
+      "answer_index": 1,
+      "explanation": "Ở trạng thái Shared, nhiều lõi có thể đang giữ bản sao giống nhau. Lõi ghi phải phát tín hiệu invalidate để hủy bản sao ở các lõi khác trước khi chuyển sang Modified.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q18",
+      "level": "van_dung",
+      "topic": "Định luật Amdahl (Ch.7)",
+      "slide_ref": "Tuần 7, s5-s8",
+      "question": "Một chương trình nhúng có 25% thời gian chạy tuần tự và 75% có thể song song hóa hoàn toàn. Theo định luật Amdahl, hệ số tăng tốc khi dùng N = 8 lõi là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4,00 lần",
+        "2,50 lần",
+        "2,91 lần",
+        "3,20 lần"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp dụng S(N) = 1 / (s + (1 - s) / N) với s = 0,25 và N = 8: S(8) = 1 / (0,25 + 0,75 / 8) = 1 / 0,34375 ≈ 2,91 lần.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Giao tiếp I2C (Ch.8)",
+      "slide_ref": "Tuần 8, s18-s21",
+      "question": "Trong giao thức I2C, tín hiệu điều kiện START được phát hiện khi nào?",
+      "image": null,
+      "options": [
+        "Đường dữ liệu SDA chuyển từ mức thấp lên mức cao khi SCL ở mức thấp",
+        "Đường xung nhịp SCL chuyển từ mức cao xuống mức thấp khi SDA ở mức thấp",
+        "Đường dữ liệu SDA chuyển từ mức thấp lên mức cao khi SCL ở mức cao",
+        "Đường dữ liệu SDA chuyển từ mức cao xuống mức thấp khi SCL ở mức cao"
+      ],
+      "answer_index": 3,
+      "explanation": "Trong lúc truyền dữ liệu bình thường SDA chỉ đổi khi SCL thấp; riêng điều kiện START xảy ra khi SDA đi từ cao xuống thấp trong lúc SCL đang giữ mức cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q20",
+      "level": "nhan_biet",
+      "topic": "So sánh SPI và I2C (Ch.8)",
+      "slide_ref": "Tuần 8, s15-s22",
+      "question": "Phát biểu nào sau đây đúng khi so sánh SPI với I2C ở cấu hình cơ bản?",
+      "image": null,
+      "options": [
+        "SPI hỗ trợ song công toàn phần và dùng chân chọn chip riêng",
+        "I2C luôn đạt tốc độ truyền bit tối đa cao hơn giao tiếp SPI",
+        "SPI chỉ cần đúng hai dây tín hiệu cho mọi số lượng slave",
+        "I2C không có cơ chế xác nhận ACK sau mỗi byte dữ liệu"
+      ],
+      "answer_index": 0,
+      "explanation": "SPI dùng MOSI và MISO riêng nên truyền song công toàn phần (full-duplex) và chọn slave bằng đường SS/CS riêng; còn I2C bán song công, 2 dây và có bit ACK.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q21",
+      "level": "van_dung",
+      "topic": "Phân xử bus CAN (Ch.8)",
+      "slide_ref": "Tuần 8, s24-s28",
+      "question": "Hai nút trên bus CAN đồng thời gửi khung dữ liệu có mã định danh chuẩn 11-bit lần lượt là 0x108 và 0x112. Nút nào giành được quyền truyền?",
+      "image": null,
+      "options": [
+        "Nút có ID 0x112 vì giá trị số lớn hơn được ưu tiên",
+        "Nút có ID 0x108 vì có bit trội 0 xuất hiện sớm hơn",
+        "Cả hai nút đều dừng vĩnh viễn cho đến khi reset nguồn",
+        "Không xác định được vì CAN phân xử theo thứ tự ngẫu nhiên"
+      ],
+      "answer_index": 1,
+      "explanation": "Trong CAN, bit 0 là trội (dominant) thắng bit 1 lặn (recessive). Vì 0x108 < 0x112 nên tại bit khác nhau đầu tiên tính từ MSB, nút 0x108 phát bit 0 và thắng quyền truyền.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Mô hình chữ V trong thiết kế (Ch.9)",
+      "slide_ref": "Tuần 9, s6-s8",
+      "question": "Trong mô hình V (V-model), pha thiết kế chi tiết phần mềm (detailed design) ở nhánh trái tương ứng với pha kiểm thử nào ở nhánh phải?",
+      "image": null,
+      "options": [
+        "Kiểm thử chấp nhận hệ thống (Acceptance testing)",
+        "Kiểm thử tích hợp toàn hệ thống (System testing)",
+        "Kiểm thử đơn vị mô-đun (Unit testing)",
+        "Khảo sát yêu cầu người dùng (Requirements capture)"
+      ],
+      "answer_index": 2,
+      "explanation": "Trong mô hình V, mỗi mức thiết kế ở nhánh trái đối xứng với mức kiểm thử tương ứng ở nhánh phải: thiết kế chi tiết đối ứng kiểm thử đơn vị (unit testing).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Bộ điều nhiệt hysteresis (Ch.9)",
+      "slide_ref": "Tuần 9, s22-s25",
+      "question": "Mục đích chính của việc đưa dải trễ (hysteresis) vào máy trạng thái bộ điều nhiệt (thermostat) là gì?",
+      "image": null,
+      "options": [
+        "Giảm độ chính xác đo của cảm biến nhiệt độ xuống một nửa",
+        "Buộc rơ-le đóng ngắt liên tục theo tần số lấy mẫu ADC",
+        "Loại bỏ hoàn toàn nhu cầu so sánh nhiệt độ đặt trước",
+        "Tránh hiện tượng bật tắt liên tục quanh ngưỡng nhiệt độ"
+      ],
+      "answer_index": 3,
+      "explanation": "Dải trễ tạo hai ngưỡng bật và tắt riêng biệt (ví dụ bật dưới 24°C, tắt trên 26°C), ngăn nhiễu nhỏ làm rơ-le hoặc thiết bị chấp hành đóng ngắt liên tục.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q24",
+      "level": "van_dung",
+      "topic": "Chống dội phím bằng FSM (Ch.9)",
+      "slide_ref": "Tuần 9, s28-s32",
+      "question": "Khi thiết kế FSM chống dội nút nhấn (debounce), vì sao nên dùng thêm trạng thái chờ kiểm chứng (wait/confirm) kết hợp bộ định thời thay vì chuyển ngay từ IDLE sang PRESSED?",
+      "image": null,
+      "options": [
+        "Lọc các xung nhiễu cơ học ngắn trong vài mili giây đầu",
+        "Tăng gấp đôi số lượng ngắt ngoài mà CPU phải xử lý",
+        "Cho phép nút nhấn hoạt động mà không cần điện trở kéo",
+        "Giảm số trạng thái tối đa của FSM xuống còn một trạng thái"
+      ],
+      "answer_index": 0,
+      "explanation": "Tiếp điểm cơ học thường rung dội trong vài mili giây khi nhấn/nhả. Trạng thái chờ theo timer xác nhận mức logic ổn định rồi mới ghi nhận sự kiện nhấn hợp lệ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q25",
+      "level": "nhan_biet",
+      "topic": "Yếu tố kiến trúc hệ thống (Ch.2)",
+      "slide_ref": "Chương 2, tr.3–7",
+      "question": "Trong phân loại kiến trúc hệ thống nhúng, yếu tố 'Allocation' biểu thị điều gì?",
+      "image": null,
+      "options": [
+        "Ánh xạ các khối phần mềm xuống phần cứng hoặc ngoại vi cụ thể",
+        "Danh sách toàn bộ thư viện hàm chuẩn của trình biên dịch C",
+        "Thứ tự ưu tiên các mức ngắt cứng trong bộ điều khiển NVIC",
+        "Số lượng cổng logic tích hợp trên một đế bán dẫn silicon"
+      ],
+      "answer_index": 0,
+      "explanation": "Allocation mô tả việc phân bổ hoặc ánh xạ các thành phần phần mềm (ví dụ tác vụ điều khiển) xuống phần cứng thực thi như MCU hay timer/PWM.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Address Bus & Không gian địa chỉ (Ch.2)",
+      "slide_ref": "Chương 2, tr.30",
+      "question": "Một vi điều khiển có Address Bus rộng 20 bit và mỗi ô nhớ chứa 1 byte. Dung lượng bộ nhớ tối đa mà CPU đánh địa chỉ trực tiếp là bao nhiêu?",
+      "image": null,
+      "options": [
+        "512 KiB",
+        "1 MiB",
+        "2 MiB",
+        "4 MiB"
+      ],
+      "answer_index": 1,
+      "explanation": "Số ô nhớ tối đa là 2^20 = 1.048.576 byte, tương đương 1 MiB. Address Bus truyền 1 chiều từ CPU phát ra.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Cô lập điện bằng Opto-isolator (Ch.2)",
+      "slide_ref": "Chương 2, tr.45–47",
+      "question": "Khi dùng Opto-isolator để ngăn nhiễu từ rơ-le công suất tác động ngược về chân GPIO của MCU, tín hiệu đi qua linh kiện bằng môi trường nào?",
+      "image": null,
+      "options": [
+        "Sóng vô tuyến tần số cao trên mạch in",
+        "Tụ điện gốm ghép nối trực tiếp hai nguồn",
+        "Ánh sáng giữa LED hồng ngoại và phototransistor",
+        "Biến áp hạ áp dùng chung lõi sắt nối đất"
+      ],
+      "answer_index": 2,
+      "explanation": "Opto-isolator cách ly hoàn toàn về điện giữa hai phía bằng cách phát sáng từ LED hồng ngoại (phía MCU) sang phototransistor (phía công suất).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q28",
+      "level": "van_dung",
+      "topic": "Tín hiệu PWM (Ch.2)",
+      "slide_ref": "Chương 2, tr.41–42",
+      "question": "Tín hiệu PWM điều khiển độ sáng LED có chu kỳ T = 2 ms và thời gian mức cao Ton = 0,7 ms. Hệ số công tác (Duty Cycle) và tần số của xung lần lượt là?",
+      "image": null,
+      "options": [
+        "70% và 250 Hz",
+        "35% và 2 kHz",
+        "65% và 500 Hz",
+        "35% và 500 Hz"
+      ],
+      "answer_index": 3,
+      "explanation": "Duty Cycle D = (0,7 / 2) × 100% = 35%. Tần số xung f = 1 / 0,002 s = 500 Hz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q29",
+      "level": "nhan_biet",
+      "topic": "Ba mức phần mềm nhúng (Ch.1)",
+      "slide_ref": "Tuần 1, s15",
+      "question": "Trong ba mức phần mềm nhúng, lớp nào đóng vai trò trừu tượng hóa phần cứng để ứng dụng truy cập ngoại vi thuận tiện hơn?",
+      "image": null,
+      "options": [
+        "Trình điều khiển và hệ điều hành (Firmware/OS)",
+        "Bộ nguồn tuyến tính chuyển mạch DC-DC",
+        "Mạch dao động thạch anh ngoài tốc độ cao",
+        "Cổng logic tổ hợp mắc trực tiếp với cảm biến"
+      ],
+      "answer_index": 0,
+      "explanation": "Phần mềm hệ thống (driver/RTOS/HAL) nằm giữa phần cứng và ứng dụng, giúp che giấu chi tiết thanh ghi cấp thấp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q30",
+      "level": "hieu_ap_dung",
+      "topic": "Tính hiệu năng Cache AMAT (Ch.3)",
+      "slide_ref": "Tuần 3, s29",
+      "question": "Một hệ thống có thời gian trúng cache là 1 chu kỳ, tỷ lệ trượt cache là 8% và phạt trượt (miss penalty) là 25 chu kỳ. Thời gian truy cập bộ nhớ trung bình (AMAT) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "2,0 chu kỳ",
+        "3,0 chu kỳ",
+        "3,5 chu kỳ",
+        "4,2 chu kỳ"
+      ],
+      "answer_index": 1,
+      "explanation": "Áp dụng AMAT = Hit Time + Miss Rate × Miss Penalty = 1 + 0,08 × 25 = 1 + 2 = 3,0 chu kỳ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q31",
+      "level": "nhan_biet",
+      "topic": "ART Accelerator trên STM32F407 (Ch.3)",
+      "slide_ref": "Tuần 3, s31–s33",
+      "question": "ART Accelerator trên vi điều khiển STM32F407 được thiết kế nhằm mục đích chính nào?",
+      "image": null,
+      "options": [
+        "Thay thế hoàn toàn bộ nhớ SRAM nội bằng Flash",
+        "Tăng độ phân giải của bộ chuyển đổi ADC lên 16-bit",
+        "Tăng tốc đọc lệnh từ Flash ở tần số CPU cao",
+        "Chuyển đổi tự động giao thức UART sang CAN bus"
+      ],
+      "answer_index": 2,
+      "explanation": "ART Accelerator dùng bộ đệm nạp trước và cơ chế nhớ đệm lệnh/dữ liệu để CPU đọc lệnh từ Flash hiệu quả hơn ở xung nhịp cao (tới 168 MHz).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q32",
+      "level": "hieu_ap_dung",
+      "topic": "Linker Script trên nhúng (Ch.4)",
+      "slide_ref": "Tuần 4, s19–s20",
+      "question": "Trong chương trình C trên STM32F407, phân vùng nào thường được đặt trong Flash nhưng được mã khởi động (startup) sao chép giá trị khởi tạo sang SRAM khi reset?",
+      "image": null,
+      "options": [
+        "Vùng mã lệnh thực thi (.text)",
+        "Vùng hằng số chỉ đọc (.rodata)",
+        "Vùng biến chưa khởi tạo (.bss)",
+        "Vùng biến toàn cục có giá trị đầu (.data)"
+      ],
+      "answer_index": 3,
+      "explanation": "Biến toàn cục có khởi tạo (.data) phải lưu giá trị ban đầu trong Flash (không mất điện) và được chép sang SRAM lúc khởi động để có thể sửa đổi khi chạy.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q33",
+      "level": "nhan_biet",
+      "topic": "Phân biệt Scratchpad và Cache (Ch.4)",
+      "slide_ref": "Tuần 4, s14–s15",
+      "question": "Điểm khác biệt cốt lõi giữa bộ nhớ Scratchpad (SPM) và Cache phần cứng là gì?",
+      "image": null,
+      "options": [
+        "Scratchpad do phần mềm quản lý trực tiếp địa chỉ",
+        "Scratchpad bắt buộc phải làm tươi điện tích định kỳ",
+        "Cache không thể đặt trên cùng chip với CPU chính",
+        "Cache luôn có thời gian truy cập hoàn toàn tất định"
+      ],
+      "answer_index": 0,
+      "explanation": "Khác với cache tự động ánh xạ bằng phần cứng (khó dự đoán độ trễ xấu nhất), Scratchpad được phần mềm/linker quản lý trực tiếp nên có tính tất định cao.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q34",
+      "level": "hieu_ap_dung",
+      "topic": "Mô hình DFG/CDFG & SSA (Ch.5)",
+      "slide_ref": "Tuần 5, s4–s8",
+      "question": "Mục đích chính của dạng gán đơn tĩnh (SSA) trong đồ thị luồng dữ liệu (DFG) khi tối ưu mã nhúng là gì?",
+      "image": null,
+      "options": [
+        "Loại bỏ hoàn toàn mọi biến cục bộ khỏi ngăn xếp",
+        "Mỗi biến chỉ được gán một lần để rõ phụ thuộc",
+        "Giảm kích thước Flash bằng cách nén mọi hằng số",
+        "Chuyển đổi tự động chương trình đa luồng sang đơn luồng"
+      ],
+      "answer_index": 1,
+      "explanation": "Trong SSA, mỗi biến chỉ nhận giá trị một lần duy nhất giúp trình biên dịch phân tích chính xác phụ thuộc dữ liệu và cấp phát thanh ghi hiệu quả.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q35",
+      "level": "nhan_biet",
+      "topic": "Deadlock trong đa nhiệm (Ch.6)",
+      "slide_ref": "Tuần 6, s16–s18",
+      "question": "Tình huống nào mô tả đúng hiện tượng bế tắc (deadlock) giữa hai tác vụ T1 và T2 trong RTOS?",
+      "image": null,
+      "options": [
+        "T1 liên tục bị ngắt cứng chiếm quyền ưu tiên cao hơn",
+        "T2 thực thi quá hạn chót vì xung nhịp CPU quá thấp",
+        "T1 giữ mutex X chờ Y trong khi T2 giữ Y chờ X",
+        "Cả T1 và T2 cùng ghi vào hai ô nhớ khác nhau trên SRAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Deadlock xảy ra khi xuất hiện vòng chờ tài nguyên khép kín: T1 giữ tài nguyên mà T2 cần và ngược lại, khiến cả hai đứng chờ vô hạn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q36",
+      "level": "van_dung",
+      "topic": "Giới hạn Liu-Layland cho RM (Ch.6)",
+      "slide_ref": "Tuần 6, s30–s32",
+      "question": "Theo định lý Liu-Layland cho lập lịch Rate Monotonic (RM) với n = 3 tác vụ tuần hoàn độc lập, biên độ sử dụng CPU tối thiểu đảm bảo lập lịch được là xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "69,3%",
+        "75,7%",
+        "82,8%",
+        "78,0%"
+      ],
+      "answer_index": 3,
+      "explanation": "Với n = 3, U_RM = 3 × (2^(1/3) − 1) ≈ 3 × 0,2599 ≈ 0,7798, tức khoảng 78,0%.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q37",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Amdahl (Ch.7)",
+      "slide_ref": "Tuần 7, s4–s5",
+      "question": "Một thuật toán nhúng có 20% phần tuần tự bắt buộc và 80% song song hóa hoàn toàn. Khi chạy trên bộ xử lý 4 lõi, hệ số tăng tốc tối đa theo Amdahl là bao nhiêu?",
+      "image": null,
+      "options": [
+        "2,5 lần",
+        "3,2 lần",
+        "4,0 lần",
+        "1,8 lần"
+      ],
+      "answer_index": 0,
+      "explanation": "S = 1 / (s + (1 − s)/N) = 1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5 lần.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_q38",
+      "level": "nhan_biet",
+      "topic": "Phân biệt mô hình OSI & giao thức (Ch.8)",
+      "slide_ref": "Tuần 8, s8–s11",
+      "question": "Trong mô hình OSI 7 lớp, lớp nào chịu trách nhiệm đóng gói dữ liệu thành khung (frame) và điều khiển truy cập môi trường truyền (MAC)?",
+      "image": null,
+      "options": [
+        "Lớp Mạng (Network Layer)",
+        "Lớp Liên kết dữ liệu (Data Link Layer)",
+        "Lớp Giao vận (Transport Layer)",
+        "Lớp Phiên (Session Layer)"
+      ],
+      "answer_index": 1,
+      "explanation": "Lớp Data Link (tầng 2) đảm nhiệm tạo khung (framing), kiểm lỗi cơ bản và điều khiển truy cập đường truyền (MAC).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q39",
+      "level": "hieu_ap_dung",
+      "topic": "Kết nối không dây & IoT (Ch.8)",
+      "slide_ref": "Tuần 8, s32–s34",
+      "question": "So với Wi-Fi, giao thức BLE (Bluetooth Low Energy) phù hợp hơn cho loại ứng dụng nhúng nào?",
+      "image": null,
+      "options": [
+        "Truyền luồng video độ phân giải cao liên tục qua mạng",
+        "Liên kết xương sống tốc độ gigabit giữa các máy chủ",
+        "Cảm biến dùng pin gửi gói dữ liệu nhỏ theo chu kỳ",
+        "Thay thế bus bộ nhớ nội giữa CPU và chip SDRAM"
+      ],
+      "answer_index": 2,
+      "explanation": "BLE được tối ưu hóa cho tiêu thụ năng lượng cực thấp và dữ liệu ngắn theo chu kỳ, rất hợp với thiết bị đeo hoặc cảm biến chạy pin.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_d01_q40",
+      "level": "van_dung",
+      "topic": "Thiết kế FSM đèn giao thông (Ch.9)",
+      "slide_ref": "Tuần 9, s28–s33",
+      "question": "Trong mô hình FSM điều khiển hệ thống nhúng gồm 5 thành phần (S, s0, Σ, δ, λ), hàm δ biểu diễn quy tắc gì?",
+      "image": null,
+      "options": [
+        "Tập tất cả giá trị điện áp nguồn hợp lệ của bo mạch",
+        "Ánh xạ từ trạng thái hiện tại sang giá trị đèn LED ra",
+        "Tập hợp các bộ đếm thời gian phần cứng đang dùng",
+        "Hàm chuyển trạng thái từ (trạng thái cũ, đầu vào)"
+      ],
+      "answer_index": 3,
+      "explanation": "Trong bộ 5 thành phần của FSM, δ: S × Σ → S là hàm chuyển trạng thái dựa trên trạng thái hiện tại và ký hiệu đầu vào.",
+      "verified_by_script": false
+    }
+  ],
+  "essay": [
+    {
+      "id": "ce224_d01_e01",
+      "points": 1.0,
+      "topic": "ADC 12-bit & Cấu hình Timer PWM trên STM32F407 (Ch.1 & Ch.4)",
+      "prompt": "Một hệ thống nhúng dùng STM32F407 với Vref = 3,3 V thực hiện:\n(a) Đọc cảm biến analog qua ADC 12-bit. Tính bước lượng tử hóa (LSB) theo mV và giá trị mã số xấp xỉ khi Vin = 1,65 V.\n(b) Xuất xung PWM tần số 2 kHz, chu kỳ nhiệm vụ (duty cycle) 35% từ xung nhịp Timer đầu vào 84 MHz với hệ số chia trước PSC = 41. Xác định giá trị thanh ghi ARR và CCR.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (ADC): Với ADC 12-bit, số mức là 2^12 = 4096 (mã 0..4095). Bước lượng tử hóa LSB = 3,3 V / 4095 ≈ 0,00080586 V ≈ 0,806 mV.",
+        "Bước 2 (Mã ADC): Mã số tương ứng Vin = 1,65 V là round(1,65 / (3,3 / 4095)) = round(2047,5) = 2048 (hoặc 2047 nếu làm tròn xuống).",
+        "Bước 3 (Tần số đếm Timer): f_cnt = f_tim / (PSC + 1) = 84 000 000 / (41 + 1) = 2 000 000 Hz = 2 MHz.",
+        "Bước 4 (ARR & CCR): ARR = (f_cnt / f_pwm) - 1 = (2 000 000 / 2 000) - 1 = 999. Với duty cycle 35%, CCR = 0,35 × (ARR + 1) = 0,35 × 1000 = 350."
+      ],
+      "rubric": [
+        {
+          "criterion": "Tính đúng LSB ≈ 0,806 mV",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng mã số ADC ≈ 2048 (hoặc 2047)",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng f_cnt = 2 MHz và ARR = 999",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng CCR = 350",
+          "points": 0.25
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_e02",
+      "points": 1.0,
+      "topic": "Ánh xạ địa chỉ Cache & Đánh giá hiệu năng AMAT (Ch.3)",
+      "prompt": "Một bộ nhớ cache ánh xạ trực tiếp (direct-mapped) có dung lượng 32 KB, kích thước mỗi khối (block) là 64 byte, sử dụng địa chỉ 32-bit.\n(a) Xác định số bit của các trường Offset, Index và Tag.\n(b) Biết thời gian trúng cache (hit time) là 1 chu kỳ, phạt trượt (miss penalty) là 18 chu kỳ. Tính AMAT khi tỷ lệ trượt là 6% và so sánh với khi tối ưu thuật toán giảm tỷ lệ trượt xuống 3%.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Offset): Block size = 64 byte = 2^6 nên Offset = 6 bit.",
+        "Bước 2 (Index): Số dòng cache = 32 KB / 64 B = 32768 / 64 = 512 = 2^9 nên Index = 9 bit.",
+        "Bước 3 (Tag): Tag = 32 - Index - Offset = 32 - 9 - 6 = 17 bit.",
+        "Bước 4 (AMAT): Với miss rate 6%: AMAT_1 = 1 + 0,06 × 18 = 2,08 chu kỳ. Với miss rate 3%: AMAT_2 = 1 + 0,03 × 18 = 1,54 chu kỳ (giảm 0,54 chu kỳ, cải thiện khoảng 26%)."
+      ],
+      "rubric": [
+        {
+          "criterion": "Xác định đúng Offset = 6 bit",
+          "points": 0.2
+        },
+        {
+          "criterion": "Xác định đúng Index = 9 bit và Tag = 17 bit",
+          "points": 0.3
+        },
+        {
+          "criterion": "Tính đúng AMAT_1 = 2,08 chu kỳ",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng AMAT_2 = 1,54 chu kỳ và nêu nhận xét so sánh",
+          "points": 0.25
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_e03",
+      "points": 1.0,
+      "topic": "Kiểm tra khả lập lịch RM & EDF (Ch.6)",
+      "prompt": "Cho tập 3 tác vụ tuần hoàn (C_i, T_i) có hạn chót bằng chu kỳ D_i = T_i:\nT1 = (1, 4), T2 = (2, 6), T3 = (2, 12).\n(a) Tính tổng độ sử dụng CPU (U) và kiểm tra khả lập lịch theo định lý Liu-Layland (RM) và EDF.\n(b) Xác định siêu chu kỳ (hyperperiod) H và liệt kê trình tự tác vụ chạy theo RM trên từng đơn vị thời gian trong khoảng [0, H).",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Độ sử dụng CPU): U = 1/4 + 2/6 + 2/12 = 3/12 + 4/12 + 2/12 = 9/12 = 0,75 (75%).",
+        "Bước 2 (Kiểm tra RM & EDF): Biên Liu-Layland cho n = 3 là U_RM(3) = 3 × (2^(1/3) - 1) ≈ 0,7798 (77,98%). Vì U = 0,75 ≤ 0,7798 nên tập tác vụ đảm bảo lập lịch được bằng RM. Vì U = 0,75 ≤ 1 nên cũng lập lịch được bằng EDF.",
+        "Bước 3 (Siêu chu kỳ): H = BCNN(4, 6, 12) = 12.",
+        "Bước 4 (Trình tự RM trên [0, 12)): Ưu tiên T1 > T2 > T3. Tại mỗi nhịp 1 đơn vị: [0..1): T1; [1..3): T2; [3..4): T3; [4..5): T1; [5..6): T3; [6..8): T2; [8..9): T1; [9..12): IDLE. Không tác vụ nào trễ hạn chót."
+      ],
+      "rubric": [
+        {
+          "criterion": "Tính đúng U = 0,75 (75%)",
+          "points": 0.25
+        },
+        {
+          "criterion": "So sánh đúng với U_RM(3) ≈ 0,7798 và biên EDF = 1",
+          "points": 0.25
+        },
+        {
+          "criterion": "Xác định đúng siêu chu kỳ H = 12",
+          "points": 0.15
+        },
+        {
+          "criterion": "Lập đúng trình tự chạy RM [T1, T2, T2, T3, T1, T3, T2, T2, T1, IDLE×3]",
+          "points": 0.35
+        }
+      ],
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_d01_e04",
+      "points": 1.0,
+      "topic": "Định luật Amdahl & Phân xử bus CAN (Ch.7 & Ch.8)",
+      "prompt": "(a) Một thuật toán xử lý ảnh nhúng có 20% mã lệnh tuần tự và 80% song song hóa hoàn toàn. Tính hệ số tăng tốc theo định luật Amdahl khi chạy trên 4 lõi và giới hạn tối đa khi số lõi tiến tới vô cùng.\n(b) Hai nút trên bus CAN cùng bắt đầu phát khung chuẩn 11-bit với ID lần lượt là 0x124 và 0x126. Biểu diễn nhị phân 11-bit của hai ID, xác định bit phân xử quyết định, nút nào thắng và giải thích vì sao khung thắng không bị hỏng dữ liệu.",
+      "image": null,
+      "solution_steps": [
+        "Bước 1 (Amdahl N = 4): S(4) = 1 / (0,2 + 0,8 / 4) = 1 / (0,2 + 0,2) = 1 / 0,4 = 2,50 lần.",
+        "Bước 2 (Amdahl N -> ∞): S_max = 1 / s = 1 / 0,2 = 5,0 lần.",
+        "Bước 3 (Phân xử CAN): 0x124 = 001 0010 0100; 0x126 = 001 0010 0110. Hai chuỗi bit giống nhau từ MSB (bit 10) đến bit 2; khác nhau đầu tiên tại bit 1 (0x124 phát bit trội 0, 0x126 phát bit lặn 1).",
+        "Bước 4 (Kết luận): Nút 0x124 thắng quyền truyền. Nút 0x126 nhận thấy mức bus là 0 khác với bit 1 mình phát nên lập tức ngừng truyền và chuyển sang nghe, do đó không xảy ra va chạm phá hủy dữ liệu của khung 0x124 (non-destructive arbitration)."
+      ],
+      "rubric": [
+        {
+          "criterion": "Tính đúng S(4) = 2,50 lần",
+          "points": 0.25
+        },
+        {
+          "criterion": "Tính đúng giới hạn S_max = 5,0 lần",
+          "points": 0.25
+        },
+        {
+          "criterion": "Chuyển đổi đúng nhị phân 11-bit và chỉ ra bit 1 quyết định",
+          "points": 0.25
+        },
+        {
+          "criterion": "Kết luận nút 0x124 thắng và giải thích cơ chế phân xử không phá hủy",
+          "points": 0.25
+        }
+      ],
+      "verified_by_script": true
+    }
+  ]
+}

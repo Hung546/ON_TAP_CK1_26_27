@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 7: Đa vi xử lý (Multiprocessors)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_07.md</span>
+      <a href="chuong_07.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 7: Đa vi xử lý (Multiprocessors)</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 7.pptx</code> (35 slide) — Board thực hành: STM32F407VET6 “Black board” (ARM Cortex-M4F, 168 MHz). <strong>Tham khảo giáo trình (s35):</strong> Đoàn Duy, Lê Hoài Nghĩa – <em>Giáo trình Thiết kế hệ thống nhúng</em>, UIT 2020; E. Lee &amp; S. Seshia – <em>Introduction to Embedded Systems</em>, 2nd ed.; ST RM0090 Reference Manual.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương (s2)</h2>
+<p>Sau khi học xong chương này, sinh viên cần:</p>
+<ul><li>Giải thích giới hạn song song mức lệnh (ILP), tường công suất (power wall) và áp dụng <strong>định luật Amdahl</strong>.</li><li>Phân biệt <strong>song song</strong> (<em>parallel</em>) và <strong>đồng thời</strong> (<em>concurrent</em>); phân biệt đa vi xử lý (<em>multiprocessor</em>) và đa lõi (<em>multicore</em>).</li><li>So sánh các kiến trúc kết nối: UMA bus dùng chung, crossbar, mạng đa tầng (omega) và NUMA/CC-NUMA.</li><li>Viết và giải thích được <strong>spinlock</strong> bằng <code>LDREX/STREX</code> trên ARM Cortex, cùng giao thức đồng nhất cache <strong>MESI</strong>.</li><li>Trình bày 3 mô hình hệ điều hành đa xử lý và 3 chiến lược định thời đa xử lý.</li><li>Áp dụng <strong>định thời mức Hu</strong> và giải thích <strong>bất thường Richard (Graham)</strong>.</li><li>Nhận ra tính song song sẵn có trên STM32F407 qua ma trận bus AHB và Timer + ADC + DMA.</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm (<code>★</code> dễ thi)</h2>
+<table><thead><tr><th style="text-align:left">Mục</th><th style="text-align:left">Nội dung</th><th style="text-align:left">Mức độ</th><th style="text-align:left">Căn cứ</th></tr></thead><tbody><tr><td style="text-align:left">★ 2.1</td><td style="text-align:left">Định luật Amdahl: tính tăng tốc $S(N)$, trần $1/(1-P)$ và tìm $P$</td><td style="text-align:left">Rất dễ thi</td><td style="text-align:left">s5, s34 (BT1)</td></tr><tr><td style="text-align:left">★ 2.2</td><td style="text-align:left">Phân biệt <em>concurrent</em> vs <em>parallel</em>; phụ thuộc dữ liệu</td><td style="text-align:left">Dễ thi</td><td style="text-align:left">s7</td></tr><tr><td style="text-align:left">★ 2.3</td><td style="text-align:left">So sánh chi phí &amp; đặc điểm: UMA bus, Crossbar ($n^2$), Omega ($\frac{n}{2}\log_2 n$), NUMA/CC-NUMA</td><td style="text-align:left">Rất dễ thi</td><td style="text-align:left">s11–15, s34 (BT2)</td></tr><tr><td style="text-align:left">★ 2.4</td><td style="text-align:left">Spinlock <code>LDREX/STREX</code> + <code>DMB</code> + <code>WFE/SEV</code>; vì sao <code>volatile</code> không đủ</td><td style="text-align:left">Rất dễ thi</td><td style="text-align:left">s17–18, s34 (BT5)</td></tr><tr><td style="text-align:left">★ 2.5</td><td style="text-align:left">Giao thức đồng nhất cache <strong>MESI</strong> (M/E/S/I), snooping vs directory</td><td style="text-align:left">Rất dễ thi</td><td style="text-align:left">s19</td></tr><tr><td style="text-align:left">★ 2.6</td><td style="text-align:left">Định thời mức Hu (critical path) &amp; vẽ giản đồ Gantt</td><td style="text-align:left">Rất dễ thi</td><td style="text-align:left">s25, s34 (BT3)</td></tr><tr><td style="text-align:left">★ 2.7</td><td style="text-align:left">Bất thường Richard (Graham): tính không đơn điệu của định thời đa xử lý</td><td style="text-align:left">Dễ thi</td><td style="text-align:left">s26–27, s34 (BT4)</td></tr><tr><td style="text-align:left">2.8</td><td style="text-align:left">3 mô hình OS đa xử lý &amp; khoá nhân (BKL vs fine-grained)</td><td style="text-align:left">Hay hỏi TN</td><td style="text-align:left">s22–23</td></tr><tr><td style="text-align:left">2.9</td><td style="text-align:left">Zynq-7000, STM32H7 và đa master trên STM32F407 (Timer+ADC+DMA)</td><td style="text-align:left">Hay hỏi TN/TH</td><td style="text-align:left">s29–32, s34 (BT6)</td></tr></tbody></table>
+<hr />
+<h2>3. Cơ chế &amp; phương pháp chi tiết</h2>
+<h3>3.1. Vì sao cần đa vi xử lý &amp; Định luật Amdahl (s4–5)</h3>
+<p><strong>Bốn động lực chính (s4):</strong></p>
+<ol><li><strong>Nhu cầu ứng dụng:</strong> xử lý ảnh, video, mạng nơ-ron, điều khiển nhiều trục, radar vượt quá năng lực một lõi.</li><li><strong>Công nghệ bán dẫn (tường công suất — power wall):</strong> mật độ công suất giới hạn xung nhịp ở vài GHz. Trong hệ nhúng, công suất động $P_{\text{dyn}} \propto V^2 \cdot f$, nên <strong>2 lõi ở 100 MHz</strong> tiêu thụ ít điện hơn <strong>1 lõi ở 200 MHz</strong>.</li><li><strong>Giới hạn ILP:</strong> <em>superscalar</em> và <em>VLIW</em> chỉ khai thác được vài lệnh độc lập mỗi chu kỳ; thêm đơn vị chức năng cho lợi ích giảm dần.</li><li><strong>Cách ly chức năng:</strong> tác vụ thời gian thực (real-time) chạy trên lõi riêng, ứng dụng người dùng chạy trên lõi khác để không can thiệp lẫn nhau.</li></ol>
+<p><strong>Cái giá phải trả (s4):</strong> chương trình tuần tự không tự nhanh hơn; phải chia tác vụ, đồng bộ hoá, giữ đồng nhất cache; cache đa cấp chia sẻ làm thời gian khó dự đoán (không thích hợp cho thời gian thực cứng).</p>
+<p><strong>★ Định luật Amdahl (s5):</strong> Với $P$ là tỷ lệ phần chương trình <strong>song song hoá được</strong> ($0 \le P \le 1$) và $N$ là số lõi:</p>
+<p>$$S(N) = \frac{1}{(1 - P) + \dfrac{P}{N}}, \qquad S_{\max} = \lim_{N \to \infty} S(N) = \frac{1}{1 - P}$$</p>
+<figure><img src="../hinh/c07_amdahl_speedup.png" alt="Đồ thị tăng tốc theo định luật Amdahl" loading="lazy" /><figcaption>Đồ thị tăng tốc theo định luật Amdahl</figcaption></figure>
+<p><em>Hình 1: Đường cong tăng tốc $S(N)$ theo định luật Amdahl cho $P = 50\%, 75\%, 85\%, 90\%, 95\%$. Phần tuần tự $(1-P)$ đặt trần tuyệt đối cho hiệu năng.</em></p>
+<h3>3.2. Các mức độ song song &amp; Concurrent vs Parallel (s6–9)</h3>
+<p>Slide 6 trình bày <strong>6 mức độ song song</strong> trong hệ thống tính toán:</p>
+<ol><li><strong>Mức bit (bit-level):</strong> tăng độ rộng đường dữ liệu $8 \to 16 \to 32 \to 64$ bit.</li><li><strong>Mức lệnh (ILP):</strong> pipeline, superscalar, VLIW, subword (SIMD/DSP của Cortex-M4).</li><li><strong>Mức luồng (thread-level):</strong> nhiều luồng chia sẻ bộ nhớ chạy trên nhiều lõi hoặc SMT (<em>hyper-threading</em>).</li><li><strong>Mức tác vụ (task-level):</strong> các tác vụ độc lập chạy trên các vi xử lý khác nhau (một lõi điều khiển động cơ, lõi kia xử lý mạng).</li><li><strong>Mức dữ liệu (data-level):</strong> cùng một phép toán trên nhiều phần tử (SIMD, GPU, vector processor).</li><li><strong>Mức hệ thống (system-level):</strong> nhiều nút tính toán nối mạng (cluster, hệ phân tán, mạng cảm biến, edge–cloud).</li></ol>
+<p><strong>★ Song song (<em>parallel</em>) vs Đồng thời (<em>concurrent</em>) (s7):</strong></p>
+<ul><li><strong>Đồng thời (<em>concurrent</em>):</strong> các phần thực thi đồng thời về mặt <strong>logic</strong>, có thể vẫn đan xen trên <strong>một CPU</strong>.</li><li><strong>Song song (<em>parallel</em>):</strong> các phần thực thi đồng thời về mặt <strong>vật lý</strong> trên phần cứng riêng biệt (nhiều lõi/chip).</li><li>Quan hệ: <strong>song song ⇒ luôn đồng thời</strong>, nhưng đồng thời trên 1 lõi thì <strong>không</strong> song song.</li><li>Trong hệ nhúng, đồng thời quan trọng hơn hiệu năng vì thế giới vật lý diễn ra đồng thời.</li></ul>
+<p><strong>Phụ thuộc dữ liệu — Ví dụ 2.5 (s7):</strong></p>
+<pre><code class="language-c">// Độc lập -&gt; chạy song song được
+piSquared = pi * pi;
+piCubed   = pi * pi * pi;
+
+// Phụ thuộc -&gt; bắt buộc tuần tự
+piSquared = pi * pi;
+piCubed   = piSquared * pi;</code></pre>
+<p><strong>Phân biệt khái niệm phần cứng (s8–9):</strong></p>
+<ul><li><strong>Đa vi xử lý (<em>multiprocessor</em>):</strong> nhiều chip CPU riêng trên cùng bo mạch dùng chung bộ nhớ.</li><li><strong>Đa lõi (<em>multicore</em>):</strong> nhiều lõi CPU trên cùng một chip (vd: Cortex-A53 4 lõi, STM32H7 M7+M4, ESP32).</li><li><strong>SMT (<em>simultaneous multithreading</em>):</strong> một lõi có nhiều tập thanh ghi, luân phiên lệnh của nhiều luồng (Intel Hyper-Threading).</li><li><strong>Đa master trên bus:</strong> nhiều khối có thể khởi tạo giao dịch bus (STM32F407: CPU + 2 DMA + Ethernet + USB HS).</li><li><strong>Đồng xử lý (<em>co-processor</em>):</strong> khối chuyên dụng (FPU, CRC, mật mã, NPU).</li><li><strong>Đồng nhất (<em>homogeneous</em>):</strong> SMP (các lõi giống hệt nhau, cùng tập lệnh).</li><li><strong>Không đồng nhất (<em>heterogeneous</em>):</strong> ARM big.LITTLE, Xilinx Zynq-7000 (2×Cortex-A9 + FPGA), STM32H7 (M7 + M4), ESP32 (2×Xtensa + ULP), TI OMAP4440. Ưu điểm: tác vụ thời gian thực có lõi riêng để tránh bị ứng dụng người dùng làm nhiễu.</li></ul>
+<h3>3.3. Kiến trúc phần cứng kết nối đa vi xử lý (s11–15)</h3>
+<table><thead><tr><th style="text-align:left">Kiến trúc / Topology</th><th style="text-align:left">Đặc điểm chính</th><th style="text-align:left">Chi phí / Số phần tử</th><th style="text-align:left">Độ trễ / Điểm nghẽn</th><th style="text-align:left">Mở rộng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>UMA bus dùng chung</strong> (s11)</td><td style="text-align:left">Mọi CPU truy cập mọi ô nhớ cùng thời gian qua 1 bus</td><td style="text-align:left">Rẻ nhất</td><td style="text-align:left">Tranh chấp bus; bão hoà ở 4–8 CPU (không cache)</td><td style="text-align:left">Kém</td></tr><tr><td style="text-align:left"><strong>Crossbar</strong> (s12)</td><td style="text-align:left">Không chặn (<em>non-blocking</em>), mọi hoán vị nguồn–đích chạy song song</td><td style="text-align:left">$n \times m$ ($n^2$ điểm giao)</td><td style="text-align:left">Xung đột khi 2 CPU cùng truy cập 1 module nhớ</td><td style="text-align:left">Nhỏ (STM32F407 AHB: 8×7)</td></tr><tr><td style="text-align:left"><strong>Mạng đa tầng / Omega</strong> (s13)</td><td style="text-align:left">$\log_2 n$ tầng chuyển mạch $2\times 2$ (<em>perfect shuffle</em>), định tuyến theo bit đích</td><td style="text-align:left">$\frac{n}{2}\log_2 n$ chuyển mạch</td><td style="text-align:left">Độ trễ $\log_2 n$; <strong>có thể chặn (<em>blocking</em>)</strong> dù đích khác nhau</td><td style="text-align:left">Trung bình–khá</td></tr><tr><td style="text-align:left"><strong>NUMA / CC-NUMA</strong> (s14)</td><td style="text-align:left">Mỗi nút có bộ nhớ cục bộ; cùng không gian địa chỉ; thư mục (<em>directory</em>) giữ đồng nhất cache</td><td style="text-align:left">Theo số nút + bộ nhớ thư mục</td><td style="text-align:left">Cục bộ nhanh, từ xa chậm hơn 2–10 lần</td><td style="text-align:left">Rất tốt (hàng trăm nút)</td></tr><tr><td style="text-align:left"><strong>Mesh 2D / Torus / NoC</strong> (s15)</td><td style="text-align:left">Nối 4 láng giềng (torus có vòng biên giảm nửa đường kính); NoC dùng router + gói tin trên chip</td><td style="text-align:left">Tuyến tính theo $n$</td><td style="text-align:left">Đường kính mesh: $2(\sqrt{n}-1)$</td><td style="text-align:left">Chuẩn SoC nhiều lõi</td></tr></tbody></table>
+<h3>3.4. Đồng bộ hoá &amp; Spinlock <code>LDREX/STREX</code> (s17–18)</h3>
+<p>Trên hệ <strong>đơn lõi</strong>, tắt ngắt đủ để tạo vùng tới hạn; trên hệ <strong>đa lõi</strong>, tắt ngắt <strong>không đủ</strong> vì lõi khác vẫn chạy. Cần lệnh đọc–sửa–ghi <strong>nguyên tử</strong> ở mức phần cứng:</p>
+<ul><li><code>TSL / TAS</code> (<em>Test and Set Lock</em>): đọc giá trị cũ và ghi <code>1</code> trong một giao dịch bus khoá.</li><li><code>SWP / XCHG</code>: hoán đổi thanh ghi với ô nhớ.</li><li><code>LDREX / STREX</code> (ARMv7): đọc độc quyền (<em>load-exclusive</em>) và ghi có điều kiện (<em>store-exclusive</em>), <strong>không cần khoá bus</strong>.</li><li><code>CAS</code> (<em>Compare and Swap</em>): nền tảng cho cấu trúc dữ liệu không khoá (<em>lock-free</em>).</li></ul>
+<p><strong>★ Cài đặt spinlock trên ARM Cortex (s18):</strong></p>
+<pre><code class="language-c">#include &quot;cmsis_gcc.h&quot;
+
+/* lock = 0: ranh; lock = 1: dang bi giu */
+void spin_lock(volatile uint32_t *lock) {
+  uint32_t status;
+  do {
+    while (__LDREXW(lock) != 0)   // doc doc quyen (exclusive)
+      __WFE();                    // ngu cho su kien de tiet kiem dien
+    status = __STREXW(1, lock);   // ghi co dieu kien (0 = thanh cong, 1 = that bai)
+  } while (status != 0);          // that bai -&gt; lap lai toan bo chu trinh
+  __DMB();                        // rao can bo nho (Data Memory Barrier)
+}
+
+void spin_unlock(volatile uint32_t *lock) {
+  __DMB();                        // dam bao ghi trong vung toi han hoan tat truoc khi nha khoa
+  *lock = 0;
+  __SEV();                        // danh thuc cac loi dang ngu o WFE
+}</code></pre>
+<ul><li><strong>Vì sao <code>volatile</code> không đủ (s17 notes):</strong> <code>volatile</code> chỉ ngăn trình biên dịch tối ưu hoá lệnh đọc/ghi, <strong>không</strong> đảm bảo tính nguyên tử và <strong>không</strong> tạo rào cản bộ nhớ.</li><li><strong>Khi nào dùng spinlock:</strong> chỉ khi vùng tới hạn <strong>rất ngắn</strong>; nếu dài, nên dùng mutex của OS để chặn (block) tác vụ thay vì quay vòng đốt CPU/điện.</li><li>Trên STM32H7 hai lõi có sẵn <strong>HSEM</strong> (<em>Hardware Semaphore</em>) ở mức thanh ghi.</li></ul>
+<h3>3.5. Giao thức đồng nhất cache MESI (s19)</h3>
+<table><thead><tr><th style="text-align:left">Trạng thái</th><th style="text-align:left">Ý nghĩa khối dữ liệu trong cache hiện tại</th><th style="text-align:left">Cache khác có bản sao?</th></tr></thead><tbody><tr><td style="text-align:left"><strong>M</strong> – Modified</td><td style="text-align:left">Đã bị sửa (<em>dirty</em>), khác bộ nhớ chính; cache này phải ghi lại</td><td style="text-align:left">Không (duy nhất)</td></tr><tr><td style="text-align:left"><strong>E</strong> – Exclusive</td><td style="text-align:left">Sạch (<em>clean</em>), giống bộ nhớ chính; chỉ cache này giữ</td><td style="text-align:left">Không (duy nhất)</td></tr><tr><td style="text-align:left"><strong>S</strong> – Shared</td><td style="text-align:left">Sạch (<em>clean</em>), giống bộ nhớ chính</td><td style="text-align:left">Có (nhiều cache cùng đọc)</td></tr><tr><td style="text-align:left"><strong>I</strong> – Invalid</td><td style="text-align:left">Không hợp lệ, phải nạp lại từ bộ nhớ hoặc cache khác</td><td style="text-align:left">Không xác định</td></tr></tbody></table>
+<ul><li>Khi một lõi muốn <strong>GHI</strong> vào khối ở trạng thái <strong>S</strong>, nó phát thông điệp vô hiệu hoá (<em>invalidate</em>) để mọi bản sao khác chuyển sang <strong>I</strong>, rồi khối của nó mới chuyển sang <strong>M</strong>.</li><li><strong>Snooping:</strong> mọi cache cùng nghe bus (chỉ hợp hệ nhỏ vì lưu lượng broadcast lớn).</li><li><strong>Directory:</strong> thư mục ghi nhận nút nào giữ bản sao, chỉ gửi <em>invalidate</em> tới đúng các nút đó (hợp CC-NUMA lớn).</li><li><strong>False sharing (s19 notes):</strong> hai biến khác nhau nằm chung một dòng cache khiến hai lõi liên tục vô hiệu hoá dòng cache của nhau dù không dùng chung dữ liệu.</li></ul>
+<h3>3.6. Hệ điều hành đa xử lý &amp; Chiến lược định thời (s20–27)</h3>
+<p><strong>Bốn kỹ thuật phân bổ tác vụ (s20):</strong></p>
+<ol><li><strong>Phân chia (<em>partitioning</em>):</strong> gán tĩnh tác vụ cho lõi ngay khi thiết kế (mỗi lõi có ready queue riêng; dễ phân tích khả định thời; là bài toán bin packing — NP-khó).</li><li><strong>Cân bằng tải (<em>load balancing</em>):</strong> chuyển tác vụ sang lõi rảnh (tốt cho thông lượng trung bình, khó đảm bảo deadline cứng).</li><li><strong>Ái lực (<em>affinity</em>):</strong> giữ tác vụ ở lõi cũ để tận dụng cache nóng (<code>sched_setaffinity</code>, <code>vTaskCoreAffinitySet</code>).</li><li><strong>Di chuyển (<em>migration</em>):</strong> toàn cục (chạy lõi bất kỳ), hạn chế (giữa các lần thực thi), hoặc không di chuyển (phân chia tĩnh).</li></ol>
+<p><strong>Ba mô hình OS đa xử lý (s22):</strong></p>
+<ul><li><strong>Mỗi CPU một OS:</strong> mỗi lõi chạy một bản sao nhân riêng (đơn giản, không tranh chấp nhân; khó cân bằng tải). <em>Ví dụ: STM32H7 chạy 2 ảnh firmware M7 và M4 giao tiếp qua shared memory + HSEM.</em></li><li><strong>Chủ – tớ (<em>master–slave</em>):</strong> 1 CPU chạy toàn bộ nhân, các CPU khác chỉ chạy tác vụ người dùng (không tranh chấp nhân nhưng CPU chủ dễ nghẽn).</li><li><strong>Đa xử lý đối xứng (<em>SMP</em>):</strong> 1 bản nhân duy nhất, CPU nào cũng chạy được mã nhân (cân bằng tải tốt, mở rộng tốt nhất; cần khoá bảo vệ nhân). <em>Ví dụ: Linux, FreeRTOS SMP trên ESP32, RP2040.</em></li></ul>
+<p><strong>Khoá trong nhân (s23):</strong></p>
+<ul><li><strong>Khoá nhân duy nhất (BKL — Big Kernel Lock):</strong> 1 spinlock toàn cục cho cả nhân; dễ cài đặt nhưng tuần tự hoá mọi lời gọi hệ thống.</li><li><strong>Khoá mịn (<em>fine-grained locking</em>):</strong> mỗi cấu trúc dữ liệu nhân có khoá riêng; tăng song song nhưng dễ deadlock nếu không quy ước thứ tự lấy khoá. Bổ sung bằng biến nguyên tử, RCU (<em>read-copy-update</em>), dữ liệu <em>per-CPU</em>.</li></ul>
+<p><strong>Ba chiến lược định thời đa xử lý (s24):</strong></p>
+<ul><li><strong>Chia sẻ thời gian (<em>time sharing</em>):</strong> 1 hàng đợi chung; cân bằng tải tự động nhưng tranh chấp hàng đợi và mất cache affinity.</li><li><strong>Chia sẻ không gian (<em>space sharing</em>):</strong> cấp 1 nhóm CPU cho 1 ứng dụng đa luồng chạy không trưng dụng; không có context switch nhưng lãng phí CPU khi chờ I/O.</li><li><strong>Định thời theo nhóm (<em>gang scheduling</em>):</strong> các luồng cùng ứng dụng chạy đồng thời trong các khe thời gian (<em>time slot</em>) đồng bộ toàn hệ thống.</li></ul>
+<p><strong>★ Định thời mức Hu (Hu&#x27;s level scheduling) (s25):</strong></p>
+<ul><li>Mức (<em>level</em>) của tác vụ $\tau_i$ là <strong>tổng thời gian thực thi lớn nhất</strong> trên một đường đi từ $\tau_i$ đến tác vụ lá (không có tác vụ phụ thuộc sau nó).</li><li>Mức càng lớn → ưu tiên càng cao (thuộc họ <em>critical path</em>). Bộ định thời danh sách (<em>list scheduler</em>) cấp tác vụ ưu tiên cao nhất cho lõi rảnh trước.</li></ul>
+<p><strong>★ Bất thường Richard (Graham) — Định lý 7.4 (s26):</strong> Định thời đa xử lý là <strong>không đơn điệu</strong> (<em>non-monotonic</em>): với bài toán gốc (9 tác vụ, 3 vi xử lý, makespan = 12):</p>
+<ul><li>Giảm <strong>mọi</strong> thời gian thực thi đi 1 đơn vị → makespan <strong>tăng</strong> lên 13.</li><li>Thêm vi xử lý thứ 4 (+33% năng lực) → makespan <strong>tăng</strong> lên 15.</li><li>Bỏ bớt ràng buộc ưu tiên → makespan <strong>tăng</strong> lên 16.</li></ul>
+<p>Ngoài ra, <strong>bất thường do mutex (s27):</strong> giảm thời gian thực thi của một tác vụ có thể đảo thứ tự lấy mutex giữa hai tác vụ khác và làm tổng thời gian thực thi tăng lên.</p>
+<h3>3.7. SoC đa lõi &amp; Đa master STM32F407 (s29–32)</h3>
+<ul><li><strong>Xilinx Zynq-7000 (s29):</strong> không đồng nhất — PS (2×Cortex-A9 đến 1 GHz) + PL (FPGA) nối qua bus chuẩn <strong>AXI</strong>.</li><li><strong>STM32F407 (s30–32):</strong> tuy chỉ có <strong>1 lõi CPU</strong>, nhưng có <strong>8 master</strong> trên ma trận bus AHB đa lớp (CPU + 2 DMA + Ethernet MAC + USB HS...). Nhiều cặp master–slave chạy <strong>song song thật sự</strong> nếu không trùng slave.</li><li><strong>Vùng CCM 64 KB:</strong> chỉ CPU truy cập được (DMA <strong>không</strong> truy cập được) → dùng cho stack/dữ liệu nóng để tránh tranh chấp bus với DMA.</li><li><strong>Mẫu song song không cần lõi thứ 2 — Timer + ADC + DMA (s31):</strong></li><li><code>TIM2</code> kích hoạt <code>ADC1</code> định kỳ (vd 10 kHz), <code>DMA2 Stream0</code> ghi kết quả vào <code>buf[256]</code> trong SRAM thường.</li><li>Dùng <strong>double buffering</strong>: <code>HAL_ADC_ConvHalfCpltCallback</code> xử lý nửa đầu trong khi DMA ghi nửa sau; <code>HAL_ADC_ConvCpltCallback</code> xử lý nửa sau. Jitter lấy mẫu gần bằng 0.</li></ul>
+<hr />
+<h2>4. Ví dụ giải từng bước (từ Bài tập s34)</h2>
+<h3>Ví dụ 1 (Bài tập 1, s34) — Định luật Amdahl</h3>
+<p><strong>Đề bài:</strong> Chương trình có $P = 85\%$ song song hoá được. Tính $S(N)$ với $N = 2, 4, 16, 64$ và trần tăng tốc. Cần $P$ bao nhiêu để đạt $S(16) = 10\times$?</p>
+<p><strong>Lời giải (đã kiểm bằng script Python <code>c07_amdahl_speedup.py</code>):</strong></p>
+<ul><li>Với $P = 0.85$, $1 - P = 0.15$:</li><li>$N = 2$: $S(2) = \frac{1}{0.15 + 0.85/2} = \frac{1}{0.575} \approx \mathbf{1.74\times}$</li><li>$N = 4$: $S(4) = \frac{1}{0.15 + 0.85/4} = \frac{1}{0.3625} \approx \mathbf{2.76\times}$</li><li>$N = 16$: $S(16) = \frac{1}{0.15 + 0.85/16} \approx \mathbf{4.92\times}$</li><li>$N = 64$: $S(64) = \frac{1}{0.15 + 0.85/64} \approx \mathbf{6.12\times}$</li><li>Trần tăng tốc: $S_{\max} = \frac{1}{0.15} \approx \mathbf{6.67\times}$</li><li>Để đạt $S(16) = 10$: $$\frac{1}{(1 - P) + P/16} = 10 \implies 1 - \frac{15}{16}P = 0.1 \implies P = \frac{0.9}{15/16} = \mathbf{0.96\ (96\%)}$$</li></ul>
+<h3>Ví dụ 2 (Bài tập 3, s34) — Định thời mức Hu</h3>
+<p><strong>Đề bài:</strong> $\tau_1 \to \{\tau_2, \tau_3\}$, $\tau_2 \to \{\tau_4, \tau_5\}$, $\tau_3 \to \tau_6$; mọi $e_i = 1$. Tính mức Hu và vẽ giản đồ Gantt trên 2 và 3 vi xử lý.</p>
+<p><strong>Lời giải:</strong></p>
+<ul><li>Tính ngược từ các tác vụ lá:</li><li>$L(\tau_4) = L(\tau_5) = L(\tau_6) = 1$</li><li>$L(\tau_2) = 1 + \max(L(\tau_4), L(\tau_5)) = 2$; $L(\tau_3) = 1 + L(\tau_6) = 2$</li><li>$L(\tau_1) = 1 + \max(L(\tau_2), L(\tau_3)) = 3$</li><li><strong>Trên 2 vi xử lý:</strong></li><li>$t \in [0,1)$: P1 chạy $\tau_1$, P2 rảnh.</li><li>$t \in [1,2)$: P1 chạy $\tau_2$, P2 chạy $\tau_3$.</li><li>$t \in [2,3)$: P1 chạy $\tau_4$, P2 chạy $\tau_5$.</li><li>$t \in [3,4)$: P1 chạy $\tau_6$, P2 rảnh. → <strong>Makespan = 4</strong>.</li><li><strong>Trên 3 vi xử lý:</strong></li><li>$t \in [0,1)$: P1 chạy $\tau_1$.</li><li>$t \in [1,2)$: P1 chạy $\tau_2$, P2 chạy $\tau_3$.</li><li>$t \in [2,3)$: P1 chạy $\tau_4$, P2 chạy $\tau_5$, P3 chạy $\tau_6$. → <strong>Makespan = 3</strong> (bằng đúng độ dài đường găng).</li></ul>
+<figure><img src="../hinh/c07_hu_scheduling.png" alt="Đồ thị ưu tiên và giản đồ Gantt định thời mức Hu" loading="lazy" /><figcaption>Đồ thị ưu tiên và giản đồ Gantt định thời mức Hu</figcaption></figure>
+<p><em>Hình 2: Đồ thị DAG với mức Hu và so sánh makespan khi chạy trên 2 vi xử lý (makespan = 4) vs 3 vi xử lý (makespan = 3).</em></p>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ul><li><strong>Nhầm <code>volatile</code> là đủ để đồng bộ đa lõi:</strong> <code>volatile</code> không tạo tính nguyên tử và không thay thế rào cản bộ nhớ (<code>__DMB()</code>).</li><li><strong>Nhầm <code>STREX</code> trả về <code>1</code> là thành công:</strong> trong ARM, <code>__STREXW</code> trả về <strong><code>0</code> khi thành công</strong> và <code>1</code> khi thất bại.</li><li><strong>Đặt buffer DMA trong vùng CCM 64 KB của STM32F407:</strong> DMA không có đường truy cập tới CCM RAM; phải đặt buffer trong SRAM thường.</li><li><strong>Cho rằng thêm lõi / giảm thời gian thực thi luôn giảm makespan:</strong> sai do bất thường Richard (Graham) và bất thường do mutex.</li><li><strong>Nhầm đồng thời (<em>concurrent</em>) với song song (<em>parallel</em>):</strong> 2 task FreeRTOS trên 1 lõi STM32F407 là <em>concurrent</em>, không phải <em>parallel</em>.</li></ul>
+<hr />
+<h2>6. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Công thức</th><th style="text-align:left">Ý nghĩa</th></tr></thead><tbody><tr><td style="text-align:left">$S(N) = \dfrac{1}{(1-P) + P/N}$</td><td style="text-align:left">Tăng tốc tối đa theo định luật Amdahl (s5)</td></tr><tr><td style="text-align:left">$S_{\max} = \dfrac{1}{1-P}$</td><td style="text-align:left">Trần tăng tốc khi $N \to \infty$ (s5)</td></tr><tr><td style="text-align:left">$P_{\text{dyn}} \propto V^2 \cdot f$</td><td style="text-align:left">Công suất động của mạch CMOS (s4)</td></tr><tr><td style="text-align:left">Crossbar: $n \times m$ (hay $n^2$)</td><td style="text-align:left">Số điểm giao của mạng crossbar (s12–13)</td></tr><tr><td style="text-align:left">Omega: $\dfrac{n}{2}\log_2 n$</td><td style="text-align:left">Số chuyển mạch $2\times 2$ trong mạng đa tầng (s13)</td></tr><tr><td style="text-align:left">Độ trễ Omega: $\log_2 n$</td><td style="text-align:left">Số tầng phải đi qua (s13)</td></tr><tr><td style="text-align:left">Đường kính Mesh 2D: $2(\sqrt{n}-1)$</td><td style="text-align:left">Khoảng cách xa nhất giữa 2 nút trên lưới 2D (s15)</td></tr></tbody></table>
+  </main>
+</body>
+</html>

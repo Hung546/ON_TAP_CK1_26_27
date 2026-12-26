@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Đề luyện tập 01 — CE224 (75 phút · 30 TN + 1 TL)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb; --card: #fff; --surface: #f8fafc; --th-bg: #f1f5f9; --opt-bg: #fff;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937; --muted: #6b7280; --border: #e5e7eb;
+      --primary: #2563eb; --primary-soft: #eff6ff;
+      --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2;
+      --warn: #b45309; --warn-bg: #fef3c7;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --surface: #162033; --th-bg: #263449; --opt-bg: #0f172a;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0; --muted: #94a3b8; --border: #334155;
+      --primary: #60a5fa; --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80; --ok-bg: rgba(34, 197, 94, 0.16); --bad: #f87171; --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24; --warn-bg: rgba(245, 158, 11, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 940px; margin: 0 auto; padding: 20px 16px 64px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .disclaimer { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: 0.8rem; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10; background: var(--toolbar-bg);
+      backdrop-filter: blur(6px); padding: 10px 0; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 5px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+    .timer.low { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .score-banner { background: var(--ok-bg); border: 1px solid var(--ok); color: var(--ok); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; font-weight: 700; }
+    .weak-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+    .weak-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--warn); }
+    .weak-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .review-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+      text-decoration: none;
+    }
+    .review-pill:hover { border-color: var(--primary); text-decoration: none; filter: brightness(1.08); }
+    .review-pill.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .explain-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    h2.section-title { margin: 26px 0 12px; font-size: 1.15rem; border-left: 4px solid var(--primary); padding-left: 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-head { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; display: flex; gap: 10px;
+    }
+    .opt-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .explain, .essay-sol { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.92rem; }
+    table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    table.rubric th, table.rubric td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    table.rubric th { background: var(--th-bg); }
+    textarea { width: 100%; min-height: 90px; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-family: inherit; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <div class="disclaimer" id="disclaimer"></div>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="timer" id="timer">00:00</div>
+      <div class="controls">
+        <button id="btnPause">Tạm dừng</button>
+        <button id="btnSubmit" class="primary">Nộp bài</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner" style="display:none;"></div>
+    <div id="weakBox" class="weak-box" style="display:none;"></div>
+
+    <h2 class="section-title" id="mcHeading">Phần I — Trắc nghiệm</h2>
+    <main id="mcList"></main>
+
+    <h2 class="section-title" id="essayHeading">Phần II — Tự luận</h2>
+    <section id="essayList"></section>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "CE224 — Thiết kế hệ thống nhúng", "exam_id": "de_luyen_01", "title": "Đề luyện tập 01 — CE224 (75 phút · 30 TN + 1 TL)", "disclaimer": "Đề luyện tập mô phỏng theo cấu trúc CE224_De_A/B.docx (AI biên soạn)", "duration_minutes": 75, "mc_points": 7.5, "essay_points": 2.5}, "multiple_choice": [{"id": "ce224_dl01_q01", "level": "hieu_ap_dung", "topic": "Điều hòa dải áp vào ADC (CĐ 1)", "slide_ref": "CE224_On_tap.docx, CĐ 1", "question": "Cảm biến xuất điện áp 0–5 V nhưng ADC chỉ nhận 0–3,3 V. Dùng bộ chia áp lý tưởng tỷ lệ 0,6 thì dải điện áp vào chân ADC là bao nhiêu?", "image": null, "options": ["0–3,0 V", "0–3,3 V", "0–2,5 V", "0–1,8 V"], "answer_index": 0, "explanation": "Nhân hai đầu dải 0–5 V với tỷ lệ bộ chia 0,6 thu được 0–3,0 V, nằm an toàn trong dải 0–3,3 V của ADC.", "verified_by_script": true}, {"id": "ce224_dl01_q02", "level": "van_dung", "topic": "Đọc bit thanh ghi GPIO (CĐ 1)", "slide_ref": "CE224_On_tap.docx, CĐ 1", "question": "Thanh ghi cổng GPIO 8 bit có giá trị 11001010 (bit 0 ở bên phải). Giá trị thập phân của cổng này là bao nhiêu?", "image": null, "options": ["196", "202", "206", "170"], "answer_index": 1, "explanation": "Các bit bằng 1 nằm ở vị trí 7, 6, 3 và 1. Cộng các trọng số: 128 + 64 + 8 + 2 = 202.", "verified_by_script": true}, {"id": "ce224_dl01_q03", "level": "van_dung", "topic": "Lượng tử hóa ADC cắt phần nguyên (CĐ 2)", "slide_ref": "CE224_On_tap.docx, CĐ 2", "question": "ADC 10 bit (1024 mức) có điện áp tham chiếu 4,096 V, dùng quy ước lấy phần nguyên. Với điện áp vào 1,203 V, mã số nguyên thu được là bao nhiêu?", "image": null, "options": ["301", "299", "300", "302"], "answer_index": 2, "explanation": "Bước lượng tử q = 4,096 / 1024 = 0,004 V = 4 mV. Tính 1,203 / 0,004 = 300,75; lấy phần nguyên cho mã 300.", "verified_by_script": true}, {"id": "ce224_dl01_q04", "level": "van_dung", "topic": "Dung lượng lưu mẫu ADC (CĐ 2)", "slide_ref": "CE224_On_tap.docx, CĐ 2", "question": "Hệ thống lấy 200 mẫu/s từ ADC 12 bit và lưu mỗi mẫu trong một ô 16 bit. Bỏ qua siêu dữ liệu, ghi trong 5 giây cần bao nhiêu byte?", "image": null, "options": ["1500 byte", "16000 byte", "1000 byte", "2000 byte"], "answer_index": 3, "explanation": "Tổng số mẫu là 200 × 5 = 1000 mẫu. Mỗi ô 16 bit chiếm 2 byte nên cần 1000 × 2 = 2000 byte.", "verified_by_script": true}, {"id": "ce224_dl01_q05", "level": "van_dung", "topic": "Chụp cạnh timer qua tràn (CĐ 3)", "slide_ref": "CE224_On_tap.docx, CĐ 3", "question": "Timer 8 bit (M = 256) đếm mỗi 2 µs. Hai cạnh lên liên tiếp được chụp ở mốc 240 và 35 (tối đa một lần tràn). Chu kỳ tín hiệu là bao nhiêu?", "image": null, "options": ["102 µs", "410 µs", "51 µs", "112 µs"], "answer_index": 0, "explanation": "Số nhịp là (35 − 240) mod 256 = 51 nhịp. Nhân độ phân giải 2 µs/nhịp được chu kỳ 51 × 2 = 102 µs.", "verified_by_script": true}, {"id": "ce224_dl01_q06", "level": "nhan_biet", "topic": "Phân biệt chu kỳ và duty cycle (CĐ 3)", "slide_ref": "CE224_On_tap.docx, CĐ 3", "question": "Với tín hiệu xung vuông lặp lại ổn định, đại lượng duty cycle được xác định bằng tỷ số nào?", "image": null, "options": ["Độ rộng mức thấp trên độ rộng mức cao", "Thời gian mức cao trên toàn chu kỳ", "Tần số chia cho thời gian một nhịp", "Số cạnh lên đếm trong một giây"], "answer_index": 1, "explanation": "Duty cycle D = T_high / T cho biết phần trăm thời gian tín hiệu giữ mức cao trong một chu kỳ hoàn chỉnh.", "verified_by_script": false}, {"id": "ce224_dl01_q07", "level": "nhan_biet", "topic": "Dòng cache và khối bộ nhớ (CĐ 4)", "slide_ref": "CE224_On_tap.docx, CĐ 4", "question": "Trong mô hình cache ánh xạ trực tiếp, phát biểu nào phân biệt đúng giữa dòng cache và khối bộ nhớ?", "image": null, "options": ["Dòng cache luôn lớn hơn khối bộ nhớ gấp đôi", "Khối bộ nhớ chỉ tồn tại khi cache bị tắt", "Dòng cache là chỗ chứa còn khối bộ nhớ là dữ liệu", "Hai thuật ngữ hoàn toàn chỉ cùng một địa chỉ"], "answer_index": 2, "explanation": "Mỗi dòng cache đóng vai trò khe lưu trữ tạm; nhiều khối bộ nhớ khác nhau có thể ánh xạ luân phiên vào cùng một dòng đó.", "verified_by_script": false}, {"id": "ce224_dl01_q08", "level": "van_dung", "topic": "Tính AMAT cache (CĐ 4)", "slide_ref": "CE224_On_tap.docx, CĐ 4", "question": "Cache có thời gian trúng 2 ns, chi phí phạt trượt 40 ns và tỷ lệ trượt 10%. Thời gian truy cập bộ nhớ trung bình (AMAT) là bao nhiêu?", "image": null, "options": ["42 ns", "4 ns", "38 ns", "6 ns"], "answer_index": 3, "explanation": "Áp dụng AMAT = t_hit + miss_rate × miss_penalty = 2 + 0,10 × 40 = 6 ns.", "verified_by_script": true}, {"id": "ce224_dl01_q09", "level": "van_dung", "topic": "Thời gian truyền UART 8N1 (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Gửi bản tin 12 byte qua UART cấu hình 8N1 ở tốc độ 9600 bit/s. Bỏ qua khoảng nghỉ giữa các byte, thời gian truyền là bao nhiêu?", "image": null, "options": ["12,5 ms", "10 ms", "15 ms", "25 ms"], "answer_index": 0, "explanation": "UART 8N1 tốn 10 bit/byte (1 start, 8 data, 1 stop) nên 12 byte là 120 bit. Thời gian truyền là 120 / 9600 = 0,0125 s = 12,5 ms.", "verified_by_script": true}, {"id": "ce224_dl01_q10", "level": "hieu_ap_dung", "topic": "Thời gian truyền I2C có ACK (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Trên bus I2C 100 kHz, gửi 1 byte địa chỉ, 1 byte thanh ghi và 2 byte dữ liệu, mỗi byte kèm 1 bit ACK. Bỏ qua START/STOP, thời gian SCL là bao nhiêu?", "image": null, "options": ["320 µs", "360 µs", "400 µs", "180 µs"], "answer_index": 1, "explanation": "Tổng cộng 4 byte, mỗi byte chiếm 9 xung clock (8 data + 1 ACK) thành 36 xung. Ở 100 kHz, thời gian là 36 / 100 000 = 360 µs.", "verified_by_script": true}, {"id": "ce224_dl01_q11", "level": "nhan_biet", "topic": "Tín hiệu CS trên SPI (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Khi bốn thiết bị ngoại vi SPI dùng chung đường SCLK, MOSI và MISO (không qua bộ giải mã), vì sao bộ điều khiển cần bốn đường CS riêng?", "image": null, "options": ["Để cấp nguồn riêng cho từng thiết bị", "Để thay thế hoàn toàn đường SCLK", "Để chọn đúng một thiết bị giao tiếp mỗi lúc", "Để tăng gấp bốn lần tốc độ baud"], "answer_index": 2, "explanation": "Mỗi đường CS kích hoạt riêng một thiết bị phụ nhằm tránh nhiều chip cùng lái dữ liệu lên đường MISO gây xung đột.", "verified_by_script": false}, {"id": "ce224_dl01_q12", "level": "hieu_ap_dung", "topic": "SPI song công toàn phần (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Bus SPI chạy ở 2 MHz. Nếu truyền và nhận đồng thời 10 byte mỗi chiều, thời gian các xung clock cần thiết là bao nhiêu?", "image": null, "options": ["80 µs", "20 µs", "10 µs", "40 µs"], "answer_index": 3, "explanation": "SPI song công toàn phần dịch đồng thời hai chiều trên cùng xung clock nên 10 byte chỉ cần 80 xung. Ở 2 MHz tốn 80 / 2 000 000 = 40 µs.", "verified_by_script": true}, {"id": "ce224_dl01_q13", "level": "nhan_biet", "topic": "Giới hạn của kiểm tra CRC (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Một khung dữ liệu kèm mã CRC đi qua đường truyền nhiễu. Chức năng cốt lõi của mã CRC ở phía nhận là gì?", "image": null, "options": ["Phát hiện khung không còn toàn vẹn", "Mã hóa bí mật toàn bộ nội dung gói", "Tự động khôi phục mọi byte bị mất", "Đồng bộ tần số giữa hai bộ dao động"], "answer_index": 0, "explanation": "CRC giúp kiểm tra lỗi toàn vẹn của khung tin nhưng bản thân nó không mã hóa dữ liệu và không nhất thiết chỉ ra vị trí bit lỗi.", "verified_by_script": false}, {"id": "ce224_dl01_q14", "level": "hieu_ap_dung", "topic": "Cache và DMA không nhất quán (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Khi DMA ghi dữ liệu cảm biến mới trực tiếp vào SRAM trong hệ có cache không tự đồng bộ, thao tác nào ngăn CPU đọc phải dữ liệu cũ?", "image": null, "options": ["Tăng gấp đôi kích thước dòng cache", "Vô hiệu hóa dòng cache chứa vùng đệm đó", "Đổi địa chỉ chân chọn chip SPI", "Tắt ngắt định kỳ rồi đọc bình thường"], "answer_index": 1, "explanation": "Vô hiệu hóa (invalidate) bản sao cũ trong cache buộc CPU phải nạp lại dữ liệu mới nhất vừa được DMA ghi vào SRAM.", "verified_by_script": false}, {"id": "ce224_dl01_q15", "level": "nhan_biet", "topic": "Đóng khung luồng nối tiếp (CĐ 5)", "slide_ref": "CE224_On_tap.docx, CĐ 5", "question": "Khi gói tin nối tiếp có thể chứa bất kỳ giá trị byte nào trong phần dữ liệu, cách nào giúp bộ nhận phân biệt chắc chắn byte bắt đầu khung?", "image": null, "options": ["Chỉ đọc theo bội số cố định từ lúc cấp nguồn", "Bỏ qua toàn bộ các byte có giá trị lớn", "Dùng byte đánh dấu kèm cơ chế thoát ký tự", "Giảm tốc độ truyền xuống một nửa"], "answer_index": 2, "explanation": "Ký tự thoát (escape/byte stuffing) tránh việc byte dữ liệu ngẫu nhiên trùng với dấu phân cách khung gây lệch đồng bộ.", "verified_by_script": false}, {"id": "ce224_dl01_q16", "level": "hieu_ap_dung", "topic": "FSM xử lý sự kiện ưu tiên (CĐ 6)", "slide_ref": "CE224_On_tap.docx, CĐ 6", "question": "FSM đang ở trạng thái Đang chạy. Quy ước cho biết sự kiện Hủy ưu tiên hơn Hết giờ và đưa máy về Chờ (tắt đèn). Nếu cả hai cùng đến, kết quả là gì?", "image": null, "options": ["Chuyển sang Hoàn tất và nháy đèn", "Đứng nguyên ở Đang chạy và giữ đèn bật", "Xảy ra trạng thái lỗi không xác định", "Quay về Chờ và tắt đèn báo"], "answer_index": 3, "explanation": "Theo quy tắc ưu tiên được đặc tả trong FSM, Hủy được chọn trước Hết giờ nên máy về Chờ và thực hiện hành động tắt đèn.", "verified_by_script": false}, {"id": "ce224_dl01_q17", "level": "van_dung", "topic": "Bộ đệm vòng ring buffer (CĐ 6)", "slide_ref": "CE224_On_tap.docx, CĐ 6", "question": "Bộ đệm vòng có 16 ô đánh số 0–15. Con trỏ ghi đang ở ô 13. Sau 6 lần ghi mới (mỗi lần tiến 1 ô), con trỏ ghi nằm ở ô nào?", "image": null, "options": ["3", "4", "2", "19"], "answer_index": 0, "explanation": "Tính modulo số ô: (13 + 6) mod 16 = 19 mod 16 = 3.", "verified_by_script": true}, {"id": "ce224_dl01_q18", "level": "hieu_ap_dung", "topic": "Tải CPU và hạn chót (CĐ 7)", "slide_ref": "CE224_On_tap.docx, CĐ 7", "question": "Hệ đơn lõi chạy hai tác vụ định kỳ: A (chạy 4 ms, chu kỳ 10 ms) và B (chạy 3 ms, chu kỳ 12 ms). Tổng tải CPU là 65%. Khẳng định nào đúng?", "image": null, "options": ["Cả hai luôn kịp hạn vì 65% nhỏ hơn 100%", "Vẫn phải xét lịch vì A có thể trễ do B chen vào", "Hai tác vụ tự động chạy song song trên một lõi", "Tác vụ ưu tiên thấp không bao giờ bị chờ"], "answer_index": 1, "explanation": "Tổng tải CPU nhỏ hơn 100% chỉ là điều kiện cần; cần vẽ lịch cụ thể mới biết thời gian đáp ứng có vượt deadline hay không.", "verified_by_script": false}, {"id": "ce224_dl01_q19", "level": "van_dung", "topic": "Đáp ứng khi bị chiếm quyền (CĐ 7)", "slide_ref": "CE224_On_tap.docx, CĐ 7", "question": "Tác vụ A phát hành lúc 0 ms, cần 5 ms CPU, hạn 8 ms. Tác vụ B ưu tiên cao hơn đến lúc 2 ms và chạy 4 ms. Thời gian đáp ứng của A là bao nhiêu?", "image": null, "options": ["5 ms", "8 ms", "9 ms", "11 ms"], "answer_index": 2, "explanation": "A chạy 0–2 ms (còn 3 ms), B chiếm CPU từ 2–6 ms, rồi A chạy nốt 6–9 ms. Vậy R_A = 9 − 0 = 9 ms (trễ hạn 1 ms).", "verified_by_script": true}, {"id": "ce224_dl01_q20", "level": "hieu_ap_dung", "topic": "Thứ tự khóa tránh deadlock (CĐ 7)", "slide_ref": "CE224_On_tap.docx, CĐ 7", "question": "Hai tác vụ cùng dùng hai tài nguyên bảo vệ bởi khóa M1 và M2. Giải pháp nào trực tiếp ngăn hiện tượng chờ vòng gây deadlock?", "image": null, "options": ["Tăng độ ưu tiên của cả hai tác vụ lên bằng nhau", "Cho phép tác vụ giữ khóa lâu hơn bình thường", "Tăng dung lượng hàng đợi nhận sự kiện", "Quy định mọi tác vụ luôn lấy M1 trước M2"], "answer_index": 3, "explanation": "Thứ tự khóa toàn cục loại bỏ tình huống một tác vụ giữ M1 chờ M2 trong khi tác vụ kia giữ M2 chờ M1.", "verified_by_script": false}, {"id": "ce224_dl01_q21", "level": "nhan_biet", "topic": "Semaphore đếm quản lý bộ đệm (CĐ 7)", "slide_ref": "CE224_On_tap.docx, CĐ 7", "question": "Bốn tác vụ dùng chung một nhóm gồm ba bộ đệm giống nhau. Cơ chế đồng bộ nào biểu diễn trực tiếp số bộ đệm đang rảnh?", "image": null, "options": ["Semaphore đếm khởi tạo bằng 3", "Biến cờ nhị phân khởi tạo bằng 1", "Thanh ghi cấu hình tốc độ UART", "Bộ định thời chu kỳ 3 ms"], "answer_index": 0, "explanation": "Semaphore đếm khởi tạo bằng 3 giảm đi 1 khi cấp một bộ đệm và tăng lên 1 khi tác vụ hoàn trả bộ đệm đó.", "verified_by_script": false}, {"id": "ce224_dl01_q22", "level": "nhan_biet", "topic": "Phân biệt cờ đơn và hàng đợi (CĐ 8)", "slide_ref": "CE224_On_tap.docx, CĐ 8", "question": "Ba xung sự kiện kèm dấu thời gian đều xảy ra trước khi tác vụ nền kịp chạy. Khác biệt chính khi dùng hàng đợi thay vì một cờ đơn là gì?", "image": null, "options": ["Cờ đơn lưu được nhiều dấu thời gian hơn hàng đợi", "Hàng đợi giữ đủ số sự kiện, dữ liệu và thứ tự", "Hàng đợi xóa bớt sự kiện cũ để chỉ báo một lần", "Cờ đơn luôn tự động khóa toàn bộ các ngắt"], "answer_index": 1, "explanation": "Một cờ đơn chỉ cho biết có ít nhất một sự kiện; hàng đợi lưu từng bản ghi kèm payload theo đúng thứ tự FIFO.", "verified_by_script": false}, {"id": "ce224_dl01_q23", "level": "hieu_ap_dung", "topic": "Từ khóa volatile và nguyên tử (CĐ 8)", "slide_ref": "CE224_On_tap.docx, CĐ 8", "question": "Một biến đếm toàn cục dem được hai tác vụ cùng cập nhật theo lệnh dem = dem + 1. Vì sao khai báo volatile vẫn chưa ngăn được mất lần tăng?", "image": null, "options": ["volatile làm biến trở thành chỉ đọc trong RAM", "volatile chuyển biến đó sang bộ nhớ Flash", "volatile không làm chuỗi đọc-sửa-ghi nguyên tử", "volatile chỉ hoạt động trên hệ đa lõi"], "answer_index": 2, "explanation": "Phép đọc, cộng và ghi lại vẫn có thể bị xen kẽ giữa hai tác vụ; cần khóa bảo vệ (mutex) hoặc phép toán nguyên tử.", "verified_by_script": false}, {"id": "ce224_dl01_q24", "level": "van_dung", "topic": "Pipeline 3 tầng có bộ đệm (CĐ 9)", "slide_ref": "CE224_On_tap.docx, CĐ 9", "question": "Pipeline 3 tầng chạy trên tài nguyên riêng có bộ đệm, thời gian lần lượt là 2 ms, 5 ms và 3 ms. Khi nạp liên tục, mẫu thứ 4 hoàn tất lúc nào?", "image": null, "options": ["20 ms", "40 ms", "30 ms", "25 ms"], "answer_index": 3, "explanation": "Mẫu đầu tốn 2 + 5 + 3 = 10 ms. Nhịp ra ổn định theo tầng chậm nhất 5 ms. Mẫu thứ 4 xong lúc 10 + (4 − 1) × 5 = 25 ms.", "verified_by_script": true}, {"id": "ce224_dl01_q25", "level": "hieu_ap_dung", "topic": "Điều kiện dùng pipeline (CĐ 9)", "slide_ref": "CE224_On_tap.docx, CĐ 9", "question": "Hai bước xử lý 4 ms và 6 ms cùng chạy trên một lõi đơn mà không có phần cứng phụ trợ. Nhịp hoàn tất mỗi mẫu gần với giá trị nào?", "image": null, "options": ["10 ms", "6 ms", "4 ms", "2 ms"], "answer_index": 0, "explanation": "Trên một lõi dùng chung tài nguyên, không được giả định hai bước chồng lấp lên nhau nên mỗi mẫu tốn 4 + 6 = 10 ms.", "verified_by_script": true}, {"id": "ce224_dl01_q26", "level": "van_dung", "topic": "Xả tồn đọng sau mất mạng (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10", "question": "Một nút IoT đang tồn 180 gói sau khi mất mạng. Khi có mạng lại, nút sinh thêm 3 gói/s và gửi được 9 gói/s. Bao lâu thì hết tồn đọng?", "image": null, "options": ["20 s", "30 s", "60 s", "15 s"], "answer_index": 1, "explanation": "Tốc độ giảm tồn ròng là 9 − 3 = 6 gói/s. Thời gian xả hết là t_drain = 180 / 6 = 30 s.", "verified_by_script": true}, {"id": "ce224_dl01_q27", "level": "nhan_biet", "topic": "Điều kiện hội tụ bộ đệm IoT (CĐ 10)", "slide_ref": "CE224_On_tap.docx, CĐ 10", "question": "Sau khi kết nối mạng trở lại, điều kiện nào bắt buộc để lượng bản tin tồn đọng trong bộ đệm RAM thực sự giảm dần về 0?", "image": null, "options": ["Gói mới phải ngừng sinh hoàn toàn ngay lập tức", "Tốc độ gửi phải nhỏ hơn một nửa tốc độ sinh", "Tốc độ gửi phải lớn hơn tốc độ sinh gói mới", "Dung lượng bộ nhớ Flash phải lớn hơn RAM"], "answer_index": 2, "explanation": "Nếu send_rate ≤ arrival_rate thì tốc độ xả ròng không dương nên bộ đệm không thể tự vơi đi.", "verified_by_script": false}, {"id": "ce224_dl01_q28", "level": "hieu_ap_dung", "topic": "Tối ưu dòng tiêu thụ pin (CĐ 11)", "slide_ref": "CE224_On_tap.docx, CĐ 11", "question": "Mỗi chu kỳ 10 s: đo 10 mA trong 1 s, gửi 40 mA trong 1 s, ngủ 0,5 mA trong 8 s. Cách nào giảm điện lượng chu kỳ nhiều nhất?", "image": null, "options": ["Giảm một nửa dòng ngủ", "Giảm một nửa dòng đo", "Giữ nguyên cả ba mức dòng", "Giảm một nửa dòng gửi"], "answer_index": 3, "explanation": "Giảm nửa dòng gửi tiết kiệm 20 mA·s/chu kỳ; giảm nửa dòng đo tiết kiệm 5 mA·s; giảm nửa dòng ngủ chỉ tiết kiệm 2 mA·s.", "verified_by_script": true}, {"id": "ce224_dl01_q29", "level": "hieu_ap_dung", "topic": "Cận trễ lấy mẫu định kỳ (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12", "question": "Hệ đọc chân mỗi 15 ms, cần 2 mẫu liên tiếp cùng mức, xử lý 4 ms và kích ngõ ra 3 ms. Cận trên thời gian trễ xấu nhất là bao nhiêu?", "image": null, "options": ["37 ms", "22 ms", "30 ms", "45 ms"], "answer_index": 0, "explanation": "Theo công thức cận trễ xấu nhất: R_max = T_sample × N + T_proc + T_out = 15 × 2 + 4 + 3 = 37 ms.", "verified_by_script": true}, {"id": "ce224_dl01_q30", "level": "nhan_biet", "topic": "Mục tiêu thiết kế kiểm thử được (CĐ 12)", "slide_ref": "CE224_On_tap.docx, CĐ 12", "question": "Trong quá trình thử nghiệm hệ thống nhúng, mục đích chính của việc thay các mô tả như 'nhanh' hay 'ổn định' bằng ngưỡng số kèm điều kiện tải là gì?", "image": null, "options": ["Để giảm dung lượng bộ nhớ chương trình", "Để đo lường và kết luận đạt/chưa đạt rõ ràng", "Để bỏ qua việc ghi nhận lỗi ngoại lệ", "Để thay thế hoàn toàn bộ đếm phần cứng"], "answer_index": 1, "explanation": "Một tiêu chí kiểm thử tốt nêu rõ tải, khoảng quan sát và ngưỡng chấp nhận giúp kiểm chứng khách quan thay vì cảm tính.", "verified_by_script": false}], "essay": [{"id": "ce224_dl01_essay", "topic": "Bộ đếm sản phẩm băng tải và UART 8N1 (2,5 đ)", "points": 2.5, "prompt": "Trên một băng tải, đầu dò phát xung mức cao sạch dài 0,5 ms cho mỗi sản phẩm, tối đa 80 sản phẩm/s. Bộ đếm cạnh lên phần cứng 8 bit (M = 256) trong MCU tích lũy liên tục (không xóa giữa chừng). Timer định kỳ chụp giá trị bộ đếm một cách nguyên tử mỗi 250 ms rồi tính hiệu modulo để suy ra số sản phẩm trong khoảng vừa qua. Ngay sau mỗi lần chụp, MCU gửi bản tin 12 byte qua UART 8N1 ở 4800 bit/s về bảng hiển thị. Bỏ qua thời gian xử lý. Bảng chỉ cập nhật khi nhận đủ bản tin và hạn chót yêu cầu là 280 ms kể từ lúc có xung.\n\na) Giải thích ngắn gọn vì sao đọc chân GPIO (polling) mỗi 2 ms không bảo đảm đếm đủ xung 0,5 ms, rồi vẽ sơ đồ khối từ đầu dò đến bảng hiển thị ghi rõ bộ đếm phần cứng, timer chụp định kỳ và giao tiếp UART 8N1. (1,0 điểm)\nb) Tính số sản phẩm tối đa trong 250 ms, số bit tối thiểu biểu diễn số đếm này, thời gian gửi một bản tin UART 8N1, tỷ lệ thời gian đường truyền bận và kiểm tra xem cận trên độ trễ có đạt hạn 280 ms hay không. (1,0 điểm)\nc) Đề xuất hai ca kiểm thử phát hiện lỗi đếm thiếu/tràn hoặc gán nhầm khoảng, nêu rõ kết quả mong đợi. (0,5 điểm)", "image": null, "solution_steps": ["a) Polling mỗi 2 ms không bảo đảm vì xung rộng 0,5 ms có thể nằm trọn giữa hai lần đọc (vd. bắt đầu ở 0,01 ms và kết thúc ở 0,51 ms; lần đọc tại 0 ms và 2 ms đều thấy mức thấp nên bỏ sót xung).", "a) Sơ đồ khối: Đầu dò → bộ đếm cạnh lên phần cứng 8 bit (trong MCU) → chụp giá trị nguyên tử & tính hiệu modulo → bản tin 12 byte → UART 8N1 → bảng hiển thị. Timer 250 ms nằm ở nhánh điều khiển kích hoạt chụp nguyên tử (không đặt nối tiếp trên đường xung).", "b) Số sản phẩm tối đa trong 0,250 s: N_max = 80 × 0,250 = 20 sản phẩm (giá trị 0..20 gồm 21 mức) → số bit tối thiểu: ceil(log2(21)) = 5 bit.", "b) UART 8N1 có 10 bit/byte → 12 byte × 10 = 120 bit. Thời gian gửi: t_UART = 120 / 4800 = 0,025 s = 25 ms.", "b) Tỷ lệ thời gian đường truyền bận: 25 / 250 = 0,10 = 10% (250 ms ≥ 25 ms nên không chồng bản tin, còn dư 225 ms).", "b) Cận trên trễ (xung đến ngay sau mốc chụp): chờ gần 250 ms + truyền 25 ms = 275 ms ≤ 280 ms ⇒ ĐẠT hạn (dư 5 ms).", "c) Ca 1 (tải tối đa & qua tràn 8 bit): giả sử count_cũ = 248, phát đúng 20 xung trong khoảng 250 ms sao cho count_mới = 12 → hiệu modulo (12 − 248) mod 256 = 20, mong đợi bảng hiển thị đúng 20 sản phẩm.", "c) Ca 2 (sát ranh giới hai khoảng liên tiếp): đặt 2 xung nằm sát hai phía của một mốc chụp 250 ms → mong đợi khoảng trước nhận 1 xung, khoảng sau nhận 1 xung và tổng hai khoảng bằng 2 (bắt lỗi mất xung hoặc đếm lặp)."], "rubric": [{"criterion": "a) Chỉ ra được ví dụ/lý do polling 2 ms có thể bỏ trọn xung 0,5 ms", "points": 0.25}, {"criterion": "a) Sơ đồ có đầu dò nối thẳng vào bộ đếm cạnh lên phần cứng trong MCU", "points": 0.25}, {"criterion": "a) Có timer 250 ms kích hoạt chụp nguyên tử & hiệu modulo (không nối tiếp đường xung)", "points": 0.25}, {"criterion": "a) Đường dữ liệu ra MCU → UART 8N1 → bảng hiển thị đúng chiều mũi tên", "points": 0.25}, {"criterion": "b) Tính đúng 20 sản phẩm/khoảng (21 mức) và suy ra tối thiểu 5 bit", "points": 0.25}, {"criterion": "b) Tính đúng 120 bit và thời gian truyền UART t_UART = 25 ms", "points": 0.25}, {"criterion": "b) Tính đúng tỷ lệ đường truyền bận là 10% (25/250)", "points": 0.25}, {"criterion": "b) Tính cận trên trễ 275 ms và kết luận đạt hạn 280 ms (dư 5 ms)", "points": 0.25}, {"criterion": "c) Ca 1: kiểm tra 20 xung (có tình huống qua tràn modulo) ra đúng 20", "points": 0.25}, {"criterion": "c) Ca 2: 2 xung sát hai phía ranh giới 250 ms → mỗi khoảng 1, tổng 2", "points": 0.25}]}]};
+    const STORAGE_KEY = "ck1_exam_ce224_de_luyen_01";
+    const TOTAL_SEC = (DATA.meta.duration_minutes || 90) * 60;
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    document.getElementById("disclaimer").textContent = DATA.meta.disclaimer || "Đề luyện tập do AI biên soạn";
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • Thời gian: ${DATA.meta.duration_minutes} phút • Trắc nghiệm: ${DATA.meta.mc_points} đ (${DATA.multiple_choice.length} câu) • Tự luận: ${DATA.meta.essay_points} đ (${DATA.essay.length} câu)`;
+    document.getElementById("mcHeading").textContent = `Phần I — Trắc nghiệm (${DATA.meta.mc_points} điểm)`;
+    document.getElementById("essayHeading").textContent = `Phần II — Tự luận (${DATA.meta.essay_points} điểm)`;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function renderTimer() {
+      const el = document.getElementById("timer");
+      el.textContent = `⏱ ${fmtTime(state.remainingSec)}`;
+      el.classList.toggle("low", state.remainingSec <= 300 && !state.submitted);
+      document.getElementById("btnPause").textContent = state.paused ? "Tiếp tục" : "Tạm dừng";
+      document.getElementById("btnPause").disabled = state.submitted;
+      document.getElementById("btnSubmit").disabled = state.submitted;
+    }
+
+    setInterval(() => {
+      if (state.submitted || state.paused) return;
+      if (state.remainingSec > 0) {
+        state.remainingSec--;
+        saveState();
+        renderTimer();
+      } else {
+        state.submitted = true;
+        saveState();
+        render();
+      }
+    }, 1000);
+
+    function getReviewInfo(topic, ref) {
+      const text = `${topic || ""} ${ref || ""}`;
+      if (DATA.meta.course === "ce224") {
+        const m = text.match(/CĐ\s*(\d+)/i);
+        if (m) {
+          const cd = Number(m[1]);
+          if (cd >= 1 && cd <= 4) return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html", label: `Nhóm 1 · CĐ ${cd} (Tín hiệu & Phần cứng)` };
+          if (cd === 5 || cd === 6) return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html", label: `Nhóm 2 · CĐ ${cd} (Giao tiếp & FSM)` };
+          if (cd >= 7 && cd <= 9) return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html", label: `Nhóm 3 · CĐ ${cd} (Thời gian thực & Pipeline)` };
+          if (cd >= 10 && cd <= 12) return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html", label: `Nhóm 4 · CĐ ${cd} (IoT, Pin & Kiểm thử)` };
+        }
+        return { href: "../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html", label: "Bài tích hợp & Tự luận mẫu" };
+      }
+      if (DATA.meta.course === "ce124") {
+        const m = text.match(/Ch\.?\s*(\d+)/i);
+        if (m) {
+          const ch = Number(m[1]);
+          if (ch >= 1 && ch <= 5) return { href: `../ly_thuyet/chuong_0${ch}.html`, label: `Chương ${ch}` };
+          if (ch === 6) return { href: "../ly_thuyet/chuong_06_opamp_cb.html", label: "Chương 6 (Op-Amp)" };
+          if (ch === 7) return { href: "../ly_thuyet/chuong_07.html", label: "Chương 7 (Mạch lọc)" };
+        }
+      }
+      return null;
+    }
+
+    function render() {
+      renderTimer();
+      const mcTotal = DATA.multiple_choice.length;
+      const letters = ["A", "B", "C", "D"];
+
+      let correctCount = 0;
+      const weakEl = document.getElementById("weakBox");
+      if (state.submitted) {
+        const wrongByTopic = new Map();
+        for (const q of DATA.multiple_choice) {
+          if (state.answers[q.id] === q.answer_index) {
+            correctCount++;
+          } else {
+            const info = getReviewInfo(q.topic, q.slide_ref);
+            const key = info ? info.label : q.topic;
+            const prev = wrongByTopic.get(key) || { count: 0, href: info ? info.href : null, label: key };
+            prev.count++;
+            wrongByTopic.set(key, prev);
+          }
+        }
+        const pts = mcTotal ? ((correctCount / mcTotal) * DATA.meta.mc_points).toFixed(2) : "0.00";
+        const banner = document.getElementById("scoreBanner");
+        banner.style.display = "block";
+        banner.textContent = `Kết quả trắc nghiệm: ${correctCount}/${mcTotal} câu đúng — ${pts} / ${DATA.meta.mc_points} điểm. Tự luận (${DATA.meta.essay_points} đ) tự chấm theo biểu điểm bên dưới.`;
+        if (wrongByTopic.size > 0) {
+          weakEl.style.display = "block";
+          const items = Array.from(wrongByTopic.values()).sort((a, b) => b.count - a.count);
+          weakEl.innerHTML = `<h3>📌 Các phần bạn làm sai / bỏ trống — bấm để ôn lại ngay:</h3>
+            <div class="weak-list">${items.map((it) => it.href
+              ? `<a class="review-pill bad" href="${escapeHtml(it.href)}">📖 ${escapeHtml(it.label)} (${it.count} câu)</a>`
+              : `<span class="review-pill bad">${escapeHtml(it.label)} (${it.count} câu)</span>`
+            ).join("")}</div>`;
+        } else {
+          weakEl.style.display = "none";
+        }
+      } else {
+        document.getElementById("scoreBanner").style.display = "none";
+        weakEl.style.display = "none";
+      }
+
+      const mcList = document.getElementById("mcList");
+      mcList.innerHTML = DATA.multiple_choice.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const info = getReviewInfo(q.topic, q.slide_ref);
+        const optsHtml = q.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (!state.submitted && chosen === oi) cls += " selected";
+          if (state.submitted) {
+            if (oi === q.answer_index) cls += " correct";
+            else if (oi === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${state.submitted ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-oi="${oi}">
+            <strong>${letters[oi]}.</strong> <span>${escapeHtml(opt)}</span>
+          </button>`;
+        }).join("");
+        const reviewBtn = info
+          ? `<a class="review-pill" href="${escapeHtml(info.href)}">📖 Ôn lại: ${escapeHtml(info.label)}</a>`
+          : "";
+        const explainHtml = state.submitted ? `
+          <div class="explain">
+            <strong>${chosen === q.answer_index ? "✔ Đúng" : "✖ Sai"}</strong> — Đáp án đúng: <strong>${letters[q.answer_index]}. ${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            ${escapeHtml(q.explanation)}
+            <div class="explain-meta">
+              <small style="color:var(--muted)">Chủ đề: <strong>${escapeHtml(q.topic)}</strong> • Nguồn: ${escapeHtml(q.slide_ref)}</small>
+              ${reviewBtn}
+            </div>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span><span>${escapeHtml(q.slide_ref)}</span></div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      mcList.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[btn.dataset.qid] = Number(btn.dataset.oi);
+          saveState();
+          render();
+        });
+      });
+
+      const essayList = document.getElementById("essayList");
+      essayList.innerHTML = DATA.essay.map((e, idx) => {
+        const imgHtml = e.image ? `<img class="q-img" src="${escapeHtml(e.image)}" alt="Hình minh họa" />` : "";
+        const shown = !!state.shownSol[e.id];
+        const solHtml = shown ? `
+          <div class="essay-sol">
+            <strong>Lời giải từng bước:</strong>
+            <ol>${e.solution_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+            <strong>Biểu điểm:</strong>
+            <table class="rubric">
+              <thead><tr><th>Tiêu chí</th><th style="width:90px">Điểm</th></tr></thead>
+              <tbody>${e.rubric.map((r) => `<tr><td>${escapeHtml(r.criterion)}</td><td>${r.points}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>` : "";
+        const essayGuideBtn = DATA.meta.course === "ce224"
+          ? ` <a class="review-pill" href="../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html">📖 Xem hướng dẫn vẽ sơ đồ & mẫu tự luận</a>`
+          : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Bài ${idx + 1}</strong> • ${escapeHtml(e.topic)}</span><span><strong>${e.points} điểm</strong></span></div>
+            <p class="q-text">${escapeHtml(e.prompt)}</p>
+            ${imgHtml}
+            <textarea data-eid="${escapeHtml(e.id)}" placeholder="Ghi nháp bài làm tại đây (tự động lưu trong trình duyệt)...">${escapeHtml(state.essayNotes[e.id] || "")}</textarea>
+            <div class="explain-meta">
+              <button data-toggle="${escapeHtml(e.id)}">${shown ? "Ẩn lời giải" : "Xem lời giải & biểu điểm"}</button>
+              ${essayGuideBtn}
+            </div>
+            ${solHtml}
+          </article>`;
+      }).join("");
+
+      essayList.querySelectorAll("textarea").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          state.essayNotes[ta.dataset.eid] = ta.value;
+          saveState();
+        });
+      });
+      essayList.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const eid = btn.dataset.toggle;
+          state.shownSol[eid] = !state.shownSol[eid];
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("btnPause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      saveState();
+      renderTimer();
+    });
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (!confirm(`Bạn đã trả lời ${answered}/${DATA.multiple_choice.length} câu trắc nghiệm. Nộp bài ngay?`)) return;
+      state.submitted = true;
+      state.paused = true;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa bài làm hiện tại và đếm giờ lại từ đầu?")) return;
+      state = { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

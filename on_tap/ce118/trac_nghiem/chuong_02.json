@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "course": "ce118",
+    "course_name": "CE118 — Thiết kế luận lý số",
+    "chapter_id": "chuong_02",
+    "title": "Chương 2: Các thành phần lưu trữ (Register, Counter, RAM, Stack, FIFO & Datapath)",
+    "source_files": [
+      "Chapter02_StorageComponents - Part1.pdf",
+      "Chapter02_StorageComponents - Part2.pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce118_c02_q01",
+      "level": "nhan_biet",
+      "topic": "Khái niệm Register",
+      "slide_ref": "Ch.2 P1, p4",
+      "question": "Thanh ghi (Register) được định nghĩa như thế nào trong slide Chương 2?",
+      "image": null,
+      "options": [
+        "Là sự mở rộng theo từng bit của các Flip-Flop để lưu một từ dữ liệu",
+        "Là một bộ giải mã địa chỉ dùng để chọn đúng một bank bộ nhớ RAM",
+        "Là mạch tổ hợp chỉ chứa cổng XOR và cổng AND để cộng hai số nhị phân",
+        "Là bộ nhớ chỉ đọc không thể thay đổi nội dung sau khi sản xuất"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo slide P1 p4, thanh ghi là mở rộng bit-wise của Flip-Flop, dùng để lưu trữ một từ dữ liệu (data word).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q02",
+      "level": "nhan_biet",
+      "topic": "Shift Register SIPO",
+      "slide_ref": "Ch.2 P1, p7",
+      "question": "Thanh ghi dịch Serial-in, Parallel-out (SIPO) có công dụng chính là gì?",
+      "image": null,
+      "options": [
+        "Chuyển luồng dữ liệu nối tiếp thành dữ liệu song song",
+        "Chuyển luồng dữ liệu song song thành chuỗi bit nối tiếp trên một dây",
+        "Tạo tín hiệu xung nhịp tần số cao và chia tần cho khối CPU",
+        "Thay thế trực tiếp các mảng bộ nhớ DRAM dung lượng lớn trong máy tính"
+      ],
+      "answer_index": 1,
+      "explanation": "SIPO nhận dữ liệu nối tiếp từng bit theo clock và xuất đồng thời toàn bộ các bit song song.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q03",
+      "level": "nhan_biet",
+      "topic": "Bộ đếm đồng bộ",
+      "slide_ref": "Ch.2 P1, p9–p13",
+      "question": "Đặc điểm cốt lõi phân biệt bộ đếm đồng bộ (synchronous counter) với bộ đếm bất đồng bộ là gì?",
+      "image": null,
+      "options": [
+        "Chỉ có thể đếm tuần hoàn theo hệ BCD từ giá trị 0 đến giá trị 9",
+        "Không cần sử dụng bất kỳ Flip-Flop nào bên trong cấu trúc mạch",
+        "Tất cả Flip-Flop đổi trạng thái cùng lúc theo chung tín hiệu CLK",
+        "Luôn có độ trễ lớn hơn rất nhiều so với bộ đếm bất đồng bộ cùng số bit"
+      ],
+      "answer_index": 2,
+      "explanation": "Trong bộ đếm đồng bộ, mọi FF dùng chung xung nhịp CLK nên chuyển trạng thái đồng thời.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q04",
+      "level": "nhan_biet",
+      "topic": "Bộ đếm BCD",
+      "slide_ref": "Ch.2 P1, p12",
+      "question": "Trong bộ đếm BCD đếm lên/xuống, khi đang ở trạng thái 9 (1001) và bit hướng D = 0 (đếm lên), giá trị tiếp theo là gì?",
+      "image": null,
+      "options": [
+        "1010 (10)",
+        "1000 (8)",
+        "1111 (15)",
+        "0000 (0)"
+      ],
+      "answer_index": 3,
+      "explanation": "Bộ đếm BCD chỉ chạy trong dãy 0..9; khi ở 9 (1001) và đếm lên (D=0) sẽ nạp lại 0 (0000).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q05",
+      "level": "nhan_biet",
+      "topic": "Mixed-mode counter",
+      "slide_ref": "Ch.2 P1, p18–p19",
+      "question": "Bộ đếm Mixed-mode là gì?",
+      "image": null,
+      "options": [
+        "Bộ đếm kết hợp giữa cấu trúc đồng bộ và các lát (slice) bất đồng bộ hoặc ngược lại",
+        "Bộ đếm chỉ hoạt động ổn định được ở một tần số cố định duy nhất là 1 MHz",
+        "Bộ đếm tích hợp sẵn cả bộ nhớ RAM tĩnh và hàng đợi FIFO bên trong mỗi bit",
+        "Bộ đếm tự động chuyển đổi song song giữa hệ nhị phân, BCD và hệ cơ số 16"
+      ],
+      "answer_index": 0,
+      "explanation": "Slide P1 p18–p19 giới thiệu 2 kiểu mixed-mode: đồng bộ ghép các slice bất đồng bộ, và bất đồng bộ ghép các slice đồng bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q06",
+      "level": "nhan_biet",
+      "topic": "Register-file 3-port",
+      "slide_ref": "Ch.2 P1, p21",
+      "question": "Một Register-file 3 cổng (1 write port, 2 read ports) cho phép thực hiện thao tác gì trong mỗi chu kỳ clock?",
+      "image": null,
+      "options": [
+        "Ghi đồng thời 2 giá trị kết quả và chỉ đọc được 1 toán hạng mỗi chu kỳ",
+        "Đọc đồng thời 2 toán hạng và ghi 1 kết quả",
+        "Chỉ đọc được tuần tự từng toán hạng đơn lẻ trong suốt mỗi chu kỳ clock",
+        "Truy cập tự do 3 địa chỉ ghi độc lập cùng lúc mà không cần tín hiệu WE"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo slide P1 p21, register-file 3-port cho phép đọc 2 toán hạng và ghi 1 kết quả trong cùng 1 chu kỳ clock.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q07",
+      "level": "nhan_biet",
+      "topic": "Tín hiệu điều khiển RAM",
+      "slide_ref": "Ch.2 P1, p22",
+      "question": "Theo ký hiệu trên slide P1 p22, tín hiệu điều khiển RWS trên chip RAM có quy ước mức logic như thế nào?",
+      "image": null,
+      "options": [
+        "RWS = 0 là Ghi (Write), RWS = 1 là Đọc (Read)",
+        "RWS luôn giữ bằng 1 cho cả đọc và ghi",
+        "RWS = 0 là Đọc (Read), RWS = 1 là Ghi (Write)",
+        "RWS chỉ dùng để bật nguồn cho chip RAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Slide P1 p22 ghi rõ: CS là Chip Select, RWS là Read/Write Select với 0: Read, 1: Write.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q08",
+      "level": "nhan_biet",
+      "topic": "SRAM vs DRAM",
+      "slide_ref": "Ch.2 P1, p23",
+      "question": "Khác biệt cơ bản giữa bộ nhớ SRAM (Static RAM) và DRAM (Dynamic RAM) được nêu trong slide là gì?",
+      "image": null,
+      "options": [
+        "SRAM bắt buộc phải làm tươi (refresh) liên tục mỗi mili-giây",
+        "DRAM nhanh hơn và giữ dữ liệu ngay cả khi mất điện",
+        "Cả hai loại đều mất dữ liệu tức thời dù còn cấp nguồn",
+        "SRAM không mất dữ liệu theo thời gian (khi có nguồn), còn DRAM phải làm tươi (refresh)"
+      ],
+      "answer_index": 3,
+      "explanation": "Theo slide P1 p23, Static RAM không mất dữ liệu theo thời gian, còn Dynamic RAM cần được refresh định kỳ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q09",
+      "level": "nhan_biet",
+      "topic": "Nguyên lý Stack",
+      "slide_ref": "Ch.2 P1, p26–p27",
+      "question": "Cấu trúc Push-down Stack hoạt động theo nguyên tắc nào?",
+      "image": null,
+      "options": [
+        "LIFO (vào sau ra trước), thao tác Push/Pop ở đỉnh Stack",
+        "FIFO (vào trước ra trước), đọc ở Front và ghi ở Back",
+        "Truy cập ngẫu nhiên theo chỉ số bất kỳ",
+        "Sắp xếp tự động theo thứ tự tăng dần"
+      ],
+      "answer_index": 0,
+      "explanation": "Push-down Stack là ngăn xếp LIFO; trong bản thanh ghi 4 từ (p27), Push = dịch phải + đếm lên, Pop = dịch trái + đếm xuống.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q10",
+      "level": "nhan_biet",
+      "topic": "Nguyên lý FIFO Queue",
+      "slide_ref": "Ch.2 P1, p30",
+      "question": "Trong hàng đợi FIFO 4 từ dùng thanh ghi dịch (slide P1 p30), thao tác Read tương ứng với hành động nào?",
+      "image": null,
+      "options": [
+        "Dịch phải và tăng bộ đếm",
+        "Không dịch thanh ghi và giảm bộ đếm",
+        "Dịch trái và giữ nguyên bộ đếm",
+        "Xóa toàn bộ nội dung hàng đợi về 0"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide P1 p30 ghi rõ: Write = Shift right, count up; Read = No shift, count down.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q11",
+      "level": "nhan_biet",
+      "topic": "Vai trò Datapath",
+      "slide_ref": "Ch.2 P2, p3–p4",
+      "question": "Trong hệ thống số gồm Datapath và Controller, thành phần nào thuộc về Datapath?",
+      "image": null,
+      "options": [
+        "Chỉ có bảng trạng thái FSM và cổng giải mã địa chỉ",
+        "Chỉ có bộ đếm chương trình và bộ nhớ ngoài",
+        "Thanh ghi/Register-file, ALU và Shifter",
+        "Duy nhất mạch tạo xung nhịp thạch anh"
+      ],
+      "answer_index": 2,
+      "explanation": "Theo slide P2 p3–p4, Datapath gồm phần lưu trữ tạm (register/RF) kết hợp các khối số học, logic và dịch bit (ALU, Shifter).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q12",
+      "level": "nhan_biet",
+      "topic": "Điều kiện rỗng/đầy Stack RAM",
+      "slide_ref": "Ch.2 P1, p28",
+      "question": "Với Push-down Stack cài đặt trên RAM 1K (slide P1 p28), điều kiện Stack rỗng (Empty) và đầy (Full) theo quy ước slide là gì?",
+      "image": null,
+      "options": [
+        "Empty khi Top = 1023, Full khi Top = 0",
+        "Empty khi Top = 512, Full khi Top = 1024",
+        "Empty khi Top = 1, Full khi Top = 1024",
+        "Empty khi Top = 0, Full khi Top = 1023"
+      ],
+      "answer_index": 3,
+      "explanation": "Slide P1 p28 quy định: Empty khi Top = 0, Full khi Top = 1023 (ô nhớ tại địa chỉ 1023 không bao giờ được nạp).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Công thức SRwPL",
+      "slide_ref": "Ch.2 P1, p8",
+      "question": "Trong mạch Shift Register with Parallel Load (SRwPL) dùng MUX 4-to-1 ở slide P1 p8, khi (S1, S0) = (1, 0) thì thanh ghi thực hiện chế độ nào?",
+      "image": null,
+      "options": [
+        "Dịch phải (Shift right): Q_i nhận Q_{i-1} và Q_0 nhận I_R",
+        "Giữ nguyên giá trị hiện tại (Hold)",
+        "Nạp song song dữ liệu I từ bên ngoài",
+        "Dịch trái (Shift left): Q_i nhận Q_{i+1} và Q_3 nhận I_L"
+      ],
+      "answer_index": 0,
+      "explanation": "Với S1S0 = 10, biểu thức D_i = Q_{i-1}, D_0 = I_R nên thanh ghi thực hiện dịch phải.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Bộ đếm đồng bộ HA",
+      "slide_ref": "Ch.2 P1, p9",
+      "question": "Trong bộ đếm nhị phân đồng bộ 4-bit dùng Half-Adder (D_i = Q_i ⊕ C_i, C_{i+1} = Q_i·C_i), mạch này thực hiện chức năng gì?",
+      "image": null,
+      "options": [
+        "Bộ đếm xuống (Down-counter)",
+        "Bộ đếm lên (Up-counter)",
+        "Thanh ghi dịch vòng 4-bit",
+        "Bộ cộng BCD có nhớ"
+      ],
+      "answer_index": 1,
+      "explanation": "Mỗi bit Q_i đảo trạng thái khi tất cả các bit thấp hơn đều bằng 1 (C_i = Q_{i-1}·...·Q_0 = 1), đây chính là quy luật đếm lên nhị phân.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Nhược điểm Ripple Counter",
+      "slide_ref": "Ch.2 P1, p13, p16",
+      "question": "Vì sao Ripple Counter (bộ đếm bất đồng bộ) có thể hoạt động sai ở tần số clock cao?",
+      "image": null,
+      "options": [
+        "Vì cần quá nhiều cổng logic nên tiêu thụ điện năng quá lớn",
+        "Vì các Flip-Flop trong mạch không có chân CLK",
+        "Vì trễ truyền lan cộng dồn N × t_pd có thể vượt quá chu kỳ clock T",
+        "Vì bộ đếm bất đồng bộ không thể đếm quá số 3"
+      ],
+      "answer_index": 2,
+      "explanation": "Ở Ripple Counter, ngõ ra tầng trước làm xung nhịp tầng sau nên trễ cộng dồn bằng N × t_pd; nếu T_clk < N × t_pd mạch sẽ đọc sai trạng thái.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Trường hợp lỗi p17",
+      "slide_ref": "Ch.2 P1, p17",
+      "question": "Theo ví dụ ở slide P1 p17 (Ripple Counter 3-bit, t_pd = 50 ns, T = 100 ns), hiện tượng sai nào xảy ra?",
+      "image": null,
+      "options": [
+        "Bộ đếm chạy ngược từ 111 về 000",
+        "Chu kỳ xung nhịp tự động kéo dài lên 150 ns",
+        "Trạng thái 001 bị lặp vô hạn",
+        "Trạng thái CBA = 100 không kịp xuất hiện đúng hạn"
+      ],
+      "answer_index": 3,
+      "explanation": "Với 3×t_pd = 150 ns > T = 100 ns, bit MSB C chưa kịp chuyển lên 1 trong chu kỳ clock nên trạng thái CBA = 100 không xảy ra.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Mở rộng độ rộng bit RAM",
+      "slide_ref": "Ch.2 P1, p24",
+      "question": "Khi ghép 4 chip RAM 16K × 8 thành một hệ nhớ 16K × 32, các đường tín hiệu nào được nối CHUNG giữa 4 chip?",
+      "image": null,
+      "options": [
+        "Bus địa chỉ A[13:0], tín hiệu CS và RWS",
+        "Chỉ nối chung bus dữ liệu D[7:0]",
+        "Cần thêm Decoder 2-to-4 để tách riêng từng chip",
+        "Không tín hiệu nào được nối chung"
+      ],
+      "answer_index": 0,
+      "explanation": "Mở rộng độ rộng bit giữ nguyên số từ nhớ (16K), nên 4 chip dùng chung A[13:0], CS, RWS và mỗi chip phụ trách 8 bit dữ liệu riêng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Mở rộng dung lượng RAM",
+      "slide_ref": "Ch.2 P1, p25",
+      "question": "Khi ghép 4 chip RAM 16K × 8 thành hệ nhớ 64K × 8, 2 bit địa chỉ cao A[15:14] được dùng để làm gì?",
+      "image": null,
+      "options": [
+        "Nối thẳng vào 2 chân dữ liệu thấp của cả 4 chip",
+        "Đưa vào bộ giải mã Decoder 2-to-4 để chọn đúng 1 chip qua CS",
+        "Dùng thay cho tín hiệu đọc/ghi RWS",
+        "Bỏ trống không kết nối"
+      ],
+      "answer_index": 1,
+      "explanation": "Với 4 bank (2^2 = 4), 2 bit địa chỉ cao A[15:14] đi qua Decoder 2-to-4 để kích hoạt đúng 1 trong 4 tín hiệu CS_i.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Thao tác Push trên RAM Stack",
+      "slide_ref": "Ch.2 P1, p28",
+      "question": "Với Push-down Stack trên RAM 1K (Top khởi tạo = 0), sau hai thao tác Push(12) và Push(25), giá trị tại RAM[1] và con trỏ Top lần lượt là gì?",
+      "image": null,
+      "options": [
+        "RAM[1] = 12, Top = 2",
+        "RAM[1] = 25, Top = 1",
+        "RAM[1] = 25, Top = 2",
+        "RAM[1] = 12, Top = 1"
+      ],
+      "answer_index": 2,
+      "explanation": "Push(12): ghi RAM[0]=12, Top→1. Push(25): ghi RAM[1]=25, Top→2.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Phân biệt đầy/rỗng FIFO RAM",
+      "slide_ref": "Ch.2 P1, p31",
+      "question": "Trong hàng đợi FIFO vòng dùng RAM 1K (slide P1 p31), khi Front = Back thì trạng thái hàng đợi là gì?",
+      "image": null,
+      "options": [
+        "Chắc chắn hàng đợi đang đầy",
+        "Chắc chắn hàng đợi đang chứa đúng 1 phần tử",
+        "Hàng đợi bị lỗi phần cứng và phải reset",
+        "Có thể rỗng hoặc đầy, nên thực tế cần thêm thông tin/cờ phân biệt"
+      ],
+      "answer_index": 3,
+      "explanation": "Slide P1 p31 nêu rõ Front = Back ứng với cả trường hợp Full và Empty.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Tín hiệu Status trong One's-counter",
+      "slide_ref": "Ch.2 P2, p6–p8",
+      "question": "Trong thiết kế One's-counter dùng Datapath + Controller (slide P2 p6–p8), tín hiệu trạng thái nào từ Datapath quay ngược về Controller để quyết định dừng vòng lặp?",
+      "image": null,
+      "options": [
+        "Data = 0 (hay Data ≠ 0)",
+        "OE (Output Enable)",
+        "WE (Write Enable)",
+        "S[2:0]"
+      ],
+      "answer_index": 0,
+      "explanation": "Vòng lặp đếm bit 1 tiếp tục khi Data ≠ 0; tín hiệu này quay về FSM Controller để điều khiển rẽ nhánh.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Số bit địa chỉ của 16K",
+      "slide_ref": "Ch.2 P1, p24",
+      "question": "Một chip RAM có dung lượng 16K × 8 (với 1K = 1024 từ nhớ) cần bao nhiêu đường địa chỉ?",
+      "image": null,
+      "options": [
+        "12 bit",
+        "14 bit",
+        "16 bit",
+        "18 bit"
+      ],
+      "answer_index": 1,
+      "explanation": "16K = 16 × 1024 = 2^4 × 2^10 = 2^14, do đó cần 14 đường địa chỉ A[13:0].",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Tác dụng tín hiệu OE",
+      "slide_ref": "Ch.2 P2, p9",
+      "question": "Trong mạch Controller cho One's-counter (slide P2 p9), tín hiệu OE = Q2·Q1·Q0 được bật khi nào?",
+      "image": null,
+      "options": [
+        "Ở trạng thái đầu 000 khi chờ Start",
+        "Liên tục ở mọi chu kỳ đang dịch bit",
+        "Ở trạng thái kết thúc 111 để xuất kết quả Ocount",
+        "Khi đang nạp dữ liệu đầu vào"
+      ],
+      "answer_index": 2,
+      "explanation": "OE = Q2·Q1·Q0 chỉ bằng 1 khi Q2Q1Q0 = 111, lúc bộ đếm đã hoàn tất và cho phép xuất kết quả ra ngoài.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q24",
+      "level": "hieu_ap_dung",
+      "topic": "So sánh 4-word Stack vs FIFO",
+      "slide_ref": "Ch.2 P1, p27, p30",
+      "question": "Sự khác biệt cơ bản giữa cách dùng bộ đếm trong Stack 4 từ và FIFO 4 từ là gì?",
+      "image": null,
+      "options": [
+        "Stack không cần bộ đếm, còn FIFO cần 2 bộ đếm",
+        "Stack đếm lên khi Pop, còn FIFO đếm lên khi Read",
+        "Cả hai đều dịch trái khi ghi dữ liệu mới",
+        "Stack dùng dịch hai chiều (phải khi Push, trái khi Pop), còn FIFO chỉ dịch phải khi Write và không dịch khi Read"
+      ],
+      "answer_index": 3,
+      "explanation": "Theo slide p27 và p30, Stack 4 từ phải dịch cả hai chiều; FIFO 4 từ chỉ dịch phải lúc Write và giữ nguyên thanh ghi lúc Read.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce118_c02_q25",
+      "level": "van_dung",
+      "topic": "Tính F_max Ripple Counter",
+      "slide_ref": "Ch.2 P1, p16",
+      "question": "Một Ripple Counter 4-bit sử dụng các Flip-Flop có độ trễ t_pd = 25 ns. Tần số xung nhịp tối đa F_max để bộ đếm hoạt động đúng là bao nhiêu?",
+      "image": null,
+      "options": [
+        "10 MHz",
+        "20 MHz",
+        "40 MHz",
+        "5 MHz"
+      ],
+      "answer_index": 0,
+      "explanation": "T_min = N × t_pd = 4 × 25 ns = 100 ns ⇒ F_max = 1 / 100 ns = 10 MHz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c02_q26",
+      "level": "van_dung",
+      "topic": "Tính số FF tối đa theo F_clk",
+      "slide_ref": "Ch.2 P1, p16",
+      "question": "Một hệ thống chạy xung nhịp f = 5 MHz (T = 200 ns) sử dụng Ripple Counter với các Flip-Flop có t_pd = 30 ns. Số bit N tối đa của Ripple Counter vẫn hoạt động đúng là bao nhiêu?",
+      "image": null,
+      "options": [
+        "5 bit",
+        "6 bit",
+        "7 bit",
+        "8 bit"
+      ],
+      "answer_index": 1,
+      "explanation": "Cần N × t_pd ≤ T ⇒ N ≤ 200 / 30 = 6.67, nên số nguyên lớn nhất là N = 6 bit (6×30 = 180 ns ≤ 200 ns).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c02_q27",
+      "level": "van_dung",
+      "topic": "Ghép chip RAM 256K×16",
+      "slide_ref": "Ch.2 P1, p24–p25",
+      "question": "Cần bao nhiêu chip RAM 64K × 8 để xây dựng bộ nhớ 256K × 16, và cần bao nhiêu bit địa chỉ tổng cộng?",
+      "image": null,
+      "options": [
+        "4 chip, 16 bit địa chỉ",
+        "8 chip, 16 bit địa chỉ",
+        "8 chip, 18 bit địa chỉ",
+        "16 chip, 18 bit địa chỉ"
+      ],
+      "answer_index": 2,
+      "explanation": "Số chip = (256K/64K) × (16/8) = 4 × 2 = 8 chip. Tổng địa chỉ: 256K = 2^18 nên cần 18 bit địa chỉ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c02_q28",
+      "level": "van_dung",
+      "topic": "Decoder mở rộng RAM",
+      "slide_ref": "Ch.2 P1, p25",
+      "question": "Để ghép các chip RAM 16K × 8 thành bộ nhớ 128K × 8, cần bộ giải mã Decoder kích thước bao nhiêu và dùng những bit địa chỉ nào?",
+      "image": null,
+      "options": [
+        "Decoder 2-to-4 với A[15:14]",
+        "Decoder 4-to-16 với A[17:14]",
+        "Decoder 3-to-8 với A[13:11]",
+        "Decoder 3-to-8 với A[16:14]"
+      ],
+      "answer_index": 3,
+      "explanation": "Số bank = 128K / 16K = 8 = 2^3 ⇒ Decoder 3-to-8. Địa chỉ mỗi chip là A[13:0] (14 bit), nên 3 bit cao là A[16:14].",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c02_q29",
+      "level": "van_dung",
+      "topic": "Mô phỏng FIFO trên RAM",
+      "slide_ref": "Ch.2 P1, p31",
+      "question": "Hàng đợi FIFO ban đầu có Front = 0, Back = 0. Thực hiện lần lượt: Write(10), Write(20), Write(30), Read(), Read(), Write(40). Giá trị (Front, Back) sau chuỗi thao tác là bao nhiêu?",
+      "image": null,
+      "options": [
+        "Front = 2, Back = 4",
+        "Front = 1, Back = 3",
+        "Front = 2, Back = 3",
+        "Front = 3, Back = 4"
+      ],
+      "answer_index": 0,
+      "explanation": "3 lần Write tăng Back lên 3; 2 lần Read tăng Front lên 2; thêm 1 lần Write tăng Back lên 4 ⇒ (Front, Back) = (2, 4).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce118_c02_q30",
+      "level": "van_dung",
+      "topic": "Trễ tối đa Ripple 3-bit",
+      "slide_ref": "Ch.2 P1, p16–p17",
+      "question": "Một Ripple Counter 3-bit có t_pd = 50 ns/FF. Tại cạnh chuyển từ 011 sang 100, thời gian tối đa để cả 3 bit ổn định đúng trạng thái 100 là bao nhiêu?",
+      "image": null,
+      "options": [
+        "50 ns",
+        "150 ns",
+        "100 ns",
+        "300 ns"
+      ],
+      "answer_index": 1,
+      "explanation": "Trạng thái 011 → 100 là trường hợp xấu nhất khi tín hiệu lan truyền xuyên qua cả 3 tầng FF: 3 × 50 = 150 ns.",
+      "verified_by_script": true
+    }
+  ]
+}

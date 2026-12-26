@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 9 (Tuần 9): Design Flow &amp; Thiết kế dựa trên mô hình</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 248, 251, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: #e0e7ff; color: #3730a3; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a class="back" href="../../index.html">← Về trang chủ ôn tập</a></p>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "Thiết kế hệ thống nhúng", "chapter_id": "chuong_09", "title": "Chương 9 (Tuần 9): Design Flow & Thiết kế dựa trên mô hình", "source_files": ["CE224 - Tuan 9.pptx"], "total_questions": 35}, "questions": [{"id": "ce224_c09_q01", "level": "nhan_biet", "topic": "Design Flow", "slide_ref": "Tuần 9, s5", "question": "Giả định cốt lõi của mô hình thác nước (Waterfall) là gì?", "image": null, "options": ["Hệ thống chỉ được xây dựng một lần theo trình tự tuyến tính", "Hệ thống luôn phát triển qua nhiều vòng lặp có đánh giá rủi ro", "Nguyên mẫu thô được bàn giao ngay trong sprint đầu kéo dài 2 tuần", "Các bước kiểm thử luôn thực hiện song song từ trước khi phân tích"], "answer_index": 0, "explanation": "Waterfall giả định hệ thống chỉ xây dựng một lần, mỗi giai đoạn phải hoàn tất rồi mới chuyển sang giai đoạn tiếp theo.", "verified_by_script": false}, {"id": "ce224_c09_q02", "level": "nhan_biet", "topic": "Design Flow", "slide_ref": "Tuần 9, s6", "question": "Ưu điểm nổi bật nhất của mô hình xoắn ốc (Spiral) là gì?", "image": null, "options": ["Không cần lập tài liệu yêu cầu ở bất kỳ giai đoạn nào", "Phát hiện sớm các rủi ro với chi phí sửa chữa còn thấp", "Hoàn toàn loại bỏ giai đoạn kiểm thử ở những vòng đầu", "Chỉ phù hợp cho dự án nhỏ có yêu cầu hoàn toàn cố định"], "answer_index": 1, "explanation": "Mỗi vòng lặp của Spiral đi qua đủ requirements, construction và testing nên giúp phát hiện rủi ro sớm khi chi phí sửa thấp.", "verified_by_script": false}, {"id": "ce224_c09_q03", "level": "nhan_biet", "topic": "Design Flow", "slide_ref": "Tuần 9, s7", "question": "Trong V-model, hai chuẩn an toàn công nghiệp nào bắt buộc áp dụng quy trình truy vết 1–1?", "image": null, "options": ["IEEE 802.11 và Bluetooth 5.0", "USB 3.0 và chuẩn giao tiếp CAN FD", "ISO 26262 cho ô tô và IEC 62304 cho y tế", "POSIX.1 cho hệ điều hành và MISRA C++"], "answer_index": 2, "explanation": "V-model ánh xạ 1–1 giữa nhánh thiết kế và nhánh kiểm thử, bắt buộc trong ISO 26262 (ô tô) và IEC 62304 (thiết bị y tế).", "verified_by_script": false}, {"id": "ce224_c09_q04", "level": "nhan_biet", "topic": "Design Flow", "slide_ref": "Tuần 9, s7", "question": "Mô hình nào bắt đầu bằng một nguyên mẫu thô (rough prototype) rồi tinh chỉnh dần qua các phiên bản?", "image": null, "options": ["Mô hình thác nước (Waterfall)", "Mô hình chữ V (V-model)", "Mô hình HW/SW back-end", "Sàng lọc liên tiếp (Successive refinement)"], "answer_index": 3, "explanation": "Successive refinement tạo nguyên mẫu thô ở bản đầu và hoàn thiện dần các phần còn vấn đề ở những bản tiếp theo.", "verified_by_script": false}, {"id": "ce224_c09_q05", "level": "nhan_biet", "topic": "HW/SW Co-design", "slide_ref": "Tuần 9, s10", "question": "Trong HW/SW co-design, giai đoạn front-end thực hiện công việc chính nào?", "image": null, "options": ["Xem xét đặc tả và phân hoạch chức năng đồng thời cho HW/SW", "Chế tạo mạch in PCB và đóng gói vỏ cơ khí hoàn chỉnh", "Viết tài liệu hướng dẫn sử dụng cuối cùng cho khách hàng", "Chỉ chạy kiểm thử hộp đen trên sản phẩm đã lắp ráp xong"], "answer_index": 0, "explanation": "Front-end tập trung xem xét đặc tả kỹ thuật, kiến trúc và phân hoạch chức năng đồng thời giữa phần cứng và phần mềm.", "verified_by_script": false}, {"id": "ce224_c09_q06", "level": "nhan_biet", "topic": "HW/SW Co-design", "slide_ref": "Tuần 9, s10", "question": "Tài liệu nào được chốt sớm để giảm rủi ro giao diện HW–SW không khớp?", "image": null, "options": ["BOM (Bill of Materials)", "ICD (Interface Control Document)", "DFG (Data Flow Graph)", "TCB (Task Control Block)"], "answer_index": 1, "explanation": "Interface Control Document (ICD) quy định rõ giao diện giữa phần cứng và phần mềm trước khi hai nhánh triển khai song song.", "verified_by_script": false}, {"id": "ce224_c09_q07", "level": "nhan_biet", "topic": "Requirements & Specification", "slide_ref": "Tuần 9, s14", "question": "Điểm khác biệt chính giữa yêu cầu (requirements) và đặc tả (specification) là gì?", "image": null, "options": ["Requirements chỉ dùng cho phần cứng, specification chỉ dùng cho phần mềm", "Requirements do lập trình viên viết, specification do người dùng cuối viết", "Requirements nêu hệ thống làm gì, specification mô tả kỹ thuật đo được", "Requirements không cần kiểm chứng, specification không cần quản lý phiên bản"], "answer_index": 2, "explanation": "Yêu cầu dùng ngôn ngữ khách hàng nêu hệ thống phải làm gì, còn đặc tả là mô tả kỹ thuật đo được và kiểm chứng được.", "verified_by_script": false}, {"id": "ce224_c09_q08", "level": "nhan_biet", "topic": "Architecture Diagrams", "slide_ref": "Tuần 9, s16", "question": "Loại sơ đồ nào mô tả rõ giao tiếp I²C, SPI, UART, chân MCU và mức điện áp?", "image": null, "options": ["Sơ đồ khối chức năng", "Sơ đồ vận hành (FSM)", "Sơ đồ Gantt định thời", "Sơ đồ kết nối (wiring)"], "answer_index": 3, "explanation": "Sơ đồ kết nối cho thấy các khối nối với nhau bằng giao thức nào, chân MCU nào, mức điện áp và nguồn cấp ra sao.", "verified_by_script": false}, {"id": "ce224_c09_q09", "level": "nhan_biet", "topic": "Quality Assurance", "slide_ref": "Tuần 9, s17", "question": "Trong 4 trụ cột đảm bảo chất lượng, chuẩn MISRA C dùng cho mục đích gì?", "image": null, "options": ["Quy tắc viết ngôn ngữ C an toàn cho hệ thống nhúng", "Quy định mức điện áp chuẩn cho đường truyền UART", "Mô tả kiến trúc phần cứng đa lõi dạng UML", "Quản lý lịch sprint trong quy trình Agile/Scrum"], "answer_index": 0, "explanation": "MISRA C là bộ quy tắc lập trình C an toàn được sử dụng rộng rãi trong phát triển firmware nhúng.", "verified_by_script": false}, {"id": "ce224_c09_q10", "level": "nhan_biet", "topic": "Continuous Systems", "slide_ref": "Tuần 9, s26", "question": "Hệ thống LTI là hệ thống đồng thời thoả mãn hai tính chất nào?", "image": null, "options": ["Không nhớ và ổn định BIBO", "Tuyến tính và bất biến thời gian", "Nhân quả chặt chẽ và không nhớ", "Tuyến tính và nhân quả chặt chẽ"], "answer_index": 1, "explanation": "LTI (Linear Time-Invariant) kết hợp tính tuyến tính (chồng chất) và bất biến theo thời gian.", "verified_by_script": false}, {"id": "ce224_c09_q11", "level": "nhan_biet", "topic": "FSM", "slide_ref": "Tuần 9, s28", "question": "Năm phần tử định nghĩa một máy trạng thái hữu hạn (FSM) gồm những gì?", "image": null, "options": ["Nodes, Edges, Weights, Source, Sink", "Tasks, Queues, Mutex, Tick, Scheduler", "States, Inputs, Outputs, update, initialState", "Requirements, Design, Code, Test, Maintenance"], "answer_index": 2, "explanation": "Theo giáo trình, FSM gồm 5 phần tử: States, Inputs, Outputs, hàm chuyển update và trạng thái ban đầu initialState.", "verified_by_script": false}, {"id": "ce224_c09_q12", "level": "nhan_biet", "topic": "FSM", "slide_ref": "Tuần 9, s28", "question": "Phản ứng chập chờn (stuttering) trong FSM xảy ra khi nào?", "image": null, "options": ["Hai cung chuyển từ cùng một trạng thái cùng thỏa điều kiện", "Đầu ra luôn thay đổi mỗi chu kỳ dù đầu vào giữ nguyên", "Máy bị kẹt vĩnh viễn ở trạng thái khởi tạo initialState", "Mọi đầu vào và đầu ra đều vắng mặt, máy giữ trạng thái cũ"], "answer_index": 3, "explanation": "Stuttering là phản ứng trong đó tất cả đầu vào và đầu ra đều vắng mặt (absent) và máy giữ nguyên trạng thái hiện tại.", "verified_by_script": false}, {"id": "ce224_c09_q13", "level": "nhan_biet", "topic": "FSM", "slide_ref": "Tuần 9, s28", "question": "Sự khác biệt cơ bản giữa FSM kiểu Mealy và kiểu Moore là gì?", "image": null, "options": ["Đầu ra Mealy phụ thuộc trạng thái và đầu vào; Moore chỉ trạng thái", "Máy Mealy không thể có vòng lặp tự chuyển; Moore luôn có vòng lặp tự chuyển", "Máy Moore chỉ dùng tín hiệu liên tục; Mealy chỉ dùng tín hiệu rời rạc", "Máy Mealy luôn có ít trạng thái hơn và không thể chuyển đổi sang Moore"], "answer_index": 0, "explanation": "Mealy ghi đầu ra trên cung chuyển (phụ thuộc trạng thái + đầu vào), còn Moore ghi trong trạng thái (chỉ phụ thuộc trạng thái).", "verified_by_script": false}, {"id": "ce224_c09_q14", "level": "nhan_biet", "topic": "Maintenance & OTA", "slide_ref": "Tuần 9, s22", "question": "Theo bài giảng, chi phí bảo trì thường chiếm khoảng bao nhiêu phần trăm tổng vòng đời phần mềm?", "image": null, "options": ["Khoảng 5–15 %", "Khoảng 60–80 %", "Khoảng 20–30 %", "Khoảng 90–99 %"], "answer_index": 1, "explanation": "Chi phí bảo trì chiếm khoảng 60–80 % vòng đời phần mềm, và vòng đời hệ nhúng công nghiệp thường kéo dài 5–20 năm.", "verified_by_script": false}, {"id": "ce224_c09_q15", "level": "hieu_ap_dung", "topic": "Design Flow", "slide_ref": "Tuần 9, s8", "question": "Trong dự án sản phẩm nhúng thực tế có cả mạch PCB mới và firmware ứng dụng, cách kết hợp mô hình nào thường hiệu quả nhất?", "image": null, "options": ["HW làm theo Agile từng tuần, SW làm theo Waterfall cố định", "Cả HW và SW đều bỏ qua giai đoạn thiết kế kiến trúc", "HW theo V-model, SW theo Agile, đồng bộ ở mốc tích hợp", "Chỉ dùng Successive refinement và không cần kiểm thử hệ thống"], "answer_index": 2, "explanation": "Phần cứng có chu kỳ chế tạo dài hợp với V-model, phần mềm linh hoạt hợp với Agile và hai nhánh đồng bộ tại các mốc tích hợp.", "verified_by_script": false}, {"id": "ce224_c09_q16", "level": "hieu_ap_dung", "topic": "Requirements & Specification", "slide_ref": "Tuần 9, s14", "question": "Phát biểu nào sau đây là một đặc tả yêu cầu phi chức năng đạt chuẩn đo được và kiểm thử được?", "image": null, "options": ["Hệ thống mở khóa phải chạy nhanh và mượt mà", "Firmware phải viết thật gọn gàng, dễ đọc và hiện đại", "Thiết bị có thiết kế đẹp mắt, phù hợp nhiều tòa nhà", "Thời gian từ đặt tay tới mở khóa ≤ 500 ms trong 99 % lần thử"], "answer_index": 3, "explanation": "Một đặc tả tốt phải cụ thể, đo được và kiểm thử được; ngưỡng ≤ 500 ms trong 99 % số lần đáp ứng đầy đủ tiêu chí này.", "verified_by_script": false}, {"id": "ce224_c09_q17", "level": "hieu_ap_dung", "topic": "Requirements & Specification", "slide_ref": "Tuần 9, s15, s19", "question": "Trong hệ thống quản lý vào ra tòa nhà, yêu cầu nào thuộc nhóm yêu cầu chức năng (functional)?", "image": null, "options": ["Đếm chính xác số người vào/ra với sai số ≤ 1 người / 100 lượt", "Hoạt động liên tục bằng pin dự phòng ít nhất 4 giờ khi mất điện", "Kích thước vỏ tối đa 120 × 80 × 25 mm và dùng nguồn 5 V / 1 A", "Lưu trữ template sinh trắc học đã mã hóa theo chuẩn AES-128"], "answer_index": 0, "explanation": "Đếm người vào/ra (R1) mô tả chức năng trực tiếp của hệ thống; pin dự phòng, kích thước và bảo mật là yêu cầu phi chức năng.", "verified_by_script": false}, {"id": "ce224_c09_q18", "level": "hieu_ap_dung", "topic": "HW/SW Co-design", "slide_ref": "Tuần 9, s11", "question": "Trên STM32F407, việc giao timer phần cứng tạo xung PWM thay vì bật/tắt GPIO bằng vòng lặp phần mềm mang lại lợi ích gì?", "image": null, "options": ["Dễ thay đổi thuật toán điều khiển hơn khi cập nhật OTA", "Chính xác thời gian, chạy song song và tiết kiệm tải CPU", "Giảm số lượng ngoại vi cần thiết trên chip vi điều khiển", "Loại bỏ hoàn toàn nhu cầu cấu hình thanh ghi khi khởi động"], "answer_index": 1, "explanation": "Hiện thực bằng phần cứng (timer PWM, khối CRC) giúp chạy nhanh, song song, đảm bảo timing chính xác và tiết kiệm điện/CPU.", "verified_by_script": false}, {"id": "ce224_c09_q19", "level": "hieu_ap_dung", "topic": "Continuous Systems", "slide_ref": "Tuần 9, s26", "question": "Ý nghĩa của thuộc tính nhân quả chặt chẽ (strictly causal) là gì?", "image": null, "options": ["Đầu ra tại t chỉ phụ thuộc đúng giá trị đầu vào tại t", "Đầu ra tại t phụ thuộc cả giá trị đầu vào ở tương lai", "Đầu ra tại t chỉ phụ thuộc đầu vào quá khứ trước thời điểm t", "Đầu ra luôn bị chặn khi biên độ đầu vào bị chặn bởi A"], "answer_index": 2, "explanation": "Hệ nhân quả chặt chẽ có đầu ra tại t không phụ thuộc đầu vào tại chính thời điểm t mà chỉ phụ thuộc các thời điểm trước t.", "verified_by_script": false}, {"id": "ce224_c09_q20", "level": "hieu_ap_dung", "topic": "Feedback Control", "slide_ref": "Tuần 9, s27", "question": "Vì sao mỗi vòng điều khiển phản hồi (feedback loop) phải có ít nhất một tác nhân nhân quả chặt chẽ?", "image": null, "options": ["Để giảm kích thước bộ nhớ Flash khi sinh mã tự động", "Để biến hệ liên tục thành hệ rời rạc không cần lấy mẫu", "Để đảm bảo mọi tín hiệu đầu ra đều là tín hiệu thuần túy", "Để tránh vòng lặp đại số và đảm bảo tác động lên tương lai"], "answer_index": 3, "explanation": "Tín hiệu hiệu chỉnh chỉ làm giảm sai số ở tương lai; không có tác nhân nhân quả chặt chẽ sẽ sinh vòng đại số không xác định.", "verified_by_script": false}, {"id": "ce224_c09_q21", "level": "hieu_ap_dung", "topic": "Continuous Systems", "slide_ref": "Tuần 9, s25", "question": "Cho nguồn 3 V, LED sụt áp 2 V và dòng tối đa 18 mA. Giá trị điện trở hạn dòng tối thiểu tính theo định luật Ohm gần nhất với mức nào?", "image": null, "options": ["55,6 Ω (chọn điện trở chuẩn 56 Ω)", "166,7 Ω (chọn điện trở chuẩn 180 Ω)", "111,1 Ω (chọn điện trở chuẩn 120 Ω)", "277,8 Ω (chọn điện trở chuẩn 300 Ω)"], "answer_index": 0, "explanation": "Áp dụng Ohm: R = (3 − 2) / 0,018 ≈ 55,6 Ω nên chọn điện trở chuẩn 56 Ω để không vượt quá 18 mA.", "verified_by_script": true}, {"id": "ce224_c09_q22", "level": "hieu_ap_dung", "topic": "FSM Thermostat", "slide_ref": "Tuần 9, s29–s30", "question": "Quan sát sơ đồ FSM bộ điều nhiệt. Khi máy đang ở trạng thái heating và nhiệt độ đo được là 20 °C, điều gì xảy ra?", "image": "../hinh/c09_fsm_thermostat.png", "options": ["Chuyển ngay sang cooling và phát hành động heatOff", "Giữ nguyên trạng thái heating và không phát tín hiệu", "Chuyển ngay sang cooling và phát hành động heatOn", "Rơi vào trạng thái lỗi do nằm ngoài ngưỡng hoạt động"], "answer_index": 1, "explanation": "Khi đang ở heating, guard để sang cooling là temp >= 22 °C nên ở 20 °C máy giữ nguyên trạng thái heating.", "verified_by_script": false}, {"id": "ce224_c09_q23", "level": "hieu_ap_dung", "topic": "FSM Thermostat", "slide_ref": "Tuần 9, s29–s30", "question": "Độ rộng khoảng trễ (hysteresis band) của bộ điều nhiệt trong hình là bao nhiêu và dùng để làm gì?", "image": "../hinh/c09_fsm_thermostat.png", "options": ["2 °C để tăng tốc độ lấy mẫu cảm biến nhiệt", "18 °C để giới hạn dòng tối đa cho máy nén", "4 °C để tránh bật/tắt liên tục quanh ngưỡng", "22 °C để giữ nhiệt độ phòng luôn cố định tuyệt đối"], "answer_index": 2, "explanation": "Hai ngưỡng 18 °C và 22 °C tạo khoảng trễ 22 − 18 = 4 °C, giúp bảo vệ máy nén và giảm hao mòn cơ khí do nhiễu.", "verified_by_script": true}, {"id": "ce224_c09_q24", "level": "hieu_ap_dung", "topic": "FSM Composition", "slide_ref": "Tuần 9, s31", "question": "Khi tổ hợp đồng bộ (synchronous composition) một FSM có 3 trạng thái với một FSM có 4 trạng thái, số trạng thái tối đa của FSM tổng hợp là bao nhiêu?", "image": null, "options": ["7 trạng thái (3 + 4)", "4 trạng thái (max(3, 4))", "1 trạng thái (4 − 3)", "12 trạng thái (3 × 4)"], "answer_index": 3, "explanation": "Tổ hợp đồng bộ lấy tích Descartes tập trạng thái: |States_C| = |States_A| × |States_B| = 3 × 4 = 12.", "verified_by_script": true}, {"id": "ce224_c09_q25", "level": "hieu_ap_dung", "topic": "FSM Composition", "slide_ref": "Tuần 9, s31", "question": "Trong tổ hợp bất đồng bộ (asynchronous composition) hai FSM, nhược điểm lớn nhất cần lưu ý là gì?", "image": null, "options": ["Mỗi phản ứng chỉ một máy chạy nên có thể bỏ lỡ sự kiện", "Số trạng thái luôn bị giới hạn bởi số nhỏ nhất giữa hai máy", "Không thể biểu diễn bất kỳ trạng thái nào có tín hiệu thuần túy", "Buộc hai máy phải chia sẻ cùng một biến đếm thời gian duy nhất"], "answer_index": 0, "explanation": "Theo ngữ nghĩa đan xen, mỗi lần chỉ một máy phản ứng nên sự kiện xuất hiện ở máy còn lại có nguy cơ bị bỏ lỡ.", "verified_by_script": false}, {"id": "ce224_c09_q26", "level": "hieu_ap_dung", "topic": "FSM Traffic Light", "slide_ref": "Tuần 9, s32", "question": "Trong ví dụ đèn giao thông trên STM32F407 với DUR[3] = {8000, 6000, 2000} ms, tổng thời gian một chu kỳ đầy đủ (Đỏ → Xanh → Vàng) là bao nhiêu?", "image": "../hinh/c09_fsm_traffic_debounce.png", "options": ["14 giây", "16 giây", "10 giây", "18 giây"], "answer_index": 1, "explanation": "Tổng một chu kỳ là 8000 + 6000 + 2000 = 16000 ms, tương đương 16 giây.", "verified_by_script": true}, {"id": "ce224_c09_q27", "level": "hieu_ap_dung", "topic": "FSM Debounce", "slide_ref": "Tuần 9, s33", "question": "Trên hình FSM chống dội nút K0, nếu hàm k0_task() được gọi mỗi 1 ms và máy đang ở DEBOUNCE nhưng thấy raw != 0 tại mili-giây thứ 5 thì chuyện gì xảy ra?", "image": "../hinh/c09_fsm_traffic_debounce.png", "options": ["Gọi on_key_press() ngay lập tức và chuyển sang trạng thái PRESSED", "Giữ nguyên DEBOUNCE và đợi đủ 20 ms mới bắt đầu xét lại", "Coi là nhiễu và quay về trạng thái IDLE", "Reset toàn bộ vi điều khiển STM32F407 qua bộ điều khiển ngắt NVIC"], "answer_index": 2, "explanation": "Nếu tín hiệu raw != 0 trước khi đủ 20 ms, FSM xem đó là nhiễu hoặc dội phím và quay về trạng thái IDLE.", "verified_by_script": false}, {"id": "ce224_c09_q28", "level": "hieu_ap_dung", "topic": "Maintenance & OTA", "slide_ref": "Tuần 9, s22", "question": "Điều kiện kiến trúc nào phải được thiết kế ngay từ đầu nếu thiết bị nhúng cần cập nhật firmware từ xa qua OTA?", "image": null, "options": ["Loại bỏ hoàn toàn chế độ ngủ tiết kiệm điện của MCU", "Tăng dung lượng RAM gấp đôi so với dung lượng Flash", "Chỉ cho phép lập trình bằng ngôn ngữ Python trên MCU", "Tích hợp phân vùng bootloader trong bản đồ bộ nhớ"], "answer_index": 3, "explanation": "OTA yêu cầu có bootloader để nạp và xác minh firmware mới; khó bổ sung sau khi đã triển khai nếu không thiết kế từ đầu.", "verified_by_script": false}, {"id": "ce224_c09_q29", "level": "van_dung", "topic": "Non-blocking C Implementation", "slide_ref": "Tuần 9, s32–s33", "question": "Vì sao trong hàm tl_step() hiện thực FSM đèn giao thông, ta dùng `if (now - t0 < DUR[st]) return;` thay vì `HAL_Delay(DUR[st]);`?", "image": "../hinh/c09_fsm_traffic_debounce.png", "options": ["Để hàm không chặn CPU, các tác vụ khác vẫn chạy kịp thời", "Vì hàm HAL_Delay() không thể nhận giá trị thời gian lớn hơn 1000 ms", "Vì biểu thức so sánh thời gian giúp giảm kích thước Flash của mảng DUR", "Vì trình biên dịch arm-none-eabi-gcc tự động chuyển if thành ngắt phần cứng"], "answer_index": 0, "explanation": "HAL_Delay() chặn CPU làm tê liệt phản ứng thời gian thực của các tác vụ khác; kiểm tra chênh lệch now - t0 giữ kiến trúc non-blocking.", "verified_by_script": false}, {"id": "ce224_c09_q30", "level": "van_dung", "topic": "FSM Debounce", "slide_ref": "Tuần 9, s33", "question": "Nếu một người nhấn và giữ chặt nút K0 (active-low, nối PE4) trong 2 giây liên tục, hàm on_key_press() được gọi bao nhiêu lần?", "image": "../hinh/c09_fsm_traffic_debounce.png", "options": ["Khoảng 100 lần (mỗi 20 ms một lần)", "Đúng 1 lần khi vừa qua 20 ms debounce", "Khoảng 2000 lần (mỗi 1 ms một lần)", "0 lần cho đến khi người dùng nhả nút"], "answer_index": 1, "explanation": "Sau 20 ms ổn định ở DEBOUNCE, FSM gọi on_key_press() đúng 1 lần rồi sang PRESSED chờ nhả phím (raw != 0) mới về IDLE.", "verified_by_script": false}, {"id": "ce224_c09_q31", "level": "van_dung", "topic": "FSM Thermostat", "slide_ref": "Tuần 9, s29, s36", "question": "Nếu sửa bộ điều nhiệt sao cho cả hai ngưỡng chuyển trạng thái đều bằng 20 °C (bỏ hysteresis) khi tín hiệu cảm biến có nhiễu ±0,5 °C, hậu quả gì sẽ xảy ra?", "image": "../hinh/c09_fsm_thermostat.png", "options": ["Hệ thống không bao giờ chuyển sang trạng thái heating", "Nhiệt độ phòng tự động giảm về 0 °C do tràn số thực", "Máy nén bật/tắt liên tục quanh 20 °C gây hao mòn cơ khí", "FSM tự động chuyển đổi sang dạng tổ hợp bất đồng bộ"], "answer_index": 2, "explanation": "Không có hysteresis, nhiễu nhỏ quanh 20 °C làm điều kiện guard đổi liên tục, khiến máy nén đóng/ngắt dồn dập và nhanh hỏng.", "verified_by_script": false}, {"id": "ce224_c09_q32", "level": "van_dung", "topic": "FSM Composition", "slide_ref": "Tuần 9, s31, s36", "question": "Hai FSM độc lập, mỗi máy có 3 trạng thái, được ghép song song đồng bộ (synchronous). Có tối đa bao nhiêu trạng thái trong máy kết quả và cần ít nhất bao nhiêu bit để mã hóa nhị phân?", "image": null, "options": ["6 trạng thái, cần ít nhất 3 bit", "8 trạng thái, cần ít nhất 3 bit", "9 trạng thái, cần ít nhất 3 bit", "9 trạng thái, cần ít nhất 4 bit"], "answer_index": 3, "explanation": "Số trạng thái tối đa là 3 × 3 = 9. Vì 2^3 = 8 < 9 ≤ 16 = 2^4 nên cần ít nhất 4 bit để mã hóa nhị phân.", "verified_by_script": true}, {"id": "ce224_c09_q33", "level": "van_dung", "topic": "Hybrid / Modal Model", "slide_ref": "Tuần 9, s31", "question": "Bộ điều nhiệt có hai trạng thái rời rạc {cooling, heating} và mỗi trạng thái gắn với một đầu ra liên tục h = 0 hoặc h = 1 là ví dụ điển hình của mô hình nào?", "image": "../hinh/c09_fsm_thermostat.png", "options": ["Hệ lai / mô hình phương thức (hybrid / modal model)", "Tổ hợp bất đồng bộ (asynchronous composition)", "Đồ thị luồng dữ liệu thuần túy (pure DFG)", "Hệ thống tuyến tính bất biến thời gian (LTI)"], "answer_index": 0, "explanation": "Modal model (hệ lai) gắn mỗi trạng thái rời rạc của FSM với một tinh chỉnh (refinement) hành vi liên tục bên trong.", "verified_by_script": false}, {"id": "ce224_c09_q34", "level": "van_dung", "topic": "Quality Assurance", "slide_ref": "Tuần 9, s17", "question": "Một nhóm sinh viên làm đồ án nhúng bỏ qua rà soát thiết kế (review) và chỉ phát hiện lỗi sai điện áp giao tiếp sau khi đã đặt gia công PCB. Nhận định nào phù hợp nhất với bài giảng?", "image": null, "options": ["Chi phí sửa lỗi ngang bằng với lúc còn ở giai đoạn phân tích", "Chi phí sửa lỗi muộn đắt hơn 10–100 lần so với phát hiện sớm", "Lỗi phần cứng này có thể khắc phục hoàn toàn bằng MISRA C", "Lỗi này chỉ xảy ra khi nhóm áp dụng mô hình xoắn ốc Spiral"], "answer_index": 1, "explanation": "Review sớm là trụ cột chất lượng quan trọng vì lỗi phát hiện ở giai đoạn sớm rẻ hơn 10–100 lần so với sửa muộn.", "verified_by_script": false}, {"id": "ce224_c09_q35", "level": "van_dung", "topic": "FSM Debounce", "slide_ref": "Tuần 9, s33", "question": "Nếu tần suất gọi k0_task() giảm từ 1 ms/lần xuống 10 ms/lần nhưng ngưỡng debounce vẫn giữ 20 ms, số lần lấy mẫu liên tiếp ở mức raw == 0 để xác nhận nhấn hợp lệ là bao nhiêu?", "image": "../hinh/c09_fsm_traffic_debounce.png", "options": ["20 lần gọi liên tiếp", "10 lần gọi liên tiếp", "2 lần gọi liên tiếp (sau IDLE)", "1 lần gọi duy nhất"], "answer_index": 2, "explanation": "Tại t = 0 máy ghi tmark và sang DEBOUNCE; ở chu kỳ gọi 10 ms chưa đủ 20 ms, đến lần gọi thứ 2 sau đó (20 ms) mới chuyển sang PRESSED.", "verified_by_script": false}]};
+    const STORAGE_KEY = "ck1_quiz_ce224_chuong_09";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

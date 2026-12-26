@@ -1,0 +1,610 @@
+{
+  "meta": {
+    "course": "nt209",
+    "course_name": "NT209 — Lập trình hệ thống",
+    "chapter_id": "chuong_03",
+    "title": "Chương 3: Điều khiển luồng mức máy (Control Flow)",
+    "source_files": [
+      "Tuan04-machine-control.pdf",
+      "Tuan05-machine-exercise.pdf"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "nt209_c03_q01",
+      "level": "nhan_biet",
+      "topic": "Condition Codes",
+      "slide_ref": "Tuan04, tr. 7",
+      "question": "Bốn cờ điều kiện (condition codes) cơ bản trong %eflags/%rflags là:",
+      "image": null,
+      "options": [
+        "CF, ZF, SF, OF",
+        "AX, BX, CX, DX",
+        "IP, SP, BP, SI",
+        "PF, TF, IF, DF"
+      ],
+      "answer_index": 0,
+      "explanation": "Bốn cờ cốt lõi cho rẽ nhánh số nguyên là CF (Carry), ZF (Zero), SF (Sign), OF (Overflow).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q02",
+      "level": "nhan_biet",
+      "topic": "Cờ tràn số không dấu",
+      "slide_ref": "Tuan04, tr. 8",
+      "question": "Cờ nào dùng để phát hiện tràn số KHÔNG dấu (unsigned overflow)?",
+      "image": null,
+      "options": [
+        "ZF (Zero Flag)",
+        "CF (Carry Flag)",
+        "OF (Overflow Flag)",
+        "SF (Sign Flag)"
+      ],
+      "answer_index": 1,
+      "explanation": "CF ghi nhận bit nhớ/mượn ở MSB dùng cho số không dấu; OF ghi nhận tràn số bù 2 (có dấu).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q03",
+      "level": "nhan_biet",
+      "topic": "Lệnh không đổi cờ",
+      "slide_ref": "Tuan04, tr. 8",
+      "question": "Lệnh số học/địa chỉ nào sau đây KHÔNG cập nhật condition codes?",
+      "image": null,
+      "options": [
+        "subl / subq",
+        "xorl / xorq",
+        "leal / leaq",
+        "addl / addq"
+      ],
+      "answer_index": 2,
+      "explanation": "leal/leaq được thiết kế để tính địa chỉ hiệu dụng nên không làm thay đổi bất kỳ cờ nào.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q04",
+      "level": "nhan_biet",
+      "topic": "Lệnh CMP",
+      "slide_ref": "Tuan04, tr. 9",
+      "question": "Trong AT&T syntax, lệnh 'cmpl b, a' thực hiện phép toán ngầm nào?",
+      "image": null,
+      "options": [
+        "b - a (không lưu kết quả)",
+        "a & b (không lưu kết quả)",
+        "a + b (lưu vào a)",
+        "a - b (không lưu kết quả)"
+      ],
+      "answer_index": 3,
+      "explanation": "cmpl src2, src1 tính ngầm src1 - src2 để cập nhật CF, ZF, SF, OF mà không ghi đè toán hạng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q05",
+      "level": "nhan_biet",
+      "topic": "Lệnh TEST",
+      "slide_ref": "Tuan04, tr. 10",
+      "question": "Lệnh 'testl %ebx, %ebx' thường dùng để làm gì?",
+      "image": null,
+      "options": [
+        "Kiểm tra %ebx bằng 0 hay âm",
+        "Gán %ebx = 0",
+        "So sánh %ebx với 1",
+        "Đảo tất cả các bit của %ebx"
+      ],
+      "answer_index": 0,
+      "explanation": "test tính bitwise AND ngầm (%ebx & %ebx) không lưu kết quả, cập nhật ZF=1 nếu %ebx==0 và SF=1 nếu %ebx<0.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q06",
+      "level": "nhan_biet",
+      "topic": "Nhảy có dấu vs không dấu",
+      "slide_ref": "Tuan04, tr. 13",
+      "question": "Cặp lệnh nhảy nào dành cho so sánh số KHÔNG dấu (unsigned)?",
+      "image": null,
+      "options": [
+        "js / jns",
+        "ja / jb",
+        "jg / jl",
+        "jge / jle"
+      ],
+      "answer_index": 1,
+      "explanation": "ja (above) và jb (below) dùng cờ CF/ZF cho so sánh không dấu; jg/jge/jl/jle dùng SF/OF/ZF cho số có dấu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q07",
+      "level": "nhan_biet",
+      "topic": "Điều kiện jg",
+      "slide_ref": "Tuan04, tr. 13",
+      "question": "Điều kiện logic của các cờ để lệnh jg (Jump if Greater - có dấu) thực hiện nhảy là:",
+      "image": null,
+      "options": [
+        "SF ^ OF",
+        "ZF",
+        "~(SF ^ OF) & ~ZF",
+        "~CF & ~ZF"
+      ],
+      "answer_index": 2,
+      "explanation": "Số có dấu lớn hơn (>) khi kết quả khác 0 (~ZF) và không âm sau hiệu chỉnh tràn (~(SF ^ OF)).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q08",
+      "level": "nhan_biet",
+      "topic": "Điều kiện jl",
+      "slide_ref": "Tuan04, tr. 13",
+      "question": "Điều kiện cờ để lệnh jl (Jump if Less - có dấu) thực hiện nhảy là:",
+      "image": null,
+      "options": [
+        "CF",
+        "ZF",
+        "~SF",
+        "SF ^ OF"
+      ],
+      "answer_index": 3,
+      "explanation": "Khi so sánh có dấu, src1 < src2 tương đương SF ^ OF = 1 (xử lý đúng cả khi xảy ra tràn OF=1).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q09",
+      "level": "nhan_biet",
+      "topic": "Vòng lặp mức máy",
+      "slide_ref": "Tuan04, tr. 27",
+      "question": "Ở mức máy tính x86/x86-64, vòng lặp for/while/do-while được hiện thực như thế nào?",
+      "image": null,
+      "options": [
+        "Kết hợp cmp/test và lệnh nhảy",
+        "Dùng lệnh phần cứng 'for'",
+        "Chỉ chạy được bằng đệ quy",
+        "Không thể biên dịch while"
+      ],
+      "answer_index": 0,
+      "explanation": "Hợp ngữ biểu diễn mọi vòng lặp bằng các khối cơ bản kết hợp phép kiểm tra điều kiện và lệnh nhảy có/không điều kiện.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q10",
+      "level": "nhan_biet",
+      "topic": "Do-while vs while",
+      "slide_ref": "Tuan04, tr. 31",
+      "question": "Khác biệt cốt lõi về số lần thực thi giữa do-while và while là:",
+      "image": null,
+      "options": [
+        "Hai vòng lặp giống hệt nhau",
+        "do-while chạy tối thiểu 1 lần",
+        "while chạy tối thiểu 1 lần",
+        "do-while kiểm tra điều kiện đầu"
+      ],
+      "answer_index": 1,
+      "explanation": "do-while thực thi thân vòng lặp trước rồi mới kiểm tra điều kiện, nên luôn chạy ít nhất 1 lần.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q11",
+      "level": "nhan_biet",
+      "topic": "While -Og vs -O1",
+      "slide_ref": "Tuan04, tr. 32, 34",
+      "question": "Hai kiểu biên dịch vòng lặp while được GCC dùng tương ứng với -Og và -O1 là:",
+      "image": null,
+      "options": [
+        "Unrolling và Inlining",
+        "Switch-table và Recursion",
+        "Jump-to-middle và Guarded-do",
+        "Guarded-do và Jump-to-middle"
+      ],
+      "answer_index": 2,
+      "explanation": "Với -Og GCC nhảy vào giữa (goto test); với -O1 GCC dùng guarded-do (if (!Test) goto done; do-while).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q12",
+      "level": "nhan_biet",
+      "topic": "PC-relative jump",
+      "slide_ref": "Tuan04, tr. 43",
+      "question": "Địa chỉ nhảy tương đối (PC-relative) được tính bằng khoảng cách giữa:",
+      "image": null,
+      "options": [
+        "Đích và địa chỉ 0x0",
+        "Đích và đỉnh stack %rsp",
+        "Đích và đầu hàm main",
+        "Đích và lệnh ngay sau jump"
+      ],
+      "answer_index": 3,
+      "explanation": "PC-relative offset = target_addr - next_instruction_addr (giá trị PC sau khi nạp lệnh jump).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q13",
+      "level": "nhan_biet",
+      "topic": "Lệnh setX",
+      "slide_ref": "Tuan04, tr. 45",
+      "question": "Lệnh 'setg %al' thay đổi bao nhiêu byte trong thanh ghi %rax?",
+      "image": null,
+      "options": [
+        "Chỉ 1 byte thấp (%al)",
+        "Cả 8 byte của %rax",
+        "4 byte thấp (%eax)",
+        "2 byte thấp (%ax)"
+      ],
+      "answer_index": 0,
+      "explanation": "setX chỉ gán 1 hoặc 0 vào đúng 1 byte đích; các byte cao còn lại không đổi nên thường kèm movzbl %al, %eax.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q14",
+      "level": "nhan_biet",
+      "topic": "Tối ưu bằng CMOV",
+      "slide_ref": "Tuan04, tr. 48",
+      "question": "Vì sao trình biên dịch ưu tiên conditional move (cmovX) thay cho lệnh nhảy khi an toàn?",
+      "image": null,
+      "options": [
+        "Chạy được trên cả con trỏ NULL",
+        "Tránh làm gãy pipeline CPU",
+        "Tự động mở rộng bộ nhớ cache",
+        "Không cần thanh ghi tạm"
+      ],
+      "answer_index": 1,
+      "explanation": "Lệnh nhảy có điều kiện dễ gây đoán sai nhánh (branch misprediction) làm gián đoạn pipeline; cmovX không đổi luồng lệnh.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Kết hợp cmpl + jX",
+      "slide_ref": "Tuan04, tr. 15",
+      "question": "Với %eax = x, %ecx = z, tổ hợp nào nhảy tới .L1 khi z > x (có dấu)?",
+      "image": null,
+      "options": [
+        "cmpl %eax, %ecx ; ja .L1",
+        "cmpl %eax, %ecx ; jl .L1",
+        "cmpl %eax, %ecx ; jg .L1",
+        "cmpl %ecx, %eax ; jg .L1"
+      ],
+      "answer_index": 2,
+      "explanation": "cmpl %eax, %ecx tính %ecx - %eax (z - x); jg nhảy khi z > x (có dấu). Hoặc dùng cmpl %ecx, %eax ; jl .L1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Kiểm tra x < 0",
+      "slide_ref": "Tuan04, tr. 15",
+      "question": "Với %eax = x, cặp lệnh nào kiểm tra đúng điều kiện x < 0 (có dấu)?",
+      "image": null,
+      "options": [
+        "cmpl $0, %eax ; jg .L1",
+        "testl %eax, %eax ; jz .L1",
+        "cmpl %eax, $0 ; jl .L1",
+        "cmpl $0, %eax ; js .L1"
+      ],
+      "answer_index": 3,
+      "explanation": "cmpl $0, %eax tính x - 0; khi x < 0 thì SF = 1 nên js (hoặc jl) đều nhảy tới .L1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Dịch ngược điều kiện if",
+      "slide_ref": "Tuan04, tr. 21",
+      "question": "Cho đoạn 'cmpl $2, 8(%ebp); jle .L2; ...'. Điều kiện để đi vào nhánh then (không nhảy .L2) là:",
+      "image": null,
+      "options": [
+        "x > 2",
+        "x <= 2",
+        "x >= 2",
+        "x < 2"
+      ],
+      "answer_index": 0,
+      "explanation": "jle .L2 nhảy khi x <= 2 (nhánh else). Vậy rơi thẳng vào nhánh then khi phủ định: x > 2.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Bad cases của CMOV",
+      "slide_ref": "Tuan04, tr. 50",
+      "question": "Biểu thức nào KHÔNG an toàn để biên dịch bằng lệnh conditional move (cmovX)?",
+      "image": null,
+      "options": [
+        "val = a == b ? 1 : 0;",
+        "val = p ? *p : 0;",
+        "val = x > y ? x : y;",
+        "val = x > 0 ? x-y : y-x;"
+      ],
+      "answer_index": 1,
+      "explanation": "cmovX luôn tính cả hai nhánh; nếu p == NULL thì phép *p vẫn bị thực thi và gây segfault.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Cặp lệnh setg + movzbl",
+      "slide_ref": "Tuan04, tr. 47",
+      "question": "Trong 'cmpq %rsi, %rdi; setg %al; movzbl %al, %eax; ret', lệnh movzbl nhằm mục đích gì?",
+      "image": null,
+      "options": [
+        "So sánh lại %rdi với %rsi",
+        "Đẩy %al vào stack",
+        "Xóa sạch các bit cao của %rax",
+        "Chuyển sang số có dấu âm"
+      ],
+      "answer_index": 2,
+      "explanation": "setg chỉ ghi byte %al; movzbl %al, %eax mở rộng 0 lên 32-bit và tự động xóa 32 bit cao của %rax.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Dịch ngược if/else",
+      "slide_ref": "Tuan04, tr. 25",
+      "question": "Đoạn 'cmpl $0,%ecx; jle .L2; leal (%ecx,%ebx),%eax; jmp .L3; .L2: movl %ebx,%eax; subl %ecx,%eax' tương ứng:",
+      "image": null,
+      "options": [
+        "if (x<=0) x+y; else y-x;",
+        "if (x>0) y-x; else x+y;",
+        "if (x>=0) x+y; else x-y;",
+        "if (x>0) x+y; else y-x;"
+      ],
+      "answer_index": 3,
+      "explanation": "jle nhảy khi x <= 0 → nhánh true là x > 0 tính leal x+y; nhánh .L2 tính y - x.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Short-circuit AND",
+      "slide_ref": "Tuan04, tr. 23",
+      "question": "Để biên dịch 'if (y && x != y) result = x + y;', sau 'cmpl $0, 12(%ebp)' nên dùng lệnh nào để thoát sớm?",
+      "image": null,
+      "options": [
+        "je .L2 (khi y == 0)",
+        "jne .L2 (khi y != 0)",
+        "jg .L2 (khi y > 0)",
+        "jl .L2 (khi y < 0)"
+      ],
+      "answer_index": 0,
+      "explanation": "Nếu y == 0 (ZF=1), điều kiện && chắc chắn sai nên je .L2 bỏ qua luôn phép so sánh x != y.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Điều kiện dừng vòng lặp",
+      "slide_ref": "Tuan04, tr. 41",
+      "question": "Trong vòng lặp '.L2: cmpl $19, -4(%ebp); jg .L3; ... incl -4(%ebp); jmp .L2', điều kiện tiếp tục lặp là:",
+      "image": null,
+      "options": [
+        "i >= 19",
+        "i <= 19 (hay i < 20)",
+        "i > 19",
+        "i < 19"
+      ],
+      "answer_index": 1,
+      "explanation": "jg .L3 thoát khi i > 19, do đó thân vòng lặp chạy khi i <= 19 (tương đương i < 20).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Cấu trúc for từ while",
+      "slide_ref": "Tuan04, tr. 37",
+      "question": "Vòng lặp 'for (Init; Test; Update) Body;' tương đương mẫu while nào?",
+      "image": null,
+      "options": [
+        "while (Test) { Init; Body; Update; }",
+        "Init; do { Body; Update; } while (Test);",
+        "Init; while (Test) { Body; Update; }",
+        "Init; while (Test) { Update; Body; }"
+      ],
+      "answer_index": 2,
+      "explanation": "Khởi tạo chạy 1 lần đầu; mỗi vòng kiểm tra Test, nếu đúng thì chạy Body rồi mới Update.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Cờ OF phép cộng",
+      "slide_ref": "Tuan04, tr. 8",
+      "question": "Khi cộng hai số bù 2 (t = a + b), cờ OF = 1 xảy ra trong trường hợp nào?",
+      "image": null,
+      "options": [
+        "a > 0 và b < 0",
+        "Khi kết quả t == 0",
+        "Khi có bit nhớ ở LSB",
+        "Hai số cùng dấu, t khác dấu"
+      ],
+      "answer_index": 3,
+      "explanation": "Tràn số có dấu chỉ xảy ra khi cộng hai số dương ra âm hoặc hai số âm ra không âm.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Lỗi dịch ngược unsigned",
+      "slide_ref": "Tuan04, tr. 13",
+      "question": "So sánh hai số uint32_t x = 0xFFFFFFFF và y = 1 bằng 'cmpl %esi, %edi' thì lệnh nào nhảy ĐÚNG?",
+      "image": null,
+      "options": [
+        "ja (x > y không dấu)",
+        "jg (x > y có dấu)",
+        "jl (x < y có dấu)",
+        "je (x == y)"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì là unsigned, 0xFFFFFFFF (4294967295) > 1 nên ja nhảy đúng; jg coi 0xFFFFFFFF là -1 nên không nhảy.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Lỗi mã hóa ASCII trong BT7",
+      "slide_ref": "Tuan05, tr. 23",
+      "question": "Trong Bài tập 7 (func5), vì sao dòng 'subl $0x48, %eax' để tính str[0] - '0' bị sai?",
+      "image": null,
+      "options": [
+        "Ký tự '0' có mã ASCII là 0x00",
+        "'0' là 0x30 (48₁₀), không phải 0x48",
+        "Phải dùng lệnh addl thay vì subl",
+        "Không thể trừ hằng số khỏi %eax"
+      ],
+      "answer_index": 1,
+      "explanation": "Mã ASCII của '0' là 48 thập phân = 0x30 hex; 0x48 là mã của ký tự 'H'.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Hàm pcount_while",
+      "slide_ref": "Tuan04, tr. 33",
+      "question": "Chạy hàm pcount_while(0xB5) với 0xB5 = 10110101₂ trả về giá trị bao nhiêu?",
+      "image": null,
+      "options": [
+        "6",
+        "8",
+        "5",
+        "4"
+      ],
+      "answer_index": 2,
+      "explanation": "pcount đếm số bit 1 trong x; 10110101₂ có đúng 5 bit 1.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Dịch ngược fun2",
+      "slide_ref": "Tuan05, tr. 18",
+      "question": "Trong fun2(x, y, z) với %eax=x+y, %edx=z: 'leal (%edx,%edx,4),%edx; addl %edx,%edx; xorl %edx,%eax'. Biểu thức trả về là:",
+      "image": null,
+      "options": [
+        "(x + y) ^ (5 * z)",
+        "(x + y) ^ (8 * z)",
+        "(x + y) + (10 * z)",
+        "(x + y) ^ (10 * z)"
+      ],
+      "answer_index": 3,
+      "explanation": "leal tính 5z; addl tính 5z + 5z = 10z; xorl tính (x + y) ^ (10 * z).",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q29",
+      "level": "van_dung",
+      "topic": "Trace Assignment 3",
+      "slide_ref": "Tuan05, tr. 25",
+      "question": "Trong Assignment 3 (%ebp=0x100): sau 'movl $2,-16(%ebp); movl $3,-12(%ebp); movl $1,-4(%ebp); movl -4(%ebp),%eax; subl $1,%eax; movl -16(%ebp,%eax,4),%eax; sall $3,%eax; movl %eax,-8(%ebp)', ô nhớ 0xF8 chứa:",
+      "image": null,
+      "options": [
+        "16 (0x10)",
+        "24 (0x18)",
+        "8 (0x08)",
+        "2 (0x02)"
+      ],
+      "answer_index": 0,
+      "explanation": "%eax=1-1=0 → đọc Mem[0x100-16+0] = 2 → dịch trái 3 bit (2<<3=16) → ghi vào 0x100-8 = 0xF8.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q30",
+      "level": "van_dung",
+      "topic": "Tính fun2(3, 5, 2)",
+      "slide_ref": "Tuan05, tr. 18",
+      "question": "Kết quả trả về của hàm fun2(3, 5, 2) = (x + y) ^ (10 * z) là:",
+      "image": null,
+      "options": [
+        "18",
+        "28",
+        "12",
+        "20"
+      ],
+      "answer_index": 1,
+      "explanation": "t1 = 3+5 = 8 (01000₂); t2 = 10×2 = 20 (10100₂); 8 ^ 20 = 11100₂ = 28.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q31",
+      "level": "van_dung",
+      "topic": "Trace vòng lặp do-while",
+      "slide_ref": "Tuan04, tr. 40",
+      "question": "Với vòng lặp 'do { x += 2; count++; } while (x <= 9);' bắt đầu count=0 và x=4, giá trị count trả về là:",
+      "image": null,
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer_index": 2,
+      "explanation": "Lần 1: x=6, count=1; Lần 2: x=8, count=2; Lần 3: x=10, count=3 (x<=9 sai, thoát).",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q32",
+      "level": "van_dung",
+      "topic": "Trace Assignment 2",
+      "slide_ref": "Tuan05, tr. 26",
+      "question": "Với Assignment 2: 'result=0; for (i=x; i<max; i+=2) result += (i & 1);', gọi với x=1, max=8 trả về:",
+      "image": null,
+      "options": [
+        "3",
+        "7",
+        "16",
+        "4"
+      ],
+      "answer_index": 3,
+      "explanation": "i chạy qua 1, 3, 5, 7 (đều lẻ nên i&1 = 1). Tổng = 4.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q33",
+      "level": "van_dung",
+      "topic": "Trace vòng lặp for tổng",
+      "slide_ref": "Tuan04, tr. 41",
+      "question": "Vòng lặp 'count=0; for (i=0; i<20; i++) count += i;' kết thúc với count bằng:",
+      "image": null,
+      "options": [
+        "190",
+        "210",
+        "180",
+        "200"
+      ],
+      "answer_index": 0,
+      "explanation": "Tổng 0 + 1 + ... + 19 = 19 × 20 / 2 = 190.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c03_q34",
+      "level": "van_dung",
+      "topic": "Dịch ngược array_func",
+      "slide_ref": "Tuan04, tr. 42",
+      "question": "Trong array_func(char *a, int len), dòng 'mov (%eax), %al; subl $48, %eax; addl %eax, -8(%ebp)' nhằm:",
+      "image": null,
+      "options": [
+        "Sao chép chuỗi a vào result",
+        "Cộng giá trị chữ số a[i] - '0'",
+        "Đếm số ký tự '0' trong chuỗi",
+        "So sánh a[i] với 48"
+      ],
+      "answer_index": 1,
+      "explanation": "a[i] - 48 chính là chuyển ký tự chữ số ASCII ('0'..'9') thành số nguyên 0..9 rồi cộng dồn vào result.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c03_q35",
+      "level": "van_dung",
+      "topic": "Đối chiếu gcc 15 absdiff_c",
+      "slide_ref": "Tuan04, tr. 49",
+      "question": "Khi biên dịch absdiff(long x, long y) bằng gcc -O1 trên x86-64 (%rdx=x-y, %rax=y-x), lệnh nào thay cho if/else?",
+      "image": null,
+      "options": [
+        "test %rsi,%rdi ; cmove %rdx,%rax",
+        "cmp %rdi,%rsi ; jg %rdx",
+        "cmp %rsi,%rdi ; cmovg %rdx,%rax",
+        "cmp %rsi,%rdi ; cmovle %rdx,%rax"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì %rax đang giữ y-x và %rdx giữ x-y, cần ghi đè %rax = %rdx khi x > y → cmp %rsi,%rdi; cmovg %rdx,%rax.",
+      "verified_by_script": false
+    }
+  ]
+}

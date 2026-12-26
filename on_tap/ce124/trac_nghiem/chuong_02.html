@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE124 — Chương 2: Linh kiện bán dẫn 1 — Diode</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --hieu-bg: #e0e7ff;
+      --hieu-fg: #3730a3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #f1f5f9;
+      --opt-bg: #ffffff;
+      --track-bg: #e5e7eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #162033;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --hieu-bg: rgba(129, 140, 248, 0.18);
+      --hieu-fg: #c7d2fe;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --code-bg: #0b1220;
+      --opt-bg: #0f172a;
+      --track-bg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: var(--hieu-bg); color: var(--hieu-fg); }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce124", "course_name": "CE124 — Các thiết bị và mạch điện tử", "chapter_id": "chuong_02", "title": "Chương 2: Linh kiện bán dẫn 1 — Diode", "source_files": ["Buồi 02. Chương 02 - Diode.pdf"], "total_questions": 30}, "questions": [{"id": "ce124_c02_q01", "level": "nhan_biet", "topic": "Vật liệu bán dẫn Si và Ge", "slide_ref": "Buổi 02, tr. 3–4", "question": "Vì sao Silicon (Si) được sử dụng phổ biến hơn Germanium (Ge) trong chế tạo linh kiện bán dẫn?", "image": null, "options": ["Si có electron hóa trị gần hạt nhân hơn nên ổn định nhiệt tốt hơn Ge", "Si có điện áp ngưỡng dẫn thuận lớn hơn Ge nên không cần điện trở", "Ge không có electron hóa trị ở lớp vỏ ngoài cùng như Si", "Si hoàn toàn không dẫn điện dù được pha tạp thêm nguyên tố khác"], "answer_index": 0, "explanation": "Si có 4 electron hóa trị ở vỏ thứ 3, gần hạt nhân hơn Ge (vỏ thứ 4) nên lực liên kết mạnh hơn, giúp Si hoạt động ổn định nhiệt hơn Ge.", "verified_by_script": false}, {"id": "ce124_c02_q02", "level": "nhan_biet", "topic": "Bán dẫn pha tạp loại N và P", "slide_ref": "Buổi 02, tr. 7–8", "question": "Phát biểu nào đúng về bán dẫn loại N sau khi pha tạp nguyên tố nhóm V?", "image": null, "options": ["Mang điện tích âm thuần túy và hạt tải đa số là lỗ trống", "Trung hòa về điện và hạt tải đa số là electron tự do", "Không có hạt tải điện tự do và chỉ dẫn ở vùng đánh thủng", "Mang điện tích dương thuần túy do dư các ion nhận electron"], "answer_index": 1, "explanation": "Vật liệu bán dẫn sau pha tạp vẫn trung hòa về điện. Bán dẫn loại N pha nguyên tố nhóm V nên dư electron tự do (hạt tải đa số là electron).", "verified_by_script": false}, {"id": "ce124_c02_q03", "level": "nhan_biet", "topic": "Vùng nghèo tiếp giáp P–N", "slide_ref": "Buổi 02, tr. 9–10", "question": "Đặc trưng quan trọng nhất của vùng nghèo (depletion region) tại mặt tiếp giáp P–N là gì?", "image": null, "options": ["Tập trung dày đặc cả electron tự do và lỗ trống linh động", "Có điện trở suất nhỏ hơn rất nhiều so với vùng bán dẫn P và N", "Không có hạt tải điện tự do do electron và lỗ trống đã tái hợp", "Chỉ xuất hiện khi diode được phân cực thuận vượt quá 0.7 V"], "answer_index": 2, "explanation": "Tại vùng nghèo, electron từ N khuếch tán sang P tái hợp với lỗ trống để lại các ion cố định, nên vùng này không còn hạt tải điện tự do.", "verified_by_script": false}, {"id": "ce124_c02_q04", "level": "nhan_biet", "topic": "Hai loại dòng điện trong bán dẫn", "slide_ref": "Buổi 02, tr. 6", "question": "Dòng lỗ trống (hole current) trong chất bán dẫn xảy ra ở vùng năng lượng nào?", "image": null, "options": ["Chỉ xảy ra ở vùng dẫn điện với tốc độ bằng ánh sáng", "Chỉ xảy ra trong lớp vỏ kim loại nối ra chân linh kiện", "Xảy ra bên trong hạt nhân nguyên tử của silicon", "Xảy ra ở vỏ hóa trị do electron lân cận lấp vào chỗ trống"], "answer_index": 3, "explanation": "Dòng electron diễn ra ở vùng dẫn điện, còn dòng lỗ trống chỉ xảy ra ở vỏ hóa trị khi electron lân cận chuyển đến lấp đầy lỗ trống.", "verified_by_script": false}, {"id": "ce124_c02_q05", "level": "nhan_biet", "topic": "Ngưỡng dẫn thuận Diode", "slide_ref": "Buổi 02, tr. 11–14", "question": "Điện áp ngưỡng phân cực thuận V_γ điển hình của Diode Silicon (Si) và Germanium (Ge) lần lượt là gì?", "image": null, "options": ["0.7 V với Si và 0.3 V với Ge", "0.3 V với Si và 0.7 V với Ge", "1.4 V với Si và 0.7 V với Ge", "0.0 V với Si và 0.7 V với Ge"], "answer_index": 0, "explanation": "Diode Si có điện áp ngưỡng khoảng 0.7 V, còn diode Ge có điện áp ngưỡng thấp hơn khoảng 0.3 V.", "verified_by_script": false}, {"id": "ce124_c02_q06", "level": "nhan_biet", "topic": "Cực tính phân cực thuận", "slide_ref": "Buổi 02, tr. 10–14", "question": "Điều kiện để một Diode tiếp giáp P–N ở trạng thái phân cực thuận là gì?", "image": null, "options": ["Nối cực dương nguồn vào Cathode (N) và cực âm vào Anode (P)", "Điện thế Anode (P) lớn hơn điện thế Cathode (N)", "Điện thế Cathode (N) lớn hơn điện thế Anode (P)", "Mở rộng tối đa bề dày vùng nghèo bằng nguồn áp ngược"], "answer_index": 1, "explanation": "Khi V_A > V_K (dương nối P, âm nối N), vùng nghèo thu hẹp lại và diode phân cực thuận.", "verified_by_script": false}, {"id": "ce124_c02_q07", "level": "nhan_biet", "topic": "Mô hình Diode thực", "slide_ref": "Buổi 02, tr. 19–25", "question": "Trong mô hình Diode thực (practical model) cho diode Si khi phân cực thuận, linh kiện được thay thế bằng gì?", "image": null, "options": ["Một công tắc đóng lý tưởng có sụt áp bằng 0 V", "Một nhánh hở mạch có điện trở vô cùng lớn", "Một nguồn áp hằng 0.7 V với điện trở động bằng 0 Ω", "Một điện trở lớn cỡ vài MΩ mắc song song tụ điện"], "answer_index": 2, "explanation": "Mô hình thực giữ lại điện áp ngưỡng V_γ = 0.7 V (Si) và bỏ qua điện trở động r'_d (coi r'_d = 0 Ω).", "verified_by_script": false}, {"id": "ce124_c02_q08", "level": "nhan_biet", "topic": "Đặc tuyến V–I Diode", "slide_ref": "Buổi 02, tr. 15–25", "question": "Quan sát Hình 2.1, khi diode Si ở trạng thái phân cực nghịch chưa đánh thủng, điện trở tĩnh R_D của nó có đặc điểm gì?", "image": "../hinh/ch02_diode_vi.png", "options": ["Bằng 0 Ω vì diode dẫn điện hoàn toàn", "Rất nhỏ, chỉ khoảng vài Ω đến vài chục Ω", "Bằng đúng điện áp ngưỡng chia cho 1 A", "Rất lớn (cỡ MΩ) vì dòng rò cực kỳ nhỏ"], "answer_index": 3, "explanation": "Khi phân cực nghịch dưới ngưỡng đánh thủng, dòng rò qua diode xấp xỉ 0 nên điện trở nghịch R_D rất lớn (cỡ MΩ).", "verified_by_script": false}, {"id": "ce124_c02_q09", "level": "nhan_biet", "topic": "Chức năng biến áp nguồn", "slide_ref": "Buổi 02, tr. 28", "question": "Vai trò chính của biến áp (transformer) đặt trước mạch chỉnh lưu là gì?", "image": null, "options": ["Hạ áp xoay chiều và cách ly vật lý với nguồn lưới để an toàn", "Chuyển trực tiếp điện áp xoay chiều thành điện áp một chiều phẳng", "Tăng gấp đôi tần số nguồn xoay chiều trước khi qua diode", "Thay thế hoàn toàn tụ lọc nguồn C ở ngõ ra tải"], "answer_index": 0, "explanation": "Biến áp giúp hạ (hoặc tăng) điện áp AC theo tỉ số vòng dây và cách ly điện với nguồn lưới để đảm bảo an toàn.", "verified_by_script": false}, {"id": "ce124_c02_q10", "level": "nhan_biet", "topic": "Dòng tăng vọt khởi động", "slide_ref": "Buổi 02, tr. 42–43", "question": "Vì sao mạch chỉnh lưu có tụ lọc nguồn C xuất hiện dòng tăng vọt (surge current) lớn ngay lúc mới cấp điện?", "image": null, "options": ["Vì tụ C khi vừa bật nguồn bị hở mạch hoàn toàn nên áp tăng vọt", "Vì tụ C ban đầu chưa tích áp nên tương đương nối tắt tức thời", "Vì diode Zener luôn dẫn thuận mạnh ở khoảnh khắc đầu tiên", "Vì điện trở tải R_L tự động giảm về giá trị âm khi lạnh"], "answer_index": 1, "explanation": "Khi mới bật nguồn, điện áp trên tụ C bằng 0 nên tụ hút dòng nạp rất lớn (như nối tắt); do đó cần cầu chì bảo vệ nối tiếp phía trước.", "verified_by_script": false}, {"id": "ce124_c02_q11", "level": "nhan_biet", "topic": "Vùng làm việc Diode Zener", "slide_ref": "Buổi 02, tr. 44–46", "question": "Trong mạch ổn áp DC, Diode Zener được thiết kế để hoạt động bình thường ở vùng nào?", "image": null, "options": ["Vùng phân cực thuận có áp rơi cố định 0.7 V", "Vùng phân cực nghịch có dòng rò xấp xỉ 0 A", "Vùng đánh thủng phân cực nghịch với I_ZK ≤ I_Z ≤ I_ZM", "Vùng hở mạch hoàn toàn khi không nối nguồn"], "answer_index": 2, "explanation": "Diode Zener được pha tạp đặc biệt để làm việc ổn định ở vùng đánh thủng ngược, duy trì điện áp xấp xỉ V_Z trong dải I_ZK đến I_ZM.", "verified_by_script": false}, {"id": "ce124_c02_q12", "level": "nhan_biet", "topic": "Cách mắc Diode Zener ổn áp", "slide_ref": "Buổi 02, tr. 46–48", "question": "Quan sát Hình 2.3, trong mạch ổn áp song song, Diode Zener phải được mắc như thế nào so với nguồn dương V_i?", "image": "../hinh/ch02_zener_reg.png", "options": ["Mắc thuận với Anode nối về phía nguồn dương qua R_S", "Mắc nối tiếp trực tiếp với nguồn dương và bỏ R_S", "Mắc song song với điện trở hạn dòng R_S", "Mắc ngược với Cathode hướng về phía nguồn dương qua R_S"], "answer_index": 3, "explanation": "Để Zener làm việc ở vùng đánh thủng ổn áp, cực Cathode phải nối về phía điện thế cao (nguồn dương qua R_S) và Anode nối mass.", "verified_by_script": false}, {"id": "ce124_c02_q13", "level": "hieu_ap_dung", "topic": "Biến áp hạ áp", "slide_ref": "Buổi 02, tr. 28", "question": "Một biến áp có số vòng sơ cấp N_pri = 1000 vòng, thứ cấp N_sec = 50 vòng. Khi cấp V_pri = 220 Vrms vào sơ cấp thì V_sec bằng bao nhiêu?", "image": null, "options": ["11 Vrms", "22 Vrms", "44 Vrms", "5.5 Vrms"], "answer_index": 0, "explanation": "Theo công thức biến áp: V_sec = (N_sec / N_pri) · V_pri = (50 / 1000) × 220 = 11 Vrms.", "verified_by_script": true}, {"id": "ce124_c02_q14", "level": "hieu_ap_dung", "topic": "Chỉnh lưu bán chu kỳ", "slide_ref": "Buổi 02, tr. 29–34", "question": "Mạch chỉnh lưu bán chu kỳ dùng 1 diode Si (V_γ = 0.7 V) với nguồn sin đỉnh V_p(in) = 12 V, tần số 50 Hz. Điện áp đỉnh ngõ ra V_p(out) và tần số f_out là gì?", "image": null, "options": ["10.6 V và 100 Hz", "11.3 V và 50 Hz", "11.3 V và 100 Hz", "12.0 V và 50 Hz"], "answer_index": 1, "explanation": "Bán chu kỳ chỉ qua 1 diode nên V_p(out) = 12 − 0.7 = 11.3 V và giữ nguyên tần số f_out = f_in = 50 Hz.", "verified_by_script": true}, {"id": "ce124_c02_q15", "level": "hieu_ap_dung", "topic": "Giá trị trung bình bán chu kỳ", "slide_ref": "Buổi 02, tr. 30", "question": "Với mạch chỉnh lưu bán chu kỳ có điện áp đỉnh ngõ ra V_p(out) = 11.3 V, giá trị trung bình V_AVG xấp xỉ bằng bao nhiêu?", "image": null, "options": ["7.19 V", "5.65 V", "3.60 V", "2.26 V"], "answer_index": 2, "explanation": "Đối với chỉnh lưu bán chu kỳ: V_AVG = V_p(out) / π = 11.3 / π ≈ 3.60 V.", "verified_by_script": true}, {"id": "ce124_c02_q16", "level": "hieu_ap_dung", "topic": "Chỉnh lưu cầu toàn chu kỳ", "slide_ref": "Buổi 02, tr. 33–35", "question": "Quan sát Hình 2.2, mạch chỉnh lưu cầu dùng diode Si cấp nguồn sin đỉnh V_p(sec) = 12 V, f_in = 50 Hz. Điện áp đỉnh ngõ ra V_p(out) và tần số sau chỉnh lưu f_out là gì?", "image": "../hinh/ch02_chinh_luu_song.png", "options": ["11.3 V và 50 Hz", "11.3 V và 100 Hz", "10.6 V và 50 Hz", "10.6 V và 100 Hz"], "answer_index": 3, "explanation": "Trong chỉnh lưu cầu, mỗi nửa chu kỳ có 2 diode dẫn nối tiếp nên V_p(out) = 12 − 1.4 = 10.6 V và tần số gợn tăng gấp đôi f_out = 100 Hz.", "verified_by_script": true}, {"id": "ce124_c02_q17", "level": "hieu_ap_dung", "topic": "Giá trị trung bình chỉnh lưu cầu", "slide_ref": "Buổi 02, tr. 33–35", "question": "Một mạch chỉnh lưu cầu toàn chu kỳ có V_p(out) = 10.6 V. Giá trị trung bình V_AVG xấp xỉ bằng bao nhiêu?", "image": null, "options": ["6.75 V", "3.37 V", "10.60 V", "5.30 V"], "answer_index": 0, "explanation": "Với chỉnh lưu toàn chu kỳ: V_AVG = 2 · V_p(out) / π = (2 × 10.6) / π ≈ 6.75 V.", "verified_by_script": true}, {"id": "ce124_c02_q18", "level": "hieu_ap_dung", "topic": "Chọn diode theo PIV", "slide_ref": "Buổi 02, tr. 35", "question": "Mạch chỉnh lưu cầu có điện áp đỉnh ngõ ra V_p(out) = 10.6 V (dùng diode Si). Điện thế nghịch cực đại PIV đặt lên mỗi diode bằng bao nhiêu?", "image": null, "options": ["21.9 V", "11.3 V", "10.6 V", "9.9 V"], "answer_index": 1, "explanation": "Trong chỉnh lưu cầu, PIV = V_p(out) + 0.7 V = 10.6 + 0.7 = 11.3 V (nên chọn diode có điện áp chịu ngược lớn hơn PIV tối thiểu 20%).", "verified_by_script": true}, {"id": "ce124_c02_q19", "level": "hieu_ap_dung", "topic": "Chỉnh lưu điểm giữa (center-tap)", "slide_ref": "Buổi 02, tr. 31–32", "question": "Biến áp điểm giữa có tổng điện áp đỉnh thứ cấp V_p(sec) = 24 V (tức mỗi nửa cuộn 12 V), dùng diode Si. Điện áp đỉnh ngõ ra V_p(out) và PIV trên mỗi diode là gì?", "image": null, "options": ["22.6 V và 23.3 V", "11.3 V và 12.0 V", "11.3 V và 23.3 V", "10.6 V và 22.6 V"], "answer_index": 2, "explanation": "Mỗi nửa cuộn 12 V đi qua 1 diode: V_p(out) = 12 − 0.7 = 11.3 V. Điện áp nghịch cực đại PIV = 2 · V_p(out) + 0.7 = 23.3 V.", "verified_by_script": true}, {"id": "ce124_c02_q20", "level": "hieu_ap_dung", "topic": "Độ gợn áp sau lọc tụ C", "slide_ref": "Buổi 02, tr. 37–41", "question": "Mạch chỉnh lưu cầu (f_in = 50 Hz) có V_p(rect) = 10 V, tụ lọc C = 1000 µF và tải R_L = 500 Ω. Điện áp gợn đỉnh-đỉnh V_r(pp) xấp xỉ bằng bao nhiêu?", "image": null, "options": ["0.40 V", "0.10 V", "1.00 V", "0.20 V"], "answer_index": 3, "explanation": "Chỉnh lưu cầu nên f_out = 2 × 50 = 100 Hz. V_r(pp) ≈ V_p(rect) / (f_out · R_L · C) = 10 / (100 × 500 × 0.001) = 0.20 V.", "verified_by_script": true}, {"id": "ce124_c02_q21", "level": "hieu_ap_dung", "topic": "Điện áp DC sau lọc tụ C", "slide_ref": "Buổi 02, tr. 37–41", "question": "Với thông số ở mạch chỉnh lưu cầu có V_p(rect) = 10 V, f_out = 100 Hz, R_L = 500 Ω, C = 1000 µF, điện áp DC ngõ ra V_DC xấp xỉ bằng bao nhiêu?", "image": null, "options": ["9.90 V", "9.80 V", "9.50 V", "8.90 V"], "answer_index": 0, "explanation": "V_DC ≈ (1 − 1 / (2 · f_out · R_L · C)) · V_p(rect) = (1 − 1 / 100) × 10 = 9.90 V.", "verified_by_script": true}, {"id": "ce124_c02_q22", "level": "hieu_ap_dung", "topic": "Sai số do áp ngưỡng diode", "slide_ref": "Buổi 02, tr. 34", "question": "Mạch chỉnh lưu bán chu kỳ dùng diode Si (0.7 V) có nguồn đỉnh V_in = 7 V. Sai số phần trăm điện áp đỉnh ngõ ra do áp ngưỡng là bao nhiêu?", "image": null, "options": ["7.0%", "10.0%", "14.0%", "5.0%"], "answer_index": 1, "explanation": "V_out = 7 − 0.7 = 6.3 V. Sai số Err = (V_in − V_out) / V_in × 100% = (0.7 / 7) × 100% = 10.0%.", "verified_by_script": true}, {"id": "ce124_c02_q23", "level": "hieu_ap_dung", "topic": "Kiểm tra điều kiện ổn áp Zener", "slide_ref": "Buổi 02, tr. 46–49", "question": "Cho mạch ổn áp Zener (Hình 2.3) có V_i = 15 V, R_S = 100 Ω, R_L = 100 Ω và V_Z = 10 V. Trạng thái của Zener và áp ra V_o là gì?", "image": "../hinh/ch02_zener_reg.png", "options": ["Zener ổn áp tốt và V_o = 10 V", "Zener bị đánh thủng nhiệt và V_o = 15 V", "Zener tắt (chưa dẫn) và V_o = 7.5 V", "Zener dẫn thuận và V_o = 0.7 V"], "answer_index": 2, "explanation": "Tháo tạm Zener: V_RL' = 15 × 100 / (100 + 100) = 7.5 V < V_Z (10 V). Do đó Zener chưa đánh thủng (tắt), I_Z = 0 và V_o = 7.5 V.", "verified_by_script": true}, {"id": "ce124_c02_q24", "level": "hieu_ap_dung", "topic": "Hệ số nhấp nhô r", "slide_ref": "Buổi 02, tr. 40", "question": "Một bộ nguồn DC có điện áp gợn V_r(pp) = 0.5 V và điện áp trung bình V_DC = 10 V. Hệ số nhấp nhô r là bao nhiêu?", "image": null, "options": ["0.005 (0.5%)", "0.20 (20%)", "0.50 (50%)", "0.05 (5%)"], "answer_index": 3, "explanation": "Hệ số nhấp nhô r = V_r(pp) / V_DC = 0.5 / 10 = 0.05 (tương đương 5%).", "verified_by_script": true}, {"id": "ce124_c02_q25", "level": "van_dung", "topic": "Tính dòng trong mạch ổn áp Zener", "slide_ref": "Buổi 02, tr. 49", "question": "Trong mạch ổn áp Zener (Hình 2.3), cho V_i = 30 V, V_Z = 20 V, I_Zmin = 5 mA, I_Zmax = 200 mA, R_S = 100 Ω, R_L = 400 Ω. Các dòng I_RS, I_L và I_Z lần lượt là gì?", "image": "../hinh/ch02_zener_reg.png", "options": ["100 mA, 50 mA và 50 mA", "100 mA, 75 mA và 25 mA", "150 mA, 50 mA và 100 mA", "50 mA, 50 mA và 0 mA"], "answer_index": 0, "explanation": "Kiểm tra V_RL' = 30 × 400 / 500 = 24 V > 20 V nên Zener ổn áp. I_RS = (30 − 20) / 100 = 100 mA; I_L = 20 / 400 = 50 mA; I_Z = 100 − 50 = 50 mA.", "verified_by_script": true}, {"id": "ce124_c02_q26", "level": "van_dung", "topic": "Tìm R_Lmin để mạch Zener ổn áp", "slide_ref": "Buổi 02, tr. 49", "question": "Với mạch ổn áp Zener (V_i = 30 V, V_Z = 20 V, R_S = 100 Ω, I_Zmin = 5 mA, I_Zmax = 200 mA), giá trị điện trở tải nhỏ nhất R_Lmin để mạch vẫn giữ được ổn áp là bao nhiêu?", "image": "../hinh/ch02_zener_reg.png", "options": ["200.0 Ω", "210.5 Ω", "100.0 Ω", "400.0 Ω"], "answer_index": 1, "explanation": "I_RS = (30 − 20) / 100 = 100 mA. Khi I_Z = I_Zmin = 5 mA thì I_Lmax = 100 − 5 = 95 mA, suy ra R_Lmin = 20 / 0.095 ≈ 210.5 Ω.", "verified_by_script": true}, {"id": "ce124_c02_q27", "level": "van_dung", "topic": "Trạng thái hở tải mạch Zener", "slide_ref": "Buổi 02, tr. 49", "question": "Tiếp nối mạch ổn áp Zener trên (V_i = 30 V, V_Z = 20 V, R_S = 100 Ω, I_Zmax = 200 mA). Khi tháo tải R_L (hở tải), dòng I_Z và công suất P_Z trên Zener là bao nhiêu?", "image": null, "options": ["0 mA và 0 W", "50 mA và 1.0 W", "100 mA và 2.0 W", "200 mA và 4.0 W"], "answer_index": 2, "explanation": "Khi hở tải, I_L = 0 nên toàn bộ dòng I_RS đi qua Zener: I_Z = 100 mA (< I_Zmax nên vẫn an toàn). P_Z = V_Z · I_Z = 20 × 0.1 = 2.0 W.", "verified_by_script": true}, {"id": "ce124_c02_q28", "level": "van_dung", "topic": "Công suất tiêu tán trên điện trở R_S", "slide_ref": "Buổi 02, tr. 49", "question": "Một mạch ổn áp Zener có V_i = 24 V, V_Z = 12 V, R_S = 120 Ω đang ở chế độ ổn áp. Công suất tiêu tán trên điện trở R_S bằng bao nhiêu?", "image": null, "options": ["0.6 W", "2.4 W", "0.1 W", "1.2 W"], "answer_index": 3, "explanation": "I_RS = (24 − 12) / 120 = 0.1 A. Công suất tiêu tán P_RS = I_RS² · R_S = (0.1)² × 120 = 1.2 W.", "verified_by_script": true}, {"id": "ce124_c02_q29", "level": "van_dung", "topic": "Hệ số nhấp nhô mạch lọc bán chu kỳ", "slide_ref": "Buổi 02, tr. 38–41", "question": "Mạch chỉnh lưu bán chu kỳ (f_in = 50 Hz) cấp V_p(rect) = 20 V, tải R_L = 1 kΩ, tụ lọc C = 1000 µF. Độ gợn áp V_r(pp) và V_DC xấp xỉ lần lượt là bao nhiêu?", "image": null, "options": ["0.40 V và 19.80 V", "0.20 V và 19.90 V", "0.80 V và 19.60 V", "0.10 V và 19.95 V"], "answer_index": 0, "explanation": "Chỉnh lưu bán chu kỳ nên f_out = 50 Hz. V_r(pp) ≈ 20 / (50 × 1000 × 0.001) = 0.40 V; V_DC ≈ (1 − 1/100) × 20 = 19.80 V.", "verified_by_script": true}, {"id": "ce124_c02_q30", "level": "van_dung", "topic": "Tìm R_Lmax khi I_RS > I_Zmax", "slide_ref": "Buổi 02, tr. 48–49", "question": "Mạch ổn áp Zener có V_i = 20 V, V_Z = 10 V, R_S = 50 Ω, I_Zmax = 150 mA. Điện trở tải lớn nhất R_Lmax để Zener không quá dòng là bao nhiêu?", "image": null, "options": ["100 Ω", "200 Ω", "50 Ω", "∞ (hở tải)"], "answer_index": 1, "explanation": "I_RS = (20 − 10) / 50 = 200 mA > I_Zmax (150 mA). Dòng tải tối thiểu cần rút là I_Lmin = 200 − 150 = 50 mA, nên R_Lmax = 10 / 0.05 = 200 Ω.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_ce124_chuong_02";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</html>

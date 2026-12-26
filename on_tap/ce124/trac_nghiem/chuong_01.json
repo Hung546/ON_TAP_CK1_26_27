@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "CE124 — Các thiết bị và mạch điện tử",
+    "chapter_id": "chuong_01",
+    "title": "Chương 1: Đại cương và các linh kiện điện tử cơ bản",
+    "source_files": [
+      "Buổi 01. Chương 01 - Đại cương và các linh kiện điện tử cơ bản.pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce124_c01_q01",
+      "level": "nhan_biet",
+      "topic": "Tín hiệu tương tự",
+      "slide_ref": "Buổi 01, tr. 5",
+      "question": "Đặc trưng cơ bản của tín hiệu tương tự (analog signal) là gì?",
+      "image": null,
+      "options": [
+        "Biến thiên liên tục theo thời gian trong một dải giá trị",
+        "Chỉ nhận hai mức điện áp rời rạc là 0 V và 5 V",
+        "Luôn có tần số cố định và không thể truyền trong không khí",
+        "Được biểu diễn hoàn toàn bằng chuỗi bit nhị phân 0 và 1"
+      ],
+      "answer_index": 0,
+      "explanation": "Tín hiệu tương tự (analog signal) biến thiên liên tục theo thời gian, ví dụ như nhiệt độ môi trường hoặc sóng âm thanh lan truyền trong không khí.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q02",
+      "level": "nhan_biet",
+      "topic": "Cảm biến và đầu dò",
+      "slide_ref": "Buổi 01, tr. 6–7",
+      "question": "Vai trò của cảm biến (input transducer / sensor) trong hệ thống điện tử tương tự là gì?",
+      "image": null,
+      "options": [
+        "Tạo nguồn điện áp một chiều ổn định cấp cho toàn bộ mạch xử lý",
+        "Chuyển đổi các đại lượng không điện thành tín hiệu điện tử",
+        "Lưu trữ dữ liệu số hóa lâu dài để phục vụ hiển thị sau này",
+        "Cắt bỏ hoàn toàn tần số cao trước khi đưa vào khối nguồn"
+      ],
+      "answer_index": 1,
+      "explanation": "Cảm biến/đầu dò chuyển đổi các tín hiệu tự nhiên như ánh sáng, âm thanh, nhiệt độ, pH sang tín hiệu điện tử (thường yếu và dễ nhiễu).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q03",
+      "level": "nhan_biet",
+      "topic": "Sơ đồ khối hệ thống điện tử",
+      "slide_ref": "Buổi 01, tr. 9–10",
+      "question": "Trong sơ đồ khối điển hình của hệ thống điện tử, khối nào nằm ngay sau cảm biến đầu vào?",
+      "image": null,
+      "options": [
+        "Khối hiển thị và cơ cấu chấp hành",
+        "Bộ chuyển đổi DAC ra thiết bị ngoài",
+        "Khối giao tiếp và khuếch đại tín hiệu",
+        "Nguồn nuôi xoay chiều từ lưới điện"
+      ],
+      "answer_index": 2,
+      "explanation": "Thứ tự chuẩn là: Thông tin không điện → Cảm biến → Giao tiếp / Khuếch đại → Bộ lọc / Xử lý → Giao tiếp (DAC) → Hiển thị / Cơ cấu chấp hành.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q04",
+      "level": "nhan_biet",
+      "topic": "Điện tích",
+      "slide_ref": "Buổi 01, tr. 28",
+      "question": "Đơn vị đo của điện tích (electric charge) Q trong hệ SI là gì?",
+      "image": null,
+      "options": [
+        "Ampère (A)",
+        "Volt (V)",
+        "Watt (W)",
+        "Coulomb (C)"
+      ],
+      "answer_index": 3,
+      "explanation": "Điện tích Q có công thức Q = I · t và đơn vị chuẩn trong hệ SI là Coulomb (C).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q05",
+      "level": "nhan_biet",
+      "topic": "Chiều dòng điện quy ước",
+      "slide_ref": "Buổi 01, tr. 29",
+      "question": "Phát biểu nào đúng về chiều dòng điện quy ước trong mạch điện?",
+      "image": null,
+      "options": [
+        "Ngược chiều với chiều dịch chuyển của các electron",
+        "Cùng chiều với chiều dịch chuyển của các electron",
+        "Luôn đi từ cực âm sang cực dương ở mạch ngoài",
+        "Không phụ thuộc vào sự chênh lệch điện thế hai đầu"
+      ],
+      "answer_index": 0,
+      "explanation": "Chiều dòng điện quy ước đi từ cực dương sang cực âm ở mạch ngoài, ngược với chiều dịch chuyển thực tế của electron.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q06",
+      "level": "nhan_biet",
+      "topic": "Đơn vị linh kiện thụ động",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Cặp ký hiệu và đơn vị đo đúng của tụ điện và cuộn cảm lần lượt là gì?",
+      "image": null,
+      "options": [
+        "C — Henry (H) và L — Farad (F)",
+        "C — Farad (F) và L — Henry (H)",
+        "R — Farad (F) và C — Ohm (Ω)",
+        "L — Ohm (Ω) và C — Watt (W)"
+      ],
+      "answer_index": 1,
+      "explanation": "Ba linh kiện thụ động gồm điện trở R (Ohm, Ω), tụ điện C (Farad, F) và cuộn cảm L (Henry, H).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q07",
+      "level": "nhan_biet",
+      "topic": "Ứng xử DC của tụ điện",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Ở chế độ một chiều (DC) xác lập, tụ điện lý tưởng C cư xử như thế nào?",
+      "image": null,
+      "options": [
+        "Như một dây dẫn nối tắt có điện trở bằng 0 Ω",
+        "Như một nguồn áp cố định bằng 0.7 V",
+        "Như một nhánh hở mạch có dung kháng rất lớn",
+        "Như một điện trở phụ thuộc tuyến tính vào tần số"
+      ],
+      "answer_index": 2,
+      "explanation": "Với DC (f = 0), dung kháng X_C = 1 / (2πfC) tiến tới vô cùng nên tụ điện được xem là hở mạch.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q08",
+      "level": "nhan_biet",
+      "topic": "Ứng xử DC của cuộn cảm",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Ở chế độ một chiều (DC) xác lập, cuộn cảm lý tưởng L cư xử như thế nào?",
+      "image": null,
+      "options": [
+        "Như một nhánh hở mạch ngăn hoàn toàn dòng điện",
+        "Như một nguồn dòng không đổi theo thời gian",
+        "Như một điện trở lớn có giá trị bằng 2πL",
+        "Như một dây dẫn nối tắt có cảm kháng bằng 0"
+      ],
+      "answer_index": 3,
+      "explanation": "Với DC (f = 0), cảm kháng X_L = 2πfL = 0 nên cuộn cảm lý tưởng tương đương đoạn dây nối tắt.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q09",
+      "level": "nhan_biet",
+      "topic": "Định luật Kirchhoff 1 (KCL)",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Định luật Kirchhoff 1 (KCL) phát biểu mối quan hệ giữa các dòng điện tại một nút như thế nào?",
+      "image": null,
+      "options": [
+        "Tổng các dòng điện đi vào nút bằng tổng các dòng đi ra khỏi nút",
+        "Tổng độ rơi áp trên mọi nhánh nối vào nút luôn bằng 0 V",
+        "Tích giữa dòng điện và điện trở trên mọi nhánh luôn bằng nhau",
+        "Dòng điện đi vào nút luôn lớn hơn tổng dòng điện đi ra nút"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo KCL (định luật bảo toàn điện tích), tại mọi nút trong mạch điện luôn có ∑I_vào = ∑I_ra.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q10",
+      "level": "nhan_biet",
+      "topic": "Định luật Kirchhoff 2 (KVL)",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Nội dung chính xác của định luật Kirchhoff 2 (KVL) áp dụng cho một vòng kín là gì?",
+      "image": null,
+      "options": [
+        "Tổng dòng điện đi qua mọi phần tử trong vòng kín luôn bằng nhau",
+        "Tổng đại số các điện áp nguồn bằng tổng độ rơi áp trên các điện trở",
+        "Công suất tiêu thụ của mỗi phần tử trong vòng kín là không đổi",
+        "Hiệu điện thế giữa hai nút bất kỳ trong vòng luôn bằng điện áp nguồn"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo KVL, tổng đại số độ rơi áp quanh một vòng kín bằng 0, tương đương ∑U_nguồn = ∑I·R.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q11",
+      "level": "nhan_biet",
+      "topic": "Định lý Thevenin",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Để tìm điện trở tương đương Thevenin (R_TH) nhìn từ hai cực A và B, ta xử lý các nguồn độc lập như thế nào?",
+      "image": null,
+      "options": [
+        "Hở mạch nguồn áp độc lập và nối tắt nguồn dòng độc lập",
+        "Giữ nguyên cả nguồn áp lẫn nguồn dòng độc lập như ban đầu",
+        "Nối tắt nguồn áp độc lập và hở mạch nguồn dòng độc lập",
+        "Nối tắt cả nguồn áp độc lập lẫn nguồn dòng độc lập xuống mass"
+      ],
+      "answer_index": 2,
+      "explanation": "Khi xác định R_TH, mọi nguồn áp độc lập được nối tắt (đặt U = 0) và mọi nguồn dòng độc lập được hở mạch (đặt I = 0).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q12",
+      "level": "nhan_biet",
+      "topic": "Công thức điện áp và công suất",
+      "slide_ref": "Buổi 01, tr. 30–31",
+      "question": "Biểu thức đúng của hiệu điện thế U_AB và công suất P_AB là cặp nào?",
+      "image": null,
+      "options": [
+        "U_AB = V_B − V_A và P_AB = U_AB / I",
+        "U_AB = V_A + V_B và P_AB = I² / R",
+        "U_AB = I / R và P_AB = U_AB · R",
+        "U_AB = V_A − V_B và P_AB = U_AB · I"
+      ],
+      "answer_index": 3,
+      "explanation": "Hiệu điện thế giữa hai điểm A, B được định nghĩa là U_AB = V_A − V_B, và công suất là P_AB = U_AB · I.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Tính điện tích",
+      "slide_ref": "Buổi 01, tr. 28",
+      "question": "Một dòng điện không đổi I = 8 A chạy qua dây dẫn trong thời gian 3 phút. Tổng điện tích Q dịch chuyển qua tiết diện dây là bao nhiêu?",
+      "image": null,
+      "options": [
+        "1440 C",
+        "24 C",
+        "480 C",
+        "720 C"
+      ],
+      "answer_index": 0,
+      "explanation": "Đổi thời gian t = 3 phút = 180 s. Áp dụng Q = I · t = 8 × 180 = 1440 C.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Tính công suất tiêu thụ",
+      "slide_ref": "Buổi 01, tr. 31",
+      "question": "Đoạn mạch AB có hiệu điện thế U_AB = 5 V và dòng điện đi qua I_AB = 10 mA. Công suất tiêu thụ trên đoạn mạch AB là bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.5 W",
+        "0.05 W",
+        "50 W",
+        "0.005 W"
+      ],
+      "answer_index": 1,
+      "explanation": "Đổi I_AB = 10 mA = 0.01 A. Công suất P_AB = U_AB · I_AB = 5 × 0.01 = 0.05 W (tức 50 mW).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Định luật Ohm",
+      "slide_ref": "Buổi 01, tr. 33",
+      "question": "Đặt điện áp 12 V lên hai đầu một điện trở 4.7 kΩ. Dòng điện chạy qua điện trở xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.39 mA",
+        "2.55 A",
+        "2.55 mA",
+        "5.64 mA"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp dụng định luật Ohm: I = U / R = 12 V / 4.7 kΩ ≈ 2.55 mA (nhớ quy tắc V / kΩ = mA).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Quy tắc chia áp",
+      "slide_ref": "Buổi 01, tr. 33–35",
+      "question": "Hai điện trở R1 = 3 kΩ và R2 = 6 kΩ mắc nối tiếp dưới nguồn DC 18 V. Điện áp rơi trên R2 là bao nhiêu?",
+      "image": null,
+      "options": [
+        "6 V",
+        "9 V",
+        "15 V",
+        "12 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Theo quy tắc chia áp: U_R2 = U · R2 / (R1 + R2) = 18 × 6 / (3 + 6) = 12 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Quy tắc chia dòng",
+      "slide_ref": "Buổi 01, tr. 33–35",
+      "question": "Hai điện trở R1 = 2 Ω và R2 = 4 Ω mắc song song nhận dòng tổng I = 6 A. Dòng điện I1 đi qua R1 bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "4 A",
+        "2 A",
+        "3 A",
+        "1.5 A"
+      ],
+      "answer_index": 0,
+      "explanation": "Theo quy tắc chia dòng: I1 = I · R2 / (R1 + R2) = 6 × 4 / (2 + 4) = 4 A. Dòng còn lại qua R2 là 2 A.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Điện trở song song",
+      "slide_ref": "Buổi 01, tr. 33–35",
+      "question": "Hai điện trở R1 = 10 kΩ và R2 = 5.6 kΩ mắc song song có điện trở tương đương xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "15.6 kΩ",
+        "3.59 kΩ",
+        "7.80 kΩ",
+        "2.80 kΩ"
+      ],
+      "answer_index": 1,
+      "explanation": "R_td = (R1 · R2) / (R1 + R2) = (10 × 5.6) / (10 + 5.6) = 56 / 15.6 ≈ 3.59 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Dung kháng của tụ điện",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Một tụ điện C = 10 µF làm việc với tín hiệu xoay chiều tần số f = 1 kHz. Dung kháng X_C xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "62.8 Ω",
+        "1.59 Ω",
+        "15.92 Ω",
+        "159.2 Ω"
+      ],
+      "answer_index": 2,
+      "explanation": "Dung kháng X_C = 1 / (2πfC) = 1 / (2π × 1000 × 10×10⁻⁶) ≈ 15.92 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Cảm kháng của cuộn cảm",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Một cuộn cảm L = 10 mH làm việc ở tần số f = 1 kHz. Cảm kháng X_L xấp xỉ bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "15.92 Ω",
+        "31.42 Ω",
+        "6.28 Ω",
+        "62.83 Ω"
+      ],
+      "answer_index": 3,
+      "explanation": "Cảm kháng X_L = 2πfL = 2π × 1000 × 0.01 ≈ 62.83 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Quan hệ pha trên tụ và cuộn cảm",
+      "slide_ref": "Buổi 01, tr. 32–34",
+      "question": "Khi đặt nguồn xoay chiều hình sin vào tụ điện lý tưởng C, quan hệ pha giữa dòng điện I và điện áp U là gì?",
+      "image": null,
+      "options": [
+        "Dòng điện I sớm pha 90° so với điện áp U",
+        "Điện áp U sớm pha 90° so với dòng điện I",
+        "Dòng điện I và điện áp U luôn cùng pha nhau",
+        "Dòng điện I ngược pha 180° với điện áp U"
+      ],
+      "answer_index": 0,
+      "explanation": "Với tụ điện lý tưởng, dòng điện I sớm pha 90° so với điện áp U; ngược lại với cuộn cảm lý tưởng, U sớm pha 90° so với I.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c01_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Tìm V_TH trên sơ đồ",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Quan sát Hình 1.1 (U = 12 V, R1 = 2 Ω, R2 = 4 Ω). Điện áp tương đương Thevenin V_TH tại hai cực A, B hở mạch bằng bao nhiêu?",
+      "image": "../hinh/ch01_thevenin_demo.png",
+      "options": [
+        "4 V",
+        "8 V",
+        "6 V",
+        "10 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Khi hai cực A, B hở mạch, áp V_TH bằng áp trên R2: V_TH = U · R2 / (R1 + R2) = 12 × 4 / (2 + 4) = 8 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Tìm R_TH trên sơ đồ",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Quan sát Hình 1.1 (U = 12 V, R1 = 2 Ω, R2 = 4 Ω). Điện trở tương đương Thevenin R_TH nhìn từ hai cực A, B là bao nhiêu?",
+      "image": "../hinh/ch01_thevenin_demo.png",
+      "options": [
+        "6.00 Ω",
+        "3.00 Ω",
+        "1.33 Ω",
+        "0.75 Ω"
+      ],
+      "answer_index": 2,
+      "explanation": "Nối tắt nguồn áp 12 V, ta thấy R1 song song R2: R_TH = (2 × 4) / (2 + 4) = 4/3 ≈ 1.33 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Công suất cực đại trên điện trở",
+      "slide_ref": "Buổi 01, tr. 31",
+      "question": "Một điện trở 100 Ω có dòng điện 0.1 A chạy qua liên tục. Công suất tiêu tán trên điện trở là bao nhiêu?",
+      "image": null,
+      "options": [
+        "10 W",
+        "0.1 W",
+        "0.5 W",
+        "1.0 W"
+      ],
+      "answer_index": 3,
+      "explanation": "Áp dụng công thức P = I² · R = (0.1)² × 100 = 1.0 W.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q25",
+      "level": "van_dung",
+      "topic": "Mắc tải vào mạch Thevenin",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Với mạch ở Hình 1.1 (V_TH = 8 V, R_TH = 4/3 Ω), nếu mắc thêm tải R_L = 4 Ω vào hai cực A, B thì dòng điện qua tải R_L là bao nhiêu?",
+      "image": "../hinh/ch01_thevenin_demo.png",
+      "options": [
+        "1.5 A",
+        "2.0 A",
+        "1.0 A",
+        "3.0 A"
+      ],
+      "answer_index": 0,
+      "explanation": "Thay mạch bằng nguồn V_TH nối tiếp R_TH rồi nối tiếp R_L: I_L = V_TH / (R_TH + R_L) = 8 / (4/3 + 4) = 8 / (16/3) = 1.5 A.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q26",
+      "level": "van_dung",
+      "topic": "Điện áp trên tải sau Thevenin",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Một mạch tương đương Thevenin có V_TH = 10 V, R_TH = 2 kΩ cấp cho tải R_L = 8 kΩ. Điện áp trên tải U_L bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "2 V",
+        "8 V",
+        "5 V",
+        "9 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Áp trên tải theo chia áp: U_L = V_TH · R_L / (R_TH + R_L) = 10 × 8 / (2 + 8) = 8 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q27",
+      "level": "van_dung",
+      "topic": "Quy đổi đơn vị trong công suất",
+      "slide_ref": "Buổi 01, tr. 31, 33",
+      "question": "Một điện trở 2.2 kΩ chịu điện áp 11 V. Dòng điện và công suất tiêu tán lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "5 mA và 5.5 mW",
+        "2 mA và 22 mW",
+        "5 mA và 55 mW",
+        "0.5 mA và 55 mW"
+      ],
+      "answer_index": 2,
+      "explanation": "I = 11 V / 2.2 kΩ = 5 mA. Công suất P = U · I = 11 V × 5 mA = 55 mW (bằng 0.055 W).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q28",
+      "level": "van_dung",
+      "topic": "Phân tích mạch cầu chia áp có tải",
+      "slide_ref": "Buổi 01, tr. 33–37",
+      "question": "Nguồn U = 15 V mắc nối tiếp R1 = 1 kΩ với hai điện trở R2 = 2 kΩ và R3 = 2 kΩ mắc song song. Điện áp tại nút chung giữa R1 và cặp R2 // R3 bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "10.0 V",
+        "5.0 V",
+        "6.0 V",
+        "7.5 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Tính R2 // R3 = (2 × 2) / (2 + 2) = 1 kΩ. Do đó áp tại nút chung là U_n = 15 × 1 / (1 + 1) = 7.5 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q29",
+      "level": "van_dung",
+      "topic": "Chọn công suất định mức điện trở",
+      "slide_ref": "Buổi 01, tr. 31",
+      "question": "Một điện trở 100 Ω cần chịu được dòng điện DC tối đa 0.15 A. Công suất tiêu tán thực tế là bao nhiêu và nên chọn điện trở định mức tối thiểu nào?",
+      "image": null,
+      "options": [
+        "2.25 W — chọn điện trở loại ≥ 3 W hoặc 5 W",
+        "1.50 W — chọn điện trở loại 0.5 W là đủ",
+        "0.225 W — chọn điện trở loại 0.25 W",
+        "15 W — chọn điện trở loại 1 W"
+      ],
+      "answer_index": 0,
+      "explanation": "P = I² · R = (0.15)² × 100 = 2.25 W. Để an toàn nhiệt, công suất định mức điện trở phải lớn hơn công suất tiêu tán thực tế.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c01_q30",
+      "level": "van_dung",
+      "topic": "Mạch chia áp ba điện trở",
+      "slide_ref": "Buổi 01, tr. 33–35",
+      "question": "Ba điện trở R1 = 1 kΩ, R2 = 2 kΩ, R3 = 3 kΩ mắc nối tiếp vào nguồn 24 V. Điện áp rơi trên điện trở R2 là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4 V",
+        "8 V",
+        "12 V",
+        "6 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Tổng trở R_tong = 1 + 2 + 3 = 6 kΩ. Dòng điện I = 24 / 6 = 4 mA, suy ra U_R2 = 4 mA × 2 kΩ = 8 V.",
+      "verified_by_script": true
+    }
+  ]
+}

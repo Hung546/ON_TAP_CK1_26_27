@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 3 (Tuần 3): CPU, Pipeline, Cơ chế I/O và Bộ nhớ Cache</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_03.md</span>
+      <a href="chuong_03.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 3 (Tuần 3): CPU, Pipeline, Cơ chế I/O và Bộ nhớ Cache</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 3.pptx</code> (36 slide) — CE224 Thiết kế hệ thống nhúng, UIT. <strong>Ghi chú dữ liệu nguồn:</strong> Kiến thức nền về kiến trúc Von Neumann/Harvard, phân loại ROM/RAM và 3 trục bus xem tại <a href="chuong_02.html">Chương 2</a>. Một số kiến thức liên quan đến NVIC/EXTI và bộ nhớ sẽ được mở rộng thêm ở Tuần 4. <strong>Board thực hành:</strong> STM32F407VET6 &quot;Black board&quot; (ARM Cortex-M4F, 168 MHz).</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương (<code>s2</code>)</h2>
+<p>Sau khi học xong chương này, người học cần:</p>
+<ol><li>Mô tả các khối chức năng bên trong một bộ xử lý (CPU) và tập thanh ghi lõi <strong>ARM Cortex-M4</strong>.</li><li>Giải thích nguyên lý <strong>pipeline</strong> 3 tầng, các trở ngại đường ống (<strong>pipeline hazard</strong>) và kỹ thuật xử lý.</li><li>So sánh <strong>4 hình thức song song mức lệnh</strong> (ILP — <em>Instruction-Level Parallelism</em>) và vai trò của DSP/MAC.</li><li>Phân biệt <strong>I/O instruction</strong> và <strong>memory-mapped I/O</strong>, <strong>polling</strong> và <strong>ngắt (interrupt)</strong> cùng trình tự xử lý ngắt trên Cortex-M4 (NVIC).</li><li>Tách đúng các trường địa chỉ cache (<code>t</code>, <code>s</code>, <code>b</code>), tính dung lượng cache <code>C</code> và <strong>chi phí truy cập bộ nhớ trung bình (AMAT)</strong>.</li><li>Hiểu cách <strong>ART Accelerator</strong> trên STM32F407 bù đắp việc không có cache dữ liệu từ Flash ở 168 MHz.</li></ol>
+<hr />
+<h2>2. Kiến thức trọng tâm &amp; Cơ chế</h2>
+<h3>2.1. Tổng quan bộ xử lý và mô hình CPU (<code>s3–s8</code>)</h3>
+<ul><li><strong>Master &amp; Slave Processor (<code>s4</code>):</strong></li><li><em>Master processor</em>: điều khiển trung tâm (trên STM32F407 Black là lõi <strong>Cortex-M4F 168 MHz</strong>).</li><li><em>Slave processor</em>: làm việc dưới sự điều khiển của master (USB OTG, Ethernet MAC, 2 bộ DMA, SDIO, hoặc MCU riêng trên module ngoài NRF24L01).</li><li><strong>Kiến trúc tập lệnh (ISA — <em>Instruction Set Architecture</em>) (<code>s4</code>):</strong> định nghĩa tập lệnh CPU thực thi và ràng buộc cấu trúc, nhưng <strong>không ràng buộc thời gian</strong> (hai chip cùng ISA có thể cho hiệu năng rất khác nhau).</li><li><strong>Các kiến trúc CPU phổ biến (<code>s5</code>):</strong></li><li><strong>ARM Cortex-A</strong> (32/64-bit, MMU, cache nhiều cấp, Linux/Android) · <strong>Cortex-R</strong> (real-time cứng, TCM, kháng lỗi) · <strong>Cortex-M</strong> (MCU, Thumb-2, NVIC, tiêu thụ thấp — STM32).</li><li><strong>x86/x86-64</strong> (CISC, hiệu năng cao) · <strong>RISC-V</strong> (ISA mở) · <strong>MIPS</strong> (RISC cổ điển) · <strong>AVR/PIC</strong> (8-bit, Harvard, Arduino UNO).</li><li><strong>Mô hình một bộ vi xử lý (<code>s6</code>):</strong> gồm ALU, bộ giải mã lệnh (<em>instruction decoder</em>), tập thanh ghi (<em>register file</em>), bộ tuần tự (<em>sequencer</em>), và cổng truy nhập nối ra bus địa chỉ (một chiều) và bus dữ liệu (hai chiều). Cortex-M4 bổ sung: FPU, khối nhân/chia phần cứng, NVIC và MPU tùy chọn.</li></ul>
+<h4>★ Tập thanh ghi Cortex-M4 (<code>s7</code>) — <em>dễ thi trắc nghiệm nhận biết/hiểu</em></h4>
+<table><thead><tr><th style="text-align:left">Thanh ghi</th><th style="text-align:left">Vai trò</th><th style="text-align:left">Ghi chú quan trọng</th></tr></thead><tbody><tr><td style="text-align:left"><code>R0–R7</code></td><td style="text-align:left">Thanh ghi thấp (<em>low registers</em>)</td><td style="text-align:left">Mọi lệnh Thumb 16-bit đều truy cập được</td></tr><tr><td style="text-align:left"><code>R8–R12</code></td><td style="text-align:left">Thanh ghi cao (<em>high registers</em>)</td><td style="text-align:left">Chỉ một số lệnh Thumb-2 32-bit truy cập</td></tr><tr><td style="text-align:left"><code>R13</code> (<code>SP</code>)</td><td style="text-align:left">Con trỏ ngăn xếp (<em>Stack Pointer</em>)</td><td style="text-align:left">Có 2 bản: <code>MSP</code> (chính) và <code>PSP</code> (tiến trình/RTOS)</td></tr><tr><td style="text-align:left"><code>R14</code> (<code>LR</code>)</td><td style="text-align:left">Thanh ghi liên kết (<em>Link Register</em>)</td><td style="text-align:left">Lưu địa chỉ trả về sau <code>BL</code>; lưu <code>EXC_RETURN</code> khi vào ngắt</td></tr><tr><td style="text-align:left"><code>R15</code> (<code>PC</code>)</td><td style="text-align:left">Bộ đếm chương trình (<em>Program Counter</em>)</td><td style="text-align:left"><strong>Đọc PC cho địa chỉ lệnh hiện tại + 4</strong> (hệ quả pipeline)</td></tr><tr><td style="text-align:left"><code>xPSR</code></td><td style="text-align:left">Thanh ghi trạng thái</td><td style="text-align:left">Cờ <code>N, Z, C, V, Q</code>; số hiệu ngoại lệ; bit <code>T</code> luôn = 1</td></tr><tr><td style="text-align:left"><code>PRIMASK</code> / <code>FAULTMASK</code></td><td style="text-align:left">Mặt nạ ngắt</td><td style="text-align:left"><code>PRIMASK = 1</code> cấm mọi ngắt có thể che</td></tr><tr><td style="text-align:left"><code>BASEPRI</code></td><td style="text-align:left">Ngưỡng ưu tiên ngắt</td><td style="text-align:left">Chỉ cấm ngắt có mức ưu tiên thấp hơn ngưỡng</td></tr><tr><td style="text-align:left"><code>CONTROL</code></td><td style="text-align:left">Điều khiển lõi</td><td style="text-align:left">Chọn <code>MSP</code>/<code>PSP</code>, mức đặc quyền, ngữ cảnh FPU</td></tr></tbody></table>
+<ul><li><strong>Điều khiển cứng (Hardwired) vs Vi chương trình (Microprogrammed) (<code>s8</code>):</strong></li><li><em>Hardwired (RISC, Cortex-M4):</em> sinh trực tiếp tín hiệu điều khiển bằng mạch logic → nhanh nhất, thời gian dự đoán được, nhưng khó sửa/thêm lệnh.</li><li><em>Microprogrammed (CISC):</em> dịch lệnh máy thành chuỗi vi lệnh trong ROM điều khiển → dễ mở rộng, chậm hơn.</li><li><strong>Tập lệnh Thumb-2 (<code>s8</code>):</strong> trộn lệnh <strong>16-bit</strong> và <strong>32-bit</strong> trong cùng luồng lệnh → đạt mật độ mã gọn của 16-bit và hiệu năng của 32-bit.</li></ul>
+<hr />
+<h3>2.2. Pipeline và Song song mức lệnh (ILP) (<code>s9–s16</code>)</h3>
+<h4>Pipeline 3 tầng của Cortex-M4 (<code>s10</code>)</h4>
+<ul><li>3 tầng: <strong>Fetch (F) – Decode (D) – Execute (E)</strong>. Tại trạng thái ổn định (ví dụ chu kỳ 4), có <strong>3 lệnh liên tiếp</strong> cùng tồn tại trong pipeline.</li><li>Pipeline <strong>không</strong> làm một lệnh riêng lẻ chạy nhanh hơn, mà tăng <strong>thông lượng</strong> (<em>throughput</em>).</li><li>Vi xử lý đa dụng thường dùng pipeline 5 tầng (<code>F – D – E – Memory – Write-back</code>); DSP thường thêm 1–2 tầng cho phép nhân và ALU tính địa chỉ riêng.</li><li>Hệ quả: đọc <code>PC</code> trên Cortex-M cho giá trị <strong>lệnh hiện tại + 4</strong>.</li></ul>
+<h4>★ Trở ngại đường ống (Pipeline Hazards) &amp; cách xử lý (<code>s11–s13</code>)</h4>
+<figure><img src="../hinh/c03_pipeline_hazard.png" alt="Pipeline 3 tầng Cortex-M4 và các trở ngại dữ liệu/điều khiển" loading="lazy" /><figcaption>Pipeline 3 tầng Cortex-M4 và các trở ngại dữ liệu/điều khiển</figcaption></figure>
+<ul><li><strong>Trở ngại dữ liệu (<em>data hazard</em>):</strong> lệnh B đọc thanh ghi mà lệnh A chưa kịp ghi (ví dụ: <code>ADD r0, r1, r2</code> ngay trước <code>SUB r3, r0, r4</code>).</li><li><strong>Trở ngại điều khiển (<em>control hazard</em>):</strong> lệnh rẽ nhánh làm đổi <code>PC</code>, khiến các lệnh đã nạp/giải mã phía sau bị sai và phải <strong>xả (<em>flush</em>)</strong> pipeline.</li><li><strong>Các kỹ thuật xử lý:</strong></li><li><em>Đường ống tường minh:</em> chèn <code>NOP</code> (bong bóng / <em>bubble</em>). DSP hay dùng để giữ thời gian chính xác, dễ dự đoán.</li><li><em>Khóa liên động (</em>interlock<em>):</em> phần cứng tự trì hoãn (<em>stall</em>) lệnh B.</li><li><em>Chuyển tiếp (</em>forwarding<em>):</em> đưa thẳng kết quả từ ngõ ra ALU tới lệnh sau để giảm chu kỳ chờ.</li><li><em>Thực thi không theo thứ tự (out-of-order)</em> &amp; <em>thực thi suy đoán (speculative execution)</em>: tăng tốc trung bình nhưng làm thời gian thay đổi theo dữ liệu → <strong>khó phân tích WCET</strong>.</li><li><strong>Nhánh bị trì hoãn (<em>delayed branch</em>) &amp; Dự đoán rẽ nhánh (<code>s13</code>):</strong></li><li>Với vòng lặp, bộ dự đoán đúng &gt; 90%. Cortex-M4 không có bộ dự đoán phức tạp, chỉ có <em>prefetch</em> và nhánh suy đoán đơn giản.</li><li><strong>Lời khuyên cho hard real-time:</strong> ưu tiên tính lặp lại được, đo WCET trên board thật, giảm rẽ nhánh trong vòng lặp nóng, dùng khối điều kiện <strong>IT block</strong> thay cho nhánh ngắn.</li></ul>
+<h4>Bốn hình thức song song mức lệnh (ILP) (<code>s14</code>)</h4>
+<table><thead><tr><th style="text-align:left">Hình thức</th><th style="text-align:left">Cơ chế</th><th style="text-align:left">Ưu điểm</th><th style="text-align:left">Hạn chế</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Lệnh CISC</strong></td><td style="text-align:left">Gộp nhiều thao tác trong 1 lệnh (<code>MAC</code>, <code>FIRS</code>, <code>RPT</code>)</td><td style="text-align:left">Rất hiệu quả cho lọc số</td><td style="text-align:left">Khó cho trình biên dịch; thời gian khó đoán</td></tr><tr><td style="text-align:left"><strong>Subword / SIMD</strong></td><td style="text-align:left">Chia ALU rộng thành nhiều làn hẹp 8/16-bit</td><td style="text-align:left">Tăng tốc ảnh, âm thanh</td><td style="text-align:left">Chỉ hợp dữ liệu nhỏ, đồng nhất</td></tr><tr><td style="text-align:left"><strong>Superscalar</strong></td><td style="text-align:left">Phần cứng tự phát hiện &amp; phát nhiều lệnh/chu kỳ</td><td style="text-align:left">Tương thích ngược, không cần sửa mã</td><td style="text-align:left">Thời gian rất khó dự đoán</td></tr><tr><td style="text-align:left"><strong>VLIW</strong></td><td style="text-align:left">1 lệnh dài chỉ định rõ việc từng đơn vị chức năng</td><td style="text-align:left">Thời gian lặp lại, dự đoán được</td><td style="text-align:left">Trình biên dịch/lập trình viên gánh phức tạp</td></tr></tbody></table>
+<blockquote><p>Hệ nhúng thường ưu tiên <strong>VLIW</strong> hơn superscalar; đa lõi (<em>multi-core</em>) là song song ở mức tác vụ (<em>task-level</em>), cao hơn ILP.</p></blockquote>
+<h4>Ví dụ DSP/MAC trên Cortex-M4 (<code>s15–s16</code>)</h4>
+<ul><li>Một bộ xử lý được gọi là <strong>DSP</strong> khi thực hiện được <strong>1 tap FIR trong 1 chu kỳ lệnh</strong> (nhân 2 số + cộng tích lũy + tăng 2 con trỏ).</li><li>Lệnh tiêu biểu trên Cortex-M4F: <code>SMLAL</code> (nhân tích lũy 64-bit), <code>SMLAD</code> (2 MAC 16-bit/chu kỳ), <code>UADD8</code> (cộng 4 byte song song), <code>QADD16</code> (cộng bão hòa 2 × 16-bit), <code>PKHBT</code> / <code>SSAT</code>.</li></ul>
+<hr />
+<h3>2.3. Các cơ chế nhập xuất (I/O) (<code>s17–s22</code>)</h3>
+<ul><li><strong>Cấu trúc thanh ghi ngoại vi (<code>s18</code>):</strong> gồm thanh ghi <em>dữ liệu</em> (<code>DR</code>), <em>trạng thái</em> (<code>SR</code>: <code>TXE</code>, <code>RXNE</code>), và <em>cấu hình/điều khiển</em> (<code>CR1–CR3</code>, <code>BRR</code>, <code>MODER</code>, <code>PUPDR</code>).</li><li><strong>I/O Instruction vs Memory-Mapped I/O (<code>s19</code>):</strong></li><li><em>I/O instruction (ví dụ x86 <code>IN</code>/<code>OUT</code>):</em> không gian địa chỉ riêng, không chiếm RAM/Flash, nhưng cần thêm lệnh và chân điều khiển, khó dùng con trỏ C.</li><li><em>Memory-mapped I/O (STM32):</em> ngoại vi nằm ở địa chỉ bộ nhớ cố định (vd. <code>GPIOA = 0x4002 0000</code>, <code>USART1 = 0x4001 1000</code>), dùng lệnh <code>LDR</code>/<code>STR</code> bình thường.</li><li><strong>Lập trình C trên STM32 (<code>s20</code>):</strong></li><li><strong>Bắt buộc dùng <code>volatile</code></strong> để cấm trình biên dịch tối ưu bỏ lệnh đọc thanh ghi phần cứng.</li><li>Dùng <code>BSRR</code> để set/reset chân GPIO nguyên tử (không cần đọc–sửa–ghi).</li><li>Nút <code>K0</code> (chân <code>PE4</code>) nối GND khi nhấn → <em>active-low</em> (đọc mức <code>0</code>).</li><li><strong>Polling vs Interrupt (<code>s21</code>):</strong></li><li><em>Busy-wait / Polling:</em> đơn giản, dễ phân tích thời gian, nhưng chiếm CPU liên tục và tốn điện.</li><li><em>Interrupt:</em> thiết bị chủ động báo CPU (gồm <em>interrupt request</em> và <em>interrupt acknowledge</em>), tiết kiệm CPU và điện năng, nhưng phức tạp hơn (tranh chấp dữ liệu, độ trễ ngắt).</li><li><strong>Trình tự một lần ngắt trên Cortex-M4 (<code>s22</code>):</strong></li><li>NVIC của STM32F407 hỗ trợ <strong>82 nguồn ngắt maskable + 16 ngoại lệ hệ thống</strong>, <strong>4 bit ưu tiên (16 mức)</strong>.</li><li>4 bước: (1) Yêu cầu ngắt → (2) Bắt tay &amp; phần cứng <strong>tự đẩy</strong> <code>R0–R3, R12, LR, PC, xPSR</code> vào stack, nạp <code>EXC_RETURN</code> vào <code>LR</code> → (3) Chạy ISR từ bảng vector &amp; xóa cờ ngắt ngoại vi → (4) Tự khôi phục ngữ cảnh (hỗ trợ <strong>tail-chaining</strong> nối thẳng sang ngắt kế tiếp).</li></ul>
+<hr />
+<h3>2.4. Bộ nhớ Cache &amp; Ánh xạ Cache (<code>s23–s30</code>)</h3>
+<ul><li><strong>Nguyên lý (<code>s24</code>):</strong> cache lưu bản sao dữ liệu gần CPU, hoạt động hiệu quả nhờ <strong>cục bộ thời gian</strong> (<em>temporal locality</em>) và <strong>cục bộ không gian</strong> (<em>spatial locality</em>).</li><li><strong>Scratchpad</strong> là lựa chọn thay thế: phần mềm chủ động quản lý → thời gian dự đoán được, nhưng lập trình cực hơn.</li></ul>
+<h4>★ Tổ chức cache và tách trường địa chỉ (<code>s25</code>) — <em>cực kỳ hay thi</em></h4>
+<figure><img src="../hinh/c03_cache_address.png" alt="Cấu trúc tách trường địa chỉ cache" loading="lazy" /><figcaption>Cấu trúc tách trường địa chỉ cache</figcaption></figure>
+<p>Với cấu hình <code>(m, S, E, B)</code> (địa chỉ <code>m</code> bit, <code>S</code> tập, <code>E</code> dòng/tập, <code>B</code> byte/block):</p>
+<ul><li>Số bit block offset: <code>b = log₂(B)</code></li><li>Số bit set index: <code>s = log₂(S)</code> (đặt ở <strong>giữa</strong> địa chỉ để các khối liền kề rơi vào các tập khác nhau, giảm xung đột)</li><li>Số bit tag: <code>t = m − s − b</code></li><li>Dung lượng dữ liệu cache: <code>C = S × E × B</code> (byte)</li></ul>
+<p>Ba bước xác định hit/miss: <strong>(1) Set selection</strong> → <strong>(2) Line matching</strong> (so <code>tag</code> &amp; <code>valid bit = 1</code>) → <strong>(3) Word selection</strong>.</p>
+<h4>Ba kiểu ánh xạ &amp; chính sách thay thế (<code>s26–s27</code>)</h4>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Direct-mapped</th><th style="text-align:left">Fully associative</th><th style="text-align:left">Set-associative (<code>N</code>-way)</th></tr></thead><tbody><tr><td style="text-align:left">Số dòng mỗi tập (<code>E</code>)</td><td style="text-align:left"><code>1</code></td><td style="text-align:left"><code>C / B</code> (1 tập duy nhất)</td><td style="text-align:left"><code>2, 4, 8…</code></td></tr><tr><td style="text-align:left">Trường địa chỉ</td><td style="text-align:left"><code>tag + index + offset</code></td><td style="text-align:left"><code>tag + offset</code></td><td style="text-align:left"><code>tag + index + offset</code></td></tr><tr><td style="text-align:left">Số bộ so sánh tag</td><td style="text-align:left"><code>1</code></td><td style="text-align:left">Bằng số dòng</td><td style="text-align:left">Bằng <code>E</code></td></tr><tr><td style="text-align:left">Lỗi xung đột</td><td style="text-align:left">Nhiều nhất</td><td style="text-align:left">Không có</td><td style="text-align:left">Ít</td></tr><tr><td style="text-align:left">Chi phí phần cứng</td><td style="text-align:left">Thấp nhất</td><td style="text-align:left">Cao nhất</td><td style="text-align:left">Trung bình</td></tr><tr><td style="text-align:left">Chính sách thay thế</td><td style="text-align:left">Không cần chọn</td><td style="text-align:left"><code>Random</code>, <code>LRU</code>, <code>FIFO</code></td><td style="text-align:left"><code>Random</code>, <code>LRU</code>, <code>FIFO</code></td></tr></tbody></table>
+<h4>Kỹ thuật ghi cache (<code>s28</code>)</h4>
+<ul><li><strong>Write-through:</strong> ghi đồng thời vào cả cache và bộ nhớ chính → nhất quán cao, đơn giản, nhưng chậm (thường kèm <em>write buffer</em>).</li><li><strong>Write-back (+ dirty bit):</strong> chỉ ghi xuống bộ nhớ chính khi một block <em>bẩn</em> (<code>dirty = 1</code>) bị thay thế → giảm ghi, tiết kiệm băng thông/năng lượng, nhưng bộ nhớ chính có thể cũ (<strong>nguy hiểm khi dùng DMA hoặc đa lõi</strong> nếu không quản lý nhất quán).</li></ul>
+<h4>★ Hiệu năng cache &amp; AMAT (<code>s29–s30</code>) — <em>dạng bài tự luận rất hay ra thi</em></h4>
+<pre><code class="language-text">AMAT = (1 − miss_rate) × hit_cost + miss_rate × miss_cost</code></pre>
+<figure><img src="../hinh/c03_amat_chart.png" alt="Biểu đồ so sánh AMAT cho cache 2 KB, 4 KB, 8 KB" loading="lazy" /><figcaption>Biểu đồ so sánh AMAT cho cache 2 KB, 4 KB, 8 KB</figcaption></figure>
+<ul><li><strong>Kết luận ngược trực giác (slide 29 notes):</strong> tăng cache từ <code>4 KB</code> lên <code>8 KB</code> lại làm <strong>AMAT xấu đi</strong> (<code>4,105</code> → <code>4,890</code> chu kỳ) vì <strong>chi phí hit tăng nhanh hơn mức giảm tỷ lệ miss</strong>. Do đó luôn tồn tại một <strong>kích thước cache tối ưu</strong> cho mỗi ứng dụng.</li></ul>
+<hr />
+<h3>2.5. Cache trên STM32F407: ART Accelerator (<code>s31–s33</code>)</h3>
+<ul><li>STM32F407 (Cortex-M4) <strong>không có cache dữ liệu</strong> như Cortex-A. Thay vào đó ST tích hợp <strong>ART Accelerator</strong> cho luồng lệnh từ Flash:</li><li><strong>Cache lệnh:</strong> <code>64 dòng × 128 bit</code> (<code>ICEN</code>) + bộ đệm nạp trước (<strong>prefetch</strong>, <code>PRFTEN</code>) + cache dữ liệu hằng số nhỏ (<code>DCEN</code>).</li><li><strong>Flash wait-state:</strong> ở <code>168 MHz</code>, <code>3,3 V</code> cần <strong>5 wait-state (<code>5 WS</code>)</strong>; nhờ ART đạt gần như <strong>0 WS hiệu dụng</strong>.</li><li><strong>CCM RAM:</strong> <code>64 KB</code>, nối riêng D-bus, <code>0 WS</code>, nhưng <strong>DMA và ngoại vi không truy cập được</strong>.</li><li><strong>Thứ tự cấu hình bắt buộc (<code>s33</code>):</strong> phải đặt <code>FLASH_ACR_LATENCY_5WS</code> và chờ ghi nhận <strong>trước khi</strong> nâng SYSCLK lên <code>168 MHz</code> (nếu làm ngược lại chip đọc sai lệnh và treo ngay).</li></ul>
+<hr />
+<h2>3. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 1 — Tách trường địa chỉ cache (<code>s25</code> &amp; notes)</h3>
+<ol><li>Cho <code>(m, S, E, B) = (32, 8, 1, 8)</code>:</li><li><code>s = log₂(8) = 3</code> bit (<code>bit [5:3]</code>)</li><li><code>b = log₂(8) = 3</code> bit (<code>bit [2:0]</code>)</li><li><code>t = 32 − 3 − 3 = 26</code> bit (<code>bit [31:6]</code>)</li><li><code>C = 8 × 1 × 8 = 64 byte</code>.</li><li>Cho <code>(m, S, E, B) = (32, 64, 4, 32)</code>:</li><li><code>s = log₂(64) = 6</code>, <code>b = log₂(32) = 5</code>, <code>t = 32 − 6 − 5 = 21</code></li><li><code>C = 64 × 4 × 32 = 8192 byte = 8 KB</code>.</li></ol>
+<h3>Ví dụ 2 — Tính AMAT (<code>s29</code>)</h3>
+<p>Với <code>miss_cost = 20</code> chu kỳ:</p>
+<ul><li><code>2 KB</code> (<code>miss = 15%</code>, <code>hit = 2</code>): <code>0,85 × 2 + 0,15 × 20 = 1,70 + 3,00 = 4,700 chu kỳ</code></li><li><code>4 KB</code> (<code>miss = 6,5%</code>, <code>hit = 3</code>): <code>0,935 × 3 + 0,065 × 20 = 2,805 + 1,300 = 4,105 chu kỳ</code> <em>(tối ưu)</em></li><li><code>8 KB</code> (<code>miss = 5,565%</code>, <code>hit = 4</code>): <code>0,94435 × 4 + 0,05565 × 20 = 3,7774 + 1,1130 = 4,890 chu kỳ</code></li></ul>
+<p><em>(Đã kiểm chứng bằng script Python <code>c03_amat_chart.py</code>.)</em></p>
+<h3>Ví dụ 3 — Hướng dẫn nhanh Bài tập Tuần 3 (<code>s35</code>)</h3>
+<ul><li><strong>Câu 2:</strong> <code>miss = 15%</code>, <code>hit = 3</code>, <code>miss_cost = 25</code> → <code>AMAT = 0,85 × 3 + 0,15 × 25 = 2,55 + 3,75 = 6,300 chu kỳ</code>.</li><li><strong>Câu 3:</strong> <code>(m, S, E, B) = (32, 8, 1, 8)</code> → <code>s = 3, b = 3, t = 26, C = 64 B</code>. Mảng <code>int data[16]</code> có <code>16 × 4 = 64 byte</code>. Vì mỗi block <code>B = 8 byte</code>, duyệt tuần tự từ <code>0x0</code> nạp <code>64 / 8 = 8</code> block → xảy ra <strong>8 cache miss</strong> (miss bắt buộc / <em>cold miss</em>).</li><li><strong>Câu 4:</strong> Dùng bit <strong>giữa</strong> làm <code>set index</code> để các block liên tiếp ánh xạ vào các tập khác nhau (tận dụng locality, giảm xung đột). Nếu dùng bit cao, cả vùng nhớ liên tiếp có chung bit cao sẽ dồn vào cùng 1 tập → xung đột liên tục.</li></ul>
+<hr />
+<h2>4. Lỗi hay nhầm</h2>
+<ul><li>Nhầm rằng pipeline làm <strong>1 lệnh</strong> chạy nhanh hơn (sai — nó tăng <em>throughput</em> toàn luồng lệnh).</li><li>Quên rằng đọc <code>PC</code> trên Cortex-M trả về <code>địa chỉ lệnh hiện tại + 4</code>.</li><li>Quên từ khóa <code>volatile</code> khi truy cập thanh ghi memory-mapped I/O bằng C.</li><li>Đặt <code>set index</code> ở bit cao thay vì bit giữa địa chỉ cache.</li><li>Cho rằng cache càng lớn thì AMAT chắc chắn càng nhỏ (quên rằng <code>hit_cost</code> cũng tăng).</li><li>Nâng clock lên <code>168 MHz</code> <strong>trước</strong> khi đặt <code>FLASH_LATENCY_5</code> trên STM32F407.</li><li>Đặt buffer DMA vào <strong>CCM RAM</strong> (DMA không truy cập được vùng này).</li></ul>
+<hr />
+<h2>5. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th></tr></thead><tbody><tr><td style="text-align:left">Dung lượng cache</td><td style="text-align:left"><code>C = S × E × B</code> (byte)</td></tr><tr><td style="text-align:left">Số bit offset</td><td style="text-align:left"><code>b = log₂(B)</code></td></tr><tr><td style="text-align:left">Số bit set index</td><td style="text-align:left"><code>s = log₂(S)</code> (với fully associative: <code>S = 1 ⇒ s = 0</code>)</td></tr><tr><td style="text-align:left">Số bit tag</td><td style="text-align:left"><code>t = m − s − b</code></td></tr><tr><td style="text-align:left">Chi phí truy cập trung bình</td><td style="text-align:left"><code>AMAT = (1 − miss_rate) × hit_cost + miss_rate × miss_cost</code></td></tr></tbody></table>
+  </main>
+</body>
+</html>

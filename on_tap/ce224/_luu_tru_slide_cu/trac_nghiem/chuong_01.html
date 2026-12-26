@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 1: Tổng quan hệ thống nhúng, ADC/DAC/PWM &amp; STM32F407</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 248, 251, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: #e0e7ff; color: #3730a3; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a class="back" href="../../index.html">← Về trang chủ ôn tập</a></p>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "CE224 — Thiết kế hệ thống nhúng", "chapter_id": "chuong_01", "title": "Chương 1: Tổng quan hệ thống nhúng, ADC/DAC/PWM & STM32F407", "source_files": ["CE224 - Tuan 0.pptx", "CE224 - Tuan 1.pptx"], "total_questions": 40}, "questions": [{"id": "ce224_c01_q01", "level": "nhan_biet", "topic": "Khái niệm hệ thống nhúng", "slide_ref": "Tuần 1, s4", "question": "Đặc trưng cốt lõi nhất để định nghĩa một hệ thống nhúng (Embedded System) là gì?", "image": null, "options": ["Kết hợp phần cứng, phần mềm và thành phần khác để thực hiện chức năng chuyên biệt bên trong một hệ thống lớn hơn", "Có màn hình độ phân giải cao và chạy được nhiều ứng dụng văn phòng tùy ý người dùng", "Luôn sử dụng vi xử lý đa nhân tốc độ GHz và bộ nhớ RAM dung lượng hàng chục GB", "Bắt buộc phải có kết nối Internet băng thông rộng và hệ điều hành Windows hoặc macOS"], "answer_index": 0, "explanation": "Hệ thống nhúng là sự kết hợp giữa phần cứng, phần mềm và các thành phần khác (cơ khí, truyền động...) nhằm thực hiện một chức năng chuyên biệt nằm bên trong một hệ thống lớn hơn.", "verified_by_script": false}, {"id": "ce224_c01_q02", "level": "nhan_biet", "topic": "Cấu trúc đánh giá môn học", "slide_ref": "Tuần 0, s19", "question": "Cấu trúc đề thi cuối kỳ môn CE224 gồm những phần nào?", "image": null, "options": ["20 câu trắc nghiệm (10 điểm), không có tự luận", "12 câu trắc nghiệm (6 điểm) và 2 câu tự luận (4 điểm)", "10 câu trắc nghiệm (5 điểm) và 1 bài lập trình (5 điểm)", "4 câu tự luận (10 điểm), không có trắc nghiệm"], "answer_index": 1, "explanation": "Thi cuối kỳ chiếm 50% tổng điểm, gồm 12 câu trắc nghiệm (6 điểm, 0,5 điểm/câu) và 2 câu tự luận (4 điểm, 2 điểm/câu), được sử dụng tài liệu giấy.", "verified_by_script": false}, {"id": "ce224_c01_q03", "level": "nhan_biet", "topic": "So sánh hệ thống nhúng & PC", "slide_ref": "Tuần 1, s6", "question": "Tiêu chí nào sau đây mô tả đúng về hệ thống nhúng so với máy tính đa dụng (PC/server)?", "image": null, "options": ["Ưu tiên hiệu năng trung bình (throughput) cao nhất bất kể giá thành", "Vòng đời ngắn, nâng cấp phần cứng liên tục mỗi năm", "Tài nguyên hữu hạn, bị ràng buộc chặt về giá thành, kích thước và công suất tiêu thụ", "Chỉ tương tác với thế giới bên ngoài thông qua bàn phím và màn hình"], "answer_index": 2, "explanation": "Hệ thống nhúng thường có tài nguyên hữu hạn (MHz, KB–MB RAM), ràng buộc chặt về giá thành, kích thước, công suất, tương tác trực tiếp với thế giới vật lý và có vòng đời dài 5–20 năm.", "verified_by_script": false}, {"id": "ce224_c01_q04", "level": "nhan_biet", "topic": "Ràng buộc thời gian thực", "slide_ref": "Tuần 1, s7", "question": "Trong hệ thống thời gian thực cứng (hard real-time), điều gì xảy ra nếu phản hồi trễ hạn (miss deadline)?", "image": null, "options": ["Chất lượng hình ảnh giảm nhẹ nhưng hệ thống vẫn hoạt động bình thường", "Hệ thống tự động tăng xung nhịp CPU để bù lại mà không gây lỗi", "Người dùng chỉ cảm nhận độ trễ nhỏ trên giao diện đồ họa", "Hệ thống bị coi là sai hoặc hỏng, có thể gây nguy hiểm"], "answer_index": 3, "explanation": "Với hard real-time (như túi khí, ABS, máy tạo nhịp tim), phản hồi bắt buộc phải hoàn thành trước deadline; trễ deadline đồng nghĩa hệ thống sai hoặc hỏng.", "verified_by_script": false}, {"id": "ce224_c01_q05", "level": "nhan_biet", "topic": "Mô hình 3 tầng IoT", "slide_ref": "Tuần 1, s9", "question": "Trong mô hình 3 tầng IoT, môn CE224 tập trung trọng tâm vào tầng nào?", "image": null, "options": ["Tầng 1 — Thiết bị đầu cuối (cảm biến, thiết bị thông minh, xe, nhà thông minh)", "Tầng 2 — Hạ tầng kết nối (router, gateway, mạng lõi 5G)", "Tầng 3 — Cloud (lưu trữ dữ liệu lớn, AI/ML, dashboard)", "Tầng 4 — Dịch vụ tài chính và thương mại điện tử"], "answer_index": 0, "explanation": "CE224 tập trung vào tầng 1 (thiết bị đầu cuối) gồm cảm biến, bộ xử lý nhúng và cơ cấu chấp hành; tầng 2 là hạ tầng kết nối và tầng 3 là Cloud.", "verified_by_script": false}, {"id": "ce224_c01_q06", "level": "nhan_biet", "topic": "Thành phần cơ bản hệ thống nhúng", "slide_ref": "Tuần 1, s11–12", "question": "Quan sát sơ đồ khối hệ thống nhúng cơ bản, 4 thành phần chính gồm những gì?", "image": "../hinh/c01_so_do_khoi_htn.png", "options": ["CPU, RAM, ổ cứng SSD và card đồ họa rời", "Cảm biến, thiết bị xử lý, cơ cấu chấp hành và vòng phản hồi", "Router, switch, máy chủ Cloud và trình duyệt web", "Bộ nguồn, tản nhiệt, bàn phím và màn hình LCD"], "answer_index": 1, "explanation": "Bốn thành phần cơ bản của hệ thống nhúng là cảm biến (Sensor), thiết bị xử lý (Processing Unit), cơ cấu chấp hành (Actuator) và vòng phản hồi (Feedback).", "verified_by_script": false}, {"id": "ce224_c01_q07", "level": "nhan_biet", "topic": "Ba loại bus hệ thống", "slide_ref": "Tuần 1, s14", "question": "Loại bus nào chỉ truyền theo một chiều từ CPU đến bộ nhớ hoặc ngoại vi?", "image": null, "options": ["Bus dữ liệu (Data Bus)", "Bus nguồn (Power Bus)", "Bus địa chỉ (Address Bus)", "Bus nối tiếp (Serial Bus)"], "answer_index": 2, "explanation": "Bus địa chỉ truyền một chiều từ CPU đến bộ nhớ/ngoại vi để chọn vị trí cần truy cập. Bus dữ liệu là bus hai chiều.", "verified_by_script": false}, {"id": "ce224_c01_q08", "level": "nhan_biet", "topic": "Kiến trúc vi xử lý", "slide_ref": "Tuần 1, s14", "question": "Yếu tố nào quyết định việc phân loại vi xử lý là 8-bit, 16-bit hay 32-bit?", "image": null, "options": ["Số chân GPIO có trên vỏ chip", "Dung lượng bộ nhớ Flash tối đa", "Tần số thạch anh ngoài (HSE)", "Độ rộng của bus dữ liệu (Data Bus)"], "answer_index": 3, "explanation": "Độ rộng bus dữ liệu quyết định loại vi xử lý: 8-bit (8051, AVR), 16-bit (MSP430, PIC24), 32-bit (ARM Cortex-M, RISC-V, ESP32).", "verified_by_script": false}, {"id": "ce224_c01_q09", "level": "nhan_biet", "topic": "Ba mức phần mềm nhúng", "slide_ref": "Tuần 1, s15", "question": "Mức phần mềm nhúng nào sử dụng vòng lặp vô hạn kết hợp ngắt, không có hệ điều hành, đơn giản và dễ dự đoán thời gian?", "image": null, "options": ["Bare-metal (không HĐH)", "Linux nhúng", "RTOS (FreeRTOS, Zephyr)", "Hệ thống ảo hóa máy chủ"], "answer_index": 0, "explanation": "Bare-metal chạy trực tiếp từ Flash bằng vòng lặp vô hạn và ngắt, tốn ít tài nguyên và có tính dự đoán cao.", "verified_by_script": false}, {"id": "ce224_c01_q10", "level": "nhan_biet", "topic": "Thông số STM32F407VET6", "slide_ref": "Tuần 1, s22", "question": "Vi điều khiển STM32F407VET6 trên board Black sử dụng lõi CPU nào và tốc độ tối đa bao nhiêu?", "image": null, "options": ["ARM Cortex-M0+, tối đa 48 MHz", "ARM Cortex-M4F, tối đa 168 MHz", "ARM Cortex-M3, tối đa 72 MHz", "ARM Cortex-A7, tối đa 1 GHz"], "answer_index": 1, "explanation": "STM32F407VET6 trang bị lõi ARM Cortex-M4F có FPU và tập lệnh DSP, chạy tối đa 168 MHz (từ thạch anh HSE 8 MHz qua PLL).", "verified_by_script": false}, {"id": "ce224_c01_q11", "level": "nhan_biet", "topic": "Thông số ADC trên STM32F407", "slide_ref": "Tuần 1, s18, s22", "question": "STM32F407VET6 tích hợp bao nhiêu bộ ADC và độ phân giải là bao nhiêu?", "image": null, "options": ["1 bộ ADC 10-bit", "2 bộ ADC 16-bit", "3 bộ ADC 12-bit", "4 bộ ADC 8-bit"], "answer_index": 2, "explanation": "STM32F407 tích hợp 3 bộ ADC 12-bit, tốc độ tối đa 2,4 MSPS mỗi bộ (7,2 MSPS khi chạy chế độ triple interleaved).", "verified_by_script": false}, {"id": "ce224_c01_q12", "level": "nhan_biet", "topic": "Sơ đồ chân STM32F407 Black", "slide_ref": "Tuần 1, s24", "question": "Cặp chân nào trên board STM32F407 Black được dành riêng cho giao tiếp nạp/gỡ lỗi SWD và không nên dùng làm GPIO?", "image": null, "options": ["PA6 và PA7", "PE3 và PE4", "PB3 và PB4", "PA13 (SWDIO) và PA14 (SWCLK)"], "answer_index": 3, "explanation": "PA13 là SWDIO và PA14 là SWCLK dùng cho nạp và gỡ lỗi SWD; PA6/PA7 là LED D2/D3, PE3/PE4 là nút K1/K0.", "verified_by_script": false}, {"id": "ce224_c01_q13", "level": "nhan_biet", "topic": "Bản đồ bộ nhớ STM32F407", "slide_ref": "Tuần 1, s26", "question": "Bộ nhớ Flash 512 KB bên trong STM32F407VET6 bắt đầu tại địa chỉ nào?", "image": null, "options": ["0x0800 0000", "0x2000 0000", "0x1000 0000", "0x4002 0000"], "answer_index": 0, "explanation": "Flash 512 KB nằm tại 0x0800 0000; 0x2000 0000 là SRAM chính, 0x1000 0000 là CCM RAM và 0x4002 0000 là vùng ngoại vi AHB1.", "verified_by_script": false}, {"id": "ce224_c01_q14", "level": "nhan_biet", "topic": "Chân DAC trên STM32F407", "slide_ref": "Tuần 1, s19", "question": "Hai kênh ngõ ra DAC 12-bit trên STM32F407 nằm ở cặp chân nào?", "image": null, "options": ["PA0 và PA1", "PA4 và PA5", "PA6 và PA7", "PB0 và PB1"], "answer_index": 1, "explanation": "STM32F407 có 2 kênh DAC 12-bit hỗ trợ DMA, xuất tín hiệu tương tự ra chân PA4 và PA5.", "verified_by_script": false}, {"id": "ce224_c01_q15", "level": "nhan_biet", "topic": "Quy trình thiết kế 3 giai đoạn", "slide_ref": "Tuần 1, s32", "question": "Ba giai đoạn lặp lại trong quy trình thiết kế hệ thống nhúng gồm những gì?", "image": null, "options": ["Mua linh kiện → Bán sản phẩm → Bảo hành", "Viết tài liệu → Nộp báo cáo → Bảo vệ đồ án", "Xây dựng mô hình (Modeling) → Thiết kế (Designing) → Phân tích & đánh giá (Analysis & Evaluation)", "Cài đặt hệ điều hành → Viết giao diện web → Triển khai lên Cloud"], "answer_index": 2, "explanation": "Quy trình thiết kế hệ thống nhúng gồm 3 giai đoạn liên kết chặt chẽ và lặp lại: Modeling, Designing và Analysis & Evaluation.", "verified_by_script": false}, {"id": "ce224_c01_q16", "level": "nhan_biet", "topic": "Mạch công suất và cách ly", "slide_ref": "Tuần 1, s20", "question": "Linh kiện nào thường được mắc song song ngược cực với cuộn dây relay hoặc động cơ để dập xung điện áp ngược (back-EMF)?", "image": null, "options": ["Tụ điện gốm dung lượng nhỏ", "Điện trở kéo lên (pull-up resistor)", "Thạch anh dao động 8 MHz", "Diode dập (flyback diode)"], "answer_index": 3, "explanation": "Diode flyback mắc song song với cuộn dây giúp tạo đường thoát cho dòng cảm ứng khi ngắt điện, bảo vệ transistor/MOSFET và vi điều khiển khỏi back-EMF.", "verified_by_script": false}, {"id": "ce224_c01_q17", "level": "hieu_ap_dung", "topic": "Phân loại thời gian thực", "slide_ref": "Tuần 1, s7", "question": "Ứng dụng nào sau đây là ví dụ điển hình của hệ thống thời gian thực mềm (soft real-time)?", "image": null, "options": ["Hệ thống phát video trực tuyến (streaming)", "Bộ điều khiển bung túi khí trên ô tô", "Hệ thống phanh chống bó cứng ABS", "Máy tạo nhịp tim cấy ghép"], "answer_index": 0, "explanation": "Phát video trực tuyến là soft real-time vì trễ hạn chỉ làm giảm chất lượng (QoS, giật khung hình) chứ không gây hỏng hệ thống hay nguy hiểm tính mạng như túi khí, ABS hay máy tạo nhịp tim.", "verified_by_script": false}, {"id": "ce224_c01_q18", "level": "hieu_ap_dung", "topic": "Tối ưu chi phí theo sản lượng", "slide_ref": "Tuần 1, s8", "question": "Một nhóm kỹ sư thiết kế thiết bị đo thử nghiệm với sản lượng chỉ khoảng 50 bộ. Chiến lược tối ưu nào là hợp lý nhất?", "image": null, "options": ["Thiết kế ASIC riêng để giảm giá thành từng con chip xuống mức thấp nhất", "Tối ưu chi phí phát triển bằng cách dùng module và board có sẵn", "Tự thiết kế và sản xuất dây chuyền đóng gói chip riêng", "Dành 2 năm viết lại toàn bộ chương trình bằng hợp ngữ để tiết kiệm 1 KB Flash"], "answer_index": 1, "explanation": "Với sản lượng nhỏ (< 100 bộ), chi phí phát triển chiếm tỷ trọng lớn nên ưu tiên dùng module/board có sẵn để rút ngắn thời gian và giảm chi phí NRE.", "verified_by_script": false}, {"id": "ce224_c01_q19", "level": "hieu_ap_dung", "topic": "Tính toán bus địa chỉ", "slide_ref": "Tuần 1, s14", "question": "Một vi xử lý có bus địa chỉ rộng 20 bit. Số lượng vị trí bộ nhớ (theo byte) tối đa mà vi xử lý có thể định địa chỉ là bao nhiêu?", "image": null, "options": ["64 KB", "512 KB", "1 MB", "4 GB"], "answer_index": 2, "explanation": "Với N = 20 bit địa chỉ, số vị trí tối đa là 2^20 = 1.048.576 vị trí = 1 MB.", "verified_by_script": true}, {"id": "ce224_c01_q20", "level": "hieu_ap_dung", "topic": "Tính bước lượng tử ADC", "slide_ref": "Tuần 1, s17, s36", "question": "Dựa vào nguyên lý lượng tử hóa ADC, nếu dùng ADC 12-bit với điện áp tham chiếu Vref = 3,3 V thì bước lượng tử LSB và sai số lượng tử tối đa xấp xỉ bao nhiêu?", "image": "../hinh/c01_adc_quantization.png", "options": ["LSB ≈ 1,61 mV; sai số tối đa ±0,806 mV", "LSB ≈ 3,22 mV; sai số tối đa ±1,61 mV", "LSB ≈ 0,403 mV; sai số tối đa ±0,201 mV", "LSB ≈ 0,806 mV; sai số tối đa ±0,403 mV"], "answer_index": 3, "explanation": "Số mức là 2^12 = 4096. Do đó LSB = 3,3 / 4096 ≈ 0,00080566 V ≈ 0,806 mV. Sai số lượng tử tối đa là ±0,5 LSB ≈ ±0,403 mV.", "verified_by_script": true}, {"id": "ce224_c01_q21", "level": "hieu_ap_dung", "topic": "Quy đổi giá trị ADC sang điện áp", "slide_ref": "Tuần 1, s17, s36", "question": "ADC 12-bit trên STM32F407 với Vref = 3,3 V đọc được giá trị raw = 1234. Điện áp đầu vào Vin xấp xỉ bằng bao nhiêu?", "image": null, "options": ["0,994 V", "1,234 V", "1,650 V", "2,475 V"], "answer_index": 0, "explanation": "Áp dụng công thức Vin = raw × Vref / 2^n = 1234 × 3,3 / 4096 ≈ 0,994189 V ≈ 0,994 V.", "verified_by_script": true}, {"id": "ce224_c01_q22", "level": "hieu_ap_dung", "topic": "Định lý lấy mẫu Nyquist", "slide_ref": "Tuần 1, s17, s36", "question": "Cần số hóa một tín hiệu cảm biến có tần số cực đại fmax = 5 kHz. Theo định lý Nyquist, tốc độ lấy mẫu tối thiểu fs phải là bao nhiêu để tránh chồng phổ (aliasing)?", "image": null, "options": ["5 kHz", "10 kHz", "2,5 kHz", "20 kHz"], "answer_index": 1, "explanation": "Theo định lý Nyquist, fs ≥ 2 × fmax = 2 × 5 kHz = 10 kHz (10 kSPS).", "verified_by_script": true}, {"id": "ce224_c01_q23", "level": "hieu_ap_dung", "topic": "Bước lượng tử ADC 10-bit", "slide_ref": "Tuần 1, s17", "question": "Một bộ ADC 10-bit sử dụng Vref = 5,0 V có bước lượng tử LSB xấp xỉ bằng bao nhiêu?", "image": null, "options": ["1,22 mV", "2,44 mV", "4,88 mV", "9,77 mV"], "answer_index": 2, "explanation": "Số mức là 2^10 = 1024. Bước lượng tử LSB = 5,0 / 1024 ≈ 0,0048828 V ≈ 4,88 mV.", "verified_by_script": true}, {"id": "ce224_c01_q24", "level": "hieu_ap_dung", "topic": "Tính điện áp ngõ ra DAC", "slide_ref": "Tuần 1, s19", "question": "Bộ DAC 12-bit trên STM32F407 với Vref = 3,3 V được ghi giá trị số D = 1024. Điện áp ngõ ra lý tưởng Vout là bao nhiêu?", "image": null, "options": ["0,4125 V", "1,6500 V", "2,4750 V", "0,8250 V"], "answer_index": 3, "explanation": "Áp dụng công thức Vout = D × Vref / 2^n = 1024 × 3,3 / 4096 = 0,25 × 3,3 = 0,825 V.", "verified_by_script": true}, {"id": "ce224_c01_q25", "level": "hieu_ap_dung", "topic": "Tính điện áp trung bình PWM", "slide_ref": "Tuần 1, s19", "question": "Một tín hiệu PWM biên độ 3,3 V có độ rộng xung (duty cycle) là 60%. Điện áp trung bình lý tưởng của tín hiệu này là bao nhiêu?", "image": null, "options": ["1,98 V", "1,32 V", "1,65 V", "2,64 V"], "answer_index": 0, "explanation": "Điện áp trung bình PWM tỷ lệ thuận với duty cycle: Vavg = 0,60 × 3,3 = 1,98 V.", "verified_by_script": true}, {"id": "ce224_c01_q26", "level": "hieu_ap_dung", "topic": "Polling vs Interrupt", "slide_ref": "Tuần 1, s28", "question": "So với phương pháp Polling (thăm dò), phương pháp Interrupt (ngắt) có ưu điểm nổi bật nào?", "image": null, "options": ["Code đơn giản hơn và không bao giờ cần xóa cờ ngắt", "Đáp ứng sự kiện nhanh và tiết kiệm năng lượng vì CPU có thể ngủ bằng __WFI()", "Luôn tiêu tốn 100% tài nguyên CPU kể cả khi không có sự kiện", "Không cần cấu hình NVIC hay trình phục vụ ngắt ISR"], "answer_index": 1, "explanation": "Interrupt cho phép ngoại vi tự báo CPU khi có sự kiện, giúp phản hồi nhanh và CPU có thể vào chế độ ngủ (__WFI()) để tiết kiệm điện năng.", "verified_by_script": false}, {"id": "ce224_c01_q27", "level": "hieu_ap_dung", "topic": "HAL vs CMSIS", "slide_ref": "Tuần 1, s30", "question": "Khi nào lập trình viên nên ưu tiên thao tác thanh ghi trực tiếp (CMSIS) thay vì dùng thư viện STM32Cube HAL?", "image": null, "options": ["Khi cần chuyển đổi mã nguồn dễ dàng nhất giữa nhiều dòng chip STM32 khác nhau", "Khi muốn ẩn hoàn toàn chi tiết phần cứng để người mới dễ đọc mã", "Khi cần mã chương trình nhỏ gọn, tốc độ thực thi nhanh và dễ gỡ lỗi sát phần cứng", "Khi dự án yêu cầu bắt buộc phải có hệ điều hành Linux nhúng"], "answer_index": 2, "explanation": "CMSIS thao tác trực tiếp thanh ghi nên mã nhỏ gọn, nhanh và kiểm soát sát phần cứng; đánh đổi lại là khó chuyển mã sang dòng chip khác hơn so với HAL.", "verified_by_script": false}, {"id": "ce224_c01_q28", "level": "hieu_ap_dung", "topic": "LED active-low trên board Black", "slide_ref": "Tuần 1, s24, s29", "question": "Trên board STM32F407VET6 Black, LED D2 nối vào PA6 và LED D3 nối vào PA7 theo kiểu active-low. Để bật sáng LED D2, ta phải xuất mức logic nào lên chân PA6?", "image": null, "options": ["Mức 1 (GPIO_PIN_SET)", "Cấu hình PA6 ở chế độ Analog Input", "Tắt clock của GPIOA trong thanh ghi RCC", "Mức 0 (GPIO_PIN_RESET)"], "answer_index": 3, "explanation": "LED active-low sáng khi chân điều khiển được kéo xuống mức logic 0 (GND). Do đó cần ghi mức 0 vào PA6 để bật D2.", "verified_by_script": false}, {"id": "ce224_c01_q29", "level": "hieu_ap_dung", "topic": "Cấu hình nút nhấn trên board Black", "slide_ref": "Tuần 1, s24", "question": "Trên board Black, nút nhấn K0 nối vào PE4 (xuống GND khi nhấn) còn K_UP nối vào PA0 (lên 3,3 V khi nhấn). Cấu hình điện trở nội phù hợp cho hai chân này lần lượt là gì?", "image": null, "options": ["PE4 bật pull-up (đọc 0 khi nhấn); PA0 bật pull-down (đọc 1 khi nhấn)", "PE4 bật pull-down; PA0 bật pull-up", "Cả hai chân đều để nổi (floating) không dùng điện trở kéo", "Cả hai chân đều cấu hình ngõ ra Push-Pull"], "answer_index": 0, "explanation": "K0 nối GND khi nhấn nên cần pull-up giữ mức 1 khi thả và đọc 0 khi nhấn. K_UP nối 3V3 khi nhấn nên cần pull-down giữ mức 0 khi thả và đọc 1 khi nhấn.", "verified_by_script": false}, {"id": "ce224_c01_q30", "level": "hieu_ap_dung", "topic": "Trình tự khởi động sau Reset", "slide_ref": "Tuần 1, s27", "question": "Ngay sau khi nhấn nút RESET trên STM32F407, hai word (32-bit) đầu tiên tại địa chỉ 0x0000 0000 được CPU đọc để làm gì?", "image": null, "options": ["Cấu hình tốc độ baud cho UART1 và bật LED D2", "Nạp giá trị đầu cho MSP (_estack) và lấy địa chỉ Reset_Handler để nhảy vào thực thi", "Xóa toàn bộ bộ nhớ Flash về giá trị 0xFF", "Bật sẵn clock cho toàn bộ các ngoại vi GPIO, SPI và ADC"], "answer_index": 1, "explanation": "Word [0] của bảng vector nạp vào Main Stack Pointer (MSP), còn word [1] chứa địa chỉ hàm Reset_Handler để CPU bắt đầu khởi tạo hệ thống trước khi gọi main().", "verified_by_script": false}, {"id": "ce224_c01_q31", "level": "hieu_ap_dung", "topic": "Lưu ý về CCM RAM", "slide_ref": "Tuần 1, s26", "question": "Vùng bộ nhớ CCM RAM 64 KB (tại 0x1000 0000) trên STM32F407 có hạn chế quan trọng nào khi lập trình?", "image": null, "options": ["Không thể lưu biến cục bộ hay mảng dữ liệu", "Bị mất quyền truy cập khi CPU chạy ở tần số 168 MHz", "Chỉ CPU truy cập trực tiếp được, bộ điều khiển DMA không thể truy cập vùng này", "Là bộ nhớ chỉ đọc (ROM) không thể ghi dữ liệu trong lúc chạy"], "answer_index": 2, "explanation": "CCM RAM (Core Coupled Memory) nối trực tiếp với CPU nên tốc độ cao nhưng không nối vào ma trận bus cho DMA; do đó không đặt buffer DMA trong CCM RAM.", "verified_by_script": false}, {"id": "ce224_c01_q32", "level": "hieu_ap_dung", "topic": "Mạch giao tiếp tải công suất", "slide_ref": "Tuần 1, s20", "question": "Vì sao không được nối trực tiếp một động cơ DC hoặc cuộn dây relay vào chân GPIO của STM32F407?", "image": null, "options": ["Chân GPIO chỉ hỗ trợ giao tiếp nối tiếp chứ không xuất được mức điện áp tĩnh", "Động cơ DC chỉ hoạt động khi có tín hiệu xung clock từ thạch anh HSE", "STM32F407 không cho phép xuất dòng điện ra khỏi bất kỳ chân GPIO nào", "Dòng chịu tải mỗi chân GPIO chỉ khoảng 25 mA (3,3 V), nối trực tiếp gây quá dòng và back-EMF làm hỏng MCU"], "answer_index": 3, "explanation": "Chân GPIO STM32F407 chỉ cấp 3,3 V, tối đa ~25 mA/chân (tổng ~120 mA). Nối trực tiếp tải lớn gây cháy chân và back-EMF phá hỏng vi điều khiển; cần mạch công suất/cách ly và diode flyback.", "verified_by_script": false}, {"id": "ce224_c01_q33", "level": "van_dung", "topic": "Tính thời gian chuyển đổi ADC STM32F407", "slide_ref": "Tuần 1, s18", "question": "Trên STM32F407, cấu hình xung clock ADC fADCCLK = 30 MHz và thời gian lấy mẫu Tsample = 3 chu kỳ. Thời gian chuyển đổi Tconv cho 1 mẫu và tốc độ lấy mẫu tối đa tương ứng là bao nhiêu?", "image": null, "options": ["Tconv = 0,5 µs; fs_max = 2,0 MSPS", "Tconv = 0,4 µs; fs_max = 2,5 MSPS", "Tconv = 1,0 µs; fs_max = 1,0 MSPS", "Tconv = 0,1 µs; fs_max = 10,0 MSPS"], "answer_index": 0, "explanation": "Công thức Tconv = (Tsample + 12) / fADCCLK = (3 + 12) / (30 × 10^6) = 15 / 30 µs = 0,5 µs. Do đó fs_max = 1 / Tconv = 2,0 MSPS.", "verified_by_script": true}, {"id": "ce224_c01_q34", "level": "van_dung", "topic": "Tính thời gian chuyển đổi ADC (trường hợp 2)", "slide_ref": "Tuần 1, s18", "question": "Nếu chọn fADCCLK = 21 MHz và Tsample = 84 chu kỳ trên STM32F407, thời gian chuyển đổi Tconv cho 1 mẫu xấp xỉ bằng bao nhiêu?", "image": null, "options": ["4,00 µs", "4,57 µs", "0,57 µs", "3,43 µs"], "answer_index": 1, "explanation": "Áp dụng Tconv = (Tsample + 12) / fADCCLK = (84 + 12) / (21 × 10^6) = 96 / 21 µs ≈ 4,5714 µs.", "verified_by_script": true}, {"id": "ce224_c01_q35", "level": "van_dung", "topic": "Cảm biến nhiệt nội STM32F407", "slide_ref": "Tuần 1, s18", "question": "Đọc cảm biến nhiệt nội trên STM32F407 thu được Vsense = 0,885 V. Áp dụng công thức T = (Vsense - 0,76) / 0,0025 + 25, nhiệt độ chip là bao nhiêu?", "image": null, "options": ["50 °C", "62,5 °C", "75 °C", "85 °C"], "answer_index": 2, "explanation": "Ta có T = (0,885 - 0,76) / 0,0025 + 25 = 0,125 / 0,0025 + 25 = 50 + 25 = 75 °C.", "verified_by_script": true}, {"id": "ce224_c01_q36", "level": "van_dung", "topic": "Thao tác thanh ghi nguyên tử BSRR", "slide_ref": "Tuần 1, s24, s30, s36", "question": "Trên board Black (D2 = PA6, D3 = PA7, active-low), giá trị ghi vào thanh ghi GPIOA->BSRR để đồng thời BẬT D2 và TẮT D3 là bao nhiêu?", "image": null, "options": ["0x0000 00C0", "0x0080 0040", "0x00C0 0000", "0x0040 0080"], "answer_index": 3, "explanation": "Bật D2 (PA6 = 0) cần reset bit 6 bằng cách ghi 1 vào bit 6+16 = 22 (0x0040 0000). Tắt D3 (PA7 = 1) cần set bit 7 bằng cách ghi 1 vào bit 7 (0x0000 0080). Kết hợp: (1<<22)|(1<<7) = 0x0040 0080.", "verified_by_script": true}, {"id": "ce224_c01_q37", "level": "van_dung", "topic": "Xác định địa chỉ thanh ghi GPIOA->ODR", "slide_ref": "Tuần 1, s26, s36", "question": "Biết ngoại vi GPIOA nằm tại địa chỉ cơ sở 0x4002 0000 trên bus AHB1 và thanh ghi ODR có offset 0x14. Nếu muốn ghi trực tiếp vào GPIOA->ODR mà quên bật RCC_AHB1ENR_GPIOAEN thì điều gì xảy ra?", "image": null, "options": ["Địa chỉ là 0x4002 0014 nhưng thao tác ghi không có tác dụng vì clock ngoại vi mặc định tắt sau reset", "Địa chỉ là 0x4002 0014 và đèn LED vẫn sáng bình thường vì GPIO tự có clock", "Địa chỉ là 0x4001 0014 và chip tự động chuyển sang chế độ ngắt", "Địa chỉ là 0x2000 0014 vì thanh ghi ngoại vi nằm trong SRAM"], "answer_index": 0, "explanation": "GPIOA->ODR có địa chỉ 0x4002 0000 + 0x14 = 0x4002 0014. Sau reset, clock mọi ngoại vi đều tắt nên ghi thanh ghi trước khi bật RCC_AHB1ENR_GPIOAEN sẽ không có tác dụng.", "verified_by_script": true}, {"id": "ce224_c01_q38", "level": "van_dung", "topic": "Đảo trạng thái LED bằng BSRR", "slide_ref": "Tuần 1, s24, s30", "question": "Tương tự board Black (D2 = PA6, D3 = PA7, active-low), giá trị ghi vào GPIOA->BSRR để TẮT D2 và BẬT D3 cùng lúc là bao nhiêu?", "image": null, "options": ["0x0040 0080", "0x0080 0040", "0x0000 0040", "0x0080 0000"], "answer_index": 1, "explanation": "Tắt D2 (PA6 = 1) → ghi 1 vào bit 6 (0x0000 0040). Bật D3 (PA7 = 0) → ghi 1 vào bit 7+16 = 23 (0x0080 0000). Giá trị ghi là 0x0080 0040.", "verified_by_script": true}, {"id": "ce224_c01_q39", "level": "van_dung", "topic": "Thiết kế điều khiển phản hồi có trễ", "slide_ref": "Tuần 1, s12", "question": "Một hệ thống điều hòa dùng điều khiển On/Off với ngưỡng đặt 25 °C và độ trễ (hysteresis) ±0,5 °C. Mục đích chính của vùng trễ này là gì?", "image": null, "options": ["Tăng độ phân giải của bộ ADC lên thêm 2 bit", "Giảm tần số lấy mẫu Nyquist xuống một nửa", "Tránh việc máy nén bật/tắt liên tục khi nhiệt độ dao động quanh ngưỡng 25 °C", "Cho phép cấp điện áp 5 V trực tiếp vào chân ADC của STM32F407"], "answer_index": 2, "explanation": "Hysteresis ±0,5 °C tạo vùng chết giữa ngưỡng bật (25,5 °C) và ngưỡng tắt (24,5 °C), ngăn cơ cấu chấp hành đóng/cắt liên tục gây hỏng hóc khi tín hiệu nhiễu quanh ngưỡng.", "verified_by_script": false}, {"id": "ce224_c01_q40", "level": "van_dung", "topic": "So sánh ADC 12-bit tại raw = 3072", "slide_ref": "Tuần 1, s17, s36", "question": "Với ADC 12-bit, Vref = 3,3 V, giá trị raw đọc được là 3072 (tức 75% toàn thang 4096). Điện áp tương ứng Vin là bao nhiêu?", "image": null, "options": ["0,825 V", "1,650 V", "2,200 V", "2,475 V"], "answer_index": 3, "explanation": "Vin = 3072 × 3,3 / 4096 = 0,75 × 3,3 = 2,475 V.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_ce224_chuong_01";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

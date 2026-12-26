@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel Matrix Multiplication (Nhân ma trận song song)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Parallel Matrix Multiplication (Nhân ma trận song song)</h1>
+<h2>1. Ý tưởng thuật toán</h2>
+<p><strong>Bài toán:</strong> Cho hai ma trận vuông <code>X</code> và <code>Y</code> kích thước $N \times N$, tính ma trận tích <code>Z = X · Y</code> kích thước $N \times N$ với $Z[i][j] = \sum_{k=1}^{N} X[i][k] \cdot Y[k][j]$. <strong>Đầu vào:</strong> <code>(X, Y, N)</code>. <strong>Đầu ra:</strong> ma trận <code>Z</code>. <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join (N-ary <code>par_for</code> và chia để trị).</p>
+<ul><li><strong>[Ý1] Song song hóa 2 vòng lặp ngoài (<code>i, j</code>):</strong> Mỗi phần tử <code>Z[i][j]</code> được tính hoàn toàn độc lập với nhau và không ghi chồng vùng nhớ. Chạy <code>par_for</code> trên <code>i</code> và <code>j</code>, giữ <code>for</code> tuần tự trên <code>k</code>.</li><li><strong>[Ý2] Song song hóa cả 3 vòng lặp (<code>i, j, k</code>) bằng <code>parallel_reduce</code>:</strong> Với mỗi ô <code>(i, j)</code>, $N$ tích <code>temp[k] = X[i][k] * Y[k][j]</code> tính độc lập song song, sau đó gộp lại bằng <code>parallel_reduce(temp, N)</code> để tránh <em>write race</em> khi cùng cộng dồn vào <code>Z[i][j]</code>.</li><li><strong>[Ý3] Chia để trị khối 8 nhánh (8-way Divide-and-Conquer):</strong> Chia mỗi ma trận <code>X, Y, Z</code> thành 4 khối con kích thước $(N/2) \times (N/2)$. Có 8 phép nhân ma trận con hoàn toàn độc lập nên gọi đệ quy <strong>song song</strong> cả 8 nhánh, sau đó cộng cặp các khối kết quả (<code>Z11 = X11Y11 + X12Y21</code>, ...) theo kiểu song song (hoặc <em>binary-fold</em> nếu tổng quát hóa lên nhiều khối).</li><li><strong>[Ý4] So với bản tuần tự:</strong> Cả 3 cách song song đều giữ nguyên tổng công việc $W(N) = \Theta(N^3)$ (<strong>work-efficient</strong> so với thuật toán nhân cơ bản), đồng thời giảm depth từ $\Theta(N^3)$ xuống $\Theta(N)$ (Cách 1), $\Theta(\log N)$ (Cách 2), và $\Theta(\log^2 N)$ theo phân tích trong slide <code>L3.pptx</code> s18 (Cách 3).</li></ul>
+<h2>2. Mã giả và giải thích</h2>
+<p><em>Nguồn: <code>L3.pptx</code> (s6–8, s18).</em></p>
+<p><strong>Phiên bản lặp song song 2 mức và 3 mức (mã giả theo slide <code>L3.pptx</code> s7):</strong></p>
+<pre><code class="language-text">// --- Cách 1: 2 par_for + 1 for ---
+1. par_for i = 1 to N do                      // [SONG SONG]
+2.   par_for j = 1 to N do                    // [SONG SONG]
+3.     for k = 1 to N do                      // [TUẦN TỰ]
+4.       Z[i][j] += X[i][k] * Y[k][j]
+
+// --- Cách 2: 3 par_for + parallel_reduce ---
+5. par_for i = 1 to N do                      // [SONG SONG]
+6.   par_for j = 1 to N do                    // [SONG SONG]
+7.     par_for k = 1 to N do                  // [SONG SONG]
+8.       temp[k] = X[i][k] * Y[k][j];
+9.     Z[i][j] = parallel_reduce(temp, N);    // [SONG SONG - Work O(N), Depth O(log N)]</code></pre>
+<p><strong>Phiên bản chia để trị 8 nhánh (công thức theo slide <code>L3.pptx</code> s8):</strong></p>
+<pre><code class="language-text">10. MatMul(X, Y, N) {
+11.   if (N == 1) return X[0][0] * Y[0][0];
+12.   Chia X, Y thành 4 khối con kích thước N/2 x N/2;
+13.   In parallel:                            // [SONG SONG - 8 nhánh đệ quy]
+14.     P1 = MatMul(X11, Y11, N/2);   P2 = MatMul(X12, Y21, N/2);
+15.     P3 = MatMul(X11, Y12, N/2);   P4 = MatMul(X12, Y22, N/2);
+16.     P5 = MatMul(X21, Y11, N/2);   P6 = MatMul(X22, Y21, N/2);
+17.     P7 = MatMul(X21, Y12, N/2);   P8 = MatMul(X22, Y22, N/2);
+18.   Z11 = P1 + P2;  Z12 = P3 + P4;          // [Cộng ma trận song song]
+19.   Z21 = P5 + P6;  Z22 = P7 + P8;
+20.   return Z;
+21. }</code></pre>
+<p><em>(Ghi chú trung thực: Trên slide <code>L3.pptx</code> s8 có lỗi đánh máy ở dòng <code>Z22 := X21Y12 + X22Y21</code>; công thức đúng phải là <code>Z22 = X21Y12 + X22Y22</code> như dòng 17 ở trên.)</em></p>
+<table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 1–4</td><td style="text-align:center">[Ý1]</td><td style="text-align:left"><strong>Dòng 1–2 song song</strong> tính $N^2$ ô <code>Z[i][j]</code> độc lập; dòng 3–4 tích lũy tuần tự theo <code>k</code>.</td></tr><tr><td style="text-align:left">dòng 5–9</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Tất cả 3 vòng lặp song song</strong>; <code>parallel_reduce</code> gom <code>temp</code> tránh write race.</td></tr><tr><td style="text-align:left">dòng 11–12</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Base case $N=1$; ngược lại tách khối $(N/2)\times(N/2)$.</td></tr><tr><td style="text-align:left">dòng 13–17</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> 8 lời gọi đệ quy nhân ma trận con.</td></tr><tr><td style="text-align:left">dòng 18–19</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Cộng 4 cặp ma trận con song song để ghép thành <code>Z</code>.</td></tr></tbody></table>
+<h2>3. Tính độ phức tạp theo công thức</h2>
+<ul><li><strong>Cách 1 (2 <code>par_for</code> + 1 <code>for</code>):</strong> $W(N) = \Theta(N^3)$, $D(N) = \Theta(N)$, Parallelism $= \Theta(N^2)$.</li><li><strong>Cách 2 (3 <code>par_for</code> + <code>parallel_reduce</code>):</strong> $W(N) = \Theta(N^3)$, $D(N) = \Theta(\log N)$ (nhờ <code>parallel_reduce</code>), Parallelism $= \Theta(N^3 / \log N)$.</li><li><strong>Cách 3 (8-way Divide-and-Conquer — đúng theo slide <code>L3.pptx</code> s18):</strong><ul><li><strong>Work:</strong></li></ul></li></ul>
+<p>$$W(N) = 8W(N/2) + O(N^2)$$ Áp dụng <strong>Master Theorem</strong>: $a = 8, b = 2 \Rightarrow \log_b a = \log_2 8 = 3$. So sánh $f(N) = N^2 = O(N^{3-\epsilon})$ với $\epsilon = 1 \Rightarrow$ <strong>Trường hợp 1:</strong></p>
+<p>$$W(N) = \Theta(N^3)$$</p>
+<ul><li><strong>Depth (theo slide <code>L3.pptx</code> s18):</strong></li></ul>
+<p>$$D(N) = D(N/2) + O(\log N)$$ Áp dụng <strong>Master Theorem</strong>: $a = 1, b = 2 \Rightarrow \log_b a = 0$. Ta có $f(N) = \log N = \Theta(N^0 \log^1 N)$ ($k = 1$) $\Rightarrow$ <strong>Trường hợp 2:</strong></p>
+<p>$$D(N) = \Theta(\log^{k+1} N) = \Theta(\log^2 N)$$ <em>(Lưu ý: với N-ary fork cộng từng phần tử mất $O(1)$ depth thì $D(N) = D(N/2) + O(1) = \Theta(\log N)$; slide <code>L3.pptx</code> s18 dùng binary-forking/cộng song song mức $\log N$ nên ra $\Theta(\log^2 N)$. Phần câu hỏi cuối <code>L3.pptx</code> s38 cũng nhắc tới mô hình <code>binary-fold</code> cho bước kết hợp.)</em></p>
+<ul><li><strong>Parallelism:</strong> $\dfrac{W(N)}{D(N)} = \Theta\!\left(\dfrac{N^3}{\log^2 N}\right)$ (theo cận của slide s18).</li></ul>
+<h2>4. Ví dụ</h2>
+<p>Cho hai ma trận $2 \times 2$:</p>
+<p>$$X = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}, \quad Y = \begin{pmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{pmatrix}$$</p>
+<p>Chạy tay theo <strong>Cách 3 (dòng 10–20)</strong>:</p>
+<ol><li><strong>Chia khối (dòng 12, [Ý3]):</strong> $X_{11}=1, X_{12}=2, X_{21}=3, X_{22}=4$; $Y_{11}=5, Y_{12}=6, Y_{21}=7, Y_{22}=8$ (mỗi khối cỡ $1 \times 1$, chạm base case dòng 11).</li><li><strong>8 phép nhân song song (dòng 13–17, [Ý3]):</strong><ul><li><code>P1 = 1·5 = 5</code>, <code>P2 = 2·7 = 14</code></li><li><code>P3 = 1·6 = 6</code>, <code>P4 = 2·8 = 16</code></li><li><code>P5 = 3·5 = 15</code>, <code>P6 = 4·7 = 28</code></li><li><code>P7 = 3·6 = 18</code>, <code>P8 = 4·8 = 32</code></li></ul></li><li><strong>Cộng ghép kết quả (dòng 18–19, [Ý3]):</strong> → $Z = \begin{pmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{pmatrix}$ (khớp hoàn toàn với phép nhân tuần tự).<ul><li><code>Z11 = 5 + 14 = 19</code>, <code>Z12 = 6 + 16 = 22</code></li><li><code>Z21 = 15 + 28 = 43</code>, <code>Z22 = 18 + 32 = 50</code></li></ul></li></ol>
+<figure><img src="../hinh/matrix_multiplication.png" alt="Phân rã khối 8 nhánh và so sánh độ phức tạp nhân ma trận song song" loading="lazy" /><figcaption>Phân rã khối 8 nhánh và so sánh độ phức tạp nhân ma trận song song</figcaption></figure>
+<p><em>Cách đọc hình: bên trái minh họa 4 khối kết quả <code>Z11..Z22</code> được tính từ 8 tích ma trận con chạy song song; bên phải so sánh Work/Depth giữa 4 phiên bản.</em></p>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

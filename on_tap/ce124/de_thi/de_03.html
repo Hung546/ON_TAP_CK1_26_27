@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE124 — Đề luyện thi số 03 — CE124 (Đề thật HKI 2024–2025 thi 75 phút, 2 bài TL)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb; --card: #fff; --surface: #f8fafc; --th-bg: #f1f5f9; --opt-bg: #fff;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937; --muted: #6b7280; --border: #e5e7eb;
+      --primary: #2563eb; --primary-soft: #eff6ff;
+      --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2;
+      --warn: #b45309; --warn-bg: #fef3c7;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --surface: #162033; --th-bg: #263449; --opt-bg: #0f172a;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0; --muted: #94a3b8; --border: #334155;
+      --primary: #60a5fa; --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80; --ok-bg: rgba(34, 197, 94, 0.16); --bad: #f87171; --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24; --warn-bg: rgba(245, 158, 11, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 940px; margin: 0 auto; padding: 20px 16px 64px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .disclaimer { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: 0.8rem; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10; background: var(--toolbar-bg);
+      backdrop-filter: blur(6px); padding: 10px 0; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 5px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+    .timer.low { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .score-banner { background: var(--ok-bg); border: 1px solid var(--ok); color: var(--ok); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; font-weight: 700; }
+    .weak-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+    .weak-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--warn); }
+    .weak-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .review-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+      text-decoration: none;
+    }
+    .review-pill:hover { border-color: var(--primary); text-decoration: none; filter: brightness(1.08); }
+    .review-pill.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .explain-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    h2.section-title { margin: 26px 0 12px; font-size: 1.15rem; border-left: 4px solid var(--primary); padding-left: 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-head { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; display: flex; gap: 10px;
+    }
+    .opt-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .explain, .essay-sol { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.92rem; }
+    table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    table.rubric th, table.rubric td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    table.rubric th { background: var(--th-bg); }
+    textarea { width: 100%; min-height: 90px; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-family: inherit; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <div class="disclaimer" id="disclaimer"></div>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="timer" id="timer">00:00</div>
+      <div class="controls">
+        <button id="btnPause">Tạm dừng</button>
+        <button id="btnSubmit" class="primary">Nộp bài</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner" style="display:none;"></div>
+    <div id="weakBox" class="weak-box" style="display:none;"></div>
+
+    <h2 class="section-title" id="mcHeading">Phần I — Trắc nghiệm</h2>
+    <main id="mcList"></main>
+
+    <h2 class="section-title" id="essayHeading">Phần II — Tự luận</h2>
+    <section id="essayList"></section>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce124", "course_name": "Các thiết bị và mạch điện tử", "exam_id": "de_03", "title": "Đề luyện thi số 03 — CE124 (Đề thật HKI 2024–2025 thi 75 phút, 2 bài TL)", "disclaimer": "Đề luyện tập do AI biên soạn", "duration_minutes": 90, "mc_points": 6, "essay_points": 4}, "multiple_choice": [{"id": "ce124_d03_q01", "level": "nhan_biet", "topic": "Đơn vị đại lượng điện (Ch.1)", "slide_ref": "Buổi 01, tr. 28-31", "question": "Tổ hợp nào ghép đúng đại lượng điện cơ bản với đơn vị đo chuẩn SI của nó?", "image": null, "options": ["Điện tích (Watt), công suất (Coulomb), điện thế (Ohm)", "Điện tích (Ampere), công suất (Volt), điện thế (Watt)", "Điện tích (Coulomb), công suất (Watt), điện thế (Volt)", "Điện tích (Farad), công suất (Henry), điện thế (Volt)"], "answer_index": 2, "explanation": "Theo chuẩn SI: điện tích Q tính bằng Coulomb (C), dòng điện I bằng Ampere (A), điện thế V bằng Volt (V) và công suất P bằng Watt (W).", "verified_by_script": false}, {"id": "ce124_d03_q02", "level": "nhan_biet", "topic": "Định luật Kirchhoff KCL (Ch.1)", "slide_ref": "Buổi 01, tr. 33-34", "question": "Định luật Kirchhoff 1 (KCL) phát biểu nguyên lý nào tại một nút trong mạch điện?", "image": null, "options": ["Tích dòng điện và điện trở trên mỗi nhánh luôn bằng nhau", "Tổng công suất phát ra luôn lớn hơn tổng công suất tiêu thụ", "Tổng dòng điện đi vào nút bằng tổng dòng điện đi ra khỏi nút", "Tổng điện áp trên mọi nhánh nối tiếp luôn bằng điện áp tải"], "answer_index": 2, "explanation": "KCL dựa trên định luật bảo toàn điện tích: tại bất kỳ nút nào, tổng đại số các dòng điện bằng 0 (tổng dòng vào bằng tổng dòng ra).", "verified_by_script": false}, {"id": "ce124_d03_q03", "level": "hieu_ap_dung", "topic": "Điện tích & công suất (Ch.1)", "slide_ref": "Buổi 01, tr. 28-31", "question": "Một dòng điện không đổi I = 4 A chạy qua dây dẫn trong thời gian t = 5 phút. Lượng điện tích dịch chuyển qua tiết diện dây là bao nhiêu?", "image": null, "options": ["20 C", "1200 C", "600 C", "2400 C"], "answer_index": 1, "explanation": "Đổi thời gian t = 5 phút = 300 s. Áp dụng Q = I · t = 4 × 300 = 1200 C.", "verified_by_script": true}, {"id": "ce124_d03_q04", "level": "hieu_ap_dung", "topic": "Định lý Thevenin & chia áp (Ch.1)", "slide_ref": "Buổi 01, tr. 33-37", "question": "Cho mạch cầu chia áp gồm nguồn DC U = 20 V mắc nối tiếp với R1 = 6 Ω và R2 = 4 Ω. Mạch tương đương Thevenin nhìn từ hai đầu điện trở R2 có (V_TH, R_TH) là bao nhiêu?", "image": null, "options": ["8 V và 2,4 Ω", "8 V và 10 Ω", "12 V và 2,4 Ω", "10 V và 4 Ω"], "answer_index": 0, "explanation": "Áp hở mạch trên R2 là V_TH = 20 × 4/(6+4) = 8 V. Nối tắt nguồn U, R_TH = R1 || R2 = (6×4)/(6+4) = 2,4 Ω.", "verified_by_script": true}, {"id": "ce124_d03_q05", "level": "nhan_biet", "topic": "Ba mô hình diode (Ch.2)", "slide_ref": "Buổi 02, tr. 19-25", "question": "Trong mô hình thực (practical model) của diode Silicon khi phân cực thuận, diode được thay bằng mạch tương đương nào?", "image": null, "options": ["Nguồn áp cố định 0,7 V với điện trở thuận bằng 0", "Một công tắc đóng hoàn toàn có điện áp rơi bằng 0 V", "Nguồn áp 0,7 V nối tiếp một điện trở nghịch cỡ MΩ", "Một tụ điện có dung kháng phụ thuộc vào tần số nguồn"], "answer_index": 0, "explanation": "Mô hình thực giữ điện áp ngưỡng V_γ = 0,7 V (Si) và bỏ qua điện trở động thuận (r'_d = 0), còn khi nghịch coi như hở mạch.", "verified_by_script": false}, {"id": "ce124_d03_q06", "level": "nhan_biet", "topic": "Diode Zener (Ch.2)", "slide_ref": "Buổi 02, tr. 44-46", "question": "Trong mạch ổn áp song song, diode Zener được thiết kế để làm việc bình thường trong vùng nào của đặc tuyến V-I?", "image": null, "options": ["Vùng phân cực thuận có dòng rất lớn trên ngưỡng 0,7 V", "Vùng đánh thủng phân cực nghịch (reverse breakdown)", "Vùng ngắt hoàn toàn không cho phép dòng điện chạy qua", "Vùng dòng rò rất nhỏ khi điện áp nghịch bé hơn V_Z"], "answer_index": 1, "explanation": "Zener được pha tạp đặc biệt để hoạt động an toàn ở vùng đánh thủng ngược, giữ điện áp hai đầu gần như cố định bằng V_Z.", "verified_by_script": false}, {"id": "ce124_d03_q07", "level": "hieu_ap_dung", "topic": "Chỉnh lưu cầu toàn chu kỳ (Ch.2)", "slide_ref": "Buổi 02, tr. 32-36", "question": "Mạch chỉnh lưu cầu dùng 4 diode Si (V_γ = 0,7 V) nhận áp thứ cấp đỉnh V_p(sec) = 18 V, tần số 60 Hz. Điện áp đỉnh ngõ ra và giá trị trung bình V_AVG lần lượt là:", "image": null, "options": ["16,6 V và 10,57 V", "17,3 V và 11,01 V", "16,6 V và 5,28 V", "18 V và 11,46 V"], "answer_index": 0, "explanation": "Chỉnh lưu cầu dẫn 2 diode mỗi nửa chu kỳ nên V_p(out) = 18 - 1,4 = 16,6 V. V_AVG = 2·V_p(out)/π = 10,57 V.", "verified_by_script": true}, {"id": "ce124_d03_q08", "level": "hieu_ap_dung", "topic": "Mạch lọc nguồn tụ C (Ch.2)", "slide_ref": "Buổi 02, tr. 37-41", "question": "Sau chỉnh lưu cầu (nguồn lưới 60 Hz) có V_p(rect) = 18 V, người ta mắc tụ lọc C = 470 µF song song tải R_L = 1000 Ω. Điện áp gợn đỉnh-đỉnh V_r(pp) xấp xỉ là:", "image": null, "options": ["0,48 V", "0,64 V", "0,16 V", "0,32 V"], "answer_index": 3, "explanation": "Sau chỉnh lưu cầu f_out = 2×60 = 120 Hz. Do đó V_r(pp) ≈ V_p(rect)/(f_out·R_L·C) = 18/(120×1000×470×10^-6) = 0,32 V.", "verified_by_script": true}, {"id": "ce124_d03_q09", "level": "hieu_ap_dung", "topic": "Chỉnh lưu điểm giữa & PIV (Ch.2)", "slide_ref": "Buổi 02, tr. 31-35", "question": "Mạch chỉnh lưu toàn chu kỳ biến áp điểm giữa có điện áp đỉnh toàn cuộn thứ cấp V_p(sec) = 15 V (diode Si). Điện áp nghịch cực đại (PIV) mỗi diode phải chịu là:", "image": null, "options": ["22,5 V", "14,3 V", "6,8 V", "7,5 V"], "answer_index": 1, "explanation": "Mỗi nửa cuộn thứ cấp có đỉnh 7,5 V nên V_p(out) = 7,5 - 0,7 = 6,8 V. PIV = 2·V_p(out) + 0,7 = 14,3 V.", "verified_by_script": true}, {"id": "ce124_d03_q10", "level": "van_dung", "topic": "Mạch ổn áp Diode Zener (Ch.2)", "slide_ref": "Buổi 02, tr. 46-49", "question": "Mạch ổn áp Zener có V_i = 18 V, R_S = 120 Ω, V_Z = 9 V và tải R_L = 300 Ω. Giả sử Zener lý tưởng (I_Zmin ≈ 0, I_Zmax rất lớn), dòng điện I_Z qua Zener là:", "image": null, "options": ["30 mA", "45 mA", "75 mA", "105 mA"], "answer_index": 1, "explanation": "Kiểm tra áp hở Zener: V_RL' = 18×300/(120+300) = 12,86 V > 9 V nên Zener dẫn ổn áp. I_RS = (18-9)/120 = 75 mA; I_L = 9/300 = 30 mA; I_Z = I_RS - I_L = 45 mA.", "verified_by_script": true}, {"id": "ce124_d03_q11", "level": "nhan_biet", "topic": "Vị trí điểm Q tối ưu (Ch.3)", "slide_ref": "Buổi 03, tr. 49-53", "question": "Để tín hiệu xoay chiều ngõ ra của mạch khuếch đại lớp A đạt biên độ lớn nhất mà không méo xén, điểm tĩnh Q nên đặt ở đâu?", "image": null, "options": ["Gần chính giữa đường tải một chiều DC", "Sát điểm bão hòa N tại vị trí V_CE xấp xỉ 0,2 V", "Sát điểm ngưng M tại vị trí I_C xấp xỉ bằng 0", "Nằm hoàn toàn bên ngoài đoạn thẳng đường tải DC"], "answer_index": 0, "explanation": "Đặt Q ở giữa đường tải DC (V_CEQ ≈ V_CC/2) giúp tín hiệu AC dao động đối xứng hai phía trước khi chạm ngưng hay bão hòa.", "verified_by_script": false}, {"id": "ce124_d03_q12", "level": "nhan_biet", "topic": "Phân cực cầu chia áp (Ch.3)", "slide_ref": "Buổi 03, tr. 66-74", "question": "Ưu điểm nổi bật nhất của kiểu phân cực cầu chia áp so với phân cực cố định dùng một điện trở R_B là gì?", "image": null, "options": ["Bắt buộc dùng thêm hai nguồn áp riêng biệt âm và dương", "Tạo ra dòng điện I_B lớn gấp trăm lần so với mạch cố định", "Giảm số lượng điện trở xuống mức tối thiểu chỉ cần một chiếc", "Ổn định điểm tĩnh Q rất tốt trước sự thay đổi của β và nhiệt độ"], "answer_index": 3, "explanation": "Nhờ điện áp V_B tương đối cố định bởi cầu R_1, R_2 và có hồi tiếp âm từ R_E, mạch cầu chia áp ít bị trôi điểm Q theo β hay nhiệt độ.", "verified_by_script": false}, {"id": "ce124_d03_q13", "level": "hieu_ap_dung", "topic": "Quan hệ hệ số α và β (Ch.3)", "slide_ref": "Buổi 03, tr. 15-20", "question": "Một transistor BJT có hệ số khuếch đại dòng α_DC = 0,99. Giá trị β_DC tương ứng xấp xỉ là:", "image": null, "options": ["49,5", "0,50", "109,0", "99,0"], "answer_index": 3, "explanation": "Áp dụng công thức β = α / (1 - α) = 0,99 / (1 - 0,99) = 99,0.", "verified_by_script": true}, {"id": "ce124_d03_q14", "level": "hieu_ap_dung", "topic": "Dòng bão hòa đường tải DC (Ch.3)", "slide_ref": "Buổi 03, tr. 46-50", "question": "Một mạch BJT mắc CE có nguồn V_CC = 18 V, R_C = 2,4 kΩ và R_E = 0,6 kΩ. Dòng cực thu bão hòa lý tưởng I_C(sat) (lấy V_CE ≈ 0) là:", "image": null, "options": ["3,00 mA", "30,00 mA", "7,50 mA", "6,00 mA"], "answer_index": 3, "explanation": "Trên đường tải DC, khi V_CE = 0 thì I_C(sat) = V_CC / (R_C + R_E) = 18 / (2,4 + 0,6) = 6,00 mA.", "verified_by_script": true}, {"id": "ce124_d03_q15", "level": "van_dung", "topic": "Phân cực cố định BJT (Ch.3)", "slide_ref": "Buổi 03, tr. 59-62", "question": "Mạch BJT phân cực cố định (fixed-bias, không có R_E) dùng V_CC = 15 V, R_B = 560 kΩ, R_C = 2 kΩ, β_DC = 100, V_BE = 0,7 V. Điện áp V_CEQ xấp xỉ bằng:", "image": null, "options": ["11,69 V", "7,50 V", "9,89 V", "5,11 V"], "answer_index": 2, "explanation": "I_B = (15 - 0,7)/560 kΩ = 25,5 µA; I_C = 100·I_B = 2,55 mA; V_CE = 15 - 2,55×2 = 9,89 V.", "verified_by_script": true}, {"id": "ce124_d03_q16", "level": "van_dung", "topic": "Phân cực cầu chia áp BJT (Ch.3)", "slide_ref": "Buổi 03, tr. 66-72", "question": "Mạch BJT phân cực cầu chia áp (gần đúng, bỏ qua I_B) có V_CC = 16 V, R_1 = 24 kΩ, R_2 = 8 kΩ, R_E = 1 kΩ, V_BE = 0,7 V. Dòng I_E xấp xỉ là:", "image": null, "options": ["4,95 mA", "3,30 mA", "1,65 mA", "4,00 mA"], "answer_index": 1, "explanation": "V_B = 16 × 8/(24+8) = 4,00 V. V_E = V_B - 0,7 = 3,30 V. I_E = V_E / R_E = 3,30 mA.", "verified_by_script": true}, {"id": "ce124_d03_q17", "level": "nhan_biet", "topic": "Tụ liên lạc AC (Ch.4)", "slide_ref": "Buổi 03, tr. 81-87", "question": "Vai trò chính của hai tụ liên lạc C_1 (ngõ vào) và C_2 (ngõ ra) trong mạch khuếch đại BJT ghép tụ là gì?", "image": null, "options": ["Tăng biên độ điện áp một chiều cấp vào cực Base transistor", "Nối tắt hoàn toàn tín hiệu xoay chiều AC xuống đất GND", "Tạo ra sự đảo pha 180 độ giữa điện áp ngõ ra và ngõ vào", "Ngăn dòng DC làm trôi điểm tĩnh Q nhưng cho tín hiệu AC đi qua"], "answer_index": 3, "explanation": "Ở DC tụ hở mạch nên cách ly phân cực giữa các tầng; ở AC dải giữa X_C rất nhỏ nên tín hiệu xoay chiều truyền qua dễ dàng.", "verified_by_script": false}, {"id": "ce124_d03_q18", "level": "nhan_biet", "topic": "So sánh CE và CC (Ch.4)", "slide_ref": "Buổi 04, tr. 4-12", "question": "So sánh nào đúng giữa mạch khuếch đại CE (có tụ C_E) và mạch khuếch đại CC (Emitter Follower)?", "image": null, "options": ["CE có trở kháng vào lớn hơn rất nhiều so với mạch đệm CC", "CE đảo pha với |A_v| lớn; CC cùng pha với A_v xấp xỉ bằng 1", "CC luôn có trở kháng ngõ ra Z_o lớn hơn điện trở cực phát", "Cả hai mạch đều đảo pha 180 độ và có độ lợi áp rất lớn"], "answer_index": 1, "explanation": "CE khuếch đại áp mạnh và đảo pha; CC giữ nguyên pha, A_v ≈ 1, Z_i rất lớn và Z_o rất nhỏ.", "verified_by_script": false}, {"id": "ce124_d03_q19", "level": "hieu_ap_dung", "topic": "Điện trở động emitter r_e (Ch.4)", "slide_ref": "Buổi 03, tr. 84-87", "question": "Một transistor BJT được phân cực ở điểm tĩnh có dòng I_E(DC) = 5,2 mA. Giá trị điện trở động r_e trong mô hình tín hiệu nhỏ là:", "image": null, "options": ["5 Ω", "10 Ω", "50 Ω", "2,5 Ω"], "answer_index": 0, "explanation": "Áp dụng r_e = 26 mV / I_E(DC) = 26 / 5,2 = 5 Ω.", "verified_by_script": true}, {"id": "ce124_d03_q20", "level": "hieu_ap_dung", "topic": "Độ lợi áp mạch CE có C_E (Ch.4)", "slide_ref": "Buổi 04, tr. 4-9", "question": "Mạch khuếch đại CE có tụ bypass C_E mắc song song R_E. Biết R_C = 2,2 kΩ và r_e = 11 Ω. Độ lợi điện áp A_v (không tải) bằng:", "image": null, "options": ["-20", "-100", "200", "-200"], "answer_index": 3, "explanation": "Khi có tụ C_E nối tắt R_E trên AC, A_v = -R_C / r_e = -2200 / 11 = -200.", "verified_by_script": true}, {"id": "ce124_d03_q21", "level": "van_dung", "topic": "Trở kháng vào CE không C_E (Ch.4)", "slide_ref": "Buổi 04, tr. 4-9", "question": "Mạch khuếch đại CE (không có tụ bypass C_E) có R_1 || R_2 = 6 kΩ, β = 120, r_e = 8 Ω và R_E = 392 Ω. Trở kháng vào toàn mạch Z_i xấp xỉ là:", "image": null, "options": ["5,33 kΩ", "2,67 kΩ", "48,00 kΩ", "6,00 kΩ"], "answer_index": 0, "explanation": "Z_b = β(r_e + R_E) = 120×(8+392) = 48 kΩ. Z_i = (R_1||R_2)||Z_b = 6||48 = 5,33 kΩ.", "verified_by_script": true}, {"id": "ce124_d03_q22", "level": "nhan_biet", "topic": "D-MOSFET kênh liên tục (Ch.5)", "slide_ref": "Buổi 05, tr. 33-35", "question": "Khẳng định nào đúng về chế độ hoạt động của D-MOSFET (MOSFET kênh liên tục)?", "image": null, "options": ["Hoạt động được ở cả chế độ suy giảm (V_GS < 0) và tăng cường (V_GS > 0)", "Chỉ hoạt động duy nhất khi V_GS âm giống hệt JFET kênh n", "Chỉ hoạt động duy nhất khi V_GS dương lớn hơn V_GS(th)", "Không cho phép dòng điện chạy qua khi nối V_GS = 0 V"], "answer_index": 0, "explanation": "D-MOSFET có sẵn kênh dẫn nên khi V_GS = 0 vẫn có I_D = I_DSS; V_GS < 0 giảm kênh, V_GS > 0 mở rộng kênh (kênh n).", "verified_by_script": false}, {"id": "ce124_d03_q23", "level": "nhan_biet", "topic": "Dòng cực cổng FET (Ch.5)", "slide_ref": "Buổi 05, tr. 4-12", "question": "Vì dòng cực cổng I_G của JFET và MOSFET đều xấp xỉ bằng 0, hệ thức dòng điện nào luôn đúng?", "image": null, "options": ["I_S = I_D + I_G lớn", "I_D = I_S", "I_D = 0 khi V_GS = 0", "I_D = β · I_G"], "answer_index": 1, "explanation": "Do trở kháng vào cực cổng rất cao nên I_G ≈ 0, dẫn đến dòng máng I_D luôn bằng dòng nguồn I_S.", "verified_by_script": false}, {"id": "ce124_d03_q24", "level": "hieu_ap_dung", "topic": "Quan hệ V_P và V_GS(off) (Ch.5)", "slide_ref": "Buổi 05, tr. 20-21", "question": "Datasheet của một JFET kênh n ghi điện áp ngắt V_GS(off) = -4,5 V. Giá trị điện áp thắt kênh V_P tương ứng của JFET này là:", "image": null, "options": ["+4,5 V", "-4,5 V", "+2,25 V", "+9 V"], "answer_index": 0, "explanation": "Theo quan hệ chuẩn V_GS(off) = -V_P, với V_GS(off) = -4,5 V thì V_P = +4,5 V.", "verified_by_script": true}, {"id": "ce124_d03_q25", "level": "hieu_ap_dung", "topic": "Phương trình Shockley JFET (Ch.5)", "slide_ref": "Buổi 05, tr. 21", "question": "Một JFET kênh n có I_DSS = 10 mA và V_GS(off) = -5 V. Khi phân cực tại V_GS = -2 V, dòng máng I_D bằng:", "image": null, "options": ["5 mA", "6 mA", "3,6 mA", "1,6 mA"], "answer_index": 2, "explanation": "I_D = I_DSS(1 - V_GS/V_GS(off))² = 10×(1 - (-2)/(-5))² = 3,6 mA.", "verified_by_script": true}, {"id": "ce124_d03_q26", "level": "van_dung", "topic": "Độ hỗ dẫn g_m của JFET (Ch.5)", "slide_ref": "Buổi 05, tr. 21; Buổi 06, Bài 3", "question": "JFET kênh n có I_DSS = 8 mA, V_GS(off) = -4 V hoạt động tại V_GS = -1,5 V. Độ hỗ dẫn g_m tại điểm làm việc là:", "image": null, "options": ["2,5 mS", "4 mS", "3,5 mS", "1,25 mS"], "answer_index": 0, "explanation": "g_m0 = 2·I_DSS/|V_GS(off)| = 4 mS. Do đó g_m = g_m0(1 - V_GS/V_GS(off)) = 4×(1 - 0,38) = 2,5 mS.", "verified_by_script": true}, {"id": "ce124_d03_q27", "level": "van_dung", "topic": "Hằng số K của E-MOSFET (Ch.5)", "slide_ref": "Buổi 05, tr. 39", "question": "Một E-MOSFET kênh n có V_GS(th) = 2,5 V và đạt dòng I_D(on) = 100 mA tại V_GS(on) = 4,5 V. Hằng số dẫn K của MOSFET này là:", "image": null, "options": ["12,5 mA/V²", "4,94 mA/V²", "50 mA/V²", "25 mA/V²"], "answer_index": 3, "explanation": "K = I_D(on) / (V_GS(on) - V_GS(th))² = 100 / (4,5 - 2,5)² = 25 mA/V².", "verified_by_script": true}, {"id": "ce124_d03_q28", "level": "nhan_biet", "topic": "Chế độ đồng pha Op-Amp (Ch.6)", "slide_ref": "Buổi 08, tr. 21-24", "question": "Khi đưa hai tín hiệu cùng pha, cùng tần số và cùng biên độ vào cả hai ngõ (+) và (-) của Op-Amp lý tưởng, ngõ ra sẽ ra sao?", "image": null, "options": ["Luôn bị bão hòa ở mức nguồn dương cực đại +V_MAX", "Được khuếch đại gấp hai lần tích của A_ol và biên độ vào", "Bị triệt tiêu xấp xỉ bằng 0 V nhờ khả năng khử đồng pha", "Tạo ra sóng sin có tần số gấp đôi tần số tín hiệu vào"], "answer_index": 2, "explanation": "Op-Amp chỉ khuếch đại hiệu điện áp (V⁺ - V⁻); tín hiệu đồng pha giống nhau ở hai ngõ nên hiệu bằng 0 và bị triệt tiêu.", "verified_by_script": false}, {"id": "ce124_d03_q29", "level": "nhan_biet", "topic": "Trở kháng vào mạch đảo (Ch.6)", "slide_ref": "Buổi 09, tr. 10-12", "question": "Trong mạch khuếch đại đảo dùng Op-Amp lý tưởng với điện trở vào R_i và hồi tiếp R_f, trở kháng vào Z_in của mạch xấp xỉ bằng bao nhiêu?", "image": null, "options": ["Tiến tới vô cùng giống hệt mạch khuếch đại không đảo", "Bằng tổng hai điện trở R_i + R_f mắc nối tiếp", "Xấp xỉ bằng điện trở R_i do nút đảo là đất ảo", "Bằng điện trở hồi tiếp R_f chia cho độ lợi vòng hở"], "answer_index": 2, "explanation": "Vì V⁺ = 0 nên V⁻ ≈ 0 (đất ảo), do đó toàn bộ dòng vào từ V_in chảy qua R_i làm Z_in ≈ R_i.", "verified_by_script": false}, {"id": "ce124_d03_q30", "level": "nhan_biet", "topic": "Đa hài lưỡng ổn bistable (Ch.6)", "slide_ref": "Buổi 11, tr. 4", "question": "Loại mạch đa hài nào có hai trạng thái bền và chỉ lật trạng thái khi nhận được xung kích từ bên ngoài?", "image": null, "options": ["Mạch đa hài đơn ổn (monostable multivibrator)", "Mạch đa hài phi ổn (astable multivibrator)", "Mạch đa hài lưỡng ổn (bistable multivibrator)", "Mạch dao động tích thoát (relaxation oscillator)"], "answer_index": 2, "explanation": "Đa hài lưỡng ổn (còn gọi là mạch lật / flip-flop cơ bản) giữ nguyên trạng thái bền hiện tại cho tới khi có xung kích ngoài.", "verified_by_script": false}, {"id": "ce124_d03_q31", "level": "nhan_biet", "topic": "Mạch dao động cầu Wien (Ch.6)", "slide_ref": "Buổi 11, tr. 13-17", "question": "Mạch dao động cầu Wien (Wien-Bridge) dùng Op-Amp thường được dùng để phát dạng sóng nào và yêu cầu độ lợi không đảo tối thiểu bao nhiêu để duy trì?", "image": null, "options": ["Phát sóng sin và cần độ lợi A_v = 3 (tức R_3 = 2R_4)", "Phát sóng vuông và cần độ lợi A_v = 1 (mạch theo áp)", "Phát xung kim và cần độ lợi âm A_v = -3 ở ngõ đảo", "Phát sóng tam giác và cần độ lợi A_v = 100 trở lên"], "answer_index": 0, "explanation": "Cầu RC Lead-Lag có hệ số suy hao B = 1/3 và lệch pha 0° tại f_r = 1/(2πRC), nên cần A_v = 1 + R_3/R_4 = 3.", "verified_by_script": false}, {"id": "ce124_d03_q32", "level": "hieu_ap_dung", "topic": "Độ lợi Op-Amp không đảo (Ch.6)", "slide_ref": "Buổi 09, tr. 6-10", "question": "Một mạch khuếch đại Op-Amp không đảo có điện trở R_i = 12 kΩ và R_f = 84 kΩ. Độ lợi vòng kín A_cl của mạch bằng:", "image": null, "options": ["7", "-8", "10", "8"], "answer_index": 3, "explanation": "Mạch không đảo: A_cl = 1 + R_f/R_i = 1 + 84/12 = 8.", "verified_by_script": true}, {"id": "ce124_d03_q33", "level": "hieu_ap_dung", "topic": "Hệ số CMRR theo dB (Ch.6)", "slide_ref": "Buổi 08, tr. 26", "question": "Một Op-Amp có độ lợi vòng hở A_ol = 100000 và độ lợi đồng pha A_cm = 0,1. Giá trị CMRR tính theo dB xấp xỉ là:", "image": null, "options": ["60,0 dB", "120,0 dB", "140,0 dB", "100,0 dB"], "answer_index": 1, "explanation": "CMRR(dB) = 20·log10(A_ol / A_cm) = 20·log10(100000/0,1) = 120,0 dB.", "verified_by_script": true}, {"id": "ce124_d03_q34", "level": "van_dung", "topic": "Mạch tạo trễ Schmitt Trigger (Ch.6)", "slide_ref": "Buổi 10, tr. 6-8", "question": "Mạch Schmitt Trigger đảo dùng Op-Amp có mức bão hòa ±V_MAX = ±12 V, cầu hồi tiếp dương R_1 = 15 kΩ (nối mass) và R_2 = 45 kΩ (nối ngõ ra). Hai ngưỡng kích UTP, LTP và độ rộng trễ V_H là:", "image": null, "options": ["+6 V, -6 V và 12 V", "+3 V, 0 V và 3 V", "+3 V, -3 V và 6 V", "+9 V, -9 V và 18 V"], "answer_index": 2, "explanation": "B = R_1/(R_1+R_2) = 15/(15+45) = 0,25. UTP = +B·V_MAX = +3 V, LTP = -3 V, V_H = UTP - LTP = 6 V.", "verified_by_script": true}, {"id": "ce124_d03_q35", "level": "nhan_biet", "topic": "Nhận diện Sallen-Key LPF vs HPF (Ch.7)", "slide_ref": "Buổi 14, tr. 9-16", "question": "Trên sơ đồ mạch lọc tích cực Sallen-Key bậc 2, dấu hiệu nhận biết nhanh mạch thông thấp (LPF) so với thông cao (HPF) là gì?", "image": null, "options": ["LPF đặt các tụ điện C_A, C_B nối tiếp trên đường tín hiệu chính", "LPF luôn nối ngõ vào tín hiệu trực tiếp vào chân đảo (-)", "LPF đặt các điện trở R_A, R_B nối tiếp trên đường tín hiệu chính", "LPF không sử dụng Op-Amp mà chỉ gồm cuộn cảm và điện trở"], "answer_index": 2, "explanation": "Sallen-Key LPF có R_A, R_B nằm trên đường tín hiệu vào chân (+); đổi chỗ R và C sẽ chuyển thành mạch HPF.", "verified_by_script": false}, {"id": "ce124_d03_q36", "level": "nhan_biet", "topic": "Ưu điểm lọc tích cực (Ch.7)", "slide_ref": "Buổi 14, tr. 3", "question": "Ưu điểm nổi bật của mạch lọc tích cực dùng Op-Amp so với mạch lọc thụ động RC là gì?", "image": null, "options": ["Chỉ cần đúng một linh kiện tụ điện duy nhất cho bậc 4", "Không cần cấp nguồn điện DC bên ngoài vẫn hoạt động được", "Chịu được công suất hàng kilowatt ở lưới điện xoay chiều", "Bù suy hao nhờ độ lợi Op-Amp và ít chịu ảnh hưởng trở kháng tải"], "answer_index": 3, "explanation": "Nhờ độ lợi Op-Amp, Z_in lớn và Z_out nhỏ, lọc tích cực không làm suy hao băng thông và dễ ghép tầng.", "verified_by_script": false}, {"id": "ce124_d03_q37", "level": "hieu_ap_dung", "topic": "Tần số cắt mạch lọc RC (Ch.7)", "slide_ref": "Buổi 13, tr. 5-12", "question": "Một mạch lọc thông thấp thụ động RC có R = 2 kΩ và C = 47 nF. Tần số cắt f_c của mạch xấp xỉ là:", "image": null, "options": ["0,85 kHz", "5,32 kHz", "3,39 kHz", "1,69 kHz"], "answer_index": 3, "explanation": "Áp dụng f_c = 1/(2πRC) = 1/(2π × 2000 × 47×10^-9) ≈ 1693,1 Hz = 1,69 kHz.", "verified_by_script": true}, {"id": "ce124_d03_q38", "level": "hieu_ap_dung", "topic": "Độ dốc suy hao roll-off (Ch.7)", "slide_ref": "Buổi 14, tr. 6-7", "question": "Một mạch lọc thông thấp tích cực bậc 5 có độ dốc suy hao (roll-off) ở dải chắn bằng bao nhiêu?", "image": null, "options": ["-80 dB/decade", "-100 dB/decade", "-120 dB/decade", "-200 dB/decade"], "answer_index": 1, "explanation": "Độ dốc suy hao của mạch lọc bậc n là -20n dB/decade. Với n = 5, roll-off = -20 × 5 = -100 dB/decade.", "verified_by_script": true}, {"id": "ce124_d03_q39", "level": "hieu_ap_dung", "topic": "Thông dải BW và độ chọn lọc Q (Ch.7)", "slide_ref": "Buổi 14, tr. 18-19", "question": "Mạch lọc thông dải có tần số cắt dưới f_c1 = 300 Hz và tần số cắt trên f_c2 = 1200 Hz. Băng thông BW, tần số trung tâm f_0 và độ chọn lọc Q lần lượt là:", "image": null, "options": ["900 Hz, 750 Hz và 0,83", "450 Hz, 600 Hz và 0,33", "900 Hz, 600 Hz và 0,67", "1500 Hz, 750 Hz và 1,33"], "answer_index": 2, "explanation": "BW = f_c2 - f_c1 = 900 Hz; f_0 = √(300×1200) = 600 Hz; Q = f_0/BW = 0,67.", "verified_by_script": true}, {"id": "ce124_d03_q40", "level": "van_dung", "topic": "Thiết kế Sallen-Key Butterworth bậc 2 (Ch.7)", "slide_ref": "Buổi 14, tr. 7-11", "question": "Thiết kế mạch lọc thông thấp tích cực Sallen-Key Butterworth bậc 2 (chọn R_A = R_B, C_A = C_B) với R_2 = 3 kΩ. Theo bảng Butterworth (R_1/R_2 = 0,586), giá trị điện trở hồi tiếp R_1 cần chọn là:", "image": null, "options": ["3705 Ω", "1758 Ω", "456 Ω", "4242 Ω"], "answer_index": 1, "explanation": "Với đáp ứng Butterworth bậc 2 (DF = 1,414), tỉ lệ R_1/R_2 = 0,586 nên R_1 = 0,586 × 3000 = 1758 Ω.", "verified_by_script": true}], "essay": [{"id": "ce124_d03_e01", "points": 1.0, "topic": "Mạch ổn áp Zener & dải tải (Ch.2)", "prompt": "Mạch ổn áp Diode Zener có V_i = 28 V, R_S = 250 Ω, tải R_L = 500 Ω. Thông số Zener: V_Z = 15 V, I_Zmin = 4 mA, I_Zmax = 100 mA.\n(a) Kiểm tra điều kiện ổn áp và tính V_o, I_RS, I_L, I_Z.\n(b) Xác định dải giá trị [R_Lmin, R_Lmax] để Zener luôn ổn áp an toàn.\n(c) Tính công suất tiêu tán cực đại trên Zener khi hở tải (P_Zmax).", "image": null, "solution_steps": ["Bước 1 (Kiểm tra ổn áp): V_RL' = 28×500/(250 + 500) = 18,67 V > 15 V ⇒ Zener dẫn ổn áp, V_o = 15 V.", "Bước 2 (Các dòng điện): I_RS = (28 - 15)/250 = 52 mA; I_L = 15/500 = 30 mA; I_Z = 52 - 30 = 22 mA (nằm trong [4, 100] mA).", "Bước 3 (Dải R_L): I_Lmax = 52 - 4 = 48 mA ⇒ R_Lmin = 15/0,048 = 312,50 Ω. Vì I_RS = 52 mA ≤ I_Zmax = 100 mA nên hở tải vẫn an toàn: R_Lmax = ∞.", "Bước 4 (Công suất Zener khi hở tải): P_Z = V_Z × I_RS = 15 × 0,052 = 0,78 W."], "rubric": [{"criterion": "Kiểm tra V_RL' ≈ 18,67 V > 15 V và V_o = 15 V", "points": 0.25}, {"criterion": "Tính đúng I_RS = 52 mA, I_L = 30 mA, I_Z = 22 mA", "points": 0.25}, {"criterion": "Tìm đúng R_Lmin = 312,50 Ω và R_Lmax = ∞", "points": 0.3}, {"criterion": "Tính đúng P_Z = 0,78 W khi hở tải", "points": 0.2}], "verified_by_script": true}, {"id": "ce124_d03_e02", "points": 1.0, "topic": "Phân cực cầu chia áp BJT chính xác bằng Thevenin (Ch.3)", "prompt": "Cho mạch BJT NPN phân cực cầu chia áp với V_CC = 12 V, R_1 = 15 kΩ, R_2 = 5 kΩ, R_C = 1,2 kΩ, R_E = 600 Ω, β_DC = 100, V_BE = 0,7 V.\n(a) Tìm mạch tương đương Thevenin (V_TH, R_TH) nhìn từ cực Base.\n(b) Tính chính xác I_B, I_C, I_E và V_CEQ.\n(c) Xác định phương trình đường tải DC và tọa độ điểm ngưng M, bão hòa N.", "image": null, "solution_steps": ["Bước 1 (Thevenin): V_TH = 12×5/(15 + 5) = 3,00 V; R_TH = 15 || 5 = 3,75 kΩ.", "Bước 2 (Các dòng điện): I_B = (3,0 - 0,7)/(3,75 + 101×0,6) = 2,3/64,35 = 35,74 µA; I_C = 100·I_B = 3,57 mA; I_E = 101·I_B = 3,61 mA.", "Bước 3 (V_CEQ): V_CEQ = 12 - 3,57×1,2 - 3,61×0,6 = 5,54 V.", "Bước 4 (Đường tải DC): I_C(sat) = 12/(1,2 + 0,6) = 6,67 mA. Điểm ngưng M(12 V; 0 mA), điểm bão hòa N(0 V; 6,67 mA)."], "rubric": [{"criterion": "Tính đúng V_TH = 3,00 V và R_TH = 3,75 kΩ", "points": 0.25}, {"criterion": "Tính đúng I_B ≈ 35,74 µA, I_C ≈ 3,57 mA, I_E ≈ 3,61 mA", "points": 0.3}, {"criterion": "Tính đúng V_CEQ ≈ 5,55 V", "points": 0.25}, {"criterion": "Nêu đúng I_C(sat) ≈ 6,67 mA và hai điểm M, N", "points": 0.2}], "verified_by_script": true}, {"id": "ce124_d03_e03", "points": 1.0, "topic": "Mạch cộng có trọng số & mạch tích phân Op-Amp (Ch.6)", "prompt": "(a) Thiết kế mạch cộng đảo Op-Amp với R_f = 20 kΩ sao cho |V_out| = 0,2·V_1 + 0,5·V_2 + 1,0·V_3. Tìm R_1, R_2, R_3 và tính V_out khi V_1 = 2 V, V_2 = 1 V, V_3 = 0,5 V.\n(b) Một mạch tích phân Op-Amp có R = 20 kΩ, C = 25 nF nhận xung vuông có biên độ dương V_in = +4 V. Tính tốc độ biến thiên điện áp ngõ ra ΔV_out/Δt (đơn vị V/ms).", "image": null, "solution_steps": ["Bước 1 (Thiết kế mạch cộng): R_k = R_f / w_k ⇒ R_1 = 20/0,2 = 100 kΩ; R_2 = 20/0,5 = 40 kΩ; R_3 = 20/1,0 = 20 kΩ.", "Bước 2 (Tính V_out): V_out = -(0,2×2 + 0,5×1 + 1,0×0,5) = -(0,4 + 0,5 + 0,5) = -1,4 V.", "Bước 3 (Độ dốc mạch tích phân): ΔV_out/Δt = -V_in/(R·C) = -4/(20×10^3 × 25×10^-9) = -8000 V/s = -8,0 V/ms."], "rubric": [{"criterion": "Tính đúng R_1 = 100 kΩ, R_2 = 40 kΩ, R_3 = 20 kΩ", "points": 0.35}, {"criterion": "Tính đúng V_out = -1,4 V (có dấu trừ)", "points": 0.25}, {"criterion": "Tính đúng độ dốc -8,0 V/ms (hoặc -8000 V/s)", "points": 0.4}], "verified_by_script": true}, {"id": "ce124_d03_e04", "points": 1.0, "topic": "Thiết kế mạch dao động cầu Wien (Ch.6)", "prompt": "Một mạch dao động cầu Wien (Wien-Bridge) phát sóng sin dùng cầu RC Lead-Lag với R = 15 kΩ, C = 10 nF và Op-Amp không đảo có R_4 = 10 kΩ.\n(a) Nêu hai điều kiện dao động Barkhausen.\n(b) Tính tần số cộng hưởng dao động f_r.\n(c) Xác định giá trị tối thiểu của R_3 để duy trì dao động và giải thích cách dùng diode Zener để ổn định biên độ.", "image": null, "solution_steps": ["Bước 1 (Điều kiện Barkhausen): Độ lệch pha vòng kín bằng 0° (hay bội 360°) và độ lợi vòng kín |A_v·B| = 1 (khi khởi động cần > 1).", "Bước 2 (Tần số dao động): f_r = 1/(2π·R·C) = 1/(2π × 15000 × 10×10^-9) ≈ 1061,0 Hz (1,06 kHz).", "Bước 3 (Chọn R_3 và ổn định biên độ): Tại f_r, suy hao cầu B = 1/3 nên cần A_v = 1 + R_3/R_4 = 3 ⇒ R_3 = 2·R_4 = 20 kΩ. Đặt Zener trong nhánh hồi tiếp để lúc mới cấp nguồn A_v > 3 giúp tự khởi động, khi biên độ đủ lớn Zener dẫn ghim A_v về 3 tránh méo xén."], "rubric": [{"criterion": "Nêu đúng hai điều kiện Barkhausen", "points": 0.25}, {"criterion": "Tính đúng f_r ≈ 1061,0 Hz (1,06 kHz)", "points": 0.3}, {"criterion": "Tính đúng R_3 = 20 kΩ từ B = 1/3, A_v = 3", "points": 0.25}, {"criterion": "Giải thích đúng vai trò Zener tự khởi động & ổn định biên độ", "points": 0.2}], "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_exam_ce124_de_03";
+    const TOTAL_SEC = (DATA.meta.duration_minutes || 90) * 60;
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    document.getElementById("disclaimer").textContent = DATA.meta.disclaimer || "Đề luyện tập do AI biên soạn";
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • Thời gian: ${DATA.meta.duration_minutes} phút • Trắc nghiệm: ${DATA.meta.mc_points} đ (${DATA.multiple_choice.length} câu) • Tự luận: ${DATA.meta.essay_points} đ (${DATA.essay.length} câu)`;
+    document.getElementById("mcHeading").textContent = `Phần I — Trắc nghiệm (${DATA.meta.mc_points} điểm)`;
+    document.getElementById("essayHeading").textContent = `Phần II — Tự luận (${DATA.meta.essay_points} điểm)`;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function renderTimer() {
+      const el = document.getElementById("timer");
+      el.textContent = `⏱ ${fmtTime(state.remainingSec)}`;
+      el.classList.toggle("low", state.remainingSec <= 300 && !state.submitted);
+      document.getElementById("btnPause").textContent = state.paused ? "Tiếp tục" : "Tạm dừng";
+      document.getElementById("btnPause").disabled = state.submitted;
+      document.getElementById("btnSubmit").disabled = state.submitted;
+    }
+
+    setInterval(() => {
+      if (state.submitted || state.paused) return;
+      if (state.remainingSec > 0) {
+        state.remainingSec--;
+        saveState();
+        renderTimer();
+      } else {
+        state.submitted = true;
+        saveState();
+        render();
+      }
+    }, 1000);
+
+    function getReviewInfo(topic, ref) {
+      const text = `${topic || ""} ${ref || ""}`;
+      if (DATA.meta.course === "ce224") {
+        const m = text.match(/CĐ\s*(\d+)/i);
+        if (m) {
+          const cd = Number(m[1]);
+          if (cd >= 1 && cd <= 4) return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html", label: `Nhóm 1 · CĐ ${cd} (Tín hiệu & Phần cứng)` };
+          if (cd === 5 || cd === 6) return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html", label: `Nhóm 2 · CĐ ${cd} (Giao tiếp & FSM)` };
+          if (cd >= 7 && cd <= 9) return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html", label: `Nhóm 3 · CĐ ${cd} (Thời gian thực & Pipeline)` };
+          if (cd >= 10 && cd <= 12) return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html", label: `Nhóm 4 · CĐ ${cd} (IoT, Pin & Kiểm thử)` };
+        }
+        return { href: "../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html", label: "Bài tích hợp & Tự luận mẫu" };
+      }
+      if (DATA.meta.course === "ce124") {
+        const m = text.match(/Ch\.?\s*(\d+)/i);
+        if (m) {
+          const ch = Number(m[1]);
+          if (ch >= 1 && ch <= 5) return { href: `../ly_thuyet/chuong_0${ch}.html`, label: `Chương ${ch}` };
+          if (ch === 6) return { href: "../ly_thuyet/chuong_06_opamp_cb.html", label: "Chương 6 (Op-Amp)" };
+          if (ch === 7) return { href: "../ly_thuyet/chuong_07.html", label: "Chương 7 (Mạch lọc)" };
+        }
+      }
+      return null;
+    }
+
+    function render() {
+      renderTimer();
+      const mcTotal = DATA.multiple_choice.length;
+      const letters = ["A", "B", "C", "D"];
+
+      let correctCount = 0;
+      const weakEl = document.getElementById("weakBox");
+      if (state.submitted) {
+        const wrongByTopic = new Map();
+        for (const q of DATA.multiple_choice) {
+          if (state.answers[q.id] === q.answer_index) {
+            correctCount++;
+          } else {
+            const info = getReviewInfo(q.topic, q.slide_ref);
+            const key = info ? info.label : q.topic;
+            const prev = wrongByTopic.get(key) || { count: 0, href: info ? info.href : null, label: key };
+            prev.count++;
+            wrongByTopic.set(key, prev);
+          }
+        }
+        const pts = mcTotal ? ((correctCount / mcTotal) * DATA.meta.mc_points).toFixed(2) : "0.00";
+        const banner = document.getElementById("scoreBanner");
+        banner.style.display = "block";
+        banner.textContent = `Kết quả trắc nghiệm: ${correctCount}/${mcTotal} câu đúng — ${pts} / ${DATA.meta.mc_points} điểm. Tự luận (${DATA.meta.essay_points} đ) tự chấm theo biểu điểm bên dưới.`;
+        if (wrongByTopic.size > 0) {
+          weakEl.style.display = "block";
+          const items = Array.from(wrongByTopic.values()).sort((a, b) => b.count - a.count);
+          weakEl.innerHTML = `<h3>📌 Các phần bạn làm sai / bỏ trống — bấm để ôn lại ngay:</h3>
+            <div class="weak-list">${items.map((it) => it.href
+              ? `<a class="review-pill bad" href="${escapeHtml(it.href)}">📖 ${escapeHtml(it.label)} (${it.count} câu)</a>`
+              : `<span class="review-pill bad">${escapeHtml(it.label)} (${it.count} câu)</span>`
+            ).join("")}</div>`;
+        } else {
+          weakEl.style.display = "none";
+        }
+      } else {
+        document.getElementById("scoreBanner").style.display = "none";
+        weakEl.style.display = "none";
+      }
+
+      const mcList = document.getElementById("mcList");
+      mcList.innerHTML = DATA.multiple_choice.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const info = getReviewInfo(q.topic, q.slide_ref);
+        const optsHtml = q.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (!state.submitted && chosen === oi) cls += " selected";
+          if (state.submitted) {
+            if (oi === q.answer_index) cls += " correct";
+            else if (oi === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${state.submitted ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-oi="${oi}">
+            <strong>${letters[oi]}.</strong> <span>${escapeHtml(opt)}</span>
+          </button>`;
+        }).join("");
+        const reviewBtn = info
+          ? `<a class="review-pill" href="${escapeHtml(info.href)}">📖 Ôn lại: ${escapeHtml(info.label)}</a>`
+          : "";
+        const explainHtml = state.submitted ? `
+          <div class="explain">
+            <strong>${chosen === q.answer_index ? "✔ Đúng" : "✖ Sai"}</strong> — Đáp án đúng: <strong>${letters[q.answer_index]}. ${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            ${escapeHtml(q.explanation)}
+            <div class="explain-meta">
+              <small style="color:var(--muted)">Chủ đề: <strong>${escapeHtml(q.topic)}</strong> • Nguồn: ${escapeHtml(q.slide_ref)}</small>
+              ${reviewBtn}
+            </div>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span><span>${escapeHtml(q.slide_ref)}</span></div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      mcList.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[btn.dataset.qid] = Number(btn.dataset.oi);
+          saveState();
+          render();
+        });
+      });
+
+      const essayList = document.getElementById("essayList");
+      essayList.innerHTML = DATA.essay.map((e, idx) => {
+        const imgHtml = e.image ? `<img class="q-img" src="${escapeHtml(e.image)}" alt="Hình minh họa" />` : "";
+        const shown = !!state.shownSol[e.id];
+        const solHtml = shown ? `
+          <div class="essay-sol">
+            <strong>Lời giải từng bước:</strong>
+            <ol>${e.solution_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+            <strong>Biểu điểm:</strong>
+            <table class="rubric">
+              <thead><tr><th>Tiêu chí</th><th style="width:90px">Điểm</th></tr></thead>
+              <tbody>${e.rubric.map((r) => `<tr><td>${escapeHtml(r.criterion)}</td><td>${r.points}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>` : "";
+        const essayGuideBtn = DATA.meta.course === "ce224"
+          ? ` <a class="review-pill" href="../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html">📖 Xem hướng dẫn vẽ sơ đồ & mẫu tự luận</a>`
+          : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Bài ${idx + 1}</strong> • ${escapeHtml(e.topic)}</span><span><strong>${e.points} điểm</strong></span></div>
+            <p class="q-text">${escapeHtml(e.prompt)}</p>
+            ${imgHtml}
+            <textarea data-eid="${escapeHtml(e.id)}" placeholder="Ghi nháp bài làm tại đây (tự động lưu trong trình duyệt)...">${escapeHtml(state.essayNotes[e.id] || "")}</textarea>
+            <div class="explain-meta">
+              <button data-toggle="${escapeHtml(e.id)}">${shown ? "Ẩn lời giải" : "Xem lời giải & biểu điểm"}</button>
+              ${essayGuideBtn}
+            </div>
+            ${solHtml}
+          </article>`;
+      }).join("");
+
+      essayList.querySelectorAll("textarea").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          state.essayNotes[ta.dataset.eid] = ta.value;
+          saveState();
+        });
+      });
+      essayList.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const eid = btn.dataset.toggle;
+          state.shownSol[eid] = !state.shownSol[eid];
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("btnPause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      saveState();
+      renderTimer();
+    });
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (!confirm(`Bạn đã trả lời ${answered}/${DATA.multiple_choice.length} câu trắc nghiệm. Nộp bài ngay?`)) return;
+      state.submitted = true;
+      state.paused = true;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa bài làm hiện tại và đếm giờ lại từ đầu?")) return;
+      state = { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

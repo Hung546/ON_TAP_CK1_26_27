@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 3: Điều khiển luồng mức máy (Control Flow)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 3: Điều khiển luồng mức máy (Control Flow)</h1>
+<p><strong>Nguồn:</strong> <code>Tuan04-machine-control.pdf</code> (53 trang — ThS. Đỗ Thị Thu Hiền, <code>hiendtt@uit.edu.vn</code>) + lọc các bài tập mới từ <code>Tuan05-machine-exercise.pdf</code> (30 trang). <strong>Cú pháp slide:</strong> <strong>AT&amp;T syntax</strong>, chủ yếu <strong>IA32</strong> (32-bit); riêng phần <code>SetX</code> và <code>CMOV</code> (<code>Tuan04</code>, tr. 46–50) dùng <strong>x86-64</strong>.</p>
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Giải thích cơ chế 4 <strong>condition codes</strong> (<code>CF</code>, <code>ZF</code>, <code>SF</code>, <code>OF</code>) khi được gán ngầm (số học) hoặc tường minh (<code>cmp</code>, <code>test</code>) (<code>Tuan04</code>, tr. 5–10).</li><li>Đọc và viết cặp lệnh <code>cmpl</code>/<code>testl</code> + nhảy có điều kiện <code>jX</code> cho cả số <strong>có dấu</strong> (<code>jg/jge/jl/jle</code>) và <strong>không dấu</strong> (<code>ja/jb</code>) (<code>Tuan04</code>, tr. 13–15).</li><li>Chuyển đổi qua lại giữa C và hợp ngữ cho <code>if/else</code>, <code>if</code> lồng nhau, <code>do-while</code>, <code>while</code> (2 kiểu biên dịch <code>-Og</code> và <code>-O1</code>), <code>for</code> (<code>Tuan04</code>, tr. 16–42).</li><li>Hiểu địa chỉ nhảy tương đối (<strong>PC-relative</strong>), lệnh <strong><code>setX</code></strong> và chuyển dữ liệu có điều kiện <strong><code>cmovX</code></strong> cùng các trường hợp không nên dùng <code>cmovX</code> (<code>Tuan04</code>, tr. 43–50).</li><li>Giải thành thạo các bài tập đọc hợp ngữ trong <code>Tuan05</code> (Bài tập 2, 7, Assignment 2, Assignment 3, Bonus).</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm ★ (dễ thi)</h2>
+<p>Căn cứ <code>DeCuong</code> (<code>G2.1</code>, <code>G3.1</code>) và lượng bài tập chiếm tỷ trọng lớn ở <code>Tuan04</code>–<code>Tuan05</code>:</p>
+<ol><li>★ <strong>Thứ tự toán hạng của <code>cmpl src2, src1</code>:</strong> kiểm tra <code>src1</code> so với <code>src2</code> (tính ngầm <code>src1 - src2</code>) (<code>Tuan04</code>, tr. 9, 14).</li><li>★ <strong>Phân biệt nhảy có dấu vs không dấu:</strong> <code>jg/jge/jl/jle</code> (dùng <code>SF</code>, <code>OF</code>, <code>ZF</code>) vs <code>ja/jb</code> (dùng <code>CF</code>, <code>ZF</code>) (<code>Tuan04</code>, tr. 13).</li><li>★ <strong>Dịch ngược <code>if/else</code> và <code>if (a &amp;&amp; b)</code> / <code>if (a || b)</code></strong> (short-circuit) sang/từ mã goto (<code>Tuan04</code>, tr. 19–25).</li><li>★ <strong>Hai cách biên dịch <code>while</code>:</strong> <em>jump-to-middle</em> (<code>-Og</code>) vs <em>guarded-do</em> (<code>-O1</code>) (<code>Tuan04</code>, tr. 31–35).</li><li>★ <strong>Đọc bảng trace thanh ghi/ô nhớ</strong> (Assignment 3, <code>Tuan05</code>, tr. 25) và <strong>tìm lỗi hợp ngữ</strong> (Bài tập 7 &amp; Bonus, <code>Tuan05</code>, tr. 23, 27).</li></ol>
+<blockquote><p>[!NOTE] <strong>Phạm vi slide về <code>switch</code>:</strong> Đề cương (<code>DeCuong</code>, tr. 4) có nhắc cấu trúc <code>switch</code>, nhưng <strong>cả <code>Tuan04</code> lẫn <code>Tuan05</code> đều không có slide về <code>switch</code> / jump table</strong>. Dưới đây có ghi chú ngắn gọn <code>[Bổ sung]</code> để tham khảo, còn trọng tâm thi bám theo slide.</p></blockquote>
+<hr />
+<h2>3. Cơ chế &amp; phương pháp</h2>
+<h3>3.1. Condition Codes (<code>CF</code>, <code>ZF</code>, <code>SF</code>, <code>OF</code>) (<code>Tuan04</code>, tr. 7–10)</h3>
+<p>Là 4 bit trạng thái trong <code>%eflags</code> / <code>%rflags</code>:</p>
+<ul><li><strong><code>CF</code> (Carry Flag):</strong> phát sinh bit nhớ/mượn ở MSB — dùng cho <strong>tràn số không dấu</strong>.</li><li><strong><code>ZF</code> (Zero Flag):</strong> <code>1</code> nếu kết quả phép toán bằng <code>0</code>.</li><li><strong><code>SF</code> (Sign Flag):</strong> <code>1</code> nếu kết quả âm (bit dấu = <code>1</code>).</li><li><strong><code>OF</code> (Overflow Flag):</strong> <code>1</code> nếu <strong>tràn số bù 2 (có dấu)</strong>. Với <code>add</code> ($t = a + b$): <code>(a&gt;0 &amp;&amp; b&gt;0 &amp;&amp; t&lt;0) || (a&lt;0 &amp;&amp; b&lt;0 &amp;&amp; t&gt;=0)</code>.</li></ul>
+<p>Cách gán:</p>
+<ul><li><strong>Gán ngầm:</strong> hầu hết lệnh số học/logic (<code>add</code>, <code>sub</code>, <code>and</code>, <code>xor</code>, <code>shl</code>...). <strong>Ngoại lệ:</strong> <code>leal</code>/<code>leaq</code> <strong>không</strong> cập nhật condition codes!</li><li><strong>Gán tường minh (không lưu kết quả):</strong><ul><li><code>cmpl b, a</code> $\leftrightarrow$ tính ngầm <code>a - b</code>.</li><li><code>testl b, a</code> $\leftrightarrow$ tính ngầm <code>a &amp; b</code>. Thường dùng <code>testl %eax, %eax</code> để kiểm tra <code>%eax == 0</code> / <code>&lt; 0</code> / <code>&gt; 0</code>.</li></ul></li></ul>
+<h3>3.2. Lệnh nhảy có điều kiện <code>jX</code> (<code>Tuan04</code>, tr. 13–15)</h3>
+<table><thead><tr><th style="text-align:left">Lệnh</th><th style="text-align:left">Điều kiện cờ</th><th style="text-align:left">Ý nghĩa sau <code>cmpl src2, src1</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>jmp</code></td><td style="text-align:left"><code>1</code></td><td style="text-align:left">Nhảy không điều kiện</td></tr><tr><td style="text-align:left"><code>je</code> / <code>jz</code></td><td style="text-align:left"><code>ZF</code></td><td style="text-align:left"><code>src1 == src2</code> (hoặc <code>== 0</code> sau <code>test</code>)</td></tr><tr><td style="text-align:left"><code>jne</code> / <code>jnz</code></td><td style="text-align:left"><code>~ZF</code></td><td style="text-align:left"><code>src1 != src2</code></td></tr><tr><td style="text-align:left"><code>js</code> / <code>jns</code></td><td style="text-align:left"><code>SF</code> / <code>~SF</code></td><td style="text-align:left">Âm / không âm</td></tr><tr><td style="text-align:left"><code>jg</code> / <code>jnle</code></td><td style="text-align:left"><code>~(SF ^ OF) &amp; ~ZF</code></td><td style="text-align:left"><code>src1 &gt; src2</code> (có dấu)</td></tr><tr><td style="text-align:left"><code>jge</code> / <code>jnl</code></td><td style="text-align:left"><code>~(SF ^ OF)</code></td><td style="text-align:left"><code>src1 &gt;= src2</code> (có dấu)</td></tr><tr><td style="text-align:left"><code>jl</code> / <code>jnge</code></td><td style="text-align:left"><code>SF ^ OF</code></td><td style="text-align:left"><code>src1 &lt; src2</code> (có dấu)</td></tr><tr><td style="text-align:left"><code>jle</code> / <code>jng</code></td><td style="text-align:left"><code>(SF ^ OF) | ZF</code></td><td style="text-align:left"><code>src1 &lt;= src2</code> (có dấu)</td></tr><tr><td style="text-align:left"><code>ja</code></td><td style="text-align:left"><code>~CF &amp; ~ZF</code></td><td style="text-align:left"><code>src1 &gt; src2</code> (không dấu)</td></tr><tr><td style="text-align:left"><code>jb</code></td><td style="text-align:left"><code>CF</code></td><td style="text-align:left"><code>src1 &lt; src2</code> (không dấu)</td></tr></tbody></table>
+<p><strong>Mã hóa địa chỉ nhảy (<code>Tuan04</code>, tr. 43–44):</strong> thường dùng <strong>PC-relative</strong> = <code>địa chỉ đích - địa chỉ lệnh ngay sau lệnh jmp</code>. (Hỗ trợ code độc lập vị trí).</p>
+<h3>3.3. Mẫu chuyển mã <code>if/else</code> và vòng lặp (<code>Tuan04</code>, tr. 19–39)</h3>
+<figure><img src="../hinh/ch03_control_flow.png" alt="Lưu đồ if/else, while jump-to-middle và while guarded-do" loading="lazy" /><figcaption>Lưu đồ if/else, while jump-to-middle và while guarded-do</figcaption></figure>
+<p><em>Cách đọc hình:</em> Hợp ngữ <strong>không</strong> có cấu trúc <code>if</code> hay <code>loop</code>. Mọi nhánh và vòng lặp đều quy về <code>cmp/test</code> + nhảy có điều kiện (<code>jX</code>). Đặc biệt, <code>while</code> được biên dịch theo <strong>jump-to-middle</strong> (<code>-Og</code>) để nhảy xuống kiểm tra điều kiện trước, hoặc <strong>guarded-do</strong> (<code>-O1</code>) để chặn sớm trường hợp lặp 0 lần.</p>
+<ul><li><strong><code>if (cond) then; else else_s;</code>:</strong><ul><li>Nếu <code>!cond</code> thì <code>jX False</code>; chạy <code>then</code>; <code>jmp Done</code>; <code>False: else_s; Done:</code>.</li></ul></li><li><strong><code>do Body; while (Test);</code>:</strong><ul><li><code>loop: Body; if (Test) goto loop;</code> (chạy ít nhất 1 lần).</li></ul></li><li><strong><code>while (Test) Body;</code>:</strong><ul><li><strong>Dạng 1 (<code>-Og</code>, Jump-to-middle):</strong> <code>goto test; loop: Body; test: if (Test) goto loop; done:</code>.</li><li><strong>Dạng 2 (<code>-O1</code>, Guarded-do):</strong> <code>if (!Test) goto done; loop: Body; if (Test) goto loop; done:</code>.</li></ul></li><li><strong><code>for (Init; Test; Update) Body;</code>:</strong><ul><li>Đổi về <code>Init; while (Test) { Body; Update; }</code> rồi áp dụng một trong 2 dạng trên.</li></ul></li></ul>
+<h3>3.4. <code>setX</code> và <code>cmovX</code> (<code>Tuan04</code>, tr. 45–50)</h3>
+<ul><li><strong><code>setX dest</code>:</strong> gán <strong>1 byte thấp</strong> (vd <code>%al</code>) thành <code>1</code> hoặc <code>0</code> theo cờ; <strong>không đổi 7 byte còn lại</strong>. Luôn đi kèm <code>movzbl %al, %eax</code> để xóa phần còn lại của <code>%rax</code> (<code>Tuan04</code>, tr. 47).</li><li><strong><code>cmovX src, dst</code>:</strong> <code>if (X) dst ← src</code> mà <strong>không rẽ nhánh</strong>, tránh làm gãy pipeline CPU.<ul><li><strong>3 trường hợp xấu (bad cases) không nên dùng <code>cmovX</code> (<code>Tuan04</code>, tr. 50):</strong><ol><li>Biểu thức tốn kém (<code>Hard1(x)</code> và <code>Hard2(x)</code> đều bị tính!).</li><li>Biểu thức rủi ro (<code>p ? *p : 0</code> — nếu tính cả hai sẽ dereference con trỏ <code>NULL</code>!).</li><li>Biểu thức có tác dụng phụ (<code>x &gt; 0 ? x *= 7 : x += 3</code>).</li></ol></li></ul></li></ul>
+<h3>3.5. <code>[Bổ sung]</code> Cấu trúc <code>switch</code> (CS:APP3e §3.6.8)</h3>
+<p><code>[Bổ sung]</code> Khi có nhiều nhánh <code>case</code> dày đặc (vd 4+ nhánh gần liên tiếp), trình biên dịch tạo <strong>jump table</strong> (bảng địa chỉ trong <code>.rodata</code>) rồi nhảy gián tiếp <code>jmp *JT(,%rdi,8)</code> thay vì chuỗi <code>cmp/je</code> tuyến tính. Nếu các giá trị <code>case</code> thưa, trình biên dịch có thể dùng cây nhị phân <code>cmp</code>.</p>
+<hr />
+<h2>4. Ví dụ giải từng bước &amp; đối chiếu <code>gcc</code>/<code>objdump</code></h2>
+<h3>Ví dụ 1: <code>pcount_while</code> (<code>Tuan04</code>, tr. 33–35) — Đối chiếu <code>-Og</code> vs <code>-O1</code></h3>
+<pre><code class="language-c">int pcount_while(unsigned int x) {
+    int result = 0;
+    while (x) { result += x &amp; 0x1; x &gt;&gt;= 1; }
+    return result;
+}</code></pre>
+<p>Kết quả <code>objdump -d</code> thực tế trên máy (<code>gcc 15.2.0</code>, x86-64):</p>
+<pre><code class="language-asm"># gcc -Og (Jump-to-middle — khớp Tuan04 tr. 32!):
+401192: mov  $0x0,%eax      # result = 0
+401197: jmp  4011a9         # goto test (nhảy vào giữa!)
+4011a0: mov  %edi,%edx      # loop: t = x
+4011a2: and  $0x1,%edx      #       t = x &amp; 1
+4011a5: add  %edx,%eax      #       result += t
+4011a7: shr  $1,%edi        #       x &gt;&gt;= 1
+4011a9: test %edi,%edi      # test: kiểm tra x == 0?
+4011ab: jne  4011a0         #       if (x != 0) goto loop
+4011ad: ret
+
+# gcc -O1 (Guarded-do — khớp Tuan04 tr. 34!):
+1192: test %edi,%edi        # if (!x) goto done (chặn trường hợp x == 0)
+1194: je   11ac
+1196: mov  $0x0,%eax        # result = 0
+11a0: mov  %edi,%edx        # loop: ... (như trên)
+11a9: jne  11a0             # if (x != 0) goto loop
+11ab: ret
+11ac: mov  $0x0,%eax        # done: return 0
+11b1: ret</code></pre>
+<p>Chạy với <code>x = 0xB5</code> (<code>10110101₂</code>): có <strong>5 bit <code>1</code></strong> → trả về <code>5</code> (khớp <code>pcount_do</code> và <code>pcount_while</code>).</p>
+<h3>Ví dụ 2: <code>absdiff_c</code> (<code>Tuan04</code>, tr. 49) với <code>gcc -O1</code></h3>
+<pre><code class="language-asm">1154: mov   %rdi,%rdx       # rdx = x
+1157: sub   %rsi,%rdx       # rdx = x - y
+115a: mov   %rsi,%rax       # rax = y
+115d: sub   %rdi,%rax       # rax = y - x (giả định mặc định x &lt;= y)
+1160: cmp   %rsi,%rdi       # tính x - y
+1163: cmovg %rdx,%rax       # nếu x &gt; y thì rax = x - y (không rẽ nhánh!)
+1167: ret                   # absdiff_c(3, 10) = 7</code></pre>
+<p><em>So với slide <code>Tuan04</code> tr. 49:</em> slide đặt mặc định <code>x - y</code> rồi dùng <code>cmovle %rdx, %rax</code>; <code>gcc 15.2.0</code> đảo vai trò hai thanh ghi nên dùng <code>cmovg %rdx, %rax</code>. Logic hoàn toàn tương đương.</p>
+<h3>Ví dụ 3: Giải bảng trace Assignment 3 (<code>Tuan05</code>, tr. 25)</h3>
+<p>Ban đầu: <code>%ebp = 0x100</code>, <code>%eax = 0x2</code>.</p>
+<table><thead><tr><th style="text-align:left">#</th><th style="text-align:left">Lệnh</th><th style="text-align:left">Thanh ghi đổi</th><th style="text-align:left">Giá trị</th><th style="text-align:left">Ô nhớ đổi</th><th style="text-align:left">Giá trị ô nhớ</th><th style="text-align:left">Giải thích</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left"><code>movl $2, -16(%ebp)</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>0xF0</code></td><td style="text-align:left"><code>2</code></td><td style="text-align:left"><code>0x100 - 16 = 0xF0</code></td></tr><tr><td style="text-align:left">2</td><td style="text-align:left"><code>movl $3, -12(%ebp)</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>0xF4</code></td><td style="text-align:left"><code>3</code></td><td style="text-align:left"><code>0x100 - 12 = 0xF4</code></td></tr><tr><td style="text-align:left">3</td><td style="text-align:left"><code>movl $0x1, -4(%ebp)</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>0xFC</code></td><td style="text-align:left"><code>1</code></td><td style="text-align:left"><code>0x100 - 4 = 0xFC</code></td></tr><tr><td style="text-align:left">4</td><td style="text-align:left"><code>movl -4(%ebp), %eax</code></td><td style="text-align:left"><code>%eax</code></td><td style="text-align:left"><code>1</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left">Đọc <code>Mem[0xFC] = 1</code></td></tr><tr><td style="text-align:left">5</td><td style="text-align:left"><code>subl $1, %eax</code></td><td style="text-align:left"><code>%eax</code></td><td style="text-align:left"><code>0</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>1 - 1 = 0</code></td></tr><tr><td style="text-align:left">6</td><td style="text-align:left"><code>movl -16(%ebp,%eax,4), %eax</code></td><td style="text-align:left"><code>%eax</code></td><td style="text-align:left"><code>2</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>0x100 + 0*4 - 16 = 0xF0</code>, đọc <code>Mem[0xF0] = 2</code></td></tr><tr><td style="text-align:left">7</td><td style="text-align:left"><code>sall $3, %eax</code></td><td style="text-align:left"><code>%eax</code></td><td style="text-align:left"><code>16</code> (<code>0x10</code>)</td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>2 &lt;&lt; 3 = 16</code></td></tr><tr><td style="text-align:left">8</td><td style="text-align:left"><code>movl %eax, -8(%ebp)</code></td><td style="text-align:left">-</td><td style="text-align:left">-</td><td style="text-align:left"><code>0xF8</code></td><td style="text-align:left"><code>16</code> (<code>0x10</code>)</td><td style="text-align:left">Ghi <code>16</code> vào <code>0x100 - 8 = 0xF8</code></td></tr></tbody></table>
+<h3>Ví dụ 4: Lọc bài tập mới từ <code>Tuan05</code></h3>
+<ul><li><strong>Bài tập 2 (<code>fun2</code>, <code>Tuan05</code>, tr. 18):</strong> <code>x=8(%ebp), y=12(%ebp), z=16(%ebp)</code>. <code>leal (%edx,%edx,4),%edx</code> → <code>5*z</code>; <code>addl %edx,%edx</code> → <code>10*z</code>; <code>xorl %edx,%eax</code> → <strong><code>(x + y) ^ (10 * z)</code></strong>. Đã kiểm chứng <code>gcc -O1</code>: <code>fun2(3, 5, 2) = 8 ^ 20 = 28</code>.</li><li><strong>Assignment 2 (<code>Tuan05</code>, tr. 26):</strong> <code>result = -4(%ebp)</code>, <code>i = -8(%ebp)</code>, <code>x = 8(%ebp)</code>, <code>max = 12(%ebp)</code>. Mã C tương ứng:</li></ul>
+<pre><code class="language-c">  int result = 0;
+  for (int i = x; i &lt; max; i += 2)
+      result += (i &amp; 1);
+  return result;</code></pre>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ul><li><strong>Đọc ngược <code>cmpl $19, -4(%ebp); jg .L3</code>:</strong> điều kiện <strong>nhảy thoát</strong> là <code>i &gt; 19</code>, nên điều kiện <strong>tiếp tục lặp</strong> là <code>i &lt;= 19</code> (hoặc <code>i &lt; 20</code>).</li><li><strong>Dùng <code>jg</code>/<code>jl</code> cho số <code>unsigned</code>:</strong> số không dấu <code>0xFFFFFFFF &gt; 0</code> (<code>ja</code> đúng), nhưng nếu hiểu có dấu là <code>-1 &lt; 0</code> (<code>jg</code> sai!).</li><li><strong>Lỗi trong Bài tập 7 (<code>Tuan05</code>, tr. 23, <code>func5</code>):</strong><ol><li>Dòng 2: <code>movl (%eax), %al</code> sai kích thước (sửa thành <code>movb (%eax), %al</code> hoặc <code>movsbl</code>/<code>movzbl</code> vì cần cộng 32-bit, nhớ xóa <code>%eax</code> trước!).</li><li>Dòng 3: <code>subl $0x48, %eax</code> nhầm thập phân/hex! <code>&#x27;0&#x27;</code> là <strong><code>0x30</code></strong> (<code>48₁₀</code>), không phải <code>0x48</code>.</li><li>Dòng 4: <code>%eax</code> đã bị ghi đè thành <code>str[0] - &#x27;0&#x27;</code>, không còn là con trỏ <code>str</code> nữa; lại ghi vào <code>%bh</code> (byte cao) thay vì <code>%bl</code>! Cần giữ con trỏ <code>str</code> ở thanh ghi khác (vd <code>%edx</code>).</li><li>Dòng 5: <code>subl $&#x27;0, %ebx</code> sai cú pháp ký tự AT&amp;T (dùng <code>$0x30</code> hoặc <code>$48</code>).</li></ol></li></ul>
+<hr />
+<h2>6. Tóm tắt công thức / lệnh</h2>
+<ul><li><code>cmp b, a</code>: tính <code>a - b</code> (không lưu); <code>test b, a</code>: tính <code>a &amp; b</code> (không lưu).</li><li><code>leal</code>/<code>leaq</code>: <strong>không</strong> thay đổi <code>CF</code>, <code>ZF</code>, <code>SF</code>, <code>OF</code>.</li><li>Có dấu: <code>jg/jge/jl/jle</code> (<code>SF, OF, ZF</code>); Không dấu: <code>ja/jb</code> (<code>CF, ZF</code>).</li><li><code>setX %al</code> luôn theo sau bởi <code>movzbl %al, %eax</code> để xóa 7 byte cao của <code>%rax</code>.</li><li><code>while</code>: <code>-Og</code> → jump-to-middle; <code>-O1</code> → guarded-do.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

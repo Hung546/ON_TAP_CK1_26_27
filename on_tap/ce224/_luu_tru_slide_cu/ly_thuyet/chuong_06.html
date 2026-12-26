@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 6 (Tuần 6): Hệ điều hành thời gian thực (RTOS), FreeRTOS &amp; Định thời RM/EDF</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_06.md</span>
+      <a href="chuong_06.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>CE224 — Chương 6 (Tuần 6): Hệ điều hành thời gian thực (RTOS), FreeRTOS &amp; Định thời RM/EDF</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 6.pptx</code> (40 slide, Khoa Kỹ thuật Máy tính – UIT, ĐHQG-HCM). <strong>Board thực hành:</strong> STM32F407VET6 &quot;Black board&quot; (ARM Cortex-M4F, 168 MHz, 192 KB SRAM, không có MMU, chỉ có MPU).</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương <em>(Tuần 6, s2)</em></h2>
+<ul><li>Phân biệt <strong>hệ điều hành thời gian thực (RTOS — Real-Time Operating System)</strong> với hệ điều hành đa dụng (general-purpose OS) và nêu 5 yêu cầu cơ bản của RTOS.</li><li>Giải thích <strong>tranh chấp (race condition)</strong>, <strong>mutex</strong>, <strong>tắc nghẽn (deadlock)</strong> và <strong>4 điều kiện Coffman</strong>.</li><li>Mô tả mô hình trạng thái tác vụ (task state machine), <strong>khối điều khiển tác vụ (TCB)</strong> và cơ chế chuyển ngữ cảnh trên ARM Cortex-M (<code>MSP</code>/<code>PSP</code>, <code>PendSV</code>, <code>R4–R11</code>).</li><li>Sử dụng được các đối tượng cốt lõi của <strong>FreeRTOS</strong> trên STM32F407: task, queue, semaphore, mutex.</li><li>Kiểm tra khả định thời (schedulability) của tập tác vụ định kỳ bằng <strong>Rate Monotonic (RM)</strong> và <strong>Earliest Deadline First (EDF)</strong>.</li><li>Nhận diện <strong>đảo ngược ưu tiên (priority inversion)</strong> và các giao thức khắc phục (<strong>kế thừa ưu tiên</strong> &amp; <strong>trần ưu tiên</strong>).</li></ul>
+<hr />
+<h2>2. Kiến thức trọng tâm <em>(đánh dấu <code>★</code> phần dễ thi)</em></h2>
+<table><thead><tr><th style="text-align:left">Mức độ</th><th style="text-align:left">Chủ đề trọng tâm</th><th style="text-align:left">Slide nguồn</th><th style="text-align:left">Căn cứ dễ ra thi</th></tr></thead><tbody><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">5 yêu cầu RTOS &amp; so sánh RTOS vs HĐH chuẩn</td><td style="text-align:left">s6–s7</td><td style="text-align:left">Câu hỏi lý thuyết phân biệt thông lượng vs tính đúng hạn (WCET)</td></tr><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">Race condition, deadlock &amp; 4 điều kiện Coffman</td><td style="text-align:left">s14–s15</td><td style="text-align:left">Hay hỏi điều kiện cần xảy ra deadlock &amp; cách phá bỏ</td></tr><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">Mô hình trạng thái task &amp; chuyển ngữ cảnh Cortex-M (<code>MSP</code>/<code>PSP</code>, <code>PendSV</code>)</td><td style="text-align:left">s20–s22</td><td style="text-align:left">Trọng tâm kiến trúc ARM Cortex-M kết hợp FreeRTOS</td></tr><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">Phân biệt FreeRTOS Queue / Binary Semaphore / Counting Semaphore / Mutex</td><td style="text-align:left">s24–s27</td><td style="text-align:left">Bẫy thi: semaphore nhị phân <strong>không</strong> có priority inheritance, mutex <strong>không</strong> dùng trong ISR</td></tr><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">Định thời <strong>RM</strong> (ngưỡng Liu &amp; Layland) &amp; <strong>EDF</strong> ($\mu \le 1$)</td><td style="text-align:left">s31–s34</td><td style="text-align:left">Dạng bài tính toán &amp; vẽ giản đồ Gantt chắc chắn xuất hiện</td></tr><tr><td style="text-align:left"><code>★</code></td><td style="text-align:left">Đảo ngược ưu tiên (Mars Pathfinder), kế thừa ưu tiên &amp; trần ưu tiên</td><td style="text-align:left">s35–s36</td><td style="text-align:left">Câu hỏi tình huống &amp; so sánh 2 giao thức</td></tr></tbody></table>
+<hr />
+<h2>3. Nội dung chi tiết &amp; cơ chế</h2>
+<h3>3.1. Bốn nhóm hệ điều hành trong hệ thống nhúng <em>(s4–s5)</em></h3>
+<table><thead><tr><th style="text-align:left">Nhóm HĐH</th><th style="text-align:left">Đặc điểm chính</th><th style="text-align:left">Tài nguyên yêu cầu</th><th style="text-align:left">Ví dụ / Ứng dụng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Hệ điều hành nhúng (Embedded OS)</strong></td><td style="text-align:left">Rút gọn từ HĐH đa dụng; có tiến trình, file, mạng, driver</td><td style="text-align:left">Cần <strong>MMU</strong>, RAM hàng chục MB</td><td style="text-align:left">Linux nhúng, Windows IoT (router, gateway, camera IP)</td></tr><tr><td style="text-align:left"><strong>HĐH cho nút cảm biến</strong></td><td style="text-align:left">Hướng sự kiện, ngôn ngữ <code>nesC</code>, tối ưu ngủ mặc định</td><td style="text-align:left">RAM vài KB</td><td style="text-align:left"><strong>TinyOS</strong> (mạng cảm biến không dây)</td></tr><tr><td style="text-align:left"><strong>HĐH cho thẻ thông minh</strong></td><td style="text-align:left">Máy ảo Java thu gọn, cách ly applet, bảo mật/mật mã</td><td style="text-align:left">Rất nhỏ, chuyên biệt</td><td style="text-align:left"><strong>JavaCard</strong> (thẻ ngân hàng, SIM, CCCD)</td></tr><tr><td style="text-align:left"><strong>RTOS</strong></td><td style="text-align:left">Đáp ứng đúng hạn, hành vi dự đoán được, chạy trên MCU không MMU</td><td style="text-align:left">Nhân vài KB Flash/RAM</td><td style="text-align:left"><strong>FreeRTOS</strong>, Zephyr, VxWorks, QNX, Keil RTX</td></tr></tbody></table>
+<ul><li><strong>4 nhân tố lựa chọn HĐH nhúng</strong> <em>(s5)</em>: Chức năng, Năng lượng (tickless idle), Giá thành, Tương thích.</li><li>Trên STM32F407 (192 KB SRAM, không MMU): chỉ phù hợp <strong>RTOS</strong>; nhân FreeRTOS chỉ tốn <strong>6–12 KB Flash, ~1 KB RAM</strong> và liên kết chung với ứng dụng thành một ảnh nhị phân duy nhất.</li></ul>
+<h3>3.2. RTOS là gì? 5 yêu cầu &amp; 4 hướng tiếp cận <em>(s6–s9)</em></h3>
+<blockquote><p><strong>Đúng đắn của hệ thời gian thực</strong> = đúng kết quả logic <strong>VÀ</strong> đúng thời điểm tạo ra kết quả.</p></blockquote>
+<p><strong>5 yêu cầu cơ bản của RTOS</strong> <em>(s6)</em>:</p>
+<ol><li>Đáp ứng đúng hạn (<strong>deadline</strong>) cho mọi tác vụ thời gian thực cứng.</li><li><strong>Dự đoán được (predictable)</strong>: thời gian mỗi dịch vụ nhân bị chặn trên (bounded).</li><li>Kích thước nhỏ, nằm gọn trong Flash/SRAM của MCU.</li><li>Sử dụng ngắt hiệu quả, độ trễ ngắt (interrupt latency) nhỏ và có giới hạn.</li><li>Chuyển ngữ cảnh nhanh, chi phí (overhead) thấp và ổn định.</li></ol>
+<p><strong>Số liệu tiêu biểu FreeRTOS trên Cortex-M4 168 MHz</strong> <em>(s6)</em>: độ trễ ngắt <code>&lt; 1 µs</code>, chuyển ngữ cảnh <code>~ 1 µs</code> (lưu/nạp <code>R4–R11</code> qua <code>PendSV</code>), chu kỳ tick mặc định <code>1 ms</code> (<code>configTICK_RATE_HZ = 1000</code>).</p>
+<p><strong>So sánh RTOS vs HĐH đa dụng (Windows/Linux)</strong> <em>(s7)</em>:</p>
+<ul><li><strong>Mục tiêu tối ưu:</strong> WCET &amp; tính đúng hạn vs thông lượng &amp; đáp ứng trung bình.</li><li><strong>Định thời:</strong> Ưu tiên cố định, trưng dụng ngay lập tức vs công bằng/chia sẻ thời gian.</li><li><strong>Bộ nhớ:</strong> Vật lý tĩnh, không phân trang vs bộ nhớ ảo, phân trang, swap.</li><li><strong>Xử lý quá tải:</strong> Kiểm soát nhận (<em>admission control</em>) vs chậm dần đều/treo.</li></ul>
+<p><strong>4 hướng tiếp cận bảo đảm tính thời gian thực</strong> <em>(s9)</em>: Kiểm soát nhận (<em>admission control</em>), phân biệt cứng/mềm, đặt trước tài nguyên (<em>resource reservation</em>), và phản chiếu (<em>reflection</em>).</p>
+<h3>3.3. Đa nhiệm: luồng, tiến trình, race condition &amp; deadlock <em>(s11–s18)</em></h3>
+<ul><li><strong>Ba tầng đồng thời</strong> <em>(s11)</em>: Tầng cao (mô hình tính toán), <strong>Tầng giữa</strong> (tiến trình, tác vụ, đồng bộ hóa — trọng tâm Chương 6), Tầng thấp (pipeline, đa lõi — Chương 2 &amp; Tuần 7).</li><li><strong>Đa nhiệm hợp tác (cooperative)</strong> vs <strong>trưng dụng (preemptive)</strong> <em>(s13)</em>:</li><li><em>Hợp tác:</em> chỉ chuyển luồng khi luồng tự gọi dịch vụ HĐH → dễ gây đói tài nguyên (<em>starvation</em>).</li><li><em>Trưng dụng:</em> ISR định kỳ của timer (<code>SysTick</code> tạo <strong>jiffy</strong>) gọi scheduler. Jiffy ngắn → chính xác hơn nhưng tốn chi phí chuyển ngữ cảnh.</li><li><strong>Tranh chấp (race condition) &amp; Mutex</strong> <em>(s14)</em>: Xảy ra khi nhiều luồng truy cập đồng thời tài nguyên chung mà thứ tự truy cập làm đổi kết quả. Cần bọc <strong>vùng tới hạn (critical section)</strong> bằng <code>mutex</code>, kể cả thao tác <strong>chỉ đọc</strong>.</li><li><strong>Tắc nghẽn (deadlock) &amp; 4 điều kiện Coffman</strong> <em>(s15)</em> — phải thỏa <strong>ĐỒNG THỜI</strong>:</li><li><strong>Loại trừ tương hỗ (mutual exclusion)</strong></li><li><strong>Giữ và chờ (hold and wait)</strong></li><li><strong>Không trưng dụng (no preemption)</strong></li><li><strong>Chờ vòng tròn (circular wait)</strong></li><li>Phá bỏ bất kỳ 1 điều kiện nào cũng tránh được deadlock.</li><li><strong>Đồng nhất bộ nhớ (memory consistency)</strong> <em>(s16)</em>: Trình biên dịch và phần cứng có thể sắp xếp lại lệnh (out-of-order, ghi đệm), nên tính nhất quán tuần tự không tự động được bảo đảm. Phải dùng <code>mutex</code> hoặc biến nguyên tử (<em>atomic</em>).</li><li><strong>Tiến trình vs Luồng vs Truyền thông điệp</strong> <em>(s17)</em>: Tiến trình cần <strong>MMU</strong> để cách ly bộ nhớ. Cortex-M4 không có MMU (chỉ có MPU), nên FreeRTOS dùng mô hình <strong>luồng chia sẻ không gian bộ nhớ</strong>.</li><li><strong>Producer / Consumer với biến điều kiện</strong> <em>(s18)</em>: Phải dùng vòng lặp <strong><code>while (size == 0)</code></strong> quanh <code>pthread_cond_wait(&amp;sent, &amp;mutex)</code> thay vì <code>if</code>, vì khi luồng được đánh thức, điều kiện có thể đã bị luồng khác làm sai.</li></ul>
+<h3>3.4. Trạng thái tác vụ, TCB &amp; chuyển ngữ cảnh trên Cortex-M <em>(s20–s22)</em></h3>
+<figure><img src="../hinh/c06_task_fsm.png" alt="Mô hình chuyển trạng thái tác vụ (Task State FSM)" loading="lazy" /><figcaption>Mô hình chuyển trạng thái tác vụ (Task State FSM)</figcaption></figure>
+<ul><li><strong>Các trạng thái tác vụ</strong> <em>(s20)</em>: <code>NEW</code> → <code>READY</code> ⇄ <code>RUNNING</code> → <code>WAITING/BLOCKED</code> hoặc <code>TERMINATE</code>. FreeRTOS có thêm trạng thái <strong><code>SUSPENDED</code></strong> (gọi <code>vTaskSuspend()</code> / <code>vTaskResume()</code>).</li><li>Chuyển đổi <strong>tự nguyện</strong>: <code>RUNNING → WAITING</code> (gọi <code>vTaskDelay</code>, <code>xQueueReceive</code>...).</li><li>Chuyển đổi <strong>ép buộc</strong>: <code>RUNNING → READY</code> (bị tác vụ ưu tiên cao hơn trưng dụng hoặc hết tick).</li><li><strong>Khối điều khiển tác vụ (TCB — Task Control Block)</strong> <em>(s21)</em> lưu: Task ID/tên, trạng thái, độ ưu tiên (<code>0</code> là thấp nhất trong FreeRTOS), con trỏ stack (<code>pxTopOfStack</code>), ngữ cảnh CPU (<code>R0–R12, SP, LR, PC, xPSR</code>, và <code>S0–S31</code> nếu dùng FPU), nút danh sách liên kết, thời điểm đánh thức (tick).</li><li><strong>Chuyển ngữ cảnh trên ARM Cortex-M</strong> <em>(s22)</em>:</li><li>Dùng <strong>2 con trỏ stack</strong>: <strong><code>MSP</code></strong> (Main Stack Pointer) cho nhân và ISR; <strong><code>PSP</code></strong> (Process Stack Pointer) cho tác vụ người dùng.</li><li><strong><code>PendSV</code></strong> đặt ở mức ưu tiên <strong>thấp nhất</strong> để chỉ chuyển ngữ cảnh sau khi mọi ISR đã xử lý xong.</li><li>Phần cứng tự động lưu/khôi phục 8 thanh ghi (<code>R0–R3, R12, LR, PC, xPSR</code>); phần mềm chỉ cần lưu/khôi phục <strong><code>R4–R11</code></strong> (và <code>S16–S31</code> với <em>lazy stacking</em> nếu dùng FPU). Tổng chi phí <code>~1 µs</code> ở 168 MHz.</li></ul>
+<h3>3.5. FreeRTOS trên STM32F407 <em>(s24–s27)</em></h3>
+<table><thead><tr><th style="text-align:left">Đối tượng</th><th style="text-align:left">Hàm khởi tạo / sử dụng chính</th><th style="text-align:left">Đặc điểm quan trọng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Task</strong></td><td style="text-align:left"><code>xTaskCreate(fn, name, stack_words, arg, prio, &amp;h)</code></td><td style="text-align:left">Vòng lặp vô hạn <code>for(;;)</code>, <strong>không được return</strong>. Stack tính theo <strong>word (4 byte)</strong> trên Cortex-M (<code>128</code> words = <code>512</code> byte). Ưu tiên <code>0</code> thấp nhất (idle task).</td></tr><tr><td style="text-align:left"><strong>Queue</strong></td><td style="text-align:left"><code>xQueueCreate(len, item_size)</code>, <code>xQueueSend</code>, <code>xQueueReceive</code></td><td style="text-align:left"><strong>Sao chép</strong> dữ liệu vào hàng đợi, an toàn luồng. Không truyền con trỏ tới biến cục bộ.</td></tr><tr><td style="text-align:left"><strong>Semaphore</strong></td><td style="text-align:left"><code>xSemaphoreCreateBinary()</code>, <code>xSemaphoreGiveFromISR()</code></td><td style="text-align:left">Báo hiệu sự kiện từ ISR sang tác vụ hoặc đếm tài nguyên giống nhau. <strong>Không dùng cho loại trừ tương hỗ.</strong></td></tr><tr><td style="text-align:left"><strong>Mutex</strong></td><td style="text-align:left"><code>xSemaphoreCreateMutex()</code>, <code>xSemaphoreTake</code>, <code>xSemaphoreGive</code></td><td style="text-align:left">Bảo vệ tài nguyên dùng chung (UART, SPI, LCD). <strong>Có kế thừa ưu tiên</strong>. Phải nhả bởi chính tác vụ đã lấy. <strong>Không dùng trong ISR.</strong></td></tr></tbody></table>
+<ul><li><strong>Lưu ý ISR trong FreeRTOS</strong> <em>(s27)</em>: Chỉ gọi hàm có hậu tố <code>FromISR</code>, ưu tiên ngắt phải có số logic <code>&gt;= configMAX_SYSCALL_INTERRUPT_PRIORITY</code>, và gọi <code>portYIELD_FROM_ISR(woken)</code> để chuyển ngữ cảnh ngay nếu cần.</li><li><strong><code>vTaskDelay</code> vs <code>HAL_Delay</code></strong> <em>(s25)</em>: <code>vTaskDelay</code> đưa task về <code>BLOCKED</code> nhường CPU cho task khác/idle; <code>HAL_Delay</code> chiếm CPU quay vòng (<em>busy-wait</em>).</li></ul>
+<h3>3.6. Định thời tác vụ: Ký hiệu, RM &amp; EDF <em>(s29–s34)</em></h3>
+<ul><li><strong>Ký hiệu cơ bản</strong> <em>(s29)</em>: <code>r_i</code> (release time), <code>s_i</code> (start time), <code>f_i</code> (finish time), <code>e_i</code> (execution time / WCET), <code>d_i</code> (deadline), <code>p_i</code> (period), <code>o_i = f_i - r_i</code> (response time), <code>L_max = max(f_i - d_i)</code> (độ trễ tối đa), <strong>hiệu suất sử dụng CPU</strong>: $$\mu = \sum_{i=1}^{n} \frac{e_i}{p_i}$$</li><li><strong>Định thời khả thi (feasible)</strong>: $f_i \le d_i$ với mọi lần thực thi.</li><li><strong>Rate Monotonic — RM (Liu &amp; Layland, 1973)</strong> <em>(s31)</em>:</li><li>Ưu tiên <strong>cố định</strong>: chu kỳ $p_i$ càng nhỏ → ưu tiên càng cao. Tối ưu trong lớp ưu tiên cố định.</li><li><strong>Điều kiện ĐỦ</strong> (không phải cần): $$\mu = \sum_{i=1}^{n} \frac{e_i}{p_i} \le n\left(2^{1/n} - 1\right)$$ Với $n=2$: ngưỡng $= 0.8284$. Khi $n \to \infty$: ngưỡng $\to \ln 2 \approx 0.693$.</li><li>Nếu $n(2^{1/n}-1) &lt; \mu \le 1$: <strong>chưa kết luận được</strong>, phải vẽ giản đồ Gantt trong một siêu chu kỳ ($\text{LCM}$) hoặc phân tích thời điểm tới hạn (<em>critical instant</em>).</li><li><strong>Earliest Deadline First — EDF (Horn, 1974)</strong> <em>(s33)</em>:</li><li>Ưu tiên <strong>động</strong>: luôn chạy tác vụ đã đến có deadline $d_i$ sớm nhất.</li><li>Với tác vụ định kỳ $d_i = p_i$, <strong>điều kiện CẦN VÀ ĐỦ</strong>: $$\mu = \sum_{i=1}^{n} \frac{e_i}{p_i} \le 1$$</li></ul>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Rate Monotonic (RM)</th><th style="text-align:left">Earliest Deadline First (EDF)</th></tr></thead><tbody><tr><td style="text-align:left">Loại ưu tiên</td><td style="text-align:left">Cố định theo chu kỳ $p_i$</td><td style="text-align:left">Động theo deadline $d_i$</td></tr><tr><td style="text-align:left">Điều kiện khả thi</td><td style="text-align:left">Đủ: $\mu \le n(2^{1/n}-1)$</td><td style="text-align:left">Cần &amp; đủ: $\mu \le 1$ (khi $d_i = p_i$)</td></tr><tr><td style="text-align:left">Hiệu suất CPU tối đa xấu nhất</td><td style="text-align:left">$69.3\%$</td><td style="text-align:left">$100\%$</td></tr><tr><td style="text-align:left">Số lần trưng dụng</td><td style="text-align:left">Nhiều hơn</td><td style="text-align:left">Ít hơn</td></tr><tr><td style="text-align:left">Hành vi khi quá tải</td><td style="text-align:left">Tác vụ chu kỳ dài trễ trước (dự đoán được)</td><td style="text-align:left">Hiệu ứng domino, khó dự đoán</td></tr><tr><td style="text-align:left">Hỗ trợ RTOS</td><td style="text-align:left">FreeRTOS, RTX, VxWorks, ITRON</td><td style="text-align:left">Litmus-RT, Linux PREEMPT_RT</td></tr></tbody></table>
+<h3>3.7. Đảo ngược ưu tiên &amp; giao thức khắc phục <em>(s35–s36)</em></h3>
+<ul><li><strong>Đảo ngược ưu tiên (priority inversion)</strong> <em>(s35)</em>: Tác vụ ưu tiên <strong>cao</strong> bị chặn trong khi tác vụ ưu tiên <strong>trung bình</strong> (không dùng chung khóa) đang chạy do chiếm CPU của tác vụ ưu tiên <strong>thấp</strong> đang giữ khóa.</li><li><strong>Sự cố Mars Pathfinder (4/7/1997)</strong>: Watchdog reset liên tục do tác vụ khí tượng (ưu tiên thấp) giữ khóa bus dữ liệu bị tác vụ trung bình trưng dụng. NASA khắc phục từ xa bằng cách bật <strong>kế thừa ưu tiên</strong> trong VxWorks.</li></ul>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Kế thừa ưu tiên (Priority Inheritance)</th><th style="text-align:left">Trần ưu tiên (Priority Ceiling)</th></tr></thead><tbody><tr><td style="text-align:left">Nguyên tắc</td><td style="text-align:left">Task giữ khóa tạm nhận ưu tiên của task đang chờ khóa</td><td style="text-align:left">Mỗi khóa có mức trần = ưu tiên cao nhất của các task có thể lấy nó</td></tr><tr><td style="text-align:left">Ngăn đảo ngược ưu tiên</td><td style="text-align:left">Có</td><td style="text-align:left">Có</td></tr><tr><td style="text-align:left">Ngăn tắc nghẽn (deadlock)</td><td style="text-align:left"><strong>Không</strong></td><td style="text-align:left"><strong>Có</strong> (ngăn chu trình chờ vòng tròn)</td></tr><tr><td style="text-align:left">Chi phí / yêu cầu</td><td style="text-align:left">Thấp, dễ cài đặt</td><td style="text-align:left">Phải biết trước mọi task nào dùng khóa nào</td></tr><tr><td style="text-align:left">Thực tế</td><td style="text-align:left">FreeRTOS <code>xSemaphoreCreateMutex</code>, VxWorks</td><td style="text-align:left">VxWorks, RTEMS, tùy chọn POSIX</td></tr></tbody></table>
+<hr />
+<h2>4. Ví dụ giải từng bước <em>(đã kiểm chứng bằng Python)</em></h2>
+<p>Script kiểm chứng và vẽ hình: <a href="../hinh/script/c06_gantt_rm_edf.py"> PH0 </a></p>
+<figure><img src="../hinh/c06_gantt_rm_edf.png" alt="Giản đồ Gantt RM và EDF" loading="lazy" /><figcaption>Giản đồ Gantt RM và EDF</figcaption></figure>
+<h3>Ví dụ 1 — RM <em>(Slide 32)</em>: $\tau_1(e_1=1, p_1=2)$, $\tau_2(e_2=1, p_2=3)$</h3>
+<ol><li>Tính $\mu = \frac{1}{2} + \frac{1}{3} = 0.8333$.</li><li>So sánh ngưỡng Liu &amp; Layland ($n=2$): $2(2^{1/2}-1) \approx 0.8284$. Vì $0.8284 &lt; 0.8333 \le 1$, <strong>chưa kết luận được</strong>, phải vẽ giản đồ Gantt trên siêu chu kỳ $\text{LCM}(2, 3) = 6$.</li><li>Mô phỏng theo từng đơn vị thời gian (<code>τ1</code> ưu tiên cao hơn vì $p_1 &lt; p_2$):</li><li><code>[0,1)</code>: <code>τ1</code> (xong job 1, deadline 2)</li><li><code>[1,2)</code>: <code>τ2</code> (xong job 1, deadline 3)</li><li><code>[2,3)</code>: <code>τ1</code> (xong job 2, deadline 4)</li><li><code>[3,4)</code>: <code>τ2</code> (xong job 2, deadline 6)</li><li><code>[4,5)</code>: <code>τ1</code> (xong job 3, deadline 6)</li><li><code>[5,6)</code>: <code>IDLE</code></li><li><strong>Kết luận:</strong> 0 lần trễ deadline → <strong>RM khả thi</strong> (trường hợp biên).</li></ol>
+<h3>Ví dụ 2 — EDF <em>(Slide 33)</em>: $\tau_1(e_1=1, p_1=4)$, $\tau_2(e_2=7, p_2=10)$</h3>
+<ol><li>Tính $\mu = \frac{1}{4} + \frac{7}{10} = 0.95 \le 1$ → <strong>EDF chắc chắn khả thi</strong>.</li><li>Điểm mấu chốt tại $t = 8$: <code>τ1</code> mới xuất hiện có $d_1 = 12$, còn <code>τ2</code> chưa chạy xong có $d_2 = 10$. Vì $10 &lt; 12$, <strong>EDF ưu tiên chạy <code>τ2</code></strong> trước <code>τ1</code> ở <code>[8,9)</code>, sau đó <code>τ1</code> chạy <code>[9,10)</code>.</li><li>Kết quả kiểm chứng Python trên $\text{LCM}(4, 10) = 20$: <code>[&#x27;τ1&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ1&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ1&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ1&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;τ1&#x27;, &#x27;τ2&#x27;, &#x27;τ2&#x27;, &#x27;IDLE&#x27;]</code> → <strong>0 lần trễ hạn</strong>, <code>3</code> lần trưng dụng.</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ol><li><strong>Nhầm ngưỡng Liu &amp; Layland là điều kiện cần:</strong> $\mu &gt; n(2^{1/n}-1)$ <strong>chưa chắc</strong> không khả thi (như Ví dụ 1: $0.833 &gt; 0.828$ vẫn khả thi). Chỉ khi $\mu &gt; 1$ mới chắc chắn không khả thi.</li><li><strong>Dùng binary semaphore thay cho mutex:</strong> Binary semaphore không có cơ chế kế thừa ưu tiên, dễ bị đảo ngược ưu tiên.</li><li><strong>Gọi <code>xSemaphoreTake</code> (mutex) trong ISR:</strong> Cấm dùng mutex trong ISR; chỉ dùng <code>FromISR</code> với semaphore/queue.</li><li><strong>Quên đơn vị stack trong <code>xTaskCreate</code>:</strong> Trên Cortex-M, tham số kích thước stack tính theo <strong>word (4 byte)</strong>, không phải byte.</li><li><strong>Dùng <code>if</code> thay vì <code>while</code> quanh <code>pthread_cond_wait</code>:</strong> Dễ gặp lỗi <em>spurious wakeup</em> hoặc bị luồng khác thay đổi trạng thái trước khi chạy lại.</li></ol>
+<hr />
+<h2>6. Tóm tắt công thức &amp; từ khóa</h2>
+<ul><li><strong>Hiệu suất sử dụng CPU:</strong> $\mu = \sum_{i=1}^{n} \dfrac{e_i}{p_i}$</li><li><strong>Điều kiện đủ RM:</strong> $\mu \le n\left(2^{1/n} - 1\right)$ ($n=2 \Rightarrow 0.8284$; $n \to \infty \Rightarrow \ln 2 \approx 0.693$)</li><li><strong>Điều kiện cần và đủ EDF ($d_i = p_i$):</strong> $\mu \le 1$</li><li><strong>Thời gian phản hồi:</strong> $o_i = f_i - r_i$; <strong>Độ trễ tối đa:</strong> $L_{\max} = \max(f_i - d_i)$</li><li><strong>Từ khóa:</strong> <code>TCB</code>, <code>MSP/PSP</code>, <code>PendSV</code>, <code>SysTick</code>, <code>jiffy</code>, <code>race condition</code>, <code>Coffman</code>, <code>mutex</code>, <code>priority inheritance</code>, <code>priority ceiling</code>, <code>RM</code>, <code>EDF</code>, <code>LCM</code>.</li></ul>
+  </main>
+</body>
+</html>

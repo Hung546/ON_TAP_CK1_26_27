@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "CE124 — Các thiết bị và mạch điện tử",
+    "chapter_id": "chuong_05",
+    "title": "Chương 5: Transistor hiệu ứng trường (FET — JFET & MOSFET)",
+    "source_files": [
+      "Buổi 05. Chương 05 - Transistor hiệu ứng trường (FET).pdf",
+      "Buổi 06. Chương 05 - Transistor hiệu ứng trường (FET) (tt).pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce124_c05_q01",
+      "level": "nhan_biet",
+      "topic": "Tên và vị trí các cực của FET",
+      "slide_ref": "Buổi 05, tr. 2–6",
+      "question": "Ba cực của transistor hiệu ứng trường (FET) là gì và kênh dẫn nối giữa hai cực nào?",
+      "image": null,
+      "options": [
+        "Gate (G), Drain (D), Source (S); kênh dẫn nối giữa D và S",
+        "Base (B), Collector (C), Emitter (E); kênh dẫn nối giữa C và E",
+        "Gate (G), Drain (D), Source (S); kênh dẫn nối giữa G và S",
+        "Anode (A), Cathode (K), Gate (G); kênh dẫn nối giữa A và K"
+      ],
+      "answer_index": 0,
+      "explanation": "FET có ba cực Gate (G — cổng), Drain (D — máng), Source (S — nguồn), trong đó kênh dẫn nối giữa hai cực D và S.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q02",
+      "level": "nhan_biet",
+      "topic": "So sánh FET và BJT",
+      "slide_ref": "Buổi 05, tr. 7",
+      "question": "So với BJT, đặc điểm nào sau đây là ưu điểm nổi bật của FET?",
+      "image": null,
+      "options": [
+        "Hệ số khuếch đại điện áp lớn hơn BJT rất nhiều",
+        "Trở kháng vào rất cao, ít nhiễu và ổn định nhiệt tốt",
+        "Dòng điện cực điều khiển I_G rất lớn so với I_D",
+        "Điều khiển dòng ngõ ra hoàn toàn bằng dòng điện ngõ vào"
+      ],
+      "answer_index": 1,
+      "explanation": "FET điều khiển bằng điện áp (I_G ≈ 0), có trở kháng vào rất cao, ít tiếng ồn, ổn định nhiệt tốt và tần số làm việc cao; nhược điểm là hệ số khuếch đại thấp hơn BJT.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q03",
+      "level": "nhan_biet",
+      "topic": "Khác biệt cốt lõi JFET và MOSFET",
+      "slide_ref": "Buổi 05, tr. 32",
+      "question": "Điểm khác biệt cơ bản nhất trong cấu tạo giữa JFET và MOSFET là gì?",
+      "image": null,
+      "options": [
+        "JFET có 4 cực còn MOSFET chỉ có 3 cực",
+        "JFET điều khiển bằng dòng còn MOSFET điều khiển bằng áp",
+        "Cực Gate của MOSFET cách ly bằng lớp oxit SiO2, còn JFET dùng tiếp giáp P–N",
+        "MOSFET chỉ chế tạo được kênh dẫn loại P, không có kênh dẫn loại N"
+      ],
+      "answer_index": 2,
+      "explanation": "JFET dựa trên tiếp giáp P–N ở cực Gate, trong khi MOSFET dựa trên cấu trúc MOS có lớp oxit SiO2 cách ly cực Gate khỏi kênh dẫn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q04",
+      "level": "nhan_biet",
+      "topic": "Quan hệ dòng điện ở FET",
+      "slide_ref": "Buổi 05, tr. 8–12",
+      "question": "Do dòng điện đi vào cực cổng Gate của FET xấp xỉ bằng 0 (I_G ≈ 0), mối quan hệ giữa I_D và I_S là gì?",
+      "image": null,
+      "options": [
+        "I_D = β · I_S",
+        "I_D = I_S / 2",
+        "I_D = 2 · I_S",
+        "I_D = I_S"
+      ],
+      "answer_index": 3,
+      "explanation": "Vì dòng cổng I_G ≈ 0 nên toàn bộ dòng điện qua kênh dẫn từ Drain sang Source là như nhau: I_D = I_S.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q05",
+      "level": "nhan_biet",
+      "topic": "JFET ở trạng thái V_GS = 0",
+      "slide_ref": "Buổi 05, tr. 8–12",
+      "question": "Ở trạng thái V_GS = 0 V và V_DS ≥ |V_P|, JFET kênh n hoạt động như thế nào?",
+      "image": null,
+      "options": [
+        "Kênh dẫn mở tối đa, dòng I_D bão hòa bằng I_DSS",
+        "Kênh dẫn bị đóng hoàn toàn, dòng I_D bằng 0 mA",
+        "Tiếp giáp G–S bị đánh thủng thuận ngay lập tức",
+        "Dòng I_D giảm tuyến tính về 0 khi V_DS tăng"
+      ],
+      "answer_index": 0,
+      "explanation": "JFET là linh kiện kênh mở sẵn; khi V_GS = 0 và V_DS ≥ |V_P| xảy ra thắt kênh (pinch-off) nên dòng I_D đạt cực đại bão hòa bằng I_DSS.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q06",
+      "level": "nhan_biet",
+      "topic": "Quan hệ V_P và V_GS(off)",
+      "slide_ref": "Buổi 05, tr. 20–21",
+      "question": "Đối với JFET kênh n, mối quan hệ giữa điện áp thắt kênh V_P và điện áp ngắt V_GS(off) là gì?",
+      "image": null,
+      "options": [
+        "V_GS(off) = +V_P",
+        "V_GS(off) = −V_P",
+        "V_GS(off) = 2 · V_P",
+        "V_GS(off) = 0 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Hai đại lượng có cùng độ lớn nhưng trái dấu: V_GS(off) = −V_P. Ví dụ với JFET kênh n, nếu V_GS(off) = −4 V thì V_P = +4 V.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q07",
+      "level": "nhan_biet",
+      "topic": "Phân cực mối nối G–S của JFET",
+      "slide_ref": "Buổi 05, tr. 8–12",
+      "question": "Khi làm việc bình thường, tiếp giáp P–N giữa Gate và Source của JFET kênh n phải được phân cực như thế nào?",
+      "image": null,
+      "options": [
+        "Phân cực thuận với V_GS > 0.7 V",
+        "Ngắn mạch với V_GS luôn bằng 10 V",
+        "Phân cực nghịch với V_GS ≤ 0 V",
+        "Không bao giờ được phép cấp điện áp"
+      ],
+      "answer_index": 2,
+      "explanation": "JFET kênh n hoạt động bằng cách phân cực nghịch tiếp giáp G–S (V_GS ≤ 0) để mở rộng vùng nghèo và thu hẹp kênh dẫn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q08",
+      "level": "nhan_biet",
+      "topic": "D-MOSFET (kênh liên tục)",
+      "slide_ref": "Buổi 05, tr. 33–35",
+      "question": "Quan sát Hình 5.1, D-MOSFET kênh n (depletion-type) có thể làm việc ở chế độ nào?",
+      "image": "../hinh/ch05_fet_curves.png",
+      "options": [
+        "Chỉ làm việc được khi V_GS < 0 (suy giảm)",
+        "Chỉ làm việc được khi V_GS > V_GS(th) (tăng cường)",
+        "Chỉ dẫn điện được khi V_GS bằng đúng 0 V",
+        "Cả chế độ suy giảm (V_GS < 0) và tăng cường (V_GS > 0)"
+      ],
+      "answer_index": 3,
+      "explanation": "Nhờ lớp oxit cách điện ở Gate, D-MOSFET kênh n hoạt động được ở cả V_GS < 0 (giảm I_D dưới I_DSS) lẫn V_GS > 0 (tăng I_D trên I_DSS).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q09",
+      "level": "nhan_biet",
+      "topic": "E-MOSFET (kênh gián đoạn)",
+      "slide_ref": "Buổi 05, tr. 36–40",
+      "question": "Quan sát Hình 5.1, điều kiện để E-MOSFET kênh n (enhancement-type) bắt đầu dẫn điện là gì?",
+      "image": "../hinh/ch05_fet_curves.png",
+      "options": [
+        "V_GS > V_GS(th) (điện áp ngưỡng dương)",
+        "V_GS < 0 V (phân cực nghịch giống JFET)",
+        "V_GS = 0 V (phân cực zero-bias)",
+        "V_GS < −V_P (dưới điện áp thắt kênh)"
+      ],
+      "answer_index": 0,
+      "explanation": "E-MOSFET có kênh gián đoạn (tắt sẵn ở V_GS = 0) và chỉ tạo kênh dẫn khi V_GS vượt qua điện áp ngưỡng V_GS(th).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q10",
+      "level": "nhan_biet",
+      "topic": "Phân cực Zero-bias cho D-MOSFET",
+      "slide_ref": "Buổi 05, tr. 35",
+      "question": "Khi phân cực Zero-bias cho D-MOSFET (nối cực Gate xuống mass với V_GS = 0), dòng máng I_D có giá trị bằng gì?",
+      "image": null,
+      "options": [
+        "I_D = 0 mA",
+        "I_D = I_DSS",
+        "I_D = 2 · I_DSS",
+        "I_D = I_DSS / 2"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo phương trình Shockley, khi V_GS = 0 thì I_D = I_DSS(1 − 0)² = I_DSS.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q11",
+      "level": "nhan_biet",
+      "topic": "Đơn vị của độ hỗ dẫn g_m",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Đơn vị đo chuẩn của độ hỗ dẫn (transconductance) g_m của FET là gì?",
+      "image": null,
+      "options": [
+        "Ohm (Ω) hoặc kΩ",
+        "Farad (F) hoặc µF",
+        "Siemens (S) hoặc mS",
+        "Volt (V) hoặc mV"
+      ],
+      "answer_index": 2,
+      "explanation": "Độ hỗ dẫn g_m = ΔI_D / ΔV_GS có đơn vị là A/V, tức Siemens (S) hoặc mS (mA/V).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q12",
+      "level": "nhan_biet",
+      "topic": "Phương trình dòng điện E-MOSFET",
+      "slide_ref": "Buổi 05, tr. 38–40",
+      "question": "Biểu thức tính dòng máng I_D của E-MOSFET (khi V_GS > V_GS(th)) là công thức nào?",
+      "image": null,
+      "options": [
+        "I_D = I_DSS · (1 − V_GS / V_GS(off))²",
+        "I_D = g_m0 · (V_GS − V_GS(th))",
+        "I_D = β_DC · I_G",
+        "I_D = K · (V_GS − V_GS(th))²"
+      ],
+      "answer_index": 3,
+      "explanation": "E-MOSFET không có I_DSS và không dùng phương trình Shockley; dòng máng được tính bằng I_D = K(V_GS − V_GS(th))².",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c05_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Phương trình Shockley tại V_GS = 0.5·V_GS(off)",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Một JFET kênh n có I_DSS = 12 mA và V_GS(off) = −4 V. Khi V_GS = −2 V thì dòng I_D bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "3.0 mA",
+        "6.0 mA",
+        "9.0 mA",
+        "1.5 mA"
+      ],
+      "answer_index": 0,
+      "explanation": "I_D = I_DSS · (1 − V_GS / V_GS(off))² = 12 × (1 − (−2)/(−4))² = 12 × (0.5)² = 3.0 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Tính g_m0 của JFET",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Cho JFET có I_DSS = 10 mA và V_GS(off) = −4 V. Giá trị độ hỗ dẫn cực đại g_m0 (tại V_GS = 0) bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "2.5 mS",
+        "5.0 mS",
+        "10.0 mS",
+        "1.25 mS"
+      ],
+      "answer_index": 1,
+      "explanation": "Áp dụng g_m0 = 2 · I_DSS / |V_GS(off)| = (2 × 10) / 4 = 5.0 mS.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Tính g_m tại điểm làm việc",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Với JFET có g_m0 = 5.0 mS và V_GS(off) = −4 V, khi V_GS = −1 V thì độ hỗ dẫn g_m bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "1.25 mS",
+        "2.50 mS",
+        "3.75 mS",
+        "5.00 mS"
+      ],
+      "answer_index": 2,
+      "explanation": "g_m = g_m0 · (1 − V_GS / V_GS(off)) = 5.0 × (1 − (−1)/(−4)) = 5.0 × 0.75 = 3.75 mS.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Tính độ lợi áp A_v tầng CS",
+      "slide_ref": "Buổi 06, Bài 3",
+      "question": "Một tầng khuếch đại JFET mắc CS đơn giản (không tải, bỏ qua r_d) có g_m = 3.75 mS và R_D = 1.5 kΩ. Độ lợi áp A_v bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "+5.625",
+        "−2.500",
+        "−3.750",
+        "−5.625"
+      ],
+      "answer_index": 3,
+      "explanation": "Độ lợi điện áp tầng CS đơn giản là A_v = −g_m · R_D = −(3.75 mS) × (1.5 kΩ) = −5.625.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Tìm hằng số K của E-MOSFET",
+      "slide_ref": "Buổi 05, tr. 39",
+      "question": "Một E-MOSFET có V_GS(th) = 2 V và đạt I_D(on) = 200 mA tại V_GS = 4 V. Hằng số dẫn K của linh kiện là bao nhiêu?",
+      "image": null,
+      "options": [
+        "50 mA/V²",
+        "100 mA/V²",
+        "25 mA/V²",
+        "12.5 mA/V²"
+      ],
+      "answer_index": 0,
+      "explanation": "K = I_D(on) / (V_GS − V_GS(th))² = 200 / (4 − 2)² = 200 / 4 = 50 mA/V².",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Tính I_D của E-MOSFET",
+      "slide_ref": "Buổi 05, tr. 39",
+      "question": "Dùng lại E-MOSFET trên (K = 50 mA/V², V_GS(th) = 2 V). Khi V_GS = 3 V thì dòng máng I_D bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "100 mA",
+        "50 mA",
+        "25 mA",
+        "150 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "I_D = K · (V_GS − V_GS(th))² = 50 × (3 − 2)² = 50 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Tìm I_DSS từ đặc tuyến truyền đạt",
+      "slide_ref": "Buổi 05, tr. 20–21",
+      "question": "Một JFET kênh n có V_GS(off) = −4 V. Trên đặc tuyến truyền đạt đo được I_D = 2.0 mA tại V_GS = −2 V. Giá trị I_DSS là bao nhiêu?",
+      "image": "../hinh/ch05_fet_curves.png",
+      "options": [
+        "4.0 mA",
+        "6.0 mA",
+        "8.0 mA",
+        "16.0 mA"
+      ],
+      "answer_index": 2,
+      "explanation": "Từ I_D = I_DSS(1 − (−2)/(−4))² = I_DSS × 0.25, suy ra I_DSS = 2.0 / 0.25 = 8.0 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q20",
+      "level": "hieu_ap_dung",
+      "topic": "D-MOSFET ở chế độ tăng cường",
+      "slide_ref": "Buổi 05, tr. 33–35",
+      "question": "Một D-MOSFET kênh n có I_DSS = 8 mA và V_GS(off) = −4 V. Nếu cấp V_GS = +1 V (chế độ tăng cường), dòng I_D bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "4.5 mA",
+        "8.0 mA",
+        "10.0 mA",
+        "12.5 mA"
+      ],
+      "answer_index": 3,
+      "explanation": "Áp dụng Shockley: I_D = 8 × (1 − 1/(−4))² = 8 × (1.25)² = 8 × 1.5625 = 12.5 mA (> I_DSS).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Tự phân cực JFET — tính V_GS",
+      "slide_ref": "Buổi 05, tr. 24–27",
+      "question": "Trong mạch tự phân cực (self-bias) JFET có R_S = 500 Ω và dòng I_D = 4 mA, điện áp V_GS bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−2.0 V",
+        "+2.0 V",
+        "−0.5 V",
+        "0.0 V"
+      ],
+      "answer_index": 0,
+      "explanation": "Vì I_G = 0 nên V_G = 0 V, V_S = I_D · R_S = 4 mA × 500 Ω = 2.0 V. Suy ra V_GS = V_G − V_S = −2.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Đổi V_P sang V_GS(off) và tính I_D",
+      "slide_ref": "Buổi 06, Bài 1",
+      "question": "Cho JFET kênh n có I_DSS = 1.65 mA, V_Po = 2 V và điều kiện V_GS + V_Po = 0.63 V. Giá trị V_GS và I_D xấp xỉ là gì?",
+      "image": null,
+      "options": [
+        "−0.63 V và 0.77 mA",
+        "−1.37 V và 0.164 mA",
+        "−1.37 V và 0.520 mA",
+        "−0.63 V và 0.164 mA"
+      ],
+      "answer_index": 1,
+      "explanation": "V_GS = 0.63 − 2.0 = −1.37 V và V_GS(off) = −2.0 V. I_D = 1.65 × (1 − (−1.37)/(−2.0))² = 1.65 × (0.315)² ≈ 0.164 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_DS mạch tự phân cực JFET",
+      "slide_ref": "Buổi 05, tr. 24–27",
+      "question": "Mạch tự phân cực JFET có V_DD = 15 V, R_D = 2.2 kΩ, R_S = 500 Ω và I_D = 3 mA. Điện áp V_DS bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "8.4 V",
+        "13.5 V",
+        "6.9 V",
+        "4.5 V"
+      ],
+      "answer_index": 2,
+      "explanation": "V_DS = V_DD − I_D(R_D + R_S) = 15 − 3 mA × (2.2 + 0.5) kΩ = 15 − 8.1 = 6.9 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_G mạch cầu chia áp JFET",
+      "slide_ref": "Buổi 05, tr. 28–31",
+      "question": "Mạch phân cực cầu chia áp JFET có V_DD = 16 V, R1 = 1.2 MΩ, R2 = 400 kΩ. Điện áp tại cực cổng V_G bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "12.0 V",
+        "8.0 V",
+        "2.0 V",
+        "4.0 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Vì I_G = 0 nên áp V_G tuân theo chia áp lý tưởng: V_G = 16 × 0.4 / (1.2 + 0.4) = 4.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q25",
+      "level": "van_dung",
+      "topic": "Phân cực cố định JFET — điểm Q",
+      "slide_ref": "Buổi 06, Bài 3",
+      "question": "Mạch phân cực cố định JFET có I_DSS = 10 mA, V_GS(off) = −4 V, V_GG = −1 V, V_DD = 15 V, R_D = 1.5 kΩ. Tọa độ điểm tĩnh Q (I_DQ, V_DSQ) là gì?",
+      "image": null,
+      "options": [
+        "5.625 mA và 6.56 V",
+        "7.500 mA và 3.75 V",
+        "5.625 mA và 8.44 V",
+        "2.500 mA và 11.25 V"
+      ],
+      "answer_index": 0,
+      "explanation": "V_GSQ = −1 V → I_DQ = 10 × (1 − 1/4)² = 5.625 mA → V_DSQ = 15 − 5.625 × 1.5 = 6.5625 ≈ 6.56 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q26",
+      "level": "van_dung",
+      "topic": "Độ hỗ dẫn g_m bài tập Buổi 06",
+      "slide_ref": "Buổi 06, Bài 1",
+      "question": "Với JFET kênh n có I_DSS = 1.65 mA, V_Po = 2 V và V_GS = −1.37 V, giá trị g_m0 và g_m xấp xỉ lần lượt là bao nhiêu?",
+      "image": null,
+      "options": [
+        "3.30 mS và 1.04 mS",
+        "1.65 mS và 0.520 mS",
+        "1.65 mS và 1.13 mS",
+        "0.825 mS và 0.260 mS"
+      ],
+      "answer_index": 1,
+      "explanation": "g_m0 = (2 × 1.65) / 2 = 1.65 mS. Suy ra g_m = 1.65 × (1 − (−1.37)/(−2.0)) = 1.65 × 0.315 ≈ 0.520 mS.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q27",
+      "level": "van_dung",
+      "topic": "Phân cực cầu chia áp JFET — tìm V_GS",
+      "slide_ref": "Buổi 05, tr. 28–31",
+      "question": "Mạch cầu chia áp JFET có V_G = 4 V, R_S = 2 kΩ và đo được I_D = 2.5 mA. Giá trị V_S và V_GS lần lượt bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "2.5 V và +1.5 V",
+        "5.0 V và +1.0 V",
+        "5.0 V và −1.0 V",
+        "4.0 V và 0.0 V"
+      ],
+      "answer_index": 2,
+      "explanation": "V_S = I_D · R_S = 2.5 mA × 2 kΩ = 5.0 V. Suy ra V_GS = V_G − V_S = 4.0 − 5.0 = −1.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q28",
+      "level": "van_dung",
+      "topic": "Tìm V_GS từ dòng I_D đã biết",
+      "slide_ref": "Buổi 05, tr. 21",
+      "question": "Một JFET kênh n có I_DSS = 16 mA và V_GS(off) = −4 V. Để dòng máng đạt I_D = 4 mA thì điện áp V_GS phải bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−1.0 V",
+        "−3.0 V",
+        "−4.0 V",
+        "−2.0 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Từ I_D / I_DSS = 4 / 16 = 0.25, khai căn được 1 − V_GS / (−4) = 0.5 → V_GS / (−4) = 0.5 → V_GS = −2.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q29",
+      "level": "van_dung",
+      "topic": "Phân cực Drain-feedback cho E-MOSFET",
+      "slide_ref": "Buổi 05, tr. 38–40",
+      "question": "Mạch Drain-feedback dùng E-MOSFET (V_GS = V_DS) có V_DD = 12 V, R_D = 2 kΩ và I_D = 4 mA. Giá trị V_GS và V_DS là bao nhiêu?",
+      "image": null,
+      "options": [
+        "4 V và 4 V",
+        "8 V và 8 V",
+        "6 V và 6 V",
+        "12 V và 4 V"
+      ],
+      "answer_index": 0,
+      "explanation": "Trong mạch Drain-feedback, cực G nối với D (I_G = 0) nên V_GS = V_DS = V_DD − I_D · R_D = 12 − 4 × 2 = 4 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c05_q30",
+      "level": "van_dung",
+      "topic": "Độ lợi áp CS khi có tải ngoài R_L",
+      "slide_ref": "Buổi 05, tr. 21; Buổi 06",
+      "question": "Tầng khuếch đại JFET mắc CS có g_m = 4 mS, R_D = 3 kΩ ghép tải R_L = 3 kΩ qua tụ liên lạc. Độ lợi điện áp A_v bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "−12.0",
+        "−6.0",
+        "−3.0",
+        "−24.0"
+      ],
+      "answer_index": 1,
+      "explanation": "Trở kháng ra xoay chiều Z_o = R_D // R_L = 3 // 3 = 1.5 kΩ. Độ lợi áp A_v = −g_m · Z_o = −4 mS × 1.5 kΩ = −6.0.",
+      "verified_by_script": true
+    }
+  ]
+}

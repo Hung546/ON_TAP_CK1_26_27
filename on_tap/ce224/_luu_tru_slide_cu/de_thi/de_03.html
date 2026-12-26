@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Đề luyện thi số 03 — CE224</title>
+  <style>
+    :root {
+      --bg: #f6f8fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb;
+      --primary: #2563eb; --primary-soft: #eff6ff;
+      --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2;
+      --warn: #b45309; --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 940px; margin: 0 auto; padding: 20px 16px 64px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .disclaimer { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: 0.8rem; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(246, 248, 251, 0.96);
+      backdrop-filter: blur(6px); padding: 10px 0; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 5px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+    .timer.low { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .score-banner { background: var(--ok-bg); border: 1px solid var(--ok); color: var(--ok); padding: 14px 18px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; }
+    h2.section-title { margin: 26px 0 12px; font-size: 1.15rem; border-left: 4px solid var(--primary); padding-left: 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-head { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 500; display: flex; gap: 10px;
+    }
+    .opt-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .explain, .essay-sol { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f8fafc; border-left: 4px solid var(--primary); font-size: 0.92rem; }
+    table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    table.rubric th, table.rubric td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    table.rubric th { background: #f1f5f9; }
+    textarea { width: 100%; min-height: 90px; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a class="back" href="../../index.html">← Về trang chủ ôn tập</a></p>
+    <header>
+      <div class="disclaimer" id="disclaimer"></div>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="timer" id="timer">00:00</div>
+      <div class="controls">
+        <button id="btnPause">Tạm dừng</button>
+        <button id="btnSubmit" class="primary">Nộp bài</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner" style="display:none;"></div>
+
+    <h2 class="section-title" id="mcHeading">Phần I — Trắc nghiệm</h2>
+    <main id="mcList"></main>
+
+    <h2 class="section-title" id="essayHeading">Phần II — Tự luận</h2>
+    <section id="essayList"></section>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "Thiết kế hệ thống nhúng", "exam_id": "de_03", "title": "Đề luyện thi số 03 — CE224", "disclaimer": "Đề luyện tập do AI biên soạn", "duration_minutes": 90, "mc_points": 6, "essay_points": 4}, "multiple_choice": [{"id": "ce224_d03_q01", "level": "nhan_biet", "topic": "Hệ thống thời gian thực (Ch.1)", "slide_ref": "Tuần 1, s5-s7", "question": "Sự khác biệt cốt lõi giữa hệ thống thời gian thực cứng (hard real-time) và thời gian thực mềm (soft real-time) là gì?", "image": null, "options": ["Hard real-time luôn chạy nhanh hơn và dùng CPU có nhiều lõi hơn", "Trễ hạn trong hard real-time gây lỗi hệ thống nghiêm trọng", "Soft real-time không bao giờ sử dụng cơ chế ngắt phần cứng", "Hard real-time chỉ dùng được cho các thiết bị chạy bằng pin"], "answer_index": 1, "explanation": "Trong hệ thống hard real-time, việc bỏ lỡ deadline dù chỉ một lần cũng làm hỏng nhiệm vụ hoặc gây nguy hiểm (như túi khí ô tô, phanh ABS). Với soft real-time, trễ hạn chỉ làm giảm chất lượng dịch vụ chứ không gây thảm họa.", "verified_by_script": false}, {"id": "ce224_d03_q02", "level": "hieu_ap_dung", "topic": "Bộ chuyển đổi ADC (Ch.1)", "slide_ref": "Tuần 1, s17-s20", "question": "Một bộ ADC 12-bit trên STM32F407 sử dụng điện áp tham chiếu Vref = 3,3 V. Độ phân giải (1 LSB) xấp xỉ bao nhiêu mV?", "image": null, "options": ["0,81 mV", "1,61 mV", "3,22 mV", "0,40 mV"], "answer_index": 0, "explanation": "Số mức lượng tử của ADC 12-bit là 2^12 = 4096. Do đó độ phân giải 1 LSB = Vref / 4096 = 3,3 / 4096 ≈ 0,000806 V ≈ 0,81 mV.", "verified_by_script": true}, {"id": "ce224_d03_q03", "level": "nhan_biet", "topic": "Polling vs Interrupt (Ch.1)", "slide_ref": "Tuần 1, s28-s30", "question": "Khi nào kỹ thuật thăm dò (polling) thường phù hợp hơn so với dùng ngắt (interrupt)?", "image": null, "options": ["Khi CPU cần ở chế độ ngủ tiết kiệm điện tối đa", "Khi có nhiều sự kiện khẩn cấp xảy ra ngẫu nhiên", "Khi thiết bị cần phản hồi cực nhanh và đơn nhiệm", "Khi cần độ trễ phản hồi cố định cho nhiều ngoại vi"], "answer_index": 2, "explanation": "Polling đơn giản, không tốn chi phí lưu/khôi phục ngữ cảnh (context switch overhead), phù hợp với hệ thống đơn giản chỉ chờ một sự kiện rất nhanh hoặc không yêu cầu tiết kiệm năng lượng.", "verified_by_script": false}, {"id": "ce224_d03_q04", "level": "nhan_biet", "topic": "Pipeline Cortex-M4 (Ch.3)", "slide_ref": "Tuần 3, s12-s15", "question": "Đường ống lệnh (pipeline) cơ bản của lõi ARM Cortex-M4 gồm 3 tầng theo thứ tự nào?", "image": null, "options": ["Decode → Fetch → Execute", "Fetch → Execute → Writeback", "Fetch → Memory → Decode", "Fetch → Decode → Execute"], "answer_index": 3, "explanation": "Pipeline 3 tầng của Cortex-M4 lần lượt gồm: Fetch (nạp lệnh), Decode (giải mã lệnh) và Execute (thực thi lệnh).", "verified_by_script": false}, {"id": "ce224_d03_q05", "level": "hieu_ap_dung", "topic": "Ánh xạ Cache Direct-Mapped (Ch.3)", "slide_ref": "Tuần 3, s30-s34", "question": "Một bộ nhớ cache ánh xạ trực tiếp (direct-mapped) có dung lượng dữ liệu 16 KB, kích thước mỗi dòng 32 byte, dùng địa chỉ 32-bit. Số bit của (Tag, Index, Offset) lần lượt là?", "image": null, "options": ["(18, 9, 5)", "(19, 8, 5)", "(17, 10, 5)", "(18, 8, 6)"], "answer_index": 0, "explanation": "Kích thước block 32 B = 2^5 nên Offset = 5 bit. Số dòng cache = 16 KB / 32 B = 512 = 2^9 nên Index = 9 bit. Tag = 32 - 9 - 5 = 18 bit.", "verified_by_script": true}, {"id": "ce224_d03_q06", "level": "van_dung", "topic": "ART Accelerator STM32F407 (Ch.3)", "slide_ref": "Tuần 3, s42-s44", "question": "Trên STM32F407 chạy ở 168 MHz, ART Accelerator giúp giảm phạt wait-state khi đọc bộ nhớ Flash bằng cơ chế nào?", "image": null, "options": ["Tăng xung nhịp bus Flash lên gấp đôi tần số CPU", "Đọc song song dòng 128-bit kết hợp prefetch và cache nhỏ", "Sao chép toàn bộ chương trình từ Flash sang SRAM lúc boot", "Tắt hoàn toàn đường ống lệnh để tránh xung đột dữ liệu"], "answer_index": 1, "explanation": "ART Accelerator đọc Flash theo bề rộng 128-bit mỗi lần truy cập (chứa nhiều lệnh Thumb-2 16/32-bit) kết hợp bộ đệm prefetch, instruction cache (64 dòng) và data cache (8 dòng), đạt hiệu năng gần như 0 wait-state.", "verified_by_script": false}, {"id": "ce224_d03_q07", "level": "nhan_biet", "topic": "So sánh SRAM và DRAM (Ch.4)", "slide_ref": "Tuần 4, s22-s25", "question": "Vì sao SRAM thường được chọn làm bộ nhớ trong chip (on-chip) và cache thay vì DRAM?", "image": null, "options": ["SRAM có mật độ lưu trữ cao hơn DRAM trên cùng diện tích", "SRAM giữ được dữ liệu ngay cả khi ngắt hoàn toàn nguồn điện", "SRAM nhanh hơn và không cần chu kỳ làm tươi (refresh)", "SRAM có giá thành mỗi bit thấp hơn nhiều so với DRAM"], "answer_index": 2, "explanation": "SRAM dùng mạch flip-flop (thường 6 transistor/cell) nên truy cập rất nhanh và không cần refresh định kỳ như tụ điện trong DRAM, đổi lại tốn diện tích và đắt hơn.", "verified_by_script": false}, {"id": "ce224_d03_q08", "level": "hieu_ap_dung", "topic": "Cấu hình GPIO Open-Drain (Ch.4)", "slide_ref": "Tuần 4, s30-s33", "question": "Khi cấu hình chân GPIO ở chế độ Open-Drain (ví dụ cho bus I2C), muốn xuất mức logic cao (1) thì cần thành phần nào bên ngoài?", "image": null, "options": ["Tụ điện lọc nhiễu nối tiếp với đường tín hiệu", "Diode Zener ghim áp về mức điện áp âm", "Cuộn cảm nối song song với nguồn cấp VDD", "Điện trở kéo lên (pull-up resistor) nối với VDD"], "answer_index": 3, "explanation": "Mạch Open-Drain chỉ có transistor kéo xuống đất (kéo mức 0). Khi xuất mức 1, ngõ ra thả nổi (high-Z) nên bắt buộc có điện trở kéo lên (pull-up) nối về VDD để tạo mức logic cao.", "verified_by_script": false}, {"id": "ce224_d03_q09", "level": "nhan_biet", "topic": "Chu kỳ Bus & Wait State (Ch.4)", "slide_ref": "Tuần 4, s5-s8", "question": "Chức năng của tín hiệu \"wait state\" (chu kỳ chờ) trong giao tiếp bus giữa CPU và bộ nhớ chậm là gì?", "image": null, "options": ["Kéo dài chu kỳ bus để bộ nhớ kịp cung cấp dữ liệu", "Báo hiệu cho CPU chuyển sang chế độ tiết kiệm điện", "Tăng độ rộng bus địa chỉ từ 16-bit lên 32-bit", "Khóa quyền truy cập bus của bộ điều khiển DMA"], "answer_index": 0, "explanation": "Wait state chèn thêm các chu kỳ xung nhịp vào giao dịch bus khi thiết bị nhớ hoặc ngoại vi chưa sẵn sàng trả dữ liệu, tránh CPU đọc sai giá trị.", "verified_by_script": false}, {"id": "ce224_d03_q10", "level": "nhan_biet", "topic": "DFG và CDFG (Ch.5)", "slide_ref": "Tuần 5, s4-s7", "question": "Đồ thị luồng dữ liệu điều khiển (CDFG) mở rộng đồ thị luồng dữ liệu (DFG) bằng cách bổ sung yếu tố nào?", "image": null, "options": ["Sơ đồ chân kết nối vật lý của vi điều khiển", "Các nút quyết định và cạnh điều khiển rẽ nhánh", "Danh sách địa chỉ các thanh ghi ngoại vi I/O", "Biểu đồ mức tiêu thụ dòng điện theo thời gian"], "answer_index": 1, "explanation": "DFG chỉ biểu diễn sự phụ thuộc dữ liệu trong một khối cơ bản (basic block), còn CDFG bổ sung luồng điều khiển (if/else, vòng lặp) bằng các nút điều kiện và cạnh chuyển khối.", "verified_by_script": false}, {"id": "ce224_d03_q11", "level": "hieu_ap_dung", "topic": "Căn chỉnh bộ nhớ C (Ch.5)", "slide_ref": "Tuần 5, s18-s21", "question": "Trên ARM 32-bit với căn chỉnh tự nhiên (natural alignment), kích thước `sizeof(struct S)` của `struct S { char a; int b; char c; short d; };` là bao nhiêu byte?", "image": null, "options": ["8 byte", "10 byte", "12 byte", "16 byte"], "answer_index": 2, "explanation": "`a` tại offset 0 (1 byte), đệm 3 byte (offset 1..3), `b` tại offset 4..7 (4 byte), `c` tại offset 8 (1 byte), đệm 1 byte (offset 9), `d` tại offset 10..11 (2 byte). Tổng kích thước là 12 byte (bội số của alignment lớn nhất là 4).", "verified_by_script": true}, {"id": "ce224_d03_q12", "level": "van_dung", "topic": "Từ khóa volatile trong C (Ch.5)", "slide_ref": "Tuần 5, s24-s26", "question": "Nếu một biến cờ `flag` được cập nhật trong ngắt (ISR) và kiểm tra liên tục trong `while (!flag);` mà quên khai báo `volatile`, lỗi gì dễ xảy ra ở mức tối ưu `-O2`?", "image": null, "options": ["Trình liên kết báo lỗi thiếu vùng nhớ stack", "Chương trình tự động nhảy vào chế độ Sleep", "CPU xóa sạch dữ liệu nằm trong vùng nhớ Flash", "Trình biên dịch giữ biến trong thanh ghi gây lặp vô hạn"], "answer_index": 3, "explanation": "Không có `volatile`, trình biên dịch cho rằng luồng chính không sửa `flag` nên tối ưu hóa bằng cách đọc giá trị vào thanh ghi một lần rồi kiểm tra lặp lại, khiến chương trình không thấy thay đổi từ ISR.", "verified_by_script": false}, {"id": "ce224_d03_q13", "level": "nhan_biet", "topic": "Con trỏ ngăn xếp MSP/PSP (Ch.6)", "slide_ref": "Tuần 6, s16-s18", "question": "Trong FreeRTOS chạy trên ARM Cortex-M4, hai con trỏ ngăn xếp MSP và PSP thường được phân vai như thế nào?", "image": null, "options": ["MSP cho kernel và ngắt, PSP cho các task người dùng", "MSP cho phép tính dấu phẩy động, PSP cho số nguyên", "MSP cho bộ nhớ Flash, PSP cho bộ nhớ SRAM ngoài", "MSP cho giao tiếp UART, PSP cho giao tiếp SPI"], "answer_index": 0, "explanation": "Cortex-M4 tách biệt MSP (Main Stack Pointer) cho Handler mode (ngắt, exception, kernel) và PSP (Process Stack Pointer) cho Thread mode (các task ứng dụng), giúp cách ly và quản lý stack an toàn hơn.", "verified_by_script": false}, {"id": "ce224_d03_q14", "level": "hieu_ap_dung", "topic": "Định thời EDF (Ch.6)", "slide_ref": "Tuần 6, s28-s30", "question": "Một hệ thống đơn lõi chạy 3 tác vụ tuần hoàn (C, T) gồm T1(1, 4), T2(2, 5), T3(3, 10) với deadline D = T. Tổng độ sử dụng CPU (U) và kết luận theo định thời EDF là gì?", "image": null, "options": ["U = 0,85, không khả định thời", "U = 0,95, khả định thời theo EDF", "U = 1,05, không khả định thời", "U = 0,75, khả định thời theo EDF"], "answer_index": 1, "explanation": "Ta có U = 1/4 + 2/5 + 3/10 = 0,25 + 0,40 + 0,30 = 0,95. Với thuật toán EDF trên đơn lõi khi D = T, điều kiện cần và đủ để khả định thời là U ≤ 1, nên hệ thống khả định thời.", "verified_by_script": true}, {"id": "ce224_d03_q15", "level": "van_dung", "topic": "Mutex vs Binary Semaphore (Ch.6)", "slide_ref": "Tuần 6, s22-s24, s33", "question": "Vì sao khi bảo vệ tài nguyên dùng chung giữa các task có mức ưu tiên khác nhau, Mutex thường được ưu tiên hơn Binary Semaphore?", "image": null, "options": ["Mutex cho phép nhiều task cùng ghi vào một biến", "Mutex không bao giờ gây ra tình trạng chờ đợi", "Mutex hỗ trợ cơ chế kế thừa ưu tiên (priority inheritance)", "Binary Semaphore không thể sử dụng trong FreeRTOS"], "answer_index": 2, "explanation": "Mutex có khái niệm quyền sở hữu (ownership) và hỗ trợ kế thừa ưu tiên, giúp giảm thiểu hiện tượng đảo ngược ưu tiên (priority inversion) khi task ưu tiên cao phải chờ task ưu tiên thấp giữ khóa.", "verified_by_script": false}, {"id": "ce224_d03_q16", "level": "hieu_ap_dung", "topic": "Định luật Amdahl (Ch.7)", "slide_ref": "Tuần 7, s6-s9", "question": "Một chương trình có 80% thời gian chạy có thể song song hóa hoàn toàn. Theo định luật Amdahl, hệ số tăng tốc (speedup) khi chạy trên 4 lõi là bao nhiêu?", "image": null, "options": ["2,00 lần", "3,20 lần", "4,00 lần", "2,50 lần"], "answer_index": 3, "explanation": "Áp dụng S(N) = 1 / ((1 - p) + p/N) với p = 0,8 và N = 4: S(4) = 1 / (0,2 + 0,8/4) = 1 / (0,2 + 0,2) = 1 / 0,4 = 2,50 lần.", "verified_by_script": true}, {"id": "ce224_d03_q17", "level": "nhan_biet", "topic": "Giao thức nhất quán Cache MESI (Ch.7)", "slide_ref": "Tuần 7, s20-s23", "question": "Trong giao thức nhất quán cache MESI, trạng thái E (Exclusive) biểu thị điều gì cho một dòng cache?", "image": null, "options": ["Dữ liệu sạch, giống RAM và chỉ có ở cache hiện tại", "Dữ liệu đã bị sửa đổi và khác với bộ nhớ chính", "Dữ liệu không còn hợp lệ và cần phải nạp lại mới", "Dữ liệu đang được nhiều lõi cùng giữ bản sao sạch"], "answer_index": 0, "explanation": "Trạng thái Exclusive (E) cho biết dòng cache chỉ tồn tại duy nhất trong cache của lõi này và nội dung vẫn khớp (sạch) với bộ nhớ chính. Nếu lõi ghi vào dòng này, nó chuyển sang Modified (M) mà không cần phát tín hiệu hủy bản sao.", "verified_by_script": false}, {"id": "ce224_d03_q18", "level": "van_dung", "topic": "Bất thường Richard / Graham (Ch.7)", "slide_ref": "Tuần 7, s28-s31", "question": "Nội dung chính của bất thường Richard (Graham's anomalies) trong định thời đa lõi có ràng buộc phụ thuộc là gì?", "image": null, "options": ["Tăng tốc độ bộ nhớ luôn làm tăng gấp đôi thời gian chạy", "Tăng số lõi hoặc giảm thời gian tác vụ có thể làm trễ tổng thể", "Các tác vụ độc lập không thể chạy song song trên 2 lõi", "Thuật toán EDF luôn tối ưu hơn trên mọi hệ đa lõi"], "answer_index": 1, "explanation": "Trong định thời danh sách (list scheduling) tham lam trên đa lõi với ràng buộc thứ tự, việc nới lỏng tài nguyên (tăng số lõi, giảm thời gian thực thi hoặc bớt cạnh phụ thuộc) đôi khi làm thay đổi thứ tự gán tác vụ và khiến tổng thời gian hoàn thành (makespan) tăng lên.", "verified_by_script": false}, {"id": "ce224_d03_q19", "level": "hieu_ap_dung", "topic": "Truyền thông UART (Ch.8)", "slide_ref": "Tuần 8, s12-s15", "question": "Với cấu hình UART 8N1 (1 start, 8 data, 1 stop) ở tốc độ baud 115200 bps, thời gian cần thiết để truyền liên tục 288 byte dữ liệu là bao nhiêu?", "image": null, "options": ["12,5 ms", "20,0 ms", "25,0 ms", "50,0 ms"], "answer_index": 2, "explanation": "Mỗi byte theo chuẩn 8N1 cần 10 bit khung truyền. Tổng số bit = 288 × 10 = 2880 bit. Thời gian truyền = 2880 / 115200 = 0,025 s = 25,0 ms.", "verified_by_script": true}, {"id": "ce224_d03_q20", "level": "nhan_biet", "topic": "Giao tiếp SPI đa slave (Ch.8)", "slide_ref": "Tuần 8, s16-s19", "question": "Khi một vi điều khiển master kết nối với 4 thiết bị slave qua bus SPI theo kiểu song song độc lập, master cần tối thiểu bao nhiêu chân tín hiệu?", "image": null, "options": ["4 chân (SCK, MOSI, MISO và 1 CS chung)", "5 chân (SCK, MOSI, MISO và 2 chân địa chỉ)", "6 chân (2 cặp dây SDA/SCL riêng biệt)", "7 chân (SCK, MOSI, MISO và 4 chân CS riêng)"], "answer_index": 3, "explanation": "Ba đường SCK, MOSI, MISO dùng chung cho cả bus, nhưng mỗi slave cần một đường chọn chip (CS/SS) riêng biệt để master kích hoạt độc lập, nên tổng cộng là 3 + 4 = 7 chân.", "verified_by_script": false}, {"id": "ce224_d03_q21", "level": "hieu_ap_dung", "topic": "Phân xử bus CAN (Ch.8)", "slide_ref": "Tuần 8, s22-s25", "question": "Trên bus CAN, nếu hai nút bắt đầu truyền đồng thời với Arbitration ID (11-bit) lần lượt là `0x120` và `0x118`, nút nào thắng quyền truyền?", "image": null, "options": ["Nút có ID 0x118 vì gặp bit trội (0) sớm hơn", "Nút có ID 0x120 vì giá trị thập lục phân lớn hơn", "Cả hai nút cùng dừng và chờ ngẫu nhiên rồi truyền lại", "Cả hai khung truyền bị ghép nối lại thành một khung"], "answer_index": 0, "explanation": "CAN phân xử không phá hủy theo nguyên tắc bit 0 là trội (dominant), bit 1 là lặn (recessive). Do đó ID có giá trị số nhỏ hơn (`0x118` < `0x120`) sẽ xuất bit 0 sớm hơn và thắng quyền truyền.", "verified_by_script": false}, {"id": "ce224_d03_q22", "level": "nhan_biet", "topic": "Quy trình V-Model (Ch.9)", "slide_ref": "Tuần 9, s6-s8", "question": "Đặc điểm nổi bật của mô hình thiết kế V-model so với mô hình thác nước (Waterfall) truyền thống là gì?", "image": null, "options": ["Bỏ qua giai đoạn đặc tả yêu cầu để viết code ngay", "Gắn mỗi giai đoạn thiết kế với một cấp độ kiểm thử tương ứng", "Chỉ áp dụng được cho phần mềm máy tính cá nhân", "Cho phép thay đổi phần cứng miễn phí sau khi sản xuất"], "answer_index": 1, "explanation": "V-model nối mỗi pha phát triển bên nhánh trái (Requirements, System Design, Module Design) với một pha kiểm thử/xác minh tương ứng bên nhánh phải (Acceptance, Integration, Unit Testing).", "verified_by_script": false}, {"id": "ce224_d03_q23", "level": "hieu_ap_dung", "topic": "Máy trạng thái FSM Moore vs Mealy (Ch.9)", "slide_ref": "Tuần 9, s18-s21", "question": "Trong thiết kế máy trạng thái hữu hạn (FSM), ngõ ra của máy Moore khác máy Mealy ở điểm nào?", "image": null, "options": ["Ngõ ra Moore phụ thuộc trực tiếp vào cả trạng thái và ngõ vào", "Máy Moore luôn cần nhiều ngõ vào hơn máy Mealy", "Ngõ ra Moore chỉ phụ thuộc vào trạng thái hiện tại", "Máy Mealy không có khái niệm trạng thái khởi tạo ban đầu"], "answer_index": 2, "explanation": "Máy Moore xác định ngõ ra chỉ dựa trên trạng thái hiện tại (nên thường ổn định và ít glitch hơn), trong khi máy Mealy xác định ngõ ra dựa trên cả trạng thái hiện tại và tín hiệu ngõ vào.", "verified_by_script": false}, {"id": "ce224_d03_q24", "level": "van_dung", "topic": "Chống dội nút nhấn & Hysteresis (Ch.9)", "slide_ref": "Tuần 9, s24-s27", "question": "Bộ điều nhiệt (thermostat) sử dụng hai ngưỡng nhiệt độ bật/tắt khác nhau (hysteresis) nhằm mục đích chính gì?", "image": null, "options": ["Giảm sai số tĩnh của cảm biến nhiệt độ về 0 °C", "Tăng công suất làm nóng tối đa của bộ gia nhiệt", "Chuyển đổi tín hiệu nhiệt độ từ tương tự sang UART", "Tránh hiện tượng bật/tắt liên tục quanh một ngưỡng duy nhất"], "answer_index": 3, "explanation": "Hysteresis tạo ra vùng trễ giữa ngưỡng bật (T_low) và ngưỡng tắt (T_high), ngăn cơ cấu chấp hành (rơ-le, máy nén) bị đóng/cắt liên tục do nhiễu hoặc dao động nhỏ quanh điểm đặt.", "verified_by_script": false}, {"id": "ce224_d03_q25", "level": "nhan_biet", "topic": "Phân loại bộ nhớ ROM (Ch.2)", "slide_ref": "Chương 2, tr.22–23", "question": "Điểm khác biệt chính khi xóa dữ liệu giữa bộ nhớ Flash và EEPROM là gì?", "image": null, "options": ["Flash xóa theo sector/block, EEPROM xóa từng byte", "Flash xóa bằng tia UV, EEPROM xóa bằng điện áp cao", "EEPROM chỉ nạp một lần duy nhất rồi không xóa được", "Flash mất toàn bộ dữ liệu ngay khi ngắt nguồn cung cấp"], "answer_index": 0, "explanation": "Cả EEPROM và Flash đều xóa bằng điện, nhưng EEPROM xóa linh hoạt từng byte còn Flash xóa theo sector/block nên nhanh và mật độ cao hơn.", "verified_by_script": false}, {"id": "ce224_d03_q26", "level": "hieu_ap_dung", "topic": "Không gian địa chỉ từ Address Bus (Ch.2)", "slide_ref": "Chương 2, tr.30", "question": "Với Address Bus rộng 22 bit và tổ chức bộ nhớ đánh địa chỉ theo byte, CPU có thể quản lý tối đa bao nhiêu MiB?", "image": null, "options": ["2 MiB", "4 MiB", "8 MiB", "16 MiB"], "answer_index": 1, "explanation": "Số ô nhớ = 2^22 = 4.194.304 byte = 4 MiB.", "verified_by_script": true}, {"id": "ce224_d03_q27", "level": "nhan_biet", "topic": "Đặc thù gỡ lỗi hệ thống nhúng (Ch.2)", "slide_ref": "Chương 2, tr.54–55", "question": "Trong kỹ thuật gỡ lỗi hệ thống nhúng, thuật ngữ 'Heisenbug' dùng để chỉ loại lỗi nào?", "image": null, "options": ["Lỗi cú pháp được trình biên dịch báo rõ số dòng", "Lỗi thiếu chân cấp nguồn khi thiết kế sơ đồ nguyên lý", "Lỗi khó lặp lại và có thể biến mất khi bật debugger", "Lỗi tràn bộ đệm luôn xảy ra đúng ở lần gọi đầu tiên"], "answer_index": 2, "explanation": "Heisenbug là lỗi xảy ra có vẻ ngẫu nhiên, khó tái hiện, đặc biệt dễ thay đổi hành vi khi gắn công cụ gỡ lỗi làm đổi timing.", "verified_by_script": false}, {"id": "ce224_d03_q28", "level": "van_dung", "topic": "Phân tích xung PWM (Ch.2)", "slide_ref": "Chương 2, tr.41–42", "question": "Một tín hiệu PWM có chu kỳ T = 10 ms và Duty Cycle D = 60%. Thời gian mức cao (Ton) và mức thấp (Toff) lần lượt là bao nhiêu?", "image": null, "options": ["4 ms và 6 ms", "5 ms và 5 ms", "3 ms và 7 ms", "6 ms và 4 ms"], "answer_index": 3, "explanation": "Ton = T × D = 10 × 0,6 = 6 ms. Thời gian mức thấp Toff = T − Ton = 10 − 6 = 4 ms.", "verified_by_script": true}, {"id": "ce224_d03_q29", "level": "hieu_ap_dung", "topic": "Độ phân giải ADC 12-bit (Ch.1)", "slide_ref": "Tuần 1, s17–s19", "question": "Một bộ ADC 12-bit có điện áp tham chiếu Vref = 3,3 V. Bước lượng tử hóa (LSB) của bộ ADC xấp xỉ bao nhiêu?", "image": null, "options": ["0,81 mV", "1,61 mV", "3,23 mV", "0,40 mV"], "answer_index": 0, "explanation": "LSB = 3,3 V / (2^12 − 1) = 3,3 / 4095 ≈ 0,000806 V ≈ 0,81 mV.", "verified_by_script": true}, {"id": "ce224_d03_q30", "level": "nhan_biet", "topic": "Kiến trúc CPU & Thanh ghi (Ch.3)", "slide_ref": "Tuần 3, s3–s8", "question": "Trên kiến trúc ARM Cortex-M4, thanh ghi nào giữ địa chỉ của lệnh tiếp theo sắp được thực thi?", "image": null, "options": ["SP (R13)", "PC (R15)", "LR (R14)", "PSR (Program Status Register)"], "answer_index": 1, "explanation": "Program Counter (PC, tức R15) luôn trỏ đến địa chỉ lệnh kế tiếp trong luồng thực thi.", "verified_by_script": false}, {"id": "ce224_d03_q31", "level": "hieu_ap_dung", "topic": "Cơ chế nhập xuất DMA vs Polling (Ch.3)", "slide_ref": "Tuần 3, s17–s22", "question": "Khi cần chuyển khối dữ liệu âm thanh lớn liên tục từ ADC sang bộ nhớ SRAM mà vẫn giữ CPU rảnh để lọc tín hiệu, nên chọn cơ chế nào?", "image": null, "options": ["Thăm dò liên tục (Polling) trong hàm main", "Chèn các lệnh trễ phần mềm delay giữa mỗi mẫu", "Dùng DMA chuyển trực tiếp theo yêu cầu từ ADC", "Tắt toàn bộ ngắt và đọc bằng vòng lặp while"], "answer_index": 2, "explanation": "DMA tự động chuyển từng mẫu từ ngoại vi ADC vào SRAM mà không làm CPU tốn chu kỳ sao chép từng byte.", "verified_by_script": false}, {"id": "ce224_d03_q32", "level": "hieu_ap_dung", "topic": "Tính điện trở hạn dòng LED (Ch.4)", "slide_ref": "Tuần 4, s24–s25", "question": "Một LED đỏ có điện áp thuận Vf = 2,0 V nối với chân GPIO 3,3 V qua điện trở R. Để dòng qua LED là 10 mA, giá trị R lý thuyết là bao nhiêu?", "image": null, "options": ["330 Ω", "200 Ω", "530 Ω", "130 Ω"], "answer_index": 3, "explanation": "Áp dụng định luật Ohm: R = (V_GPIO − Vf) / I = (3,3 − 2,0) / 0,01 = 1,3 / 0,01 = 130 Ω.", "verified_by_script": true}, {"id": "ce224_d03_q33", "level": "nhan_biet", "topic": "Phân biệt vùng nhớ STM32F407 (Ch.4)", "slide_ref": "Tuần 4, s17–s18", "question": "Trong bản đồ bộ nhớ 4 GB của STM32F407, dải địa chỉ 0x40000000 trở đi thường được ánh xạ cho thành phần nào?", "image": null, "options": ["Thanh ghi các khối ngoại vi (Peripherals)", "Bộ nhớ chương trình Flash khởi động chính", "Thanh ghi đa dụng bên trong lõi ARM", "Khe cắm thẻ nhớ mở rộng tốc độ cao"], "answer_index": 0, "explanation": "Theo ARM Cortex-M Memory Map, vùng từ 0x40000000 đến 0x5FFFFFFF dành cho thanh ghi ngoại vi theo kiểu memory-mapped I/O.", "verified_by_script": false}, {"id": "ce224_d03_q34", "level": "nhan_biet", "topic": "Kiểm thử đơn vị nhúng với Unity (Ch.5)", "slide_ref": "Tuần 5, s30–s34", "question": "Framework Unity thường được nhắc đến trong phát triển phần mềm C nhúng dùng để làm gì?", "image": null, "options": ["Tổng hợp sơ đồ mạch in PCB đa lớp tự động", "Chạy kiểm thử đơn vị (unit test) cho các hàm C", "Thay thế bộ biên dịch chéo arm-none-eabi-gcc", "Tạo giao diện đồ họa cảm ứng trực tiếp trên LCD"], "answer_index": 1, "explanation": "Unity là bộ khung unit test nhẹ viết bằng C, phù hợp để kiểm thử từng hàm/module trong dự án hệ thống nhúng.", "verified_by_script": false}, {"id": "ce224_d03_q35", "level": "hieu_ap_dung", "topic": "Kỹ thuật tránh đảo ngược ưu tiên (Ch.6)", "slide_ref": "Tuần 6, s35–s36", "question": "Cơ chế kế thừa ưu tiên (Priority Inheritance) giúp giải quyết vấn đề đảo ngược ưu tiên bằng cách nào?", "image": null, "options": ["Hủy bỏ tác vụ ưu tiên cao nếu mutex đang bận", "Tắt bộ lập lịch trong suốt thời gian chạy vòng lặp", "Tạm nâng ưu tiên tác vụ đang giữ khóa lên ngang tác vụ chờ", "Đảo ngược toàn bộ bảng ưu tiên của các tác vụ định kỳ"], "answer_index": 2, "explanation": "Khi tác vụ ưu tiên cao bị chặn bởi mutex, tác vụ ưu tiên thấp đang giữ mutex được tạm nâng ưu tiên để nhanh chóng giải phóng tài nguyên.", "verified_by_script": false}, {"id": "ce224_d03_q36", "level": "nhan_biet", "topic": "Nhóm hệ điều hành nhúng (Ch.6)", "slide_ref": "Tuần 6, s4–s5", "question": "Trong các hệ thống nhúng nhỏ, mô hình 'Bare-metal / Super-loop' khác với RTOS ở đặc điểm nào?", "image": null, "options": ["Luôn chạy được nhiều luồng với ưu tiên động linh hoạt", "Bắt buộc dùng bộ nhớ quản lý ảo (MMU) phần cứng", "Chỉ hoạt động trên các vi xử lý đa lõi 64-bit", "Không có nhân lập lịch, chạy vòng lặp chính kết hợp ngắt"], "answer_index": 3, "explanation": "Mô hình super-loop (bare-metal) chạy một vòng lặp while(1) duy nhất kết hợp các trình phục vụ ngắt, không có nhân RTOS quản lý đa tác vụ.", "verified_by_script": false}, {"id": "ce224_d03_q37", "level": "van_dung", "topic": "Đánh giá tăng tốc Amdahl (Ch.7)", "slide_ref": "Tuần 7, s4–s5", "question": "Một chương trình nhúng có 10% phần tuần tự và 90% phần song song hóa. Khi triển khai trên hệ thống 5 lõi, hệ số tăng tốc xấp xỉ bao nhiêu?", "image": null, "options": ["3,57 lần", "4,50 lần", "5,00 lần", "2,80 lần"], "answer_index": 0, "explanation": "S = 1 / (0,1 + 0,9 / 5) = 1 / (0,1 + 0,18) = 1 / 0,28 ≈ 3,57 lần.", "verified_by_script": true}, {"id": "ce224_d03_q38", "level": "hieu_ap_dung", "topic": "Nhất quán cache đa lõi MESI (Ch.7)", "slide_ref": "Tuần 7, s19", "question": "Khi một lõi đang giữ dòng cache ở trạng thái Shared (S) và thực hiện ghi đè dữ liệu vào dòng đó, giao thức MESI yêu cầu hành động gì?", "image": null, "options": ["Giữ nguyên trạng thái Shared ở tất cả các lõi khác", "Chuyển dòng cục bộ sang Modified và vô hiệu hóa bản sao khác", "Chép toàn bộ bộ nhớ chính vào lại thanh ghi PC", "Hủy bỏ lệnh ghi để tránh phát sinh thông điệp bus"], "answer_index": 1, "explanation": "Để đảm bảo nhất quán, lõi ghi phải vô hiệu hóa (Invalidate) các bản sao ở lõi khác và chuyển dòng cache của mình sang Modified (M).", "verified_by_script": false}, {"id": "ce224_d03_q39", "level": "hieu_ap_dung", "topic": "So sánh SPI và UART (Ch.8)", "slide_ref": "Tuần 8, s17–s27", "question": "Điểm thuận lợi lớn nhất của SPI so với UART khi truyền dữ liệu giữa MCU và cảm biến ngay trên cùng bo mạch là gì?", "image": null, "options": ["Chỉ cần duy nhất 1 dây truyền không cần nối mass chung", "Có thể truyền không nhiễu trên quãng đường hàng kilomet", "Có xung nhịp đồng bộ SCK nên đạt tốc độ rất cao", "Không bao giờ cần dây chọn thiết bị khi nối nhiều slave"], "answer_index": 2, "explanation": "SPI là giao tiếp đồng bộ (có đường xung nhịp SCK riêng do master cấp), giúp đạt tốc độ truyền cao hơn nhiều so với UART bất đồng bộ.", "verified_by_script": false}, {"id": "ce224_d03_q40", "level": "hieu_ap_dung", "topic": "Đặc điểm thiết kế hướng đặc tả (Ch.9)", "slide_ref": "Tuần 9, s13–s17", "question": "Trong quy trình thiết kế hệ thống nhúng, tài liệu đặc tả yêu cầu (specification) tốt cần tránh yếu tố nào?", "image": null, "options": ["Các tiêu chí kiểm thử định lượng rõ ràng", "Mô tả giới hạn công suất và thời gian đáp ứng", "Ràng buộc giao tiếp phần cứng đầu vào/đầu ra", "Cách diễn đạt mơ hồ không thể đo lường kiểm chứng"], "answer_index": 3, "explanation": "Đặc tả cần rõ ràng, nhất quán và kiểm chứng được để làm căn cứ cho thiết kế và kiểm thử; diễn đạt mơ hồ dễ gây sai lệch khi triển khai.", "verified_by_script": false}], "essay": [{"id": "ce224_d03_e01", "points": 1.0, "topic": "Thiết kế bộ nhớ Cache (Ch.3)", "prompt": "Một bộ vi xử lý 32-bit sử dụng bộ nhớ cache dữ liệu dung lượng 64 KB, tổ chức ánh xạ liên kết tập 4 đường (4-way set-associative), kích thước mỗi dòng (block) là 64 byte và áp dụng chính sách ghi sau (write-back). Hãy:\n(a) Xác định số lượng dòng cache, số tập (set) và số bit cho các trường Tag, Index, Offset.\n(b) Tính tổng dung lượng bộ nhớ phụ (overhead) dành cho các bit Tag, Valid và Dirty (theo bit và byte).", "image": null, "solution_steps": ["Bước 1: Tính số dòng cache = 64 KB / 64 B = 65536 / 64 = 1024 dòng.", "Bước 2: Với 4-way set-associative, số tập (set) = 1024 / 4 = 256 tập.", "Bước 3: Xác định số bit địa chỉ: Offset = log2(64) = 6 bit; Index = log2(256) = 8 bit; Tag = 32 - 8 - 6 = 18 bit.", "Bước 4: Mỗi dòng cache cần 1 bit Valid và 1 bit Dirty (do dùng write-back), nên overhead mỗi dòng = 18 + 2 = 20 bit.", "Bước 5: Tổng overhead = 1024 × 20 = 20480 bit = 2560 byte (2,5 KB)."], "rubric": [{"criterion": "Tính đúng số dòng cache (1024) và số tập (256)", "points": 0.25}, {"criterion": "Tính đúng Tag = 18, Index = 8, Offset = 6 bit", "points": 0.25}, {"criterion": "Xác định đúng số bit điều khiển mỗi dòng (Valid + Dirty = 2 bit)", "points": 0.25}, {"criterion": "Tính đúng tổng overhead 20480 bit (2560 byte)", "points": 0.25}], "verified_by_script": true}, {"id": "ce224_d03_e02", "points": 1.0, "topic": "Căn chỉnh bộ nhớ C (Ch.5)", "prompt": "Xét cấu trúc dữ liệu sau trên hệ thống ARM 32-bit tuân thủ chuẩn AAPCS (căn chỉnh `char` 1B, `short` 2B, `int` 4B, `double` 8B):\n`struct Raw { char a; double b; char c; int d; short e; };`\n(a) Tính kích thước `sizeof(struct Raw)` và chỉ rõ các byte đệm (padding).\n(b) Sắp xếp lại thứ tự các trường để tối thiểu hóa kích thước struct và tính phần trăm dung lượng tiết kiệm được.", "image": null, "solution_steps": ["Bước 1: Với `struct Raw`: `a` ở offset 0 (1B), padding 7B (offset 1..7) để `b` căn chỉnh 8B.", "Bước 2: `b` ở offset 8..15 (8B); `c` ở offset 16 (1B); padding 3B (offset 17..19) để `d` căn chỉnh 4B.", "Bước 3: `d` ở offset 20..23 (4B); `e` ở offset 24..25 (2B); padding cuối 6B (offset 26..31) để tổng kích thước là bội số của 8. Vậy `sizeof(struct Raw) = 32` byte.", "Bước 4: Tối ưu bằng cách sắp xếp kích thước giảm dần: `struct Opt { double b; int d; short e; char a; char c; };`.", "Bước 5: Phân bổ `Opt`: `b`(0..7), `d`(8..11), `e`(12..13), `a`(14), `c`(15). Không còn byte đệm, `sizeof(struct Opt) = 16` byte, tiết kiệm 16 byte (50%)."], "rubric": [{"criterion": "Tính đúng offset và các vị trí padding của struct Raw", "points": 0.25}, {"criterion": "Kết luận đúng sizeof(struct Raw) = 32 byte", "points": 0.25}, {"criterion": "Sắp xếp lại thành công các trường theo thứ tự giảm dần", "points": 0.25}, {"criterion": "Tính đúng sizeof(struct Opt) = 16 byte và tiết kiệm 50%", "points": 0.25}], "verified_by_script": true}, {"id": "ce224_d03_e03", "points": 1.0, "topic": "Định thời thời gian thực RM & EDF (Ch.6)", "prompt": "Cho 3 tác vụ tuần hoàn (thời gian thực thi C, chu kỳ T, deadline D = T) chạy trên một lõi CPU duy nhất: T1(1, 4), T2(2, 6), T3(1, 12).\n(a) Tính tổng độ sử dụng CPU (U) và kiểm tra điều kiện Liu-Layland cho Rate Monotonic (RM).\n(b) Cho biết thứ tự ưu tiên của RM và giải thích liệu hệ thống có khả định thời theo EDF hay không.", "image": null, "solution_steps": ["Bước 1: Tính tổng độ sử dụng CPU: U = 1/4 + 2/6 + 1/12 = 3/12 + 4/12 + 1/12 = 8/12 ≈ 0,6667 (66,67%).", "Bước 2: Ngưỡng Liu-Layland với n = 3: U_bound(3) = 3 × (2^(1/3) - 1) ≈ 0,7798 (77,98%).", "Bước 3: Vì U = 0,6667 ≤ 0,7798 nên bộ tác vụ chắc chắn khả định thời theo thuật toán RM.", "Bước 4: Thứ tự ưu tiên RM (chu kỳ ngắn hơn có ưu tiên cao hơn): T1 (T=4) > T2 (T=6) > T3 (T=12).", "Bước 5: Với EDF (khi D = T), điều kiện cần và đủ là U ≤ 1. Vì U = 0,6667 ≤ 1 nên hệ thống cũng khả định thời theo EDF."], "rubric": [{"criterion": "Tính đúng U = 8/12 ≈ 0,6667", "points": 0.25}, {"criterion": "Tính đúng U_bound(3) ≈ 0,7798 và kết luận khả định thời RM", "points": 0.25}, {"criterion": "Nêu đúng thứ tự ưu tiên RM: T1 > T2 > T3", "points": 0.25}, {"criterion": "Kết luận đúng khả định thời theo EDF vì U ≤ 1", "points": 0.25}], "verified_by_script": true}, {"id": "ce224_d03_e04", "points": 1.0, "topic": "Định luật Amdahl & Đa lõi (Ch.7)", "prompt": "Một ứng dụng xử lý ảnh trên hệ đa lõi có 90% thời gian thực thi có thể song song hóa hoàn toàn.\n(a) Tính hệ số tăng tốc lý thuyết cực đại (khi N → ∞) và hệ số tăng tốc khi chạy trên 8 lõi.\n(b) Cần tối thiểu bao nhiêu lõi CPU để đạt hệ số tăng tốc ít nhất bằng 5 lần?", "image": null, "solution_steps": ["Bước 1: Phần tuần tự là s = 1 - p = 1 - 0,9 = 0,1 (10%).", "Bước 2: Hệ số tăng tốc cực đại khi N → ∞: S_max = 1 / s = 1 / 0,1 = 10 lần.", "Bước 3: Khi chạy trên N = 8 lõi: S(8) = 1 / (0,1 + 0,9/8) = 1 / (0,1 + 0,1125) = 1 / 0,2125 ≈ 4,71 lần.", "Bước 4: Giải bất phương trình S(N) ≥ 5: 1 / (0,1 + 0,9/N) ≥ 5 ⇔ 0,1 + 0,9/N ≤ 0,2 ⇔ 0,9/N ≤ 0,1 ⇔ N ≥ 9.", "Bước 5: Vậy cần tối thiểu N = 9 lõi CPU để đạt speedup ≥ 5 lần."], "rubric": [{"criterion": "Tính đúng S_max = 10 lần", "points": 0.25}, {"criterion": "Tính đúng S(8) ≈ 4,71 lần", "points": 0.25}, {"criterion": "Lập đúng bất phương trình tìm N từ định luật Amdahl", "points": 0.25}, {"criterion": "Kết luận đúng số lõi tối thiểu N = 9", "points": 0.25}], "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_exam_ce224_de_03";
+    const TOTAL_SEC = (DATA.meta.duration_minutes || 90) * 60;
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    document.getElementById("disclaimer").textContent = DATA.meta.disclaimer || "Đề luyện tập do AI biên soạn";
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • Thời gian: ${DATA.meta.duration_minutes} phút • Trắc nghiệm: ${DATA.meta.mc_points} đ (${DATA.multiple_choice.length} câu) • Tự luận: ${DATA.meta.essay_points} đ (${DATA.essay.length} câu)`;
+    document.getElementById("mcHeading").textContent = `Phần I — Trắc nghiệm (${DATA.meta.mc_points} điểm)`;
+    document.getElementById("essayHeading").textContent = `Phần II — Tự luận (${DATA.meta.essay_points} điểm)`;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function renderTimer() {
+      const el = document.getElementById("timer");
+      el.textContent = `⏱ ${fmtTime(state.remainingSec)}`;
+      el.classList.toggle("low", state.remainingSec <= 300 && !state.submitted);
+      document.getElementById("btnPause").textContent = state.paused ? "Tiếp tục" : "Tạm dừng";
+      document.getElementById("btnPause").disabled = state.submitted;
+      document.getElementById("btnSubmit").disabled = state.submitted;
+    }
+
+    setInterval(() => {
+      if (state.submitted || state.paused) return;
+      if (state.remainingSec > 0) {
+        state.remainingSec--;
+        saveState();
+        renderTimer();
+      } else {
+        state.submitted = true;
+        saveState();
+        render();
+      }
+    }, 1000);
+
+    function render() {
+      renderTimer();
+      const mcTotal = DATA.multiple_choice.length;
+      const letters = ["A", "B", "C", "D"];
+
+      let correctCount = 0;
+      if (state.submitted) {
+        for (const q of DATA.multiple_choice) {
+          if (state.answers[q.id] === q.answer_index) correctCount++;
+        }
+        const pts = mcTotal ? ((correctCount / mcTotal) * DATA.meta.mc_points).toFixed(2) : "0.00";
+        const banner = document.getElementById("scoreBanner");
+        banner.style.display = "block";
+        banner.textContent = `Kết quả trắc nghiệm: ${correctCount}/${mcTotal} câu đúng — ${pts} / ${DATA.meta.mc_points} điểm. Tự luận (${DATA.meta.essay_points} đ) tự chấm theo biểu điểm bên dưới.`;
+      } else {
+        document.getElementById("scoreBanner").style.display = "none";
+      }
+
+      const mcList = document.getElementById("mcList");
+      mcList.innerHTML = DATA.multiple_choice.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = q.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (!state.submitted && chosen === oi) cls += " selected";
+          if (state.submitted) {
+            if (oi === q.answer_index) cls += " correct";
+            else if (oi === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${state.submitted ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-oi="${oi}">
+            <strong>${letters[oi]}.</strong> <span>${escapeHtml(opt)}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = state.submitted ? `
+          <div class="explain">
+            <strong>${chosen === q.answer_index ? "✔ Đúng" : "✖ Sai"}</strong> — Đáp án đúng: <strong>${letters[q.answer_index]}. ${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            ${escapeHtml(q.explanation)}<br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span><span>${escapeHtml(q.slide_ref)}</span></div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      mcList.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[btn.dataset.qid] = Number(btn.dataset.oi);
+          saveState();
+          render();
+        });
+      });
+
+      const essayList = document.getElementById("essayList");
+      essayList.innerHTML = DATA.essay.map((e, idx) => {
+        const imgHtml = e.image ? `<img class="q-img" src="${escapeHtml(e.image)}" alt="Hình minh họa" />` : "";
+        const shown = !!state.shownSol[e.id];
+        const solHtml = shown ? `
+          <div class="essay-sol">
+            <strong>Lời giải từng bước:</strong>
+            <ol>${e.solution_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+            <strong>Biểu điểm:</strong>
+            <table class="rubric">
+              <thead><tr><th>Tiêu chí</th><th style="width:90px">Điểm</th></tr></thead>
+              <tbody>${e.rubric.map((r) => `<tr><td>${escapeHtml(r.criterion)}</td><td>${r.points}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head"><span><strong>Bài ${idx + 1}</strong> • ${escapeHtml(e.topic)}</span><span><strong>${e.points} điểm</strong></span></div>
+            <p class="q-text">${escapeHtml(e.prompt)}</p>
+            ${imgHtml}
+            <textarea data-eid="${escapeHtml(e.id)}" placeholder="Ghi nháp bài làm tại đây (tự động lưu trong trình duyệt)...">${escapeHtml(state.essayNotes[e.id] || "")}</textarea>
+            <button data-toggle="${escapeHtml(e.id)}">${shown ? "Ẩn lời giải" : "Xem lời giải & biểu điểm"}</button>
+            ${solHtml}
+          </article>`;
+      }).join("");
+
+      essayList.querySelectorAll("textarea").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          state.essayNotes[ta.dataset.eid] = ta.value;
+          saveState();
+        });
+      });
+      essayList.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const eid = btn.dataset.toggle;
+          state.shownSol[eid] = !state.shownSol[eid];
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("btnPause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      saveState();
+      renderTimer();
+    });
+
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (!confirm(`Bạn đã trả lời ${answered}/${DATA.multiple_choice.length} câu trắc nghiệm. Nộp bài ngay?`)) return;
+      state.submitted = true;
+      state.paused = true;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa bài làm hiện tại và đếm giờ lại từ đầu?")) return;
+      state = { answers: {}, essayNotes: {}, shownSol: {}, submitted: false, remainingSec: TOTAL_SEC, paused: false };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

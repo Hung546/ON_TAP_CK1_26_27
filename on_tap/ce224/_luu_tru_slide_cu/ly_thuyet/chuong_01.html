@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 1: Tổng quan hệ thống nhúng, ADC/DAC/PWM &amp; STM32F407</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 14px; align-items: center; color: var(--muted); }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #1e3a8a;
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #1f2937; }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: #334155; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: #1e293b;
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      <span>ce224/ly_thuyet/chuong_01.md</span>
+      <a href="chuong_01.md">Xem file gốc (.md)</a>
+    </div>
+  </nav>
+  <main>
+<h1>CE224 — Chương 1: Tổng quan hệ thống nhúng, ADC/DAC/PWM &amp; STM32F407</h1>
+<blockquote><p><strong>Nguồn chính:</strong> <code>CE224 - Tuan 0.pptx</code> (22 slide — <em>đã đọc ở phiên khảo sát trước, hiện không còn trong thư mục gốc</em>), <code>CE224 - Tuan 1.pptx</code> (37 slide). <strong>Ký hiệu:</strong> <code>★</code> đánh dấu nội dung trọng tâm, dễ xuất hiện trong đề thi cuối kỳ.</p></blockquote>
+<hr />
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Phát biểu được định nghĩa, đặc trưng của hệ thống nhúng (Embedded System) và phân biệt với máy tính đa dụng (<em>Tuần 1, s2, s4, s6</em>).</li><li>Phân loại ràng buộc thời gian thực (hard/soft real-time) và vai trò tầng thiết bị đầu cuối trong IoT (<em>Tuần 1, s7, s9</em>).</li><li>Nhận diện 4 thành phần cơ bản: cảm biến, thiết bị xử lý, cơ cấu chấp hành, phản hồi; hiểu mô hình Von Neumann và 3 loại bus (<em>Tuần 1, s11–14</em>).</li><li>Giải thích và tính toán được ADC, DAC, PWM, cũng như vai trò của mạch công suất &amp; cách ly (<em>Tuần 1, s17–20</em>).</li><li>Nắm được thông số chính, sơ đồ chân cơ bản, bản đồ bộ nhớ, trình tự reset, polling vs interrupt và HAL vs CMSIS trên <strong>STM32F407VET6 &quot;Black board&quot;</strong> (<em>Tuần 1, s22–30</em>).</li><li>Mô tả 3 giai đoạn lặp lại của quy trình thiết kế hệ thống nhúng (<em>Tuần 1, s32</em>).</li></ul>
+<hr />
+<h2>2. Thông tin môn học &amp; Cấu trúc thi cuối kỳ <em>(Tuần 0, s5, s8–10, s19)</em></h2>
+<h3>2.1. Thang điểm đánh giá <em>(Tuần 0, s5)</em></h3>
+<table><thead><tr><th style="text-align:left">Thành phần</th><th style="text-align:center">Trọng số</th><th style="text-align:left">Hình thức đánh giá</th></tr></thead><tbody><tr><td style="text-align:left">Đồ án (thay giữa kỳ)</td><td style="text-align:center">15%</td><td style="text-align:left">Sản phẩm nhúng trên board STM32F407 + báo cáo nhóm (báo cáo tuần 10)</td></tr><tr><td style="text-align:left">Quá trình</td><td style="text-align:center">15%</td><td style="text-align:left">Phát biểu, bài tập, chuyên cần, tiến độ đồ án</td></tr><tr><td style="text-align:left">Thực hành</td><td style="text-align:center">20%</td><td style="text-align:left">Bài thực hành hàng buổi + kiểm tra thực hành</td></tr><tr><td style="text-align:left"><strong>Thi cuối kỳ</strong></td><td style="text-align:center"><strong>50%</strong></td><td style="text-align:left"><strong>12 câu trắc nghiệm (6 đ) + 2 câu tự luận (4 đ)</strong></td></tr></tbody></table>
+<ul><li>Thời lượng: 45 tiết lý thuyết (15 tuần, 10 tuần nội dung) + 30 tiết thực hành (<em>Tuần 0, s5</em>).</li></ul>
+<h3>2.2. Lộ trình 10 tuần lý thuyết <em>(Tuần 0, s8–9)</em></h3>
+<ul><li><strong>Tuần 1:</strong> Giới thiệu hệ thống nhúng, thành phần, ADC/DAC, quy trình thiết kế (Ch.1).</li><li><strong>Tuần 2:</strong> Tổ chức hệ thống nhúng, kiến trúc Von Neumann/Harvard, các loại VXL (Ch.1–2). <em>(Lưu ý: thư mục hiện thiếu slide Tuần 2).</em></li><li><strong>Tuần 3:</strong> CPU, pipeline, ILP, I/O, ánh xạ cache (Ch.2–3).</li><li><strong>Tuần 4:</strong> Bus, bộ nhớ, GPIO, ngắt, giao tiếp nối tiếp (Ch.3–4).</li><li><strong>Tuần 5:</strong> Thiết kế chương trình nhúng, mô hình bộ nhớ C, WCET, tối ưu (Ch.3–4).</li><li><strong>Tuần 6:</strong> Hệ điều hành nhúng (RTOS), tác vụ, đồng bộ hóa, định thời (Ch.6–7).</li><li><strong>Tuần 7:</strong> Đa vi xử lý, xử lý song song, chia sẻ tài nguyên, định thời đa lõi (Ch.2, 7).</li><li><strong>Tuần 8:</strong> Mạng và giao tiếp (UART, SPI, I²C, CAN, Ethernet, không dây) (Ch.4).</li><li><strong>Tuần 9:</strong> Phương pháp thiết kế và mô hình hóa hệ thống nhúng (Ch.1, 8).</li><li><strong>Tuần 10:</strong> Hệ thống nhúng trong IoT; báo cáo đồ án (Ch.5). <em>(Lưu ý: thư mục hiện thiếu slide Tuần 10).</em></li></ul>
+<h3>2.3. Tài liệu học tập chính <em>(Tuần 0, s10)</em></h3>
+<ul><li>Đoàn Duy, Lê Hoài Nghĩa — <em>Giáo trình Thiết kế hệ thống nhúng</em>, NXB ĐHQG-HCM / UIT, 2020.</li><li>E. A. Lee, S. A. Seshia — <em>Introduction to Embedded Systems – A Cyber-Physical Systems Approach</em>, 2nd ed., MIT Press, 2017.</li><li>Joseph Yiu — <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>.</li><li>Tài liệu ST: <strong>RM0090</strong> (Reference Manual STM32F405/407), Datasheet STM32F407VET6, Schematic board Black F407VET6, STM32Cube HAL.</li></ul>
+<h3>2.4. ★ Cấu trúc đề thi cuối kỳ <em>(Tuần 0, s19)</em></h3>
+<ul><li><strong>Được sử dụng tài liệu giấy</strong>, <strong>KHÔNG</strong> dùng thiết bị điện tử.</li><li><strong>Phần 1 — Trắc nghiệm (6 điểm):</strong> 12 câu × 0,5 điểm. Tập trung: khái niệm, phân loại, thông số kỹ thuật, kiến trúc máy tính &amp; tổ chức hệ thống nhúng, SoC/IC/cảm biến, các loại bộ nhớ &amp; cache.</li><li><strong>Phần 2 — Tự luận (4 điểm):</strong> 2 câu × 2 điểm. Thường là bài tính toán hoặc thiết kế: tính AMAT, tính tần số clock APB, vẽ &amp; phân tích sơ đồ khối hệ thống, phân tích định thời tác vụ, quy trình thiết kế, quá trình biên dịch mã nguồn thành file chạy.</li></ul>
+<hr />
+<h2>3. Kiến thức trọng tâm &amp; Cơ chế / Phương pháp</h2>
+<h3>3.1. ★ Khái niệm hệ thống nhúng &amp; so sánh với máy tính đa dụng <em>(Tuần 1, s4–6)</em></h3>
+<ul><li><strong>Định nghĩa:</strong> Hệ thống nhúng (Embedded System) là sự kết hợp giữa phần cứng, phần mềm và các thành phần khác (cơ khí, truyền động…) nhằm thực hiện một <strong>chức năng chuyên biệt</strong> nằm bên trong một hệ thống lớn hơn (<em>Tuần 1, s4</em>).</li><li>Ba xu thế thúc đẩy: tự động hóa (automotive), hệ thống thông minh, vạn vật kết nối (IoT) (<em>Tuần 1, s4</em>).</li><li>Ứng dụng tiêu biểu: công nghiệp (PLC, robot), ô tô (70–100 ECU trên xe hiện đại), tiêu dùng, y tế, viễn thông, hàng không – quốc phòng (<em>Tuần 1, s5</em>).</li></ul>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Hệ thống nhúng</th><th style="text-align:left">Máy tính đa dụng (PC, server)</th></tr></thead><tbody><tr><td style="text-align:left">Chức năng</td><td style="text-align:left">Chuyên biệt, cố định khi xuất xưởng</td><td style="text-align:left">Đa dạng, cài đặt ứng dụng tùy ý</td></tr><tr><td style="text-align:left">Tài nguyên</td><td style="text-align:left">Hữu hạn (vài chục–vài trăm MHz, KB–MB RAM)</td><td style="text-align:left">Dồi dào (GHz, GB RAM, bộ nhớ ảo, cache nhiều cấp)</td></tr><tr><td style="text-align:left">Ràng buộc</td><td style="text-align:left">Giá thành, kích thước, công suất tiêu thụ</td><td style="text-align:left">Ưu tiên hiệu năng trung bình (throughput)</td></tr><tr><td style="text-align:left">Tương tác</td><td style="text-align:left">Trực tiếp với thế giới vật lý (cảm biến, actuator)</td><td style="text-align:left">Chủ yếu qua bàn phím, màn hình, mạng</td></tr><tr><td style="text-align:left">Thời gian</td><td style="text-align:left">Thời gian thực, phản hồi đúng hạn</td><td style="text-align:left">Trễ vài trăm ms thường chấp nhận được</td></tr><tr><td style="text-align:left">Vòng đời</td><td style="text-align:left">Dài (5–20 năm), chạy 24/7, khó cập nhật</td><td style="text-align:left">Nâng cấp HW/SW thường xuyên</td></tr></tbody></table>
+<h3>3.2. ★ Ràng buộc thời gian thực (Real-time) &amp; Mô hình IoT <em>(Tuần 1, s7–9)</em></h3>
+<ul><li><strong>Hard real-time:</strong> Phản hồi <strong>bắt buộc</strong> xảy ra trước <em>deadline</em>; trễ deadline = hệ thống sai/hỏng (vd: túi khí, ABS, điều khiển bay, máy tạo nhịp tim). Chìa khóa là <strong>tính dự đoán được (predictability)</strong>.</li><li><strong>Soft real-time:</strong> Phản hồi trước deadline trong hầu hết trường hợp; trễ chỉ làm giảm chất lượng (đo bằng QoS, tỷ lệ trễ deadline) (vd: phát video, âm thanh, giao diện người dùng).</li><li><strong>Hệ quả thiết kế:</strong> Ưu tiên tính đúng đắn hơn tốc độ trung bình; <strong>WCET (Worst-Case Execution Time)</strong> quan trọng hơn thời gian trung bình.</li><li><strong>Lựa chọn thiết kế theo sản lượng <em>(Tuần 1, s8)</em>:</strong></li><li>Sản lượng lớn (&gt; 10.000) → tối ưu <strong>chi phí sản xuất trên 1 đơn vị</strong> (chọn MCU rẻ, tối ưu code).</li><li>Sản lượng nhỏ (&lt; 100) → tối ưu <strong>chi phí phát triển</strong> (dùng module, board có sẵn).</li><li><strong>Mô hình 3 tầng IoT <em>(Tuần 1, s9)</em>:</strong></li><li><strong>Tầng 1 — Thiết bị đầu cuối:</strong> cảm biến, thiết bị thông minh, xe, nhà thông minh <em>(trọng tâm CE224)</em>.</li><li><strong>Tầng 2 — Hạ tầng kết nối:</strong> router, gateway, AP (Wi-Fi, BLE, Zigbee, LoRa, 4G/5G, MQTT).</li><li><strong>Tầng 3 — Cloud:</strong> lưu trữ, xử lý dữ liệu lớn, AI/ML, dashboard.</li></ul>
+<h3>3.3. ★ Sơ đồ khối hệ thống nhúng, Von Neumann &amp; 3 loại Bus <em>(Tuần 1, s11–14)</em></h3>
+<figure><img src="../hinh/c01_so_do_khoi_htn.png" alt="Sơ đồ khối hệ thống nhúng cơ bản" loading="lazy" /><figcaption>Sơ đồ khối hệ thống nhúng cơ bản</figcaption></figure>
+<ul><li><strong>4 thành phần cơ bản <em>(Tuần 1, s11–12)</em>:</strong></li><li><strong>Cảm biến (Sensor):</strong> thu nhận thông tin môi trường đầu vào.</li><li><strong>Thiết bị xử lý (Processing Unit):</strong> tính toán → phát tín hiệu điều khiển.</li><li><strong>Cơ cấu chấp hành (Actuator):</strong> tạo tác động vật lý lên môi trường.</li><li><strong>Vòng phản hồi (Feedback):</strong> đo lại kết quả để điều chỉnh liên tục (ví dụ máy lạnh dùng điều khiển On/Off có trễ — <em>hysteresis</em> ±0,5 °C để tránh bật/tắt liên tục).</li><li><strong>Bên trong thiết bị xử lý — mô hình Von Neumann <em>(Tuần 1, s13)</em>:</strong> CPU, Bộ nhớ (chương trình + dữ liệu), Thiết bị vào/ra (I/O), và Bus liên thông. Trên STM32F407, tất cả tích hợp trong một chip (SoC/MCU).</li><li><strong>3 loại bus <em>(Tuần 1, s14)</em>:</strong></li><li><strong>Bus địa chỉ (Address Bus):</strong> một chiều (CPU → bộ nhớ/ngoại vi). N bit địa chỉ → định địa chỉ tối đa $2^N$ vị trí.</li><li><strong>Bus dữ liệu (Data Bus):</strong> hai chiều. Độ rộng bus dữ liệu quyết định loại VXL: 8-bit (8051, AVR, PIC16), 16-bit (MSP430, PIC24), 32-bit (ARM Cortex-M, RISC-V, ESP32).</li><li><strong>Bus điều khiển (Control Bus):</strong> đọc/ghi, clock, ngắt, ready, reset…</li><li><strong>Ghi chú Cortex-M4:</strong> bus địa chỉ 32-bit → không gian địa chỉ <strong>4 GB</strong> (<code>0x0000 0000</code> – <code>0xFFFF FFFF</code>); bus dữ liệu 32-bit; kiến trúc <strong>Harvard</strong> (tách riêng I-bus và D-bus) <em>(Tuần 1, s14)</em>.</li></ul>
+<h3>3.4. ★ Ba mức phần mềm nhúng <em>(Tuần 1, s15)</em></h3>
+<ol><li><strong>Bare-metal (không HĐH):</strong> vòng lặp vô hạn + ngắt, toàn bộ nằm trong Flash, đơn giản, dự đoán được, tốn ít tài nguyên.</li><li><strong>Ứng dụng + driver:</strong> lớp driver (HAL) che giấu thanh ghi, dễ chuyển mã (vd: STM32Cube HAL, Arduino core).</li><li><strong>Hệ điều hành (RTOS / Linux nhúng):</strong> quản lý nhiều tác vụ, bộ nhớ, thiết bị. RTOS (FreeRTOS, Zephyr, RTX) đáp ứng thời gian thực; Linux nhúng dùng cho mạng, file, GUI.</li></ol>
+<h3>3.5. ★ Chuyển đổi tín hiệu tương tự ↔ số (ADC / DAC / PWM) <em>(Tuần 1, s17–19)</em></h3>
+<figure><img src="../hinh/c01_adc_quantization.png" alt="Minh họa lấy mẫu và lượng tử hóa ADC" loading="lazy" /><figcaption>Minh họa lấy mẫu và lượng tử hóa ADC</figcaption></figure>
+<ul><li><strong>ADC (Analog-to-Digital Converter) <em>(Tuần 1, s17–18)</em>:</strong></li><li>4 thông số quan trọng: (1) tốc độ lấy mẫu $f_s \ge 2 f_{max}$ (định lý <strong>Nyquist</strong>), (2) độ phân giải (số bit $n$), (3) thời gian chuyển đổi, (4) sai số (offset, gain, INL/DNL).</li><li>3 cách có ADC: tích hợp trong module cảm biến (DS18B20, MPU6050), chip ADC rời (MCP3208 12-bit, ADS1216 24-bit), hoặc tích hợp trong MCU.</li><li>Trên <strong>STM32F407</strong>: <code>3 × ADC 12-bit</code>, tốc độ tối đa <code>2,4 MSPS</code> mỗi bộ (<code>7,2 MSPS</code> chế độ triple interleaved), 16 kênh ngoài + cảm biến nhiệt nội, <code>VREFINT</code>, <code>VBAT</code>.</li><li>Công thức: $$\text{LSB} = \frac{V_{ref}}{2^n}, \qquad \text{raw} = \frac{V_{in}}{\text{LSB}}, \qquad V_{in} = \frac{\text{raw} \cdot V_{ref}}{2^n}$$</li><li>Sai số lượng tử tối đa: $\pm \frac{1}{2}\text{LSB}$.</li><li>Thời gian chuyển đổi STM32F407: $T_{conv} = \dfrac{T_{sample} + 12\text{ chu kỳ}}{f_{ADCCLK}}$ với $f_{ADCCLK} \le 36\text{ MHz}$.</li><li>Cảm biến nhiệt nội STM32F407: $T(°C) = \dfrac{V_{sense} - 0,76}{0,0025} + 25$.</li><li><strong>DAC (Digital-to-Analog Converter) <em>(Tuần 1, s19)</em>:</strong></li><li>Công thức: $V_{out} = \dfrac{D \cdot V_{ref}}{2^n}$.</li><li>STM32F407 có <code>2 kênh DAC 12-bit</code> (chân <code>PA4</code>, <code>PA5</code>), hỗ trợ DMA.</li><li><strong>PWM (Pulse Width Modulation) <em>(Tuần 1, s19)</em>:</strong></li><li>Điều chế độ rộng xung: tín hiệu số 2 mức, thay đổi tỷ lệ thời gian mức cao (<em>duty cycle</em>) → điện áp trung bình tỷ lệ thuận với duty cycle.</li><li>Rẻ, hiệu suất cao, chạy bằng timer phần cứng (không tốn CPU). Trên STM32F407, TIM1/TIM8 có PWM bù cho cầu H.</li></ul>
+<h3>3.6. Mạch công suất &amp; mạch cách ly <em>(Tuần 1, s20)</em></h3>
+<ul><li>Chân GPIO STM32F407 chỉ cấp mức <strong>3,3 V</strong>, tối đa ~<code>25 mA/chân</code> (tổng ~<code>120 mA</code>). Một số chân chịu 5 V (<code>FT</code>) ở chế độ input; <strong>không</strong> cấp áp vào chân ADC &gt; <code>VDDA</code>.</li><li>Nối trực tiếp tải lớn (động cơ, relay, đèn) gây cháy chân MCU hoặc sinh dòng ngược (<strong>back-EMF</strong>) phá hỏng vi điều khiển.</li><li>Giải pháp: dùng <strong>mạch công suất</strong> (transistor, MOSFET, cầu H L298/DRV8833, relay, triac) + <strong>cách ly</strong> (opto-coupler PC817, relay, biến áp) + <strong>diode dập (flyback)</strong> song song cuộn dây.</li></ul>
+<h3>3.7. ★ Board STM32F407VET6 &quot;Black&quot; &amp; Bản đồ bộ nhớ <em>(Tuần 1, s22–27)</em></h3>
+<ul><li><strong>Thông số chính <em>(Tuần 1, s22)</em>:</strong></li><li>CPU: <strong>ARM Cortex-M4F</strong>, <code>168 MHz</code> (từ thạch anh HSE <code>8 MHz</code> qua PLL), có FPU + lệnh DSP, <code>210 DMIPS</code>.</li><li>Bộ nhớ: <code>512 KB Flash</code> (<code>0x0800 0000</code>), <code>192 KB SRAM</code> (<code>128 KB</code> chính tại <code>0x2000 0000</code> + <code>64 KB CCM</code> tại <code>0x1000 0000</code>).</li><li>Ngoại vi: <code>82 chân GPIO</code> (LQFP100), <code>3 × ADC 12-bit</code>, <code>2 × DAC 12-bit</code>, <code>14 timer</code> + SysTick + 2 watchdog, <code>6 USART/UART</code>, <code>3 SPI</code>, <code>3 I²C</code>, <code>2 CAN</code>, <code>16 kênh DMA</code> (2 bộ × 8 stream), USB OTG, Ethernet, SDIO, FSMC.</li><li><strong>Sơ đồ chân quan trọng <em>(Tuần 1, s24)</em>:</strong></li><li><code>LED D2 / D3</code>: <code>PA6 / PA7</code> (<strong>active-low</strong>: ghi <code>0</code> → sáng).</li><li><code>Nút K0 / K1</code>: <code>PE4 / PE3</code> (nối GND khi nhấn → bật pull-up nội, đọc <code>0</code>).</li><li><code>Nút K_UP</code>: <code>PA0</code> (nối 3V3 khi nhấn → pull-down, đọc <code>1</code>; đánh thức từ Standby).</li><li><code>SWD Debug</code>: <code>PA13 (SWDIO)</code>, <code>PA14 (SWCLK)</code> — <strong>không</strong> dùng làm GPIO.</li><li><code>SPI Flash W25Q16 (2 MB)</code>: <code>PB3/PB4/PB5</code> + <code>CS PB0</code> (SPI1).</li><li><strong>Bản đồ bộ nhớ (Memory Map 4 GB) <em>(Tuần 1, s26)</em>:</strong></li><li><code>0x0000 0000</code>: Code (alias của Flash/System memory/SRAM tùy chân BOOT).</li><li><code>0x0800 0000</code>: Flash 512 KB (bảng vector ngắt nằm ở đầu).</li><li><code>0x1000 0000</code>: CCM RAM 64 KB (chỉ CPU truy cập, <strong>không</strong> dùng được với DMA).</li><li><code>0x1FFF 0000</code>: System memory (Bootloader ROM của ST).</li><li><code>0x2000 0000</code>: SRAM (112 KB + 16 KB).</li><li><code>0x4000 0000</code>: Ngoại vi — APB1 (<code>0x4000 0000</code>), APB2 (<code>0x4001 0000</code>), AHB1 (<code>0x4002 0000</code>: GPIO, RCC, DMA), AHB2 (<code>0x5000 0000</code>: USB).</li><li><code>0x6000 0000</code>: FSMC (bộ nhớ ngoài / LCD).</li><li><code>0xE000 0000</code>: Cortex-M private (SysTick <code>0xE000 E010</code>, NVIC <code>0xE000 E100</code>, SCB).</li><li><strong>Trình tự sau khi nhấn RESET <em>(Tuần 1, s27)</em>:</strong></li><li>CPU đọc 2 word đầu của bảng vector tại <code>0x0000 0000</code> (alias Flash): <code>[0]</code> nạp vào <code>MSP</code> (<code>_estack</code>), <code>[1]</code> nhảy vào <code>Reset_Handler</code>.</li><li><code>Reset_Handler</code> gọi <code>SystemInit()</code> (bật FPU, reset RCC), copy <code>.data</code> từ Flash sang SRAM, xóa <code>.bss = 0</code>, gọi <code>__libc_init_array</code>, rồi gọi <code>main()</code>.</li><li>Sau reset: mọi GPIO ở chế độ input nổi (trừ SWD), <strong>clock ngoại vi TẮT</strong> — phải bật trong <code>RCC</code> trước khi dùng.</li></ul>
+<h3>3.8. Polling vs Interrupt &amp; HAL vs CMSIS <em>(Tuần 1, s28–30)</em></h3>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Polling (Thăm dò)</th><th style="text-align:left">Interrupt (Ngắt)</th></tr></thead><tbody><tr><td style="text-align:left">Cơ chế</td><td style="text-align:left">CPU liên tục kiểm tra cờ trạng thái</td><td style="text-align:left">Ngoại vi tự báo CPU khi có sự kiện</td></tr><tr><td style="text-align:left">Ưu điểm</td><td style="text-align:left">Đơn giản, dễ dự đoán</td><td style="text-align:left">Đáp ứng nhanh, tiết kiệm năng lượng (<code>__WFI()</code>)</td></tr><tr><td style="text-align:left">Nhược điểm</td><td style="text-align:left">Tốn 100% CPU kể cả khi rảnh</td><td style="text-align:left">Phức tạp hơn, phải xóa cờ ngắt (<code>EXTI-&gt;PR</code>)</td></tr></tbody></table>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">STM32Cube HAL</th><th style="text-align:left">Thanh ghi (CMSIS)</th></tr></thead><tbody><tr><td style="text-align:left">Mức trừu tượng</td><td style="text-align:left">Cao — hàm C che giấu thanh ghi</td><td style="text-align:left">Thấp — thao tác trực tiếp bit (<code>MODER</code>, <code>ODR</code>, <code>BSRR</code>)</td></tr><tr><td style="text-align:left">Ưu điểm</td><td style="text-align:left">Cùng API giữa các dòng STM32, dễ chuyển mã</td><td style="text-align:left">Mã nhỏ gọn, tốc độ nhanh, dễ gỡ lỗi phần cứng</td></tr><tr><td style="text-align:left">Nhược điểm</td><td style="text-align:left">Tốn bộ nhớ hơn, chậm hơn</td><td style="text-align:left">Khó chuyển mã sang dòng chip khác</td></tr></tbody></table>
+<ul><li><strong>Mẹo thanh ghi <code>BSRR</code> <em>(Tuần 1, s30)</em>:</strong> ghi <code>1</code> vào bit <code>[n]</code> → set chân <code>n</code> lên mức 1; ghi <code>1</code> vào bit <code>[n+16]</code> → reset chân <code>n</code> về mức 0. Thao tác <strong>nguyên tử (atomic)</strong>, không cần đọc-sửa-ghi.</li></ul>
+<h3>3.9. Quy trình thiết kế hệ thống nhúng 3 giai đoạn <em>(Tuần 1, s32)</em></h3>
+<p>Quy trình gồm 3 giai đoạn liên kết chặt chẽ và <strong>lặp lại</strong>:</p>
+<ol><li><strong>Xây dựng mô hình (Modeling):</strong> mô phỏng/giả lập, kiểm tra tính năng so với yêu cầu, vẽ mạch nguyên lý (schematic). Công cụ: Matlab/Simulink, Proteus, Altium.</li><li><strong>Thiết kế (Designing):</strong> tạo hệ thống thực (PCB, nguồn, kết nối), lập trình điều khiển, tinh chỉnh theo tín hiệu thực. Công cụ: Altium, KiCad, STM32CubeIDE.</li><li><strong>Phân tích – đánh giá (Analysis &amp; Evaluation):</strong> tách từng thành phần để đo kiểm, kết luận đúng/sai → quay lại sửa mô hình và thiết kế. Công cụ: oscilloscope, logic analyzer, unit test.</li></ol>
+<hr />
+<h2>4. Ví dụ giải từng bước <em>(từ bài tập Tuần 1, s36)</em></h2>
+<h3>Ví dụ 1: Tính toán ADC 12-bit</h3>
+<p><strong>Đề:</strong> ADC 12-bit, $V_{ref} = 3,3\text{ V}$.</p>
+<ul><li><strong>(a)</strong> Tính bước lượng tử <code>LSB</code>.</li><li><strong>(b)</strong> Đọc được <code>raw = 1234</code> → điện áp $V_{in}$ bằng bao nhiêu?</li><li><strong>(c)</strong> Cần đo tín hiệu tần số $f_{max} = 1\text{ kHz}$ → tốc độ lấy mẫu tối thiểu?</li></ul>
+<p><strong>Giải <em>(đã kiểm chứng bằng Python)</em>:</strong></p>
+<ol><li>Số mức lượng tử: $2^{12} = 4096$ mức.</li><li><strong>(a)</strong> $\text{LSB} = \dfrac{3,3}{4096} \approx 0,000806\text{ V} = \mathbf{0,806\text{ mV}}$. (Sai số lượng tử tối đa: $\pm \frac{1}{2}\text{LSB} \approx \pm 0,403\text{ mV}$).</li><li><strong>(b)</strong> $V_{in} = \dfrac{1234 \times 3,3}{4096} \approx \mathbf{0,9942\text{ V}}$.</li><li><strong>(c)</strong> Theo định lý Nyquist: $f_s \ge 2 \times f_{max} = 2 \times 1\text{ kHz} = \mathbf{2\text{ kHz}}$ (2 kSPS).</li></ol>
+<h3>Ví dụ 2: Xác định địa chỉ <code>GPIOA-&gt;ODR</code> và giá trị ghi <code>BSRR</code></h3>
+<p><strong>Đề:</strong> Trên board STM32F407 Black (<code>D2 = PA6</code>, <code>D3 = PA7</code>, active-low), xác định địa chỉ <code>GPIOA-&gt;ODR</code> và giá trị ghi <code>GPIOA-&gt;BSRR</code> để <strong>bật D2</strong> và <strong>tắt D3</strong> cùng lúc.</p>
+<p><strong>Giải:</strong></p>
+<ol><li><code>GPIOA</code> nằm trên AHB1 tại địa chỉ cơ sở <code>0x4002 0000</code>, offset của <code>ODR</code> là <code>0x14</code> → <code>GPIOA-&gt;ODR = 0x4002 0014</code> <em>(Tuần 1, s26)</em>.</li><li>Do LED <strong>active-low</strong>:</li><li>Bật <code>D2 (PA6)</code> → kéo xuống <code>0</code> → reset bit 6 → ghi <code>1</code> vào bit <code>6 + 16 = 22</code> (<code>0x0040 0000</code>).</li><li>Tắt <code>D3 (PA7)</code> → kéo lên <code>1</code> → set bit 7 → ghi <code>1</code> vào bit <code>7</code> (<code>0x0000 0080</code>).</li><li>Giá trị ghi nguyên tử: <code>GPIOA-&gt;BSRR = (1u &lt;&lt; 22) | (1u &lt;&lt; 7) = 0x0040 0080</code>.</li></ol>
+<hr />
+<h2>5. Lỗi hay nhầm</h2>
+<ul><li><strong>Quên bật clock ngoại vi:</strong> Sau reset, clock mọi ngoại vi đều tắt. Ghi <code>GPIOA-&gt;MODER</code> hoặc <code>GPIOA-&gt;ODR</code> khi chưa bật <code>RCC_AHB1ENR_GPIOAEN</code> sẽ không có tác dụng <em>(Tuần 1, s27, s29–30)</em>.</li><li><strong>Nhầm LED active-low:</strong> Trên board Black, ghi <code>0</code> (<code>GPIO_PIN_RESET</code>) thì LED <strong>sáng</strong>, ghi <code>1</code> thì LED <strong>tắt</strong> <em>(Tuần 1, s24, s29)</em>.</li><li><strong>Dùng sai chân <code>PA13/PA14</code>:</strong> Đây là chân nạp/gỡ lỗi SWD, không được cấu hình làm GPIO thường <em>(Tuần 1, s24)</em>.</li><li><strong>Nhầm <code>CCM RAM</code> dùng được với DMA:</strong> <code>CCM RAM</code> (<code>0x1000 0000</code>, 64 KB) chỉ CPU truy cập trực tiếp, DMA <strong>không</strong> truy cập được <em>(Tuần 1, s26)</em>.</li><li><strong>Lấy mẫu đúng bằng $f_{max}$:</strong> Theo Nyquist phải lấy mẫu $f_s \ge 2 f_{max}$ để tránh hiện tượng chồng phổ (aliasing) <em>(Tuần 1, s17)</em>.</li><li><strong>Nối trực tiếp động cơ/relay vào chân GPIO:</strong> Quá dòng (GPIO chỉ ~25 mA/chân) và back-EMF gây hỏng MCU <em>(Tuần 1, s20)</em>.</li></ul>
+<hr />
+<h2>6. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left">Không gian địa chỉ</td><td style="text-align:left">$2^N$ vị trí</td><td style="text-align:left">$N$ = số bit bus địa chỉ (<code>32-bit → 4 GB</code>)</td></tr><tr><td style="text-align:left">Tốc độ lấy mẫu Nyquist</td><td style="text-align:left">$f_s \ge 2 f_{max}$</td><td style="text-align:left">Tối thiểu để khôi phục tín hiệu</td></tr><tr><td style="text-align:left">Bước lượng tử ADC</td><td style="text-align:left">$\text{LSB} = V_{ref} / 2^n$</td><td style="text-align:left">STM32F407 (12-bit, 3,3 V): <code>0,806 mV</code></td></tr><tr><td style="text-align:left">Sai số lượng tử tối đa</td><td style="text-align:left">$\pm \frac{1}{2}\text{LSB}$</td><td style="text-align:left">STM32F407: <code>±0,403 mV</code></td></tr><tr><td style="text-align:left">Quy đổi ADC → Điện áp</td><td style="text-align:left">$V_{in} = \text{raw} \cdot V_{ref} / 2^n$</td><td style="text-align:left"><code>raw</code> ∈ <code>[0, 2^n - 1]</code></td></tr><tr><td style="text-align:left">Thời gian chuyển đổi ADC</td><td style="text-align:left">$T_{conv} = (T_{sample} + 12) / f_{ADCCLK}$</td><td style="text-align:left">$f_{ADCCLK} \le 36\text{ MHz}$</td></tr><tr><td style="text-align:left">Điện áp ngõ ra DAC</td><td style="text-align:left">$V_{out} = D \cdot V_{ref} / 2^n$</td><td style="text-align:left">STM32F407: 2 kênh 12-bit (<code>PA4</code>, <code>PA5</code>)</td></tr><tr><td style="text-align:left">Cảm biến nhiệt nội STM32</td><td style="text-align:left">$T = (V_{sense} - 0,76)/0,0025 + 25$</td><td style="text-align:left">Đơn vị: °C, $V_{sense}$ (V)</td></tr></tbody></table>
+  </main>
+</body>
+</html>

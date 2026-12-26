@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 4: Phân tích mạch khuếch đại dùng BJT (tín hiệu nhỏ AC)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 4: Phân tích mạch khuếch đại dùng BJT (tín hiệu nhỏ AC)</h1>
+<blockquote><p><strong>Nguồn slide:</strong> <code>Buồi 04. Chương 04 - Transistor tt.pdf</code> (15 trang; tên chương trong slide: <em>Chương 4 — Phân tích các mạch khuếch đại</em>), kết hợp mô hình tương đương AC đã trình bày ở <code>Buồi 03. Chương 03 - Transistor.pdf</code> tr. 75, 81–97. <strong>Đối chiếu đề thi:</strong> Có câu hỏi về ảnh hưởng của tụ bypass $C_E$ trong mạch CE và thay đổi $R_E$ trong mạch CC ở <code>Buổi 07 -TestGK.pdf</code> (câu 14, 15).</p></blockquote>
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Chuyển đổi từ mạch khuếch đại BJT thực tế sang mạch tương đương tín hiệu nhỏ AC (mô hình $r_e$).</li><li>Tính các thông số tín hiệu nhỏ: độ lợi điện áp $A_v$, độ lợi dòng điện $A_i$, độ lợi công suất $A_p$, trở kháng vào $Z_i$ ($R_{in}$) và trở kháng ra $Z_o$ ($R_{out}$) cho mạch <strong>CE</strong> và <strong>CC</strong>.</li><li>Đánh giá vai trò của tụ liên lạc ($C_1, C_2$) và tụ thoát cực phát ($C_E$).</li></ul>
+<h2>2. Kiến thức trọng tâm</h2>
+<h3>2.1. Quy tắc vẽ mạch tương đương xoay chiều (AC) (<code>Buồi 03</code> tr. 81–87)</h3>
+<p>Để phân tích tín hiệu nhỏ AC quanh điểm tĩnh $Q$ (đã tính theo Chương 3):</p>
+<ol><li><strong>Nối tắt</strong> tất cả nguồn áp một chiều ($V_{CC} \to \text{GND}$).</li><li><strong>Nối tắt</strong> các tụ liên lạc ($C_1, C_2$) và tụ bypass ($C_E$) ở dải tần giữa.</li><li>Thay BJT bằng <strong>mô hình tương đương $r_e$</strong> (điện trở động mối nối B–E):</li></ol>
+<p>$$r_e = \frac{26\,\text{mV}}{I_{E(\text{DC})}} \approx \frac{26\,\text{mV}}{I_{C(\text{DC})}} \quad (\Omega)$$ <em>(Tương đương với mô hình thông số $h$: $h_{ie} = \beta r_e$, $h_{fe} = \beta$, $h_{ib} = r_e$, $h_{fb} = -\alpha \approx -1$ — <code>Buồi 03</code> tr. 87.)</em></p>
+<ol><li>Các thông số cần xác định:</li></ol>
+<p>$$A_v = \frac{v_o}{v_i}, \qquad A_i = \frac{i_o}{i_i} = -A_v \frac{Z_i}{R_C}, \qquad A_p = |A_v \cdot A_i|, \qquad Z_i = \frac{v_i}{i_i}, \qquad Z_o = \left.\frac{v_o}{i_o}\right|_{v_i = 0}$$</p>
+<h3>2.2. ★ Mạch khuếch đại CE (Common Emitter) (<code>Buồi 03</code> tr. 88–96; <code>Buồi 04</code> tr. 4–9)</h3>
+<figure><img src="../hinh/ch04_bjt_ce_ac.png" alt="Mạch tương đương AC mô hình re của mạch khuếch đại CE" loading="lazy" /><figcaption>Mạch tương đương AC mô hình re của mạch khuếch đại CE</figcaption></figure>
+<p><em>Hình 4.1: Mạch tương đương xoay chiều (mô hình $r_e$) của tầng khuếch đại CE. Với mạch phân cực cầu chia áp, thay $R_B$ bằng $R_1 \parallel R_2$. Nếu có tụ bypass $C_E$ mắc song song $R_E$ thì nhánh $R_E$ bị nối tắt xuống mass.</em></p>
+<table><thead><tr><th style="text-align:left">Thông số</th><th style="text-align:center"><strong>Không có tụ $C_E$</strong> (còn $R_E$ trên AC)</th><th style="text-align:center"><strong>Có tụ bypass $C_E$</strong> (ngắn mạch $R_E$ trên AC)</th></tr></thead><tbody><tr><td style="text-align:left">Trở kháng vào nhìn vào cực B ($Z_b$)</td><td style="text-align:center">$\beta(r_e + R_E) \approx \beta R_E$</td><td style="text-align:center">$\beta r_e$</td></tr><tr><td style="text-align:left">Trở kháng vào toàn mạch ($Z_i$)</td><td style="text-align:center">$R_B \parallel Z_b$ (hoặc $R_1 \parallel R_2 \parallel Z_b$)</td><td style="text-align:center">$R_B \parallel \beta r_e$</td></tr><tr><td style="text-align:left">Độ lợi áp ($A_v$)</td><td style="text-align:center">$-\dfrac{R_C}{r_e + R_E} \approx -\dfrac{R_C}{R_E}$</td><td style="text-align:center">$-\dfrac{R_C}{r_e}$ <strong>(rất lớn!)</strong></td></tr><tr><td style="text-align:left">Trở kháng ra ($Z_o$)</td><td style="text-align:center">$R_C$</td><td style="text-align:center">$R_C$</td></tr><tr><td style="text-align:left">Độ lợi dòng ($A_i$)</td><td style="text-align:center">$-A_v \dfrac{Z_i}{R_C}$</td><td style="text-align:center">$-A_v \dfrac{Z_i}{R_C}$</td></tr></tbody></table>
+<ul><li><strong>★ Đặc trưng (dễ hỏi trắc nghiệm):</strong> Dấu âm ($-$) trong $A_v$ biểu thị ngõ ra <strong>ngược pha $180^\circ$</strong> với ngõ vào. Nếu <strong>bỏ tụ $C_E$</strong>, điện trở $R_E$ xuất hiện ở mẫu số của $A_v$ nên <strong>$|A_v|$ giảm mạnh</strong> nhưng $Z_i$ tăng và mạch ổn định hơn (<code>TestGK</code> câu 14).</li><li><strong>Tóm tắt slide (<code>Buồi 04</code> tr. 9):</strong> Mạch CE có <strong>độ lợi áp cao</strong> và <strong>độ lợi dòng cao</strong>.</li></ul>
+<h3>2.3. Mạch khuếch đại CC (Common Collector / Emitter Follower) (<code>Buồi 04</code> tr. 10–12)</h3>
+<p>Tín hiệu vào ở cực Base, lấy ra ở cực Emitter (không có $R_C$ trên đường tín hiệu AC, cực Collector nối mass AC):</p>
+<ul><li><strong>Độ lợi áp:</strong> $A_v = \dfrac{R_E}{r_e + R_E} \approx 1$ (cùng pha, không đảo). <em>(Nếu tăng $R_E$ lên nhiều lần, $A_v$ tăng nhẹ tiến gần 1 — <code>TestGK</code> câu 15.)</em></li><li><strong>Trở kháng vào:</strong> $Z_i = R_B \parallel \beta(r_e + R_E)$ <strong>(rất lớn)</strong>.</li><li><strong>Trở kháng ra:</strong> $Z_o \approx R_E \parallel r_e$ <strong>(rất nhỏ)</strong>.</li><li><strong>Tóm tắt slide (<code>Buồi 04</code> tr. 12):</strong> Độ lợi áp $\approx 1$, trở kháng vào lớn, độ lợi dòng cao → chuyên dùng làm <strong>mạch đệm phối hợp trở kháng (buffer)</strong>.</li></ul>
+<h3>2.4. Bảng so sánh nhanh CE – CC – CB</h3>
+<table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:center">CE (phát chung)</th><th style="text-align:center">CC (thu chung)</th><th style="text-align:center">CB (nền chung)</th></tr></thead><tbody><tr><td style="text-align:left">Độ lợi áp $A_v$</td><td style="text-align:center">Lớn (đảo pha)</td><td style="text-align:center">$\approx 1$ (cùng pha)</td><td style="text-align:center">Lớn (cùng pha)</td></tr><tr><td style="text-align:left">Độ lợi dòng $A_i$</td><td style="text-align:center">Lớn</td><td style="text-align:center">Lớn</td><td style="text-align:center">$\approx 1$</td></tr><tr><td style="text-align:left">Trở kháng vào $Z_i$</td><td style="text-align:center">Trung bình</td><td style="text-align:center"><strong>Rất lớn</strong></td><td style="text-align:center">Nhỏ</td></tr><tr><td style="text-align:left">Trở kháng ra $Z_o$</td><td style="text-align:center">Trung bình ($\approx R_C$)</td><td style="text-align:center"><strong>Rất nhỏ</strong></td><td style="text-align:center">Lớn</td></tr></tbody></table>
+<h2>3. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 4.1 — Phân tích AC mạch khuếch đại CE (tiếp nối Chương 3, Hình 3.2)</h3>
+<p>Từ kết quả phân tích DC ở Chương 3 (Ví dụ 3.2, Thevenin): $R_{TH} = R_1 \parallel R_2 = 3.59\,\text{k}\Omega$, $I_C = 4.804\,\text{mA}$, $\beta = 100$, $R_C = 1.0\,\text{k}\Omega$, $R_E = 560\,\Omega$.</p>
+<ul><li><strong>Bước 1 (Tính $r_e$):</strong></li></ul>
+<p>$$r_e = \frac{26\,\text{mV}}{I_C} = \frac{26}{4.804} \approx 5.41\,\Omega$$</p>
+<ul><li><strong>Bước 2 (Trường hợp KHÔNG có tụ bypass $C_E$):</strong></li></ul>
+<p>$$A_v = -\frac{R_C}{r_e + R_E} = -\frac{1000}{5.41 + 560} \approx -1.77$$</p>
+<p>$$Z_b = \beta(r_e + R_E) = 100 \times 565.41 = 56.54\,\text{k}\Omega$$</p>
+<p>$$Z_i = R_{TH} \parallel Z_b = 3.59\,\text{k}\Omega \parallel 56.54\,\text{k}\Omega \approx 3.37\,\text{k}\Omega, \qquad Z_o = R_C = 1.0\,\text{k}\Omega$$</p>
+<ul><li><strong>Bước 3 (Trường hợp CÓ tụ bypass $C_E$):</strong></li></ul>
+<p>$$A_v = -\frac{R_C}{r_e} = -\frac{1000}{5.41} \approx -184.8$$</p>
+<p>$$Z_b = \beta r_e = 100 \times 5.41 = 541\,\Omega \implies Z_i = 3.59\,\text{k}\Omega \parallel 541\,\Omega \approx 470.3\,\Omega$$</p>
+<p><em>(Nhận xét: Gắn thêm $C_E$ làm độ lợi áp $|A_v|$ tăng hơn 100 lần nhưng kéo trở kháng vào $Z_i$ giảm mạnh.)</em></p>
+<h2>4. Lỗi hay nhầm</h2>
+<ul><li><strong>Dùng $I_C$ tính bằng A trong công thức $r_e = \dfrac{26\,\text{mV}}{I_C}$:</strong> Nhớ đơn vị: $26\,\text{mV}$ chia cho <strong>mA</strong> ra trực tiếp <strong>$\Omega$</strong>.</li><li><strong>Nhầm $R_C$ song song $R_L$:</strong> Khi có tải ngoài $R_L$ ghép qua tụ $C_2$, phải thay $R_C$ trong công thức $A_v$ bằng $r_c = R_C \parallel R_L$.</li><li><strong>Quên tính lại $Z_i = R_1 \parallel R_2 \parallel Z_b$:</strong> Chỉ ghi $Z_b$ mà bỏ qua hai điện trở phân cực $R_1, R_2$.</li></ul>
+<h2>5. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th><th style="text-align:left">Đơn vị</th></tr></thead><tbody><tr><td style="text-align:left">Điện trở động emitter</td><td style="text-align:left">$r_e = \dfrac{26\,\text{mV}}{I_{E(\text{DC})}} \approx \dfrac{26\,\text{mV}}{I_{C(\text{DC})}}$</td><td style="text-align:left">$\Omega$</td></tr><tr><td style="text-align:left">CE (có $C_E$)</td><td style="text-align:left">$A_v = -\dfrac{R_C}{r_e}$, $Z_i = R_B \parallel \beta r_e$, $Z_o = R_C$</td><td style="text-align:left">—, $\Omega$, $\Omega$</td></tr><tr><td style="text-align:left">CE (không $C_E$)</td><td style="text-align:left">$A_v = -\dfrac{R_C}{r_e + R_E}$, $Z_i = R_B \parallel \beta(r_e + R_E)$, $Z_o = R_C$</td><td style="text-align:left">—, $\Omega$, $\Omega$</td></tr><tr><td style="text-align:left">CC</td><td style="text-align:left">$A_v \approx \dfrac{R_E}{r_e + R_E} \approx 1$, $Z_i = R_B \parallel \beta(r_e + R_E)$</td><td style="text-align:left">—, $\Omega$</td></tr><tr><td style="text-align:left">Độ lợi dòng / công suất</td><td style="text-align:left">$A_i = -A_v \dfrac{Z_i}{R_C}$, $A_p = |A_v \cdot A_i|$</td><td style="text-align:left">—</td></tr></tbody></table>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

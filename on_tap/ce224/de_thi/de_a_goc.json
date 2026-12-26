@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "exam_id": "de_a_goc",
+    "title": "Đề tham khảo gốc A — CE224 (75 phút · 30 TN + 1 TL)",
+    "disclaimer": "Đề tham khảo gốc từ giảng viên (CE224_De_A.docx) — Không dùng tài liệu, được dùng máy tính cầm tay",
+    "duration_minutes": 75,
+    "mc_points": 7.5,
+    "essay_points": 2.5
+  },
+  "multiple_choice": [
+    {
+      "id": "ce224_de_a_q01",
+      "level": "nhan_biet",
+      "topic": "Dung lượng lưu (CĐ 2)",
+      "slide_ref": "CE224_De_A.docx, Câu 1",
+      "question": "Máy ghi âm phải lưu liên tục trong 6 giờ. Thông số nào còn thiếu để tính dung lượng tối thiểu nếu bỏ qua siêu dữ liệu?",
+      "image": null,
+      "options": [
+        "Điện áp pin",
+        "Số chân GPIO",
+        "Tần số CPU",
+        "Số byte ghi mỗi giây"
+      ],
+      "answer_index": 3,
+      "explanation": "Dung lượng cần bằng tốc độ ghi nhân thời gian: đổi 6 giờ thành 21,600 s trước khi nhân để được byte, không phải bit.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q02",
+      "level": "hieu_ap_dung",
+      "topic": "Chống dội nút nhấn (CĐ 1/6)",
+      "slide_ref": "CE224_De_A.docx, Câu 2",
+      "question": "Nút nhấn tạo nhiều cạnh trong 4 ms. Mỗi lần nhấn ổn định ít nhất 80 ms. Cách nào lọc được dội?",
+      "image": null,
+      "options": [
+        "Đếm mọi cạnh lên",
+        "Chờ mức ổn định 8 ms rồi ghi nhận một lần",
+        "Đếm cả hai loại cạnh",
+        "Đọc nhanh hơn và ghi mọi thay đổi"
+      ],
+      "answer_index": 1,
+      "explanation": "Độ dội khoảng 8 ms nằm giữa thời gian lọc và thời gian giữ theo dữ kiện. Vì vậy đây là khoảng có thể gộp thành một lần nhấn hợp lệ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q03",
+      "level": "van_dung",
+      "topic": "Bộ đếm vòng modulo (CĐ 3)",
+      "slide_ref": "CE224_De_A.docx, Câu 3",
+      "question": "Bộ đếm 8 bit không dấu đang ở 253. Sau 6 xung tăng, giá trị đọc được là bao nhiêu nếu đếm vòng?",
+      "image": null,
+      "options": [
+        "2",
+        "3",
+        "255",
+        "4"
+      ],
+      "answer_index": 1,
+      "explanation": "Bộ đếm 8 bit có 256 trạng thái, 0–255. Sau 255 quay về 0; 259 mod 256=3.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q04",
+      "level": "van_dung",
+      "topic": "Lượng tử hóa ADC (CĐ 2)",
+      "slide_ref": "CE224_De_A.docx, Câu 4",
+      "question": "ADC có 4096 mức đều trên dải 2,048 V. Nhiễu 2 mV tương ứng mấy bước lượng tử?",
+      "image": null,
+      "options": [
+        "2",
+        "1",
+        "8",
+        "4"
+      ],
+      "answer_index": 3,
+      "explanation": "Bước lượng tử là 0.5 mV. Điện áp đổi 2 mV đi qua 2/0.5=4 bước.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q05",
+      "level": "nhan_biet",
+      "topic": "Bộ nhớ Flash vs RAM (CĐ 1)",
+      "slide_ref": "CE224_De_A.docx, Câu 5",
+      "question": "Cần giữ mã nhận dạng khi tháo pin, mỗi năm chỉ ghi một lần. Chọn nơi lưu nào?",
+      "image": null,
+      "options": [
+        "Cache dữ liệu",
+        "SRAM thường",
+        "Flash",
+        "Thanh ghi CPU"
+      ],
+      "answer_index": 2,
+      "explanation": "Flash là bộ nhớ không mất dữ liệu khi tắt nguồn; RAM thì không giữ nội dung theo cách này.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q06",
+      "level": "hieu_ap_dung",
+      "topic": "Polling xung ngắn (CĐ 1/3)",
+      "slide_ref": "CE224_De_A.docx, Câu 6",
+      "question": "Một cảm biến chỉ phát xung dài 40 µs. Đọc chân mỗi 1 ms có rủi ro gì nếu không có mạch chốt?",
+      "image": null,
+      "options": [
+        "Xung nằm trọn giữa hai lần đọc",
+        "Xung luôn được đọc hai lần",
+        "Bộ đếm luôn tràn",
+        "Tần số CPU tự giảm"
+      ],
+      "answer_index": 0,
+      "explanation": "Nếu khoảng lấy mẫu dài hơn xung, cả lần đọc trước và sau đều có thể thấy mức thấp; dùng capture/counter phần cứng để không bỏ xung ngắn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q07",
+      "level": "nhan_biet",
+      "topic": "Cục bộ thời gian (CĐ 4)",
+      "slide_ref": "CE224_De_A.docx, Câu 7",
+      "question": "Vòng lặp dùng lại cùng hệ số sau vài lệnh. Đây là ví dụ trực tiếp của tính chất nào?",
+      "image": null,
+      "options": [
+        "Phân xử bus",
+        "Song song dữ liệu",
+        "Cục bộ thời gian",
+        "Cục bộ không gian"
+      ],
+      "answer_index": 2,
+      "explanation": "Đọc lại cùng địa chỉ sau thời gian ngắn là tính cục bộ thời gian; cache có thể trả bản sao đang lưu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q08",
+      "level": "van_dung",
+      "topic": "Cache miss tuần tự (CĐ 4)",
+      "slide_ref": "CE224_De_A.docx, Câu 8",
+      "question": "Cache ban đầu rỗng, dòng 16 byte. Đọc tuần tự 32 byte từ biên dòng, không nạp trước hay tranh chấp. Có bao nhiêu lần trượt?",
+      "image": null,
+      "options": [
+        "2",
+        "16",
+        "1",
+        "32"
+      ],
+      "answer_index": 0,
+      "explanation": "Một khối cache được nạp khi byte đầu tiên của khối được truy cập. Các byte còn lại trong cùng khối thường trúng.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q09",
+      "level": "nhan_biet",
+      "topic": "SPI multi-slave CS (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 9",
+      "question": "Ba chip SPI dùng chung SCLK và MOSI, mỗi chip cần CS riêng. Cần mấy đường CS nếu không dùng giải mã?",
+      "image": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer_index": 0,
+      "explanation": "Mỗi chip SPI có thể cần một đường CS riêng để bộ điều khiển chọn đúng thiết bị.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q10",
+      "level": "hieu_ap_dung",
+      "topic": "I2C trùng địa chỉ (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 10",
+      "question": "Hai cảm biến I2C có địa chỉ cố định giống nhau. Cách nào cho phép đọc riêng từng chiếc?",
+      "image": null,
+      "options": [
+        "Đổi thứ tự đọc phần mềm",
+        "Giảm tốc độ SCL",
+        "Tách bằng bộ chuyển kênh I2C",
+        "Tăng điện trở kéo lên"
+      ],
+      "answer_index": 2,
+      "explanation": "Chọn từng nhánh giúp chỉ thiết bị được chọn trả lời; nếu nhiều thiết bị cùng địa chỉ cùng phản hồi sẽ có xung đột.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q11",
+      "level": "van_dung",
+      "topic": "Thời gian truyền byte/s (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 11",
+      "question": "Đường truyền gửi 2400 byte/s hữu ích. Một bản ghi 48 byte mất bao lâu nếu không phải đợi?",
+      "image": null,
+      "options": [
+        "200 ms",
+        "5 ms",
+        "20 ms",
+        "50 ms"
+      ],
+      "answer_index": 2,
+      "explanation": "Tốc độ hữu ích là 2400 byte/s nên thời gian truyền 48 byte là 48 / 2400 = 0,02 s = 20 ms. [Ghi chú: bảng giải thích gốc CE224_De_A.docx ghi nhầm sang bit/s (480/2400 = 200 ms), nhưng bảng đáp án gốc vẫn đúng là 20 ms.]",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q12",
+      "level": "hieu_ap_dung",
+      "topic": "DMA double buffer (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 12",
+      "question": "DMA đang ghi vào một vùng nhớ. CPU cần xử lý khối trước trong lúc đó. Nên tổ chức thế nào?",
+      "image": null,
+      "options": [
+        "Đọc vùng đang ghi từ cuối lên",
+        "Dùng hai vùng và đổi vai khi hoàn tất",
+        "Cho CPU xóa vùng DMA đang dùng",
+        "Bỏ tín hiệu hoàn tất"
+      ],
+      "answer_index": 1,
+      "explanation": "Hai vùng đệm tách quyền sở hữu: một vùng MCU ghi, vùng kia thiết bị đọc. Khi đổi vai, cần quy tắc đồng bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q13",
+      "level": "nhan_biet",
+      "topic": "Kiểm tra toàn vẹn CRC (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 13",
+      "question": "Bộ nhận phát hiện CRC sai. Kết luận nào có cơ sở nhất?",
+      "image": null,
+      "options": [
+        "Khung không vượt qua kiểm tra toàn vẹn",
+        "Dữ liệu chắc chắn được mã hóa",
+        "Biết chính xác bit bị lỗi",
+        "Có thể sửa mọi lỗi bằng CRC"
+      ],
+      "answer_index": 0,
+      "explanation": "CRC có thể báo khung có lỗi nhưng bản thân CRC không nhất thiết chỉ ra vị trí bit sai.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q14",
+      "level": "van_dung",
+      "topic": "Phân xử bus độc quyền (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 14",
+      "question": "Một bus phục vụ độc quyền A trong 12 µs rồi B trong 9 µs. B yêu cầu ngay khi A bắt đầu. Bao lâu sau B hoàn tất nếu bỏ qua chi phí chuyển?",
+      "image": null,
+      "options": [
+        "9 µs",
+        "3 µs",
+        "12 µs",
+        "21 µs"
+      ],
+      "answer_index": 3,
+      "explanation": "B chờ 12 µs rồi dùng bus 9 µs, nên hoàn tất sau 21 µs kể từ lúc chờ bắt đầu.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q15",
+      "level": "nhan_biet",
+      "topic": "SPI CPOL/CPHA (CĐ 5)",
+      "slide_ref": "CE224_De_A.docx, Câu 15",
+      "question": "Trên bus SPI, lỗi chọn sai cạnh lấy mẫu thường cần kiểm tra cặp thông số nào trước?",
+      "image": null,
+      "options": [
+        "Địa chỉ IP và cổng",
+        "Độ phân giải và điện áp ADC",
+        "Bit đầu và bit dừng UART",
+        "CPOL và CPHA"
+      ],
+      "answer_index": 3,
+      "explanation": "CPOL là mức đồng hồ khi nghỉ; CPHA xác định cạnh nào lấy mẫu/đổi dữ liệu. Hai tham số cùng chọn mode SPI.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q16",
+      "level": "hieu_ap_dung",
+      "topic": "FSM ghi nhớ lịch sử (CĐ 6)",
+      "slide_ref": "CE224_De_A.docx, Câu 16",
+      "question": "Máy bán vé có hai trạng thái Chờ và Đã trả tiền. Chỉ khi đã trả tiền mới in. Khi nào cần nhớ lịch sử?",
+      "image": null,
+      "options": [
+        "Khi không có đầu vào",
+        "Khi nhấn In cho kết quả khác nhau tùy đã trả tiền hay chưa",
+        "Khi mọi nút luôn bị bỏ qua",
+        "Khi đầu ra chỉ phụ thuộc mức nút hiện tại"
+      ],
+      "answer_index": 1,
+      "explanation": "Trạng thái đã ghi nhớ việc thanh toán trước đó nên lần nhấn sau được xử lý theo lịch sử, không chỉ theo đầu vào hiện thời.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q17",
+      "level": "van_dung",
+      "topic": "Cận trên nhánh rẽ (CĐ 7)",
+      "slide_ref": "CE224_De_A.docx, Câu 17",
+      "question": "Mỗi chu kỳ đi qua phần chung 3 ms rồi đúng một nhánh 4 hoặc 7 ms. Cận trên thời gian chạy là bao nhiêu?",
+      "image": null,
+      "options": [
+        "11 ms",
+        "14 ms",
+        "10 ms",
+        "7 ms"
+      ],
+      "answer_index": 2,
+      "explanation": "Mỗi chu kỳ đi qua phần chung 3 ms và đúng một trong hai nhánh (4 ms hoặc 7 ms), nên cận trên là 3 + max(4, 7) = 10 ms. [Ghi chú: bảng giải thích gốc diễn giải nhầm sang \"các nhánh song song\".]",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q18",
+      "level": "van_dung",
+      "topic": "Hàng đợi FIFO (CĐ 6/8)",
+      "slide_ref": "CE224_De_A.docx, Câu 18",
+      "question": "Một hàng đợi FIFO chứa lần lượt P, Q, R từ cũ đến mới. Lấy ra hai lần rồi thêm S. Phần tử tiếp theo được lấy là gì?",
+      "image": null,
+      "options": [
+        "Q",
+        "S",
+        "R",
+        "P"
+      ],
+      "answer_index": 2,
+      "explanation": "FIFO vào trước ra trước: [P, Q, R] → lấy ra 2 lần (P, Q) còn [R] → thêm S thành [R, S] → phần tử tiếp theo được lấy là R. [Ghi chú: bảng giải thích gốc ghi nhầm \"theo thứ tự phụ thuộc\".]",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Race condition tăng đếm (CĐ 8)",
+      "slide_ref": "CE224_De_A.docx, Câu 19",
+      "question": "Hai tác vụ cùng tăng bộ đếm từ 12. Cả hai đều đọc 12 trước khi ghi. Kết quả cuối nếu mỗi lần ghi là nguyên tử?",
+      "image": null,
+      "options": [
+        "14",
+        "13",
+        "12",
+        "24"
+      ],
+      "answer_index": 1,
+      "explanation": "Cả hai tác vụ đọc 12 rồi cùng ghi 13, làm mất một lần tăng. Khóa hoặc phép nguyên tử làm chuỗi cập nhật không bị xen kẽ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q20",
+      "level": "nhan_biet",
+      "topic": "ISR thoát nhanh (CĐ 8)",
+      "slide_ref": "CE224_De_A.docx, Câu 20",
+      "question": "Ngắt báo có dữ liệu. Phân tích một gói mất vài ms. Cách nào giảm thời gian nằm trong ISR?",
+      "image": null,
+      "options": [
+        "Phân tích gói và in log trong ISR",
+        "Xác nhận ngắt, báo cho tác vụ xử lý gói",
+        "Chờ gói kế tiếp trong ISR",
+        "Thử gửi lại cho tới khi thành công"
+      ],
+      "answer_index": 1,
+      "explanation": "ISR cần thoát nhanh. Đưa xử lý dài sang task giảm thời gian chặn các ngắt khác.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q21",
+      "level": "van_dung",
+      "topic": "Jitter lịch định kỳ (CĐ 7)",
+      "slide_ref": "CE224_De_A.docx, Câu 21",
+      "question": "Tác vụ bắt đầu tại 0, 11, 19, 30 ms. So với lịch 0, 10, 20, 30 ms, độ lệch tuyệt đối lớn nhất là bao nhiêu?",
+      "image": null,
+      "options": [
+        "1 ms",
+        "2 ms",
+        "9 ms",
+        "11 ms"
+      ],
+      "answer_index": 0,
+      "explanation": "Jitter là độ lệch so với lịch lý tưởng. Tính từng cặp: 0, 1, 1, 0 ms; độ lệch lớn nhất là 1 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q22",
+      "level": "van_dung",
+      "topic": "Đáp ứng & deadline (CĐ 7)",
+      "slide_ref": "CE224_De_A.docx, Câu 22",
+      "question": "Một công việc cần 6 ms CPU và bị ngắt quãng 3 ms. Nếu chạy ngay khi phát hành, hạn tương đối 8 ms thì sao?",
+      "image": null,
+      "options": [
+        "Trễ 1 ms",
+        "Dư 2 ms",
+        "Trễ 3 ms",
+        "Vừa đúng hạn"
+      ],
+      "answer_index": 0,
+      "explanation": "Thời gian đáp ứng 9 ms lớn hơn deadline 8 ms một mili giây nên không đạt hạn.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Semaphore đếm (CĐ 7)",
+      "slide_ref": "CE224_De_A.docx, Câu 23",
+      "question": "Ba tác vụ đều cần một trong hai bộ đệm giống nhau. Cơ chế nào trực tiếp quản lý số bộ đệm còn rảnh?",
+      "image": null,
+      "options": [
+        "Một biến chỉ đọc bằng 2",
+        "Bộ định thời 2 ms",
+        "Cờ nhị phân ban đầu 0",
+        "Semaphore đếm khởi tạo 2"
+      ],
+      "answer_index": 3,
+      "explanation": "Semaphore đếm khởi tạo bằng 2 theo dõi trực tiếp số bộ đệm rảnh (giảm khi cấp, tăng khi hoàn trả). [Ghi chú: bảng giải thích gốc ghi lẫn sang \"token/bucket\".]",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q24",
+      "level": "van_dung",
+      "topic": "Song song đa lõi (CĐ 9)",
+      "slide_ref": "CE224_De_A.docx, Câu 24",
+      "question": "Hai lõi xử lý hai phần độc lập dài 8 và 5 ms, cùng bắt đầu. Sau đó ghép kết quả mất 2 ms. Tổng thời gian?",
+      "image": null,
+      "options": [
+        "15 ms",
+        "10 ms",
+        "8 ms",
+        "7 ms"
+      ],
+      "answer_index": 1,
+      "explanation": "Chờ phần lâu hơn 8 ms, sau đó ghép phần 2 ms: tổng 10 ms, không cộng song song thành 20 ms.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q25",
+      "level": "van_dung",
+      "topic": "Bộ đệm mất mạng (CĐ 10)",
+      "slide_ref": "CE224_De_A.docx, Câu 25",
+      "question": "Nút IoT mất mạng 90 s, sinh 2 bản ghi/s. Cần ít nhất bao nhiêu chỗ trống để lưu hết?",
+      "image": null,
+      "options": [
+        "180",
+        "90",
+        "45",
+        "360"
+      ],
+      "answer_index": 0,
+      "explanation": "Trong 90 s, tốc độ 2 bản ghi/s tạo 90×2=180 bản ghi.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q26",
+      "level": "nhan_biet",
+      "topic": "MQTT chống trùng (CĐ 10)",
+      "slide_ref": "CE224_De_A.docx, Câu 26",
+      "question": "Gói MQTT được gửi lại sau khi mất xác nhận. Cách nào tránh ghi hai lần cùng phép đo tại máy chủ?",
+      "image": null,
+      "options": [
+        "Kiểm tra mã thiết bị và số thứ tự duy nhất",
+        "Bỏ dấu thời gian",
+        "Đổi đơn vị của số đo",
+        "Tăng công suất phát"
+      ],
+      "answer_index": 0,
+      "explanation": "Khóa duy nhất giúp bên nhận nhận ra bản ghi đã xử lý khi gói bị gửi lại; xử lý lại có thể làm trùng kết quả.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q27",
+      "level": "nhan_biet",
+      "topic": "Watchdog & ISR (CĐ 12)",
+      "slide_ref": "CE224_De_A.docx, Câu 27",
+      "question": "Watchdog được làm mới trong ngắt định kỳ dù luồng chính treo. Hệ quả nào đáng lo nhất?",
+      "image": null,
+      "options": [
+        "Hệ thống luôn khởi động lại ngay",
+        "Watchdog có thể bỏ sót lỗi treo",
+        "Ngắt chắc chắn dừng theo luồng chính",
+        "Dung lượng Flash giảm"
+      ],
+      "answer_index": 1,
+      "explanation": "Bộ giám sát vẫn được làm mới bởi ISR dù task khác bị kẹt; vì vậy watchdog có thể chưa phát hiện lỗi task.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q28",
+      "level": "van_dung",
+      "topic": "Dòng trung bình (CĐ 11)",
+      "slide_ref": "CE224_De_A.docx, Câu 28",
+      "question": "Thiết bị dùng 20 mA trong 1 s và 2 mA trong 9 s mỗi chu kỳ. Dòng trung bình là bao nhiêu?",
+      "image": null,
+      "options": [
+        "2,2 mA",
+        "18,2 mA",
+        "11 mA",
+        "3,8 mA"
+      ],
+      "answer_index": 3,
+      "explanation": "Dòng trung bình bằng điện lượng chu kỳ chia thời gian: 38 mA·s/10 s=3.8 mA.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_de_a_q29",
+      "level": "nhan_biet",
+      "topic": "Cô lập khi so sánh firmware (CĐ 12)",
+      "slide_ref": "CE224_De_A.docx, Câu 29",
+      "question": "Hai bản firmware cho kết quả khác nhau. Cách so sánh nào giúp cô lập ảnh hưởng của thay đổi mã?",
+      "image": null,
+      "options": [
+        "Chỉ xem kích thước tệp",
+        "Dùng hai tải chưa đo",
+        "Phát lại cùng chuỗi đầu vào trên cùng bo mạch",
+        "Thay cả cảm biến và chương trình"
+      ],
+      "answer_index": 2,
+      "explanation": "So sánh hai phiên bản công bằng cần giữ phần cứng, đầu vào và tải như nhau; khi đó khác biệt đầu ra mới có ý nghĩa.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_de_a_q30",
+      "level": "nhan_biet",
+      "topic": "Thời gian thực cứng (CĐ 12)",
+      "slide_ref": "CE224_De_A.docx, Câu 30",
+      "question": "Bản mới giảm thời gian trung bình nhưng có lần vượt hạn cứng. Kết luận nào phù hợp?",
+      "image": null,
+      "options": [
+        "Chỉ cần kiểm tra dung lượng RAM",
+        "Đạt nếu đa số lần đúng hạn",
+        "Đạt vì trung bình giảm",
+        "Chưa đạt yêu cầu thời gian thực cứng"
+      ],
+      "answer_index": 3,
+      "explanation": "Yêu cầu thời gian thực cứng bị vi phạm ngay khi có một lần vượt hạn, dù trung bình hoặc phần lớn mẫu đều đúng hạn.",
+      "verified_by_script": false
+    }
+  ],
+  "essay": [
+    {
+      "id": "ce224_de_a_essay",
+      "topic": "FIFO RAM khi thẻ nhớ bận (2,5 đ)",
+      "points": 2.5,
+      "prompt": "Một máy ghi rung nhận 400 mẫu/s từ cảm biến SPI. Mỗi mẫu lưu đúng 2 byte. Khi thẻ nhớ bận, máy vẫn nhận mẫu và đưa vào FIFO trong RAM. FIFO ban đầu rỗng, chứa được 256 byte hữu ích. Trong một lần thử, thẻ ngừng nhận dữ liệu đúng 250 ms. Xem tốc độ đến là đều và bỏ qua phụ phí.\n\na) Vẽ sơ đồ từ cảm biến đến thẻ, ghi giao tiếp và vị trí FIFO. (1,0 điểm)\nb) Tính số byte tích lại, dung lượng còn dư và thời gian tối đa thẻ có thể bận khi FIFO ban đầu rỗng. (1,0 điểm)\nc) Đề xuất hai lần thử sát biên đầy FIFO và nêu kết quả nếu máy bỏ mẫu mới khi hết chỗ. (0,5 điểm)",
+      "image": "../hinh/docx_de_a_fifo.png",
+      "solution_steps": [
+        "a) Sơ đồ: Cảm biến → SPI → MCU → FIFO trong RAM → bộ ghi → thẻ nhớ. Khi thẻ bận, MCU vẫn nhận mẫu và ghi vào FIFO; khi thẻ sẵn sàng, bộ ghi chuyển dữ liệu đã đệm từ FIFO sang thẻ.",
+        "b) R = 400 mẫu/s × 2 byte/mẫu = 800 byte/s.",
+        "b) 250 ms = 0,250 s → N = 400 × 0,250 = 100 mẫu → B = 100 × 2 = 200 byte.",
+        "b) Chỗ trống còn lại: 256 − 200 = 56 byte.",
+        "b) Thời gian bận tối đa (FIFO ban đầu rỗng): t_đầy = 256 / 800 = 0,320 s = 320 ms.",
+        "c) Thử 1 (đúng sức chứa): giữ thẻ bận, đưa đúng 128 mẫu (128 × 2 = 256 byte) → FIFO vừa đầy, cả 128 mẫu được giữ, chưa mất mẫu.",
+        "c) Thử 2 (vượt 1 mẫu): đưa mẫu thứ 129 khi FIFO chưa giải phóng → mẫu thứ 129 bị bỏ, 128 mẫu cũ còn nguyên, ghi nhận cờ overflow/drop nếu có."
+      ],
+      "rubric": [
+        {
+          "criterion": "a) Đầu vào/cảm biến và SPI được ghi rõ",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) MCU nhận dữ liệu mẫu",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) FIFO ghi rõ trong RAM, sau MCU và trước bộ ghi/thẻ",
+          "points": 0.25
+        },
+        {
+          "criterion": "a) Chiều mũi tên đúng; FIFO đệm lúc thẻ bận",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Tính đúng tốc độ vào: 800 byte/s",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Đổi 250 ms = 0,250 s; suy ra 100 mẫu và 200 byte",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Tính đúng chỗ trống còn lại: 56 byte",
+          "points": 0.25
+        },
+        {
+          "criterion": "b) Tính đúng 320 ms và nêu giả thiết FIFO ban đầu rỗng",
+          "points": 0.25
+        },
+        {
+          "criterion": "c) Thử 128 mẫu: vừa đầy, không mất mẫu",
+          "points": 0.25
+        },
+        {
+          "criterion": "c) Thử mẫu 129: bỏ mẫu mới, giữ 128 mẫu cũ, nêu kết quả kiểm tra",
+          "points": 0.25
+        }
+      ]
+    }
+  ]
+}

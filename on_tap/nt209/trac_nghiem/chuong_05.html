@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NT209 — Chương 5: Thủ tục x86-64, Đệ quy &amp; Dịch ngược</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --hieu-bg: #e0e7ff;
+      --hieu-fg: #3730a3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #f1f5f9;
+      --opt-bg: #ffffff;
+      --track-bg: #e5e7eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #162033;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --hieu-bg: rgba(129, 140, 248, 0.18);
+      --hieu-fg: #c7d2fe;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --code-bg: #0b1220;
+      --opt-bg: #0f172a;
+      --track-bg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: var(--hieu-bg); color: var(--hieu-fg); }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "nt209", "course_name": "NT209 — Lập trình hệ thống", "chapter_id": "chuong_05", "title": "Chương 5: Thủ tục x86-64, Đệ quy & Dịch ngược", "source_files": ["Tuan07-8-9-procedure64-reverse.pdf"], "total_questions": 35}, "questions": [{"id": "nt209_c05_q01", "level": "nhan_biet", "topic": "Số thanh ghi x86-64", "slide_ref": "Tuan07-8-9, tr. 7", "question": "Kiến trúc x86-64 có bao nhiêu thanh ghi đa dụng (GPR) 64-bit?", "image": null, "options": ["16 thanh ghi", "8 thanh ghi", "12 thanh ghi", "32 thanh ghi"], "answer_index": 0, "explanation": "x86-64 mở rộng 8 thanh ghi cũ (%rax..%rsp) và thêm 8 thanh ghi mới (%r8..%r15), tổng cộng 16 GPR.", "verified_by_script": false}, {"id": "nt209_c05_q02", "level": "nhan_biet", "topic": "Tham số System V AMD64", "slide_ref": "Tuan07-8-9, tr. 8–10", "question": "Thứ tự 6 thanh ghi truyền tham số đầu tiên trong Linux x86-64 (System V AMD64) là:", "image": null, "options": ["%rdi,%rdx,%rsi,%rcx,%r8,%r9", "%rdi,%rsi,%rdx,%rcx,%r8,%r9", "%rcx,%rdx,%r8,%r9,%rdi,%rsi", "%rax,%rbx,%rcx,%rdx,%rsi,%rdi"], "answer_index": 1, "explanation": "Quy ước System V AMD64 dùng thứ tự DI–SI–D–C–8–9; từ tham số thứ 7 trở đi mới truyền qua stack.", "verified_by_script": false}, {"id": "nt209_c05_q03", "level": "nhan_biet", "topic": "Tham số thứ 7+", "slide_ref": "Tuan07-8-9, tr. 8–9", "question": "Trên Linux x86-64, nếu một hàm có 8 tham số thì tham số thứ 7 và 8 được truyền qua đâu?", "image": null, "options": ["%r12 và %r13", "%rbx và %rbp", "Stack", "%r10 và %r11"], "answer_index": 2, "explanation": "Chỉ có 6 thanh ghi dành cho tham số; mọi tham số từ thứ 7 trở đi đều phải truyền qua stack.", "verified_by_script": false}, {"id": "nt209_c05_q04", "level": "nhan_biet", "topic": "Giá trị trả về x86-64", "slide_ref": "Tuan07-8-9, tr. 9–10", "question": "Thanh ghi chuẩn lưu giá trị trả về của hàm trên x86-64 là:", "image": null, "options": ["%rdi", "%rbx", "%r8", "%rax"], "answer_index": 3, "explanation": "%rax lưu return value (đồng thời thuộc nhóm caller-saved).", "verified_by_script": false}, {"id": "nt209_c05_q05", "level": "nhan_biet", "topic": "Callee-saved x86-64", "slide_ref": "Tuan07-8-9, tr. 12", "question": "Nhóm thanh ghi Callee-saved thông thường trên Linux x86-64 gồm:", "image": null, "options": ["%rbx, %rbp, %r12–%r15", "%rdi, %rsi, %rdx, %rcx", "%rax, %r10, %r11", "%r8, %r9, %r10, %r11"], "answer_index": 0, "explanation": "Callee phải bảo toàn %rbx, %rbp, %r12, %r13, %r14, %r15 (và khôi phục %rsp về đúng giá trị cũ).", "verified_by_script": false}, {"id": "nt209_c05_q06", "level": "nhan_biet", "topic": "Caller-saved x86-64", "slide_ref": "Tuan07-8-9, tr. 11", "question": "Hai thanh ghi tạm %r10 và %r11 trên Linux x86-64 thuộc nhóm quy ước nào?", "image": null, "options": ["Stack pointer", "Caller-saved", "Callee-saved", "Frame pointer"], "answer_index": 1, "explanation": "%r10 và %r11 là caller-saved temporaries, cùng với %rax và 6 thanh ghi tham số.", "verified_by_script": false}, {"id": "nt209_c05_q07", "level": "nhan_biet", "topic": "Return addr x86-64", "slide_ref": "Tuan07-8-9, tr. 5–6", "question": "Kích thước địa chỉ trả về (return address) được đẩy vào stack bởi lệnh call trên x86-64 là:", "image": null, "options": ["2 byte", "16 byte", "8 byte", "4 byte"], "answer_index": 2, "explanation": "Trên x86-64 mỗi địa chỉ rộng 64 bit = 8 byte (lệnh push/pop thay đổi %rsp ±8 byte).", "verified_by_script": false}, {"id": "nt209_c05_q08", "level": "nhan_biet", "topic": "Frame pointer x86-64", "slide_ref": "Tuan07-8-9, tr. 8, 25", "question": "Phát biểu nào đúng về việc dùng frame pointer %rbp trong các hàm x86-64?", "image": null, "options": ["Luôn bắt buộc pushq %rbp đầu hàm", "%rbp chỉ dùng để chứa return value", "x86-64 không có thanh ghi %rbp", "Tùy chọn; hay dùng trực tiếp %rsp"], "answer_index": 3, "explanation": "Khác IA32, x86-64 thường bỏ %rbp và cấp phát/thu hồi toàn bộ stack frame một lần qua %rsp.", "verified_by_script": false}, {"id": "nt209_c05_q09", "level": "nhan_biet", "topic": "Dịch ngược (RE)", "slide_ref": "Tuan07-8-9, tr. 48–49", "question": "Mục tiêu chính của kỹ thuật dịch ngược (Reverse Engineering) là:", "image": null, "options": ["Chuyển binary về asm để hiểu logic", "Chuyển C thành mã máy chạy nhanh", "Nén file thực thi cho nhỏ hơn", "Tự động sửa lỗi cú pháp C"], "answer_index": 0, "explanation": "Reverse Engineering đi ngược từ executable/binary về hợp ngữ (hoặc mã giả) để phân tích hoạt động chương trình.", "verified_by_script": false}, {"id": "nt209_c05_q10", "level": "nhan_biet", "topic": "Công cụ objdump", "slide_ref": "Tuan07-8-9, tr. 50", "question": "Đặc điểm nào mô tả đúng công cụ objdump trên Linux?", "image": null, "options": ["Decompile tự động ra mã nguồn C", "CLI, phân tích tĩnh, mặc định AT&T", "GUI, phân tích động, mặc định Intel", "Bắt buộc chạy chương trình mới xem"], "answer_index": 1, "explanation": "objdump là công cụ dòng lệnh phân tích tĩnh mặc định cú pháp AT&T (có thể thêm -M intel).", "verified_by_script": false}, {"id": "nt209_c05_q11", "level": "nhan_biet", "topic": "Công cụ GDB", "slide_ref": "Tuan07-8-9, tr. 51", "question": "Đặc điểm nào mô tả đúng trình gỡ lỗi GDB trên Linux?", "image": null, "options": ["Không xem được giá trị thanh ghi", "Chỉ chạy được trên Windows", "CLI, phân tích động, mặc định AT&T", "GUI, chỉ phân tích tĩnh, Intel"], "answer_index": 2, "explanation": "GDB là dynamic debugger dòng lệnh mặc định AT&T, cho phép chạy từng lệnh và soi thanh ghi/stack.", "verified_by_script": false}, {"id": "nt209_c05_q12", "level": "nhan_biet", "topic": "Công cụ IDA Pro", "slide_ref": "Tuan07-8-9, tr. 52", "question": "Điểm mạnh nổi bật của IDA Pro so với objdump là:", "image": null, "options": ["Chỉ chạy dòng lệnh trên Linux", "Không hỗ trợ phân tích tĩnh", "Chỉ xem được file nguồn .c", "GUI, tĩnh+động, mặc định Intel"], "answer_index": 3, "explanation": "IDA Pro hỗ trợ cả phân tích tĩnh lẫn động trên giao diện đồ họa, hiển thị mặc định Intel syntax và đồ thị luồng.", "verified_by_script": false}, {"id": "nt209_c05_q13", "level": "nhan_biet", "topic": "Biến toàn cục x86-64", "slide_ref": "Tuan07-8-9, tr. 22–23", "question": "Trong 'addq %rax, sum(%rip)', cách đánh địa chỉ sum(%rip) dùng để:", "image": null, "options": ["Truy cập biến toàn cục theo PC", "Đọc biến cục bộ trên stack", "Lấy tham số thứ 1 của hàm", "Gọi hàm đệ quy"], "answer_index": 0, "explanation": "RIP-relative addressing cho phép truy cập biến toàn cục/tĩnh độc lập vị trí (PIE).", "verified_by_script": false}, {"id": "nt209_c05_q14", "level": "nhan_biet", "topic": "Chiến lược đọc Assembly", "slide_ref": "3-GHN, tr. 45", "question": "Bước đầu tiên được khuyến nghị trong chiến lược đọc Assembly khi dịch ngược là:", "image": null, "options": ["Xóa hết nhãn tên hàm", "Xác định kiến trúc và file format", "Dịch từng dòng sang C ngay lập tức", "Bỏ qua strings và imports"], "answer_index": 1, "explanation": "Trước khi đọc logic chi tiết, cần xác định rõ kiến trúc (x86/x64/ARM), định dạng (ELF/PE) và calling convention.", "verified_by_script": false}, {"id": "nt209_c05_q15", "level": "hieu_ap_dung", "topic": "swap_l không cần stack", "slide_ref": "Tuan07-8-9, tr. 14", "question": "Vì sao hàm swap_l(long *xp, long *yp) trên x86-64 không cần thao tác stack frame?", "image": null, "options": ["Vì x86-64 không có stack", "Vì GCC tự xóa hàm swap_l", "Tham số và biến tạm vừa thanh ghi", "Vì hàm có kiểu trả về void"], "answer_index": 2, "explanation": "xp ở %rdi, yp ở %rsi, hai biến tạm t0/t1 dùng caller-saved %rdx/%rax nên không cần dùng bộ nhớ stack.", "verified_by_script": false}, {"id": "nt209_c05_q16", "level": "hieu_ap_dung", "topic": "Red zone trong swap_a", "slide_ref": "Tuan07-8-9, tr. 16", "question": "Trong swap_a, mảng cục bộ loc[2] lưu tại -24(%rsp) và -16(%rsp) mà không gọi 'subq' nhờ cơ chế nào?", "image": null, "options": ["Shadow space 32B của Linux", "Stack tự động mở rộng khi ghi", "Vùng nhớ Heap", "Red zone 128B dưới %rsp"], "answer_index": 3, "explanation": "System V AMD64 quy định 128 byte ngay dưới %rsp là red zone an toàn cho hàm lá (leaf function) dùng mà không cần chỉnh %rsp.", "verified_by_script": false}, {"id": "nt209_c05_q17", "level": "hieu_ap_dung", "topic": "Truyền địa chỉ biến cục bộ", "slide_ref": "Tuan07-8-9, tr. 17–18", "question": "Trong call_incr(), vì sao biến cục bộ v1 phải lưu trên stack (8(%rsp)) thay vì chỉ để trong thanh ghi?", "image": null, "options": ["Vì cần lấy địa chỉ &v1 truyền đi", "Vì 15213 vượt quá 64 bit", "Vì %rdi không chứa được số", "Vì x86-64 cấm lưu long ở reg"], "answer_index": 0, "explanation": "Hàm incr(&v1, 3000) yêu cầu con trỏ bộ nhớ, mà thanh ghi không có địa chỉ nên v1 bắt buộc phải nằm trên stack.", "verified_by_script": false}, {"id": "nt209_c05_q18", "level": "hieu_ap_dung", "topic": "Lưu callee-saved ở swap_ele_su", "slide_ref": "Tuan07-8-9, tr. 22–24", "question": "Trong swap_ele_su, tại sao &a[i+1] và &a[i] được lưu trong %rbx và %rbp?", "image": null, "options": ["Để tránh tràn biến sum", "Cần dùng lại sau lệnh call swap", "%rbx và %rbp là tham số 1 và 2", "Tăng tốc độ phép nhân imulq"], "answer_index": 1, "explanation": "Sau khi gọi swap(), %rdi và %rsi (caller-saved) có thể bị đổi; lưu ở callee-saved %rbx/%rbp đảm bảo an toàn khi nhân.", "verified_by_script": false}, {"id": "nt209_c05_q19", "level": "hieu_ap_dung", "topic": "Đệ quy pcount_r x86-64", "slide_ref": "Tuan07-8-9, tr. 34–38", "question": "Trong pcount_r(unsigned long x), vì sao phải 'pushq %rbx' và sao chép x sang %rbx trước khi gọi đệ quy?", "image": null, "options": ["Chứa giá trị trả về của hàm", "Tăng tốc lệnh shrq", "Giữ bit (x & 1) an toàn qua call", "Truyền x qua %rbx thay cho %rdi"], "answer_index": 2, "explanation": "%rdi là caller-saved và bị ghi đè thành (x >> 1) cho lời gọi đệ quy; %rbx được bảo toàn qua từng tầng đệ quy.", "verified_by_script": false}, {"id": "nt209_c05_q20", "level": "hieu_ap_dung", "topic": "Lệnh movslq", "slide_ref": "Tuan07-8-9, tr. 23", "question": "Trong swap_ele_su(long a[], int i), lệnh 'movslq %esi, %rax' có tác dụng gì?", "image": null, "options": ["Nhân i với 8", "Xóa sạch 32 bit cao về 0", "Đọc giá trị a[i] từ RAM", "Mở rộng có dấu i 32→64 bit"], "answer_index": 3, "explanation": "i là kiểu int (32-bit) ở %esi, cần sign-extend lên 64-bit (%rax) để tính địa chỉ (%rdi,%rax,8).", "verified_by_script": false}, {"id": "nt209_c05_q21", "level": "hieu_ap_dung", "topic": "Tham số hàm fgets IA32", "slide_ref": "Tuan07-8-9, tr. 42", "question": "Trong Bài tập 1 gọi fgets(buf, 50, stdin) trên IA32, giá trị tại (%esp), 4(%esp), 8(%esp) lần lượt là:", "image": null, "options": ["&buf, 50 (0x32), stdin", "stdin, 50, &buf", "50, &buf, stdin", "&buf, stdin, 50"], "answer_index": 0, "explanation": "Thứ tự tham số của fgets: arg1 (&buf) ở (%esp), arg2 (50 = 0x32) ở 4(%esp), arg3 (stdin) ở 8(%esp).", "verified_by_script": false}, {"id": "nt209_c05_q22", "level": "hieu_ap_dung", "topic": "Tham số hàm printf IA32", "slide_ref": "Tuan07-8-9, tr. 42", "question": "Trong Bài tập 1 gọi printf(\"\\n[buf]: %s\\n\", buf), tham số tại (%esp) và 4(%esp) là:", "image": null, "options": ["0x04030201, 0", "Địa chỉ chuỗi định dạng, &buf", "&buf, địa chỉ chuỗi định dạng", "Độ dài buf, stdin"], "answer_index": 1, "explanation": "Tham số 1 tại (%esp) là con trỏ chuỗi format (0x08048610), tham số 2 tại 4(%esp) là địa chỉ buf.", "verified_by_script": false}, {"id": "nt209_c05_q23", "level": "hieu_ap_dung", "topic": "So sánh x64 gọi bằng mov vs push", "slide_ref": "Tuan07-8-9, tr. 42–44", "question": "Trong Bài tập 1 và 3 (IA32), compiler dùng 'mov %eax, 4(%esp)' thay cho 'pushl' sau 'subl $0x40,%esp' để:", "image": null, "options": ["Giảm kích thước code gấp 4 lần", "Chuyển sang quy ước x86-64", "Giữ %esp cố định khi chuẩn bị args", "Tránh dùng thanh ghi %ebp"], "answer_index": 2, "explanation": "Cấp phát trước không gian stack rồi ghi tham số theo offset dương của %esp giúp tránh cộng/trừ %esp liên tục.", "verified_by_script": false}, {"id": "nt209_c05_q24", "level": "hieu_ap_dung", "topic": "Constant folding gcc -O1", "slide_ref": "Tuan07-8-9, tr. 17; đối chiếu gcc", "question": "Khi biên dịch call_incr() bằng gcc 15.2.0 -O1, vì sao kết quả chỉ còn 'mov $0x8292, %eax; ret'?", "image": null, "options": ["Hàm call_incr bị lỗi biên dịch", "gcc -O1 không hỗ trợ biến cục bộ", "Do lệnh endbr64 xóa phần stack", "Compiler inline và gập hằng số"], "answer_index": 3, "explanation": "Biết trước v1=15213 và val=3000, gcc -O1 inline incr() và tính luôn 15213+18213 = 33426 (0x8292) lúc biên dịch.", "verified_by_script": false}, {"id": "nt209_c05_q25", "level": "hieu_ap_dung", "topic": "Stack canary gcc -Og", "slide_ref": "đối chiếu gcc 15.2.0", "question": "Lệnh 'mov %fs:0x28, %rax' và lời gọi '__stack_chk_fail@plt' do gcc Ubuntu tự chèn nhằm mục đích gì?", "image": null, "options": ["Bảo vệ chống tràn bộ đệm stack", "Tính nhanh giá trị hàm băm", "Khởi tạo con trỏ stdin", "Chuyển sang chế độ kernel mode"], "answer_index": 0, "explanation": "Đây là cơ chế Stack Canary: giá trị bí mật lấy từ %fs:0x28 đặt trước return address, kiểm tra lại trước ret để phát hiện overflow.", "verified_by_script": false}, {"id": "nt209_c05_q26", "level": "hieu_ap_dung", "topic": "Dấu hiệu endbr64", "slide_ref": "đối chiếu gcc 15.2.0", "question": "Lệnh 'endbr64' xuất hiện đầu mỗi hàm khi biên dịch bằng gcc 15 trên Ubuntu có ý nghĩa gì?", "image": null, "options": ["Xóa thanh ghi %rax về 0", "Bảo vệ nhảy gián tiếp (Intel CET)", "Bắt buộc để kết thúc hàm", "Tăng kích thước thanh ghi lên 64B"], "answer_index": 1, "explanation": "endbr64 là landing pad hợp lệ cho nhánh gián tiếp (Intel CET), chống tấn công JOP/ROP.", "verified_by_script": false}, {"id": "nt209_c05_q27", "level": "hieu_ap_dung", "topic": "Đọc vị trí x, y trong scanf", "slide_ref": "Tuan07-8-9, tr. 44–45", "question": "Trong Bài tập 3 gọi scanf(\"%x %x\", &y, &x), tham số tại 4(%esp) và 8(%esp) tương ứng với:", "image": null, "options": ["Chuỗi format và &y", "&x và chuỗi format", "&y (4(%esp)) và &x (8(%esp))", "&x (4(%esp)) và &y (8(%esp))"], "answer_index": 2, "explanation": "Tham số 1 (.LC0) ở (%esp), tham số 2 (&y = %ebp-8) ở 4(%esp), tham số 3 (&x = %ebp-4) ở 8(%esp).", "verified_by_script": false}, {"id": "nt209_c05_q28", "level": "hieu_ap_dung", "topic": "Giải thích rep; ret", "slide_ref": "Tuan07-8-9, tr. 34", "question": "Cụm lệnh 'rep; ret' cuối hàm pcount_r trên slide cũ (GCC cũ) nhằm mục đích gì?", "image": null, "options": ["Lặp lại lệnh ret 2 lần", "Xóa thanh ghi %rcx về 0", "Bắt buộc trong chuẩn System V", "Tránh lỗi branch predictor AMD cũ"], "answer_index": 3, "explanation": "Trên một số CPU AMD cũ, lệnh nhảy thẳng tới ret bị suy giảm hiệu năng; chèn tiền tố rep giúp tránh vấn đề này (GCC mới đã bỏ).", "verified_by_script": false}, {"id": "nt209_c05_q29", "level": "van_dung", "topic": "Tính kết quả call_incr()", "slide_ref": "Tuan07-8-9, tr. 17–21", "question": "Giá trị trả về của hàm call_incr() (v1=15213; v2=incr(&v1, 3000); return v1+v2;) là:", "image": null, "options": ["33426 (0x8292)", "18213 (0x4725)", "30426 (0x76DA)", "15213 (0x3B6D)"], "answer_index": 0, "explanation": "incr trả về giá trị cũ v2 = 15213 và cập nhật *p = v1 = 18213. Tổng v1 + v2 = 18213 + 15213 = 33426 = 0x8292.", "verified_by_script": true}, {"id": "nt209_c05_q30", "level": "van_dung", "topic": "Trace %ebp/%esp Bài tập 3", "slide_ref": "Tuan07-8-9, tr. 44", "question": "Vào proc() có %esp=0x800040, %ebp=0x800060. Sau 'pushl %ebp; movl %esp,%ebp; subl $40,%esp', giá trị (%ebp, %esp) là:", "image": null, "options": ["(0x800038, 0x800010)", "(0x80003C, 0x800014)", "(0x800040, 0x800018)", "(0x80003C, 0x80001C)"], "answer_index": 1, "explanation": "pushl %ebp → esp=0x80003C; ebp=0x80003C; subl $40 (0x28) → esp=0x80003C-0x28 = 0x800014.", "verified_by_script": true}, {"id": "nt209_c05_q31", "level": "van_dung", "topic": "Địa chỉ x và y Bài tập 3", "slide_ref": "Tuan07-8-9, tr. 45–46", "question": "Tiếp tục Bài tập 3 (%ebp = 0x80003C). Địa chỉ biến x (%ebp-4) và y (%ebp-8) lần lượt là:", "image": null, "options": ["0x800040 và 0x800044", "0x800038 và 0x800030", "0x800038 và 0x800034", "0x800034 và 0x800038"], "answer_index": 2, "explanation": "x ở 0x80003C - 4 = 0x800038; y ở 0x80003C - 8 = 0x800034.", "verified_by_script": true}, {"id": "nt209_c05_q32", "level": "van_dung", "topic": "Trace %esp sau call fgets", "slide_ref": "Tuan07-8-9, tr. 43", "question": "Trong Bài tập 2, trước lệnh 'call fgets' có %esp = 0x8000EC. Ngay sau 'call fgets', %esp trỏ tới Return Address ở:", "image": null, "options": ["0x8000EC", "0x8000F0", "0x8000E4", "0x8000E8"], "answer_index": 3, "explanation": "Lệnh call (IA32) đẩy 4 byte Return Address nên giảm %esp: 0x8000EC - 4 = 0x8000E8.", "verified_by_script": true}, {"id": "nt209_c05_q33", "level": "van_dung", "topic": "Trace pcount_r(0xB5)", "slide_ref": "Tuan07-8-9, tr. 34", "question": "Hàm đệ quy pcount_r(0xB5) trả về giá trị nào trong thanh ghi %rax?", "image": null, "options": ["5", "4", "6", "7"], "answer_index": 0, "explanation": "0xB5 = 10110101₂ có đúng 5 bit 1 nên pcount_r đệ quy cộng đủ 5 lần trả về 5.", "verified_by_script": true}, {"id": "nt209_c05_q34", "level": "van_dung", "topic": "Đọc vị trí return của proc", "slide_ref": "Tuan07-8-9, tr. 44", "question": "Trong Bài tập 3, nếu người dùng nhập '53 46' cho scanf(\"%x %x\", &y, &x), hàm 'return x - y' trả về (hex):", "image": null, "options": ["0x0", "-0xD (0xFFFFFFF3)", "0xD (13)", "0x99"], "answer_index": 1, "explanation": "y = 0x53, x = 0x46 → x - y = 0x46 - 0x53 = -0x0D (-13 = 0xFFFFFFF3).", "verified_by_script": true}, {"id": "nt209_c05_q35", "level": "van_dung", "topic": "Độ sâu stack pcount_r(0xB5)", "slide_ref": "Tuan07-8-9, tr. 34", "question": "Gọi pcount_r(0xB5) với 0xB5 = 10110101₂ (8 bit), tổng số lần hàm pcount_r được gọi (kể cả base case x=0) là:", "image": null, "options": ["5 lần", "6 lần", "9 lần", "8 lần"], "answer_index": 2, "explanation": "Mỗi lần dịch phải 1 bit: 8 lần với x != 0 cộng thêm 1 lần base case x == 0 → tổng cộng 9 lần gọi.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_nt209_chuong_05";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</html>

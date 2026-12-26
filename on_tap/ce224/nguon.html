@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE224 (Cập Nhật Theo 4 File DOCX Giảng Viên)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE224 (Cập Nhật Theo 4 File DOCX Giảng Viên)</h1>
+<blockquote><p><strong>Cập nhật:</strong> 2026-12-26 — <strong>Bám sát 100% phạm vi 4 file <code>.docx</code> mới</strong> do giảng viên dặn đề thi chỉ ra đúng trong các tài liệu này. <strong>Lưu trữ bản cũ:</strong> Toàn bộ tài liệu biên soạn theo slide <code>.pptx</code> trước đây đã được giữ an toàn tại <code>_luu_tru_slide_cu/</code> (tách khỏi trang chủ <code>index.html</code> để tránh học lệch phạm vi).</p></blockquote>
+<h2>1. Nguồn chính thức duy nhất đang dùng</h2>
+<p>Thư mục gốc: <code>CK1/Thiết kế hệ thống nhúng/</code> (không sửa, xóa hay đổi tên file gốc):</p>
+<table><thead><tr><th style="text-align:left">File gốc</th><th style="text-align:left">Vai trò</th></tr></thead><tbody><tr><td style="text-align:left"><code>CE224_On_tap.docx</code> <em>(V5, 12 chuyên đề + bài tích hợp + đáp số tự luyện)</em></td><td style="text-align:left">Quy định toàn bộ phạm vi lý thuyết, công thức, nhãn <code>[MỞ RỘNG]</code>, bài tích hợp băng tải</td></tr><tr><td style="text-align:left"><code>CE224_De_tham_khao_A_B.docx</code></td><td style="text-align:left">Hướng dẫn tự luận chuẩn chấm <code>2,50 điểm</code> (<code>a: 1,00</code>, <code>b: 1,00</code>, <code>c: 0,50</code>) kèm sơ đồ</td></tr><tr><td style="text-align:left"><code>CE224_De_A.docx</code></td><td style="text-align:left">Đề tham khảo gốc A — <strong>75 phút</strong>, không tài liệu, được dùng máy tính cầm tay, <strong>30 TN (7,5 đ) + 1 TL (2,5 đ)</strong></td></tr><tr><td style="text-align:left"><code>CE224_De_B.docx</code></td><td style="text-align:left">Đề tham khảo gốc B — <strong>75 phút</strong>, không tài liệu, được dùng máy tính cầm tay, <strong>30 TN (7,5 đ) + 1 TL (2,5 đ)</strong></td></tr></tbody></table>
+<h2>2. Sản phẩm ôn tập hiện hành (<code>on_tap/ce224/</code>)</h2>
+<h3>2.1. Lý thuyết (<code>ly_thuyet/</code> — 5 file <code>.md</code> + 5 file <code>.html</code>)</h3>
+<ol><li><code>01_tin_hieu_va_phan_cung.md</code> — Chuyên đề 1–4 (sơ đồ khối, ADC, Timer/tràn <code>[MỞ RỘNG]</code>, Cache trực tiếp/AMAT + Flash/SRAM, chống dội, bit GPIO).</li><li><code>02_giao_tiep_va_fsm.md</code> — Chuyên đề 5–6 (UART 8N1, SPI, I2C, CRC, framing, DMA/cache coherency, FSM, FIFO, ring buffer).</li><li><code>03_thoi_gian_thuc_va_pipeline.md</code> — Chuyên đề 7–9 (lịch tác vụ, <code>R</code>, deadline, <code>U</code>, jitter, semaphore đếm, deadlock, ISR/queue, race condition, <code>volatile</code>, pipeline, đa lõi).</li><li><code>04_iot_pin_va_kiem_thu.md</code> — Chuyên đề 10–12 (buffer mất mạng <code>[MỞ RỘNG]</code>, gateway, MQTT chống trùng, dòng/pin <code>[MỞ RỘNG]</code>, <code>R_max</code>, watchdog, đo log, mất điện).</li><li><code>05_bai_tich_hop_va_tu_luan_mau.md</code> — Bài tích hợp <em>bộ đếm băng tải</em> + mẫu giải chuẩn Đề A &amp; B kèm rubric + bảng đính chính 5 giải thích gốc + checklist 30 giây.</li></ol>
+<h3>2.2. Hình vẽ (<code>hinh/</code>)</h3>
+<ul><li><strong>14 sơ đồ gốc</strong> trích trực tiếp từ <code>.docx</code> (<code>docx_cd01_so_do_khoi.png</code> .. <code>docx_cd12_kiem_thu.png</code>, <code>docx_de_a_fifo.png</code>, <code>docx_de_b_counter_uart.png</code>).</li></ul>
+<h3>2.3. Trắc nghiệm luyện tập theo 4 nhóm chuyên đề (<code>trac_nghiem/</code> — 4 bộ, 128 câu mới)</h3>
+<table><thead><tr><th style="text-align:left">File</th><th style="text-align:center">Phạm vi</th><th style="text-align:center">Số câu</th><th style="text-align:center">Độ khó (<code>NB/HAD/VD</code>)</th><th style="text-align:center">Đáp án (<code>0/1/2/3</code>)</th><th style="text-align:center">Kiểm chứng</th></tr></thead><tbody><tr><td style="text-align:left"><code>nhom_01_tin_hieu_phan_cung.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 1–4</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_02_giao_tiep_fsm.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 5–6</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_03_thoi_gian_thuc.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 7–9</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_04_iot_pin_kiem_thu.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 10–12</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr></tbody></table>
+<h3>2.4. Đề thi tương tác (<code>de_thi/</code> — 6 đề chuẩn 75 phút · 30 TN + 1 TL)</h3>
+<table><thead><tr><th style="text-align:left">File</th><th style="text-align:left">Loại</th><th style="text-align:center">Thời gian / điểm</th><th style="text-align:center">Đáp án (<code>0/1/2/3</code>)</th><th style="text-align:center">Kiểm chứng</th></tr></thead><tbody><tr><td style="text-align:left"><code>de_a_goc.json</code> / <code>.html</code></td><td style="text-align:left"><strong>Đề tham khảo gốc A</strong> (nguyên văn)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_b_goc.json</code> / <code>.html</code></td><td style="text-align:left"><strong>Đề tham khảo gốc B</strong> (nguyên văn)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_01.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 01 (TL: bộ đếm + UART)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_02.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 02 (TL: IoT buffer + pin)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_03.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 03 (TL: ADC/SPI → FIFO RAM)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_04.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 04 (TL: lấy mẫu + FSM + PWM/UART)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr></tbody></table>
+<h2>3. Đính chính 5 dòng giải thích gốc trong <code>CE224_De_A.docx</code> &amp; <code>CE224_De_B.docx</code></h2>
+<p>Toàn bộ <strong>60 chữ cái trong bảng đáp án gốc đều đúng</strong>; tuy nhiên 5 dòng giải thích trong file <code>.docx</code> gốc bị diễn giải nhầm (đã đính chính &amp; ghi chú rõ trong <code>de_a_goc.json</code>, <code>de_b_goc.json</code> và <code>05_bai_tich_hop_va_tu_luan_mau.md</code>):</p>
+<ul><li><strong>Đề A · Câu 11 (<code>C</code> = 20 ms):</strong> gốc ghi nhầm sang <code>2400 bit/s</code> (<code>200 ms</code>), thực tế đề cho <code>2400 byte/s</code> (<code>48/2400 = 20 ms</code>).</li><li><strong>Đề A · Câu 17 (<code>C</code> = 10 ms):</strong> gốc ghi nhầm &quot;các nhánh song song&quot;, thực tế là <code>3 + max(4, 7) = 10 ms</code> (1 nhánh).</li><li><strong>Đề A · Câu 18 (<code>C</code> = R):</strong> gốc ghi nhầm &quot;theo thứ tự phụ thuộc&quot;, thực tế là FIFO <code>[P,Q,R] → [R,S] → R</code>.</li><li><strong>Đề A · Câu 23 (<code>D</code> = Semaphore đếm 2):</strong> gốc ghi lẫn &quot;token/bucket&quot;.</li><li><strong>Đề B · Câu 16 (<code>B</code> = X):</strong> gốc ghi nhầm &quot;theo phụ thuộc&quot;, thực tế là FSM vòng <code>(1 + 5) mod 3 = 0 → X</code>.</li></ul>
+<h2>4. Kết quả kiểm chứng tự động</h2>
+<ul><li><code>hinh/script/verify_docx_quizzes.py</code>: <strong>73/73</strong> câu tính toán PASS, <strong>0</strong> từ khóa ngoài phạm vi, <strong>0</strong> trùng Đề A/B gốc.</li><li><code>hinh/script/verify_docx_exams.py</code>: <strong>64/64</strong> câu tính toán TN + 4 bài TL PASS, <strong>0</strong> từ khóa ngoài phạm vi, <strong>0</strong> trùng/gần trùng (<code>&gt;= 0.85</code>) trên cả 15 cặp đề.</li><li><code>validate_json.py</code>: <strong>10/10 file JSON hiện hành của CE224 PASS, 0 cảnh báo</strong>.</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

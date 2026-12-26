@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "course": "nt209",
+    "course_name": "NT209 — Lập trình hệ thống",
+    "chapter_id": "chuong_04",
+    "title": "Chương 4: Thủ tục (Procedures) & Stack Frame IA32",
+    "source_files": [
+      "Tuan06-machine-procedure.pdf"
+    ],
+    "total_questions": 35
+  },
+  "questions": [
+    {
+      "id": "nt209_c04_q01",
+      "level": "nhan_biet",
+      "topic": "3 nhiệm vụ gọi hàm",
+      "slide_ref": "Tuan06, tr. 3",
+      "question": "Ba nhiệm vụ cốt lõi của cơ chế gọi hàm (procedure) mức máy tính là:",
+      "image": null,
+      "options": [
+        "Chuyển luồng, dữ liệu, bộ nhớ",
+        "Biên dịch, liên kết, nạp",
+        "Đọc, ghi, thực thi",
+        "Mã hóa, giải mã, ký số"
+      ],
+      "answer_index": 0,
+      "explanation": "Cơ chế gọi hàm giải quyết: chuyển luồng điều khiển (call/ret), truyền dữ liệu (tham số/return) và cấp phát/thu hồi bộ nhớ cục bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q02",
+      "level": "nhan_biet",
+      "topic": "Đặc điểm Stack IA32",
+      "slide_ref": "Tuan06, tr. 6",
+      "question": "Ngăn xếp (Stack) trên IA32 hoạt động theo nguyên tắc nào và phát triển về phía địa chỉ nào?",
+      "image": null,
+      "options": [
+        "FIFO, địa chỉ cao xuống thấp",
+        "LIFO, địa chỉ cao xuống thấp",
+        "FIFO, địa chỉ thấp lên cao",
+        "LIFO, địa chỉ thấp lên cao"
+      ],
+      "answer_index": 1,
+      "explanation": "Stack theo nguyên tắc Last In First Out và phát triển từ địa chỉ cao xuống địa chỉ thấp; %esp luôn trỏ đỉnh stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q03",
+      "level": "nhan_biet",
+      "topic": "Thao tác pushl",
+      "slide_ref": "Tuan06, tr. 7",
+      "question": "Trên IA32, lệnh 'pushl Src' thực hiện theo đúng thứ tự bước nào?",
+      "image": null,
+      "options": [
+        "Tăng %esp lên 4; ghi Src vào [%esp]",
+        "Giảm %esp đi 8; ghi Src vào [%esp]",
+        "Giảm %esp đi 4; ghi Src vào [%esp]",
+        "Ghi Src vào [%esp]; giảm %esp đi 4"
+      ],
+      "answer_index": 2,
+      "explanation": "pushl trên IA32 giảm %esp xuống 4 byte trước rồi ghi giá trị Src vào địa chỉ %esp mới.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q04",
+      "level": "nhan_biet",
+      "topic": "Thao tác popl",
+      "slide_ref": "Tuan06, tr. 8",
+      "question": "Trên IA32, lệnh 'popl Dest' thực hiện theo đúng thứ tự bước nào?",
+      "image": null,
+      "options": [
+        "Tăng %esp 4; đọc [%esp] vào Dest",
+        "Đọc [%esp] vào Dest; giảm %esp 4",
+        "Xóa [%esp] về 0; tăng %esp 8",
+        "Đọc [%esp] vào Dest; tăng %esp 4"
+      ],
+      "answer_index": 3,
+      "explanation": "popl lấy giá trị ở đỉnh stack [%esp] đưa vào Dest rồi mới tăng %esp lên 4 byte.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q05",
+      "level": "nhan_biet",
+      "topic": "Lệnh call",
+      "slide_ref": "Tuan06, tr. 13",
+      "question": "Lệnh 'call label' lưu dữ liệu gì vào stack trước khi nhảy tới label?",
+      "image": null,
+      "options": [
+        "Địa chỉ trả về (return address)",
+        "Giá trị trả về của hàm",
+        "Toàn bộ thanh ghi GPR",
+        "Địa chỉ đầu hàm main"
+      ],
+      "answer_index": 0,
+      "explanation": "call đẩy Return Address (địa chỉ câu lệnh ngay sau lệnh call, 4 byte trên IA32) vào stack rồi nhảy tới label.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q06",
+      "level": "nhan_biet",
+      "topic": "Lệnh ret",
+      "slide_ref": "Tuan06, tr. 13, 15",
+      "question": "Hoạt động của lệnh 'ret' trên IA32 tương đương với thao tác nào?",
+      "image": null,
+      "options": [
+        "Đẩy %eip hiện tại lên stack",
+        "Pop địa chỉ đỉnh stack vào %eip",
+        "Pop %ebp rồi nhảy về 0",
+        "Xóa thanh ghi %eax về 0"
+      ],
+      "answer_index": 1,
+      "explanation": "ret lấy return address từ đỉnh stack nạp vào %eip để tiếp tục thực thi hàm gọi (caller).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q07",
+      "level": "nhan_biet",
+      "topic": "Stack frame",
+      "slide_ref": "Tuan06, tr. 17",
+      "question": "Mỗi lần gọi một hàm (kể cả gọi đệ quy), hệ thống cấp phát bao nhiêu stack frame?",
+      "image": null,
+      "options": [
+        "Không cấp phát nếu có return",
+        "2 frame: một cho tham số, một cho code",
+        "1 stack frame mới cho mỗi lần gọi",
+        "Chỉ 1 frame dùng chung cho cả đệ quy"
+      ],
+      "answer_index": 2,
+      "explanation": "Mỗi lần kích hoạt thủ tục (activation) sở hữu riêng 1 stack frame chứa return address, tham số, saved regs và biến cục bộ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q08",
+      "level": "nhan_biet",
+      "topic": "Thứ tự đẩy tham số IA32",
+      "slide_ref": "Tuan06, tr. 38",
+      "question": "Trên IA32 (quy ước cdecl), hàm mẹ đẩy tham số cho hàm con theo thứ tự nào?",
+      "image": null,
+      "options": [
+        "Xuôi (từ trái sang phải)",
+        "Theo thứ tự tên biến",
+        "Không cố định",
+        "Ngược (từ phải sang trái)"
+      ],
+      "answer_index": 3,
+      "explanation": "Caller đẩy ngược (tham số n trước, tham số 1 sau cùng) để tham số 1 luôn nằm ngay tại %ebp + 8.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q09",
+      "level": "nhan_biet",
+      "topic": "Vị trí tham số IA32",
+      "slide_ref": "Tuan06, tr. 38",
+      "question": "Sau prologue chuẩn IA32, tham số thứ 1 và thứ 2 nằm ở vị trí nào so với %ebp?",
+      "image": null,
+      "options": [
+        "%ebp + 8 và %ebp + 12",
+        "%ebp + 4 và %ebp + 8",
+        "%ebp - 4 và %ebp - 8",
+        "%ebp và %ebp + 4"
+      ],
+      "answer_index": 0,
+      "explanation": "%ebp lưu old %ebp, %ebp+4 lưu Return Address, nên tham số 1 ở %ebp+8 và tham số 2 ở %ebp+12.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q10",
+      "level": "nhan_biet",
+      "topic": "Giá trị trả về IA32",
+      "slide_ref": "Tuan06, tr. 46",
+      "question": "Theo quy ước IA32, giá trị trả về (số nguyên/con trỏ) của hàm thường nằm ở thanh ghi nào?",
+      "image": null,
+      "options": [
+        "%ebp",
+        "%eax",
+        "%ebx",
+        "%esp"
+      ],
+      "answer_index": 1,
+      "explanation": "Thanh ghi %eax là thanh ghi chuẩn lưu return value trên IA32 (x86-64 dùng %rax).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q11",
+      "level": "nhan_biet",
+      "topic": "Biến cục bộ IA32",
+      "slide_ref": "Tuan06, tr. 52",
+      "question": "Các biến cục bộ của hàm IA32 nằm ở vùng địa chỉ nào so với %ebp?",
+      "image": null,
+      "options": [
+        "Ngay tại %ebp + 4",
+        "Bên trong Text segment",
+        "Thấp hơn %ebp (%ebp - 4, -8...)",
+        "Cao hơn %ebp (%ebp + 8, +12...)"
+      ],
+      "answer_index": 2,
+      "explanation": "Biến cục bộ được cấp phát bên dưới Old %ebp bằng cách giảm %esp, truy xuất qua offset âm so với %ebp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q12",
+      "level": "nhan_biet",
+      "topic": "Caller-saved IA32",
+      "slide_ref": "Tuan06, tr. 51",
+      "question": "Ba thanh ghi Caller-saved trên IA32 gồm:",
+      "image": null,
+      "options": [
+        "%ebx, %esi, %edi",
+        "%esp, %ebp, %eip",
+        "%eax, %ebx, %esp",
+        "%eax, %edx, %ecx"
+      ],
+      "answer_index": 3,
+      "explanation": "%eax, %edx, %ecx là caller-saved: hàm mẹ phải tự lưu trước khi gọi hàm con nếu còn cần giá trị.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q13",
+      "level": "nhan_biet",
+      "topic": "Callee-saved IA32",
+      "slide_ref": "Tuan06, tr. 51",
+      "question": "Ba thanh ghi Callee-saved thông thường trên IA32 gồm:",
+      "image": null,
+      "options": [
+        "%ebx, %esi, %edi",
+        "%eax, %edx, %ecx",
+        "%esp, %eax, %edx",
+        "%ecx, %esi, %eip"
+      ],
+      "answer_index": 0,
+      "explanation": "Hàm con (callee) nếu sử dụng %ebx, %esi, %edi thì bắt buộc phải lưu trước và khôi phục trước khi ret.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q14",
+      "level": "nhan_biet",
+      "topic": "Lệnh leave",
+      "slide_ref": "Tuan06, tr. 36",
+      "question": "Lệnh 'leave' trong epilogue của IA32 tương đương cặp lệnh nào?",
+      "image": null,
+      "options": [
+        "addl $4, %esp ; ret",
+        "movl %ebp, %esp ; popl %ebp",
+        "popl %ebp ; movl %ebp, %esp",
+        "pushl %ebp ; movl %esp, %ebp"
+      ],
+      "answer_index": 1,
+      "explanation": "leave thu hồi frame cục bộ bằng cách đưa %esp về %ebp rồi pop Old %ebp khôi phục frame pointer của caller.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Trace pushl + popl",
+      "slide_ref": "Tuan06, tr. 9",
+      "question": "Ban đầu %esp=0x108, %eax=0x1234, %ebx=0xABCD. Sau 'pushl %eax; popl %ebx', giá trị %esp và %ebx là:",
+      "image": null,
+      "options": [
+        "%esp=0x108, %ebx=0xABCD",
+        "%esp=0x10C, %ebx=0x1234",
+        "%esp=0x108, %ebx=0x1234",
+        "%esp=0x104, %ebx=0x1234"
+      ],
+      "answer_index": 2,
+      "explanation": "pushl %eax giảm %esp còn 0x104 và ghi 0x1234. popl %ebx đọc 0x1234 vào %ebx và tăng %esp lại 0x108.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Return address sau call",
+      "slide_ref": "Tuan06, tr. 13–14",
+      "question": "Lệnh 'call 8048b90' nằm tại 0x804854e (dài 5 byte); lệnh kế tiếp ở 0x8048553. Giá trị được đẩy vào stack là:",
+      "image": null,
+      "options": [
+        "0x804854e",
+        "0x8048b90",
+        "0x8048591",
+        "0x8048553"
+      ],
+      "answer_index": 3,
+      "explanation": "Return address luôn là địa chỉ của câu lệnh ngay sau lệnh call, tức 0x8048553.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Công thức offset tham số",
+      "slide_ref": "Tuan06, tr. 38",
+      "question": "Trên IA32, tham số thứ 3 của hàm nằm ở vị trí nào so với %ebp?",
+      "image": null,
+      "options": [
+        "%ebp + 16",
+        "%ebp + 12",
+        "%ebp + 8",
+        "%ebp + 20"
+      ],
+      "answer_index": 0,
+      "explanation": "Áp dụng công thức %ebp + 4*(n + 1) với n = 3 → %ebp + 16.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Dọn stack cdecl",
+      "slide_ref": "Tuan06, tr. 39",
+      "question": "Trong main(), sau 'pushl $6; pushl $5; call func', lệnh 'addl $8, %esp' có tác dụng gì?",
+      "image": null,
+      "options": [
+        "Khôi phục %ebp cũ",
+        "Dọn 2 tham số khỏi stack",
+        "Cấp phát thêm 8 byte cục bộ",
+        "Trả về giá trị 8 cho OS"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo quy ước cdecl, caller chịu trách nhiệm thu hồi 2×4 = 8 byte tham số đã đẩy trước khi call.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Bảo toàn thanh ghi yoo/who",
+      "slide_ref": "Tuan06, tr. 49–50",
+      "question": "Hàm yoo gán %edx = 15213 rồi gọi who(); sau đó yoo vẫn dùng lại %edx. Ai chịu trách nhiệm lưu %edx?",
+      "image": null,
+      "options": [
+        "Hệ điều hành tự lưu",
+        "Không ai cần lưu",
+        "Hàm mẹ yoo (caller-saved)",
+        "Hàm con who (callee-saved)"
+      ],
+      "answer_index": 2,
+      "explanation": "%edx thuộc nhóm caller-saved nên who được phép ghi đè tự do; yoo phải tự lưu trước lệnh call.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Bảo toàn %ebx trong swap",
+      "slide_ref": "Tuan06, tr. 41–44",
+      "question": "Vì sao hàm swap trên IA32 phải có 'pushl %ebx' ở đầu và 'popl %ebx' ở cuối?",
+      "image": null,
+      "options": [
+        "%ebx lưu return address",
+        "%ebx lưu tham số thứ 1",
+        "%ebx luôn bằng 0 khi vào hàm",
+        "%ebx là thanh ghi callee-saved"
+      ],
+      "answer_index": 3,
+      "explanation": "swap cần dùng %ebx giữ biến tạm *xp, mà %ebx là callee-saved nên phải lưu và khôi phục nguyên trạng.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Thứ tự pop epilogue",
+      "slide_ref": "Tuan06, tr. 35",
+      "question": "Nếu prologue thực hiện 'pushl %ebp; movl %esp,%ebp; pushl %ebx; subl $20,%esp', epilogue đúng thứ tự là:",
+      "image": null,
+      "options": [
+        "addl $20,%esp; popl %ebx; popl %ebp",
+        "popl %ebp; popl %ebx; addl $20,%esp",
+        "addl $20,%esp; popl %ebp; popl %ebx",
+        "popl %ebx; addl $20,%esp; popl %ebp"
+      ],
+      "answer_index": 0,
+      "explanation": "Thu hồi stack luôn thực hiện đúng thứ tự ngược lại với lúc cấp phát (LIFO).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Thứ tự chuỗi gọi hàm",
+      "slide_ref": "Tuan06, tr. 18–26",
+      "question": "Trong chuỗi gọi yoo() → who() → amI() → amI(), hàm nào kết thúc và thu hồi stack frame đầu tiên?",
+      "image": null,
+      "options": [
+        "Cả 4 thu hồi cùng lúc",
+        "Lần gọi amI() trong cùng",
+        "Hàm yoo()",
+        "Hàm who()"
+      ],
+      "answer_index": 1,
+      "explanation": "Theo quy tắc ngăn xếp LIFO, hàm con sâu nhất (amI trong cùng) phải return trước khi các hàm mẹ có thể kết thúc.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Lưu tham số trên %ebp+8",
+      "slide_ref": "Tuan06, tr. 55",
+      "question": "Trong Bài tập gọi hàm 1: main có 'pushl -4(%ebp); pushl -8(%ebp); call function' với -4(%ebp)=1, -8(%ebp)=2. Tham số 1 và 2 là:",
+      "image": null,
+      "options": [
+        "x = 1, y = 1",
+        "x = 2, y = 2",
+        "x = 2, y = 1",
+        "x = 1, y = 2"
+      ],
+      "answer_index": 2,
+      "explanation": "Giá trị đẩy sau (-8(%ebp) = 2) nằm gần đỉnh stack hơn nên ứng với 8(%ebp) (tham số 1), còn 1 ở 12(%ebp).",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Số biến cục bộ",
+      "slide_ref": "Tuan06, tr. 55",
+      "question": "Trong Bài tập gọi hàm 1, main ghi vào -4(%ebp), -8(%ebp), -12(%ebp); function ghi vào -4(%ebp), -8(%ebp). Số biến cục bộ là:",
+      "image": null,
+      "options": [
+        "main có 2, function có 3",
+        "main có 4, function có 2",
+        "Cả hai đều có 16 biến",
+        "main có 3, function có 2"
+      ],
+      "answer_index": 3,
+      "explanation": "subl $16,%esp là dung lượng cấp phát (16 byte, gồm cả padding), còn số biến thực tế sử dụng là 3 ở main và 2 ở function.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Khác biệt leave vs popl %ebp",
+      "slide_ref": "Tuan06, tr. 36",
+      "question": "Vì sao hàm 'func' có 'subl $16,%esp' dùng 'leave; ret' thay vì chỉ 'popl %ebp; ret'?",
+      "image": null,
+      "options": [
+        "Cần đặt lại %esp = %ebp trước pop",
+        "leave nhanh hơn ret",
+        "popl %ebp không tồn tại ở IA32",
+        "leave tự xóa %eax về 0"
+      ],
+      "answer_index": 0,
+      "explanation": "Nếu chưa đưa %esp về %ebp (qua addl $16,%esp hoặc movl %ebp,%esp), popl %ebp sẽ lấy nhầm rác thay vì Old %ebp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q26",
+      "level": "hieu_ap_dung",
+      "topic": "Vị trí %ebp + 4",
+      "slide_ref": "Tuan06, tr. 38",
+      "question": "Nếu ghi đè giá trị tại ô nhớ 4(%ebp) trong hàm IA32, điều gì bị thay đổi?",
+      "image": null,
+      "options": [
+        "Giá trị Old %ebp",
+        "Return address của hàm",
+        "Tham số đầu tiên của hàm",
+        "Biến cục bộ đầu tiên"
+      ],
+      "answer_index": 1,
+      "explanation": "Tại 4(%ebp) chính là Return Address do lệnh call đẩy vào; ghi đè nó làm thay đổi địa chỉ nhảy khi ret.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q27",
+      "level": "hieu_ap_dung",
+      "topic": "Chuyển con trỏ add3",
+      "slide_ref": "Tuan06, tr. 52",
+      "question": "Trong hàm add3: 'movl 8(%ebp), %eax; movl %eax, -4(%ebp)', dòng lệnh này làm gì?",
+      "image": null,
+      "options": [
+        "Trả về giá trị của x",
+        "Lưu %ebp cũ vào -4(%ebp)",
+        "Khởi tạo biến cục bộ localx = x",
+        "Gán tham số x = 0"
+      ],
+      "answer_index": 2,
+      "explanation": "8(%ebp) là tham số x; -4(%ebp) là biến cục bộ localx trên stack.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q28",
+      "level": "hieu_ap_dung",
+      "topic": "Gọi func(5, 6)",
+      "slide_ref": "Tuan06, tr. 4, 39",
+      "question": "Khi func(5, 6) thực thi xong và quay về main, giá trị 11 nằm ở đâu?",
+      "image": null,
+      "options": [
+        "Ô nhớ 8(%ebp) của main",
+        "Thanh ghi %ebx",
+        "Ô nhớ %ebp + 4",
+        "Thanh ghi %eax"
+      ],
+      "answer_index": 3,
+      "explanation": "Kết quả tính sum = 5 + 6 = 11 được đặt vào %eax trước khi leave; ret.",
+      "verified_by_script": false
+    },
+    {
+      "id": "nt209_c04_q29",
+      "level": "van_dung",
+      "topic": "Trace %esp/%ebp set up",
+      "slide_ref": "Tuan06, tr. 34",
+      "question": "Sau 'call example' có %esp=0x104, %ebp=0x11C. Sau 'pushl %ebp; movl %esp,%ebp; pushl %ebx; subl $20,%esp', (%esp, %ebp) bằng:",
+      "image": null,
+      "options": [
+        "(0xE8, 0x100)",
+        "(0xEC, 0x100)",
+        "(0xE8, 0x104)",
+        "(0xF0, 0x100)"
+      ],
+      "answer_index": 0,
+      "explanation": "pushl %ebp → esp=0x100; mov %esp,%ebp → ebp=0x100; pushl %ebx → esp=0xFC; subl $20,%esp → esp=0xFC-0x14=0xE8.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q30",
+      "level": "van_dung",
+      "topic": "Trace kết quả BT gọi hàm 1",
+      "slide_ref": "Tuan06, tr. 55",
+      "question": "Trong Bài tập gọi hàm 1, function(x, y) tính (x + 10) * y. Với lời gọi x=2, y=1, giá trị trả về trong %eax là:",
+      "image": null,
+      "options": [
+        "13",
+        "12",
+        "11",
+        "20"
+      ],
+      "answer_index": 1,
+      "explanation": "(2 + 10) * 1 = 12.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q31",
+      "level": "van_dung",
+      "topic": "Trace swap sau ret",
+      "slide_ref": "Tuan06, tr. 41–45",
+      "question": "Khi vào swap có %esp = 0x104 (trỏ Return Address). Ngay sau khi swap thực thi xong lệnh 'ret', %esp bằng:",
+      "image": null,
+      "options": [
+        "0x100",
+        "0xFC",
+        "0x108",
+        "0x104"
+      ],
+      "answer_index": 2,
+      "explanation": "Trong epilogue %esp được khôi phục về 0x104 (trỏ Return Address); lệnh ret pop 4 byte đó vào %eip nên %esp = 0x108.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q32",
+      "level": "van_dung",
+      "topic": "Trace địa chỉ tham số",
+      "slide_ref": "Tuan06, tr. 45",
+      "question": "Trong swap có %ebp = 0x100 sau setup. Địa chỉ chính xác trên stack chứa tham số xp và yp lần lượt là:",
+      "image": null,
+      "options": [
+        "0x104 và 0x108",
+        "0xFC và 0xF8",
+        "0x10C và 0x110",
+        "0x108 và 0x10C"
+      ],
+      "answer_index": 3,
+      "explanation": "xp ở %ebp+8 = 0x108; yp ở %ebp+12 = 0x10C.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q33",
+      "level": "van_dung",
+      "topic": "Hàm có 4 tham số IA32",
+      "slide_ref": "Tuan06, tr. 38",
+      "question": "Một hàm IA32 nhận 4 tham số (int a, int b, int c, int d). Tham số d nằm ở vị trí nào so với %ebp?",
+      "image": null,
+      "options": [
+        "%ebp + 20",
+        "%ebp + 16",
+        "%ebp + 24",
+        "%ebp - 16"
+      ],
+      "answer_index": 0,
+      "explanation": "d là tham số thứ 4: %ebp + 4*(4 + 1) = %ebp + 20.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q34",
+      "level": "van_dung",
+      "topic": "Trace sau finish frame",
+      "slide_ref": "Tuan06, tr. 35",
+      "question": "Nếu khi vào example có %esp=0x104, %ebp=0x11C, thì ngay trước lệnh 'ret' (sau addl $20; popl %ebx; popl %ebp), giá trị (%esp, %ebp) là:",
+      "image": null,
+      "options": [
+        "(0xE8, 0x100)",
+        "(0x104, 0x11C)",
+        "(0x108, 0x11C)",
+        "(0x100, 0x100)"
+      ],
+      "answer_index": 1,
+      "explanation": "Toàn bộ epilogue khôi phục đúng trạng thái ngay sau lệnh call: %esp=0x104 (trỏ RtnAddr) và %ebp=0x11C.",
+      "verified_by_script": true
+    },
+    {
+      "id": "nt209_c04_q35",
+      "level": "van_dung",
+      "topic": "Đọc vị trí return addr",
+      "slide_ref": "Tuan06, tr. 53",
+      "question": "Trong func(5, 6), biết %ebp = 0x800100. Địa chỉ chứa Old %ebp, biến cục bộ sum, và Return Address lần lượt là:",
+      "image": null,
+      "options": [
+        "0x8000FC, 0x800100, 0x800108",
+        "0x800104, 0x800100, 0x8000FC",
+        "0x800100, 0x8000FC, 0x800104",
+        "0x800100, 0x800104, 0x8000FC"
+      ],
+      "answer_index": 2,
+      "explanation": "Old %ebp tại %ebp (0x800100), biến sum tại %ebp-4 (0x8000FC), Return Address tại %ebp+4 (0x800104).",
+      "verified_by_script": true
+    }
+  ]
+}

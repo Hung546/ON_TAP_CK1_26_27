@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "course": "ce124",
+    "course_name": "CE124 — Các thiết bị và mạch điện tử",
+    "chapter_id": "chuong_06_opamp_cb",
+    "title": "Chương 6 (Phần 1): Op-Amp cơ bản và hồi tiếp âm",
+    "source_files": [
+      "Buổi 08. Chương 6 - Mạch khuếch đại thuật toán Opamp.pdf",
+      "Buổi 09. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf"
+    ],
+    "total_questions": 30
+  },
+  "questions": [
+    {
+      "id": "ce124_c06cb_q01",
+      "level": "nhan_biet",
+      "topic": "Năm chân cơ bản của Op-Amp",
+      "slide_ref": "Buổi 08, tr. 3",
+      "question": "Năm chân cơ bản của một vi mạch Op-Amp thông dụng gồm những chân nào?",
+      "image": null,
+      "options": [
+        "Ngõ vào đảo (−), không đảo (+), ngõ ra, nguồn +V_CC và nguồn −V_CC",
+        "Base, Collector, Emitter, nguồn +V_CC và chân nối mass GND",
+        "Gate, Drain, Source, ngõ vào đảo (−) và ngõ ra Output",
+        "Hai ngõ ra vi sai, một ngõ vào đơn, chân clock và chân reset"
+      ],
+      "answer_index": 0,
+      "explanation": "Op-Amp cơ bản có 5 chân: hai ngõ vào (đảo − và không đảo +), một ngõ ra (Output) và hai chân cấp nguồn (+V_CC, −V_CC).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q02",
+      "level": "nhan_biet",
+      "topic": "Đặc tính Op-Amp lý tưởng",
+      "slide_ref": "Buổi 08, tr. 4–5",
+      "question": "Tập hợp thông số nào sau đây mô tả đúng một Op-Amp lý tưởng?",
+      "image": null,
+      "options": [
+        "A_ol = 1, Z_in = 0, Z_out = ∞, băng thông hẹp",
+        "A_ol = ∞, Z_in = ∞, Z_out = 0, băng thông = ∞",
+        "A_ol = ∞, Z_in = 0, Z_out = ∞, băng thông = ∞",
+        "A_ol = 100, Z_in = ∞, Z_out = 1 kΩ, băng thông hữu hạn"
+      ],
+      "answer_index": 1,
+      "explanation": "Op-Amp lý tưởng có độ lợi vòng hở vô cùng, trở kháng vào vô cùng (I+ = I− = 0), trở kháng ra bằng 0, băng thông vô cùng và không có offset/nhiễu.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q03",
+      "level": "nhan_biet",
+      "topic": "Chế độ đồng pha (Common mode)",
+      "slide_ref": "Buổi 08, tr. 21–24",
+      "question": "Khi đưa hai tín hiệu cùng pha, cùng tần số và cùng biên độ vào hai ngõ vào (+) và (−) của Op-Amp lý tưởng, ngõ ra sẽ như thế nào?",
+      "image": null,
+      "options": [
+        "Bị bão hòa ngay ở mức +V_MAX",
+        "Được khuếch đại gấp đôi so với chế độ vi sai",
+        "Bị triệt tiêu (V_out ≈ 0) nhờ khả năng khử đồng pha",
+        "Lệch pha 90° so với tín hiệu đầu vào"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì V_out = A_ol(V+ − V−), hai tín hiệu đồng pha giống hệt nhau bị triệt tiêu ở ngõ ra; nhờ vậy Op-Amp khử tốt nhiễu đồng pha.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q04",
+      "level": "nhan_biet",
+      "topic": "Định nghĩa độ lợi vòng hở A_ol",
+      "slide_ref": "Buổi 08, tr. 27",
+      "question": "Vì sao Op-Amp không có hồi tiếp ngoài (vòng hở) hầu như không thể dùng để khuếch đại tuyến tính?",
+      "image": null,
+      "options": [
+        "Vì độ lợi vòng hở A_ol quá nhỏ, xấp xỉ bằng 1",
+        "Vì trở kháng vào Z_in lúc đó giảm xuống bằng 0 Ω",
+        "Vì điện áp nguồn nuôi tự động ngắt khi hở mạch",
+        "Vì A_ol rất lớn (cỡ 10⁵) làm ngõ ra dễ bão hòa ở ±V_MAX"
+      ],
+      "answer_index": 3,
+      "explanation": "Do A_ol rất lớn (10⁵–2×10⁵), chỉ cần độ chênh V+ − V− cỡ vài chục µV đến mV là ngõ ra đã chạm bão hòa ±V_MAX.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q05",
+      "level": "nhan_biet",
+      "topic": "Ngưỡng áp ra tối đa V_O(p-p)",
+      "slide_ref": "Buổi 08, tr. 28",
+      "question": "Phát biểu nào đúng về biên độ điện áp ra tối đa của Op-Amp thực tế (ví dụ KA741 cấp ±15 V)?",
+      "image": null,
+      "options": [
+        "Luôn nhỏ hơn ±V_CC và phụ thuộc vào điện trở tải",
+        "Luôn lớn hơn ±V_CC khoảng 20% khi không có tải",
+        "Luôn bằng đúng ±V_CC bất kể điện trở tải bao nhiêu",
+        "Không phụ thuộc vào điện áp nguồn cấp +V_CC và −V_CC"
+      ],
+      "answer_index": 0,
+      "explanation": "Do sụt áp trên các tầng transistor đầu ra, V_O(max) thực tế luôn nhỏ hơn ±V_CC (ví dụ ±13 V với tải 2 kΩ hoặc ±14 V với tải 10 kΩ).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q06",
+      "level": "nhan_biet",
+      "topic": "Ý nghĩa độ dốc điện áp Slew-Rate",
+      "slide_ref": "Buổi 08, tr. 32",
+      "question": "Thông số Slew-rate (SR) của Op-Amp cho biết điều gì?",
+      "image": null,
+      "options": [
+        "Tỉ số giữa độ lợi vòng hở và độ lợi đồng pha",
+        "Tốc độ biến thiên tối đa của điện áp ngõ ra theo thời gian",
+        "Dòng điện phân cực DC chạy vào hai chân ngõ vào",
+        "Sai lệch điện áp DC ngõ ra khi nối tắt hai ngõ vào"
+      ],
+      "answer_index": 1,
+      "explanation": "Slew-rate (SR = ΔV_out / Δt max) giới hạn tốc độ đáp ứng tối đa của ngõ ra, đặc biệt quan trọng ở tín hiệu tần số cao biên độ lớn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q07",
+      "level": "nhan_biet",
+      "topic": "Mục đích hồi tiếp âm",
+      "slide_ref": "Buổi 09, tr. 3–4",
+      "question": "Mục đích chính của việc sử dụng hồi tiếp âm (từ ngõ ra quay về ngõ vào đảo) ở Op-Amp là gì?",
+      "image": null,
+      "options": [
+        "Đưa Op-Amp vào chế độ bão hòa hai mức để tạo xung vuông",
+        "Triệt tiêu hoàn toàn trở kháng vào của mạch không đảo",
+        "Ổn định độ lợi vòng kín A_cl, mở rộng băng thông và giữ tuyến tính",
+        "Làm tăng độ lợi vòng hở A_ol lên lớn hơn nữa"
+      ],
+      "answer_index": 2,
+      "explanation": "Hồi tiếp âm giảm độ lợi xuống mức kiểm soát được (A_cl), giữ Op-Amp trong vùng tuyến tính, mở rộng băng thông và ổn định đặc tính.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q08",
+      "level": "nhan_biet",
+      "topic": "Hai quy tắc vàng ngắn mạch ảo",
+      "slide_ref": "Buổi 09, tr. 3–12",
+      "question": "Hai quy tắc vàng (ngắn mạch ảo) khi phân tích Op-Amp lý tưởng có hồi tiếp âm là gì?",
+      "image": null,
+      "options": [
+        "V+ = −V− và I+ = −I− ≠ 0",
+        "V+ = +V_CC và I+ = I− = ∞",
+        "V+ = 0 và V− = V_out",
+        "V+ ≈ V− và I+ = I− = 0"
+      ],
+      "answer_index": 3,
+      "explanation": "Khi Op-Amp có hồi tiếp âm và chưa bão hòa, ta có ngắn mạch ảo V+ ≈ V− và dòng vào hai cực bằng 0 (I+ = I− = 0).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q09",
+      "level": "nhan_biet",
+      "topic": "Mạch theo điện áp (Voltage Follower)",
+      "slide_ref": "Buổi 09, tr. 8",
+      "question": "Quan sát Hình 6.1 (phải), mạch theo điện áp (Voltage Follower) thực chất là trường hợp đặc biệt của cấu hình nào?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "Mạch không đảo với R_f = 0 và R_i = ∞",
+        "Mạch đảo với R_f = R_i = 0",
+        "Mạch so sánh vòng hở không có hồi tiếp",
+        "Mạch dao động cầu Wien có hồi tiếp dương"
+      ],
+      "answer_index": 0,
+      "explanation": "Voltage Follower là trường hợp đặc biệt của mạch khuếch đại không đảo khi R_f = 0 (nối tắt) và R_i = ∞ (hở mạch), cho A_cl = 1.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q10",
+      "level": "nhan_biet",
+      "topic": "Tích độ lợi – băng thông (GBW)",
+      "slide_ref": "Buổi 09, tr. 16–19",
+      "question": "Theo quy tắc tích độ lợi – băng thông (A_cl · BW = hằng số), khi ta tăng độ lợi vòng kín A_cl của mạch Op-Amp thì băng thông BW thay đổi như thế nào?",
+      "image": null,
+      "options": [
+        "Tăng tỉ lệ thuận với A_cl",
+        "Giảm tỉ lệ nghịch với A_cl",
+        "Giữ nguyên không thay đổi",
+        "Luôn tiến tới giá trị vô cùng"
+      ],
+      "answer_index": 1,
+      "explanation": "Vì tích GBW = A_cl · BW là hằng số với một Op-Amp xác định, tăng A_cl sẽ làm giảm tương ứng băng thông hoạt động BW.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q11",
+      "level": "nhan_biet",
+      "topic": "Trở kháng vào mạch khuếch đại đảo",
+      "slide_ref": "Buổi 09, tr. 10–12",
+      "question": "Quan sát Hình 6.1 (giữa), trở kháng vào Z_in của mạch khuếch đại đảo dùng Op-Amp lý tưởng xấp xỉ bằng gì?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "Vô cùng lớn (∞)",
+        "Bằng 0 Ω",
+        "Bằng điện trở ngõ vào R_i",
+        "Bằng điện trở hồi tiếp R_f"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì cực (−) là đất ảo (V− ≈ 0 V), dòng ngõ vào chạy qua R_i xuống đất ảo nên Z_in ≈ R_i.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q12",
+      "level": "nhan_biet",
+      "topic": "Giảm sai lệch do dòng phân cực I_BIAS",
+      "slide_ref": "Buổi 09, tr. 13–15",
+      "question": "Trong Op-Amp thực tế, để giảm sai lệch điện áp DC ngõ ra do dòng phân cực I_BIAS, người ta thường mắc thêm điện trở bù R_C có giá trị bằng gì ở ngõ còn lại?",
+      "image": null,
+      "options": [
+        "R_C = R_i + R_f",
+        "R_C = R_f − R_i",
+        "R_C = R_f / R_i",
+        "R_C = R_i // R_f"
+      ],
+      "answer_index": 3,
+      "explanation": "Để cân bằng trở kháng DC thấy từ hai cực (+) và (−), ta đặt điện trở bù R_C = R_i // R_f ở ngõ không đảo.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q13",
+      "level": "hieu_ap_dung",
+      "topic": "Tính CMRR theo dB",
+      "slide_ref": "Buổi 08, tr. 26",
+      "question": "Một Op-Amp có độ lợi vòng hở A_ol = 200 000 và độ lợi đồng pha A_cm = 0.5. Giá trị CMRR tính theo dB xấp xỉ là bao nhiêu?",
+      "image": null,
+      "options": [
+        "112.04 dB",
+        "56.02 dB",
+        "106.02 dB",
+        "120.00 dB"
+      ],
+      "answer_index": 0,
+      "explanation": "CMRR(dB) = 20 · log10(A_ol / A_cm) = 20 · log10(200 000 / 0.5) = 20 · log10(400 000) ≈ 112.04 dB.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q14",
+      "level": "hieu_ap_dung",
+      "topic": "Độ lợi mạch không đảo",
+      "slide_ref": "Buổi 09, tr. 6–7",
+      "question": "Cho mạch khuếch đại không đảo (Hình 6.1 trái) có R_i = 10 kΩ và R_f = 90 kΩ. Độ lợi vòng kín A_cl bằng bao nhiêu?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "9",
+        "10",
+        "−9",
+        "−10"
+      ],
+      "answer_index": 1,
+      "explanation": "Với mạch không đảo: A_cl = 1 + R_f / R_i = 1 + 90 / 10 = 10 (cùng pha).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q15",
+      "level": "hieu_ap_dung",
+      "topic": "Độ lợi mạch đảo",
+      "slide_ref": "Buổi 09, tr. 9–10",
+      "question": "Cho mạch khuếch đại đảo (Hình 6.1 giữa) có R_i = 10 kΩ và R_f = 47 kΩ. Độ lợi vòng kín A_cl bằng bao nhiêu?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "+5.7",
+        "−5.7",
+        "−4.7",
+        "+4.7"
+      ],
+      "answer_index": 2,
+      "explanation": "Với mạch đảo: A_cl = −R_f / R_i = −47 / 10 = −4.7 (ngược pha 180°).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q16",
+      "level": "hieu_ap_dung",
+      "topic": "Hệ số hồi tiếp B",
+      "slide_ref": "Buổi 09, tr. 6–10",
+      "question": "Trong mạch khuếch đại không đảo với R_i = 10 kΩ và R_f = 90 kΩ, hệ số hồi tiếp B bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.90",
+        "0.11",
+        "10.0",
+        "0.10"
+      ],
+      "answer_index": 3,
+      "explanation": "Hệ số hồi tiếp B = R_i / (R_i + R_f) = 10 / (10 + 90) = 0.10.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_out mạch không đảo",
+      "slide_ref": "Buổi 09, tr. 6–7",
+      "question": "Mạch khuếch đại không đảo dùng Op-Amp có nguồn ±15 V (bão hòa ±13 V), R_i = 2 kΩ, R_f = 8 kΩ. Nếu V_in = 1.5 V thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "7.5 V",
+        "6.0 V",
+        "−7.5 V",
+        "13.0 V"
+      ],
+      "answer_index": 0,
+      "explanation": "A_cl = 1 + 8 / 2 = 5. V_out = 5 × 1.5 = 7.5 V, nằm trong dải tuyến tính ±13 V nên không bị bão hòa.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Tính V_out mạch đảo",
+      "slide_ref": "Buổi 09, tr. 9–10",
+      "question": "Mạch khuếch đại đảo có R_i = 5 kΩ, R_f = 25 kΩ (bão hòa ±13 V). Nếu cấp V_in = +1.2 V thì V_out bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "+6.0 V",
+        "−6.0 V",
+        "−7.2 V",
+        "−13.0 V"
+      ],
+      "answer_index": 1,
+      "explanation": "A_cl = −25 / 5 = −5. V_out = −5 × 1.2 = −6.0 V (chưa chạm mức bão hòa −13 V).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Điện trở bù R_C",
+      "slide_ref": "Buổi 09, tr. 13–15",
+      "question": "Cho mạch khuếch đại đảo có R_i = 10 kΩ và R_f = 40 kΩ. Điện trở bù R_C mắc ở ngõ không đảo nên chọn giá trị nào?",
+      "image": null,
+      "options": [
+        "50 kΩ",
+        "30 kΩ",
+        "8 kΩ",
+        "4 kΩ"
+      ],
+      "answer_index": 2,
+      "explanation": "R_C = R_i // R_f = (10 × 40) / (10 + 40) = 400 / 50 = 8 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Tính băng thông từ GBW",
+      "slide_ref": "Buổi 09, tr. 16–19",
+      "question": "Một Op-Amp có tích độ lợi – băng thông GBW = 1 MHz được mắc thành mạch khuếch đại có độ lợi vòng kín A_cl = 20. Băng thông hoạt động BW của mạch là bao nhiêu?",
+      "image": null,
+      "options": [
+        "20 MHz",
+        "200 kHz",
+        "100 kHz",
+        "50 kHz"
+      ],
+      "answer_index": 3,
+      "explanation": "BW = GBW / A_cl = 1 000 000 / 20 = 50 000 Hz = 50 kHz.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Chọn R_f cho độ lợi mong muốn",
+      "slide_ref": "Buổi 09, tr. 6–7",
+      "question": "Cần thiết kế mạch khuếch đại không đảo đạt A_cl = 11 với điện trở R_i = 4.7 kΩ. Giá trị R_f cần chọn là bao nhiêu?",
+      "image": null,
+      "options": [
+        "47 kΩ",
+        "51.7 kΩ",
+        "42.3 kΩ",
+        "4.7 kΩ"
+      ],
+      "answer_index": 0,
+      "explanation": "Từ A_cl = 1 + R_f / R_i = 11 suy ra R_f / R_i = 10, do đó R_f = 10 × 4.7 kΩ = 47 kΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Ngõ ra bão hòa khi vượt ±V_MAX",
+      "slide_ref": "Buổi 08, tr. 27–28",
+      "question": "Mạch khuếch đại không đảo có A_cl = 10 và mức bão hòa ngõ ra ±V_MAX = ±13 V. Nếu cấp V_in = +2 V thì điện áp thực tế tại ngõ ra là bao nhiêu?",
+      "image": null,
+      "options": [
+        "+20 V",
+        "+13 V",
+        "+10 V",
+        "−13 V"
+      ],
+      "answer_index": 1,
+      "explanation": "Giá trị lý thuyết A_cl · V_in = +20 V vượt quá mức bão hòa +13 V, nên ngõ ra bị xén (bão hòa) ở +13 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Tính A_cm từ CMRR(dB)",
+      "slide_ref": "Buổi 08, tr. 26",
+      "question": "Một Op-Amp có CMRR = 80 dB và độ lợi vòng hở A_ol = 100 000. Độ lợi đồng pha A_cm của Op-Amp này bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "0.1",
+        "1.0",
+        "10.0",
+        "100.0"
+      ],
+      "answer_index": 2,
+      "explanation": "CMRR tuyến tính = 10^(80/20) = 10⁴ = 10 000. Suy ra A_cm = A_ol / CMRR = 100 000 / 10 000 = 10.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q24",
+      "level": "hieu_ap_dung",
+      "topic": "Ứng xử mạch theo điện áp",
+      "slide_ref": "Buổi 09, tr. 8",
+      "question": "Đưa tín hiệu từ cảm biến có nội trở lớn (100 kΩ), điện áp 2.5 V qua mạch Voltage Follower (Hình 6.1 phải) đến tải 1 kΩ. Điện áp trên tải gần bằng bao nhiêu?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "0.025 V",
+        "0.25 V",
+        "1.25 V",
+        "2.50 V"
+      ],
+      "answer_index": 3,
+      "explanation": "Nhờ Z_in → ∞ và Z_out → 0 cùng độ lợi A_cl = 1, mạch theo điện áp đệm trọn vẹn 2.50 V sang tải nhỏ 1 kΩ mà không sụt áp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce124_c06cb_q25",
+      "level": "van_dung",
+      "topic": "Trở kháng vào mạch không đảo có hồi tiếp",
+      "slide_ref": "Buổi 09, tr. 6–7",
+      "question": "Một Op-Amp có A_ol = 100 000, Z_in(op) = 2 MΩ mắc cấu hình không đảo với hệ số hồi tiếp B = 0.05. Trở kháng vào Z_in(NI) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "≈ 10 GΩ",
+        "≈ 2 MΩ",
+        "≈ 100 MΩ",
+        "≈ 400 Ω"
+      ],
+      "answer_index": 0,
+      "explanation": "Z_in(NI) = (1 + A_ol · B) · Z_in(op) = (1 + 100 000 × 0.05) × 2 MΩ = 5001 × 2 MΩ ≈ 10.002 GΩ.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q26",
+      "level": "van_dung",
+      "topic": "Trở kháng ra mạch có hồi tiếp âm",
+      "slide_ref": "Buổi 09, tr. 6–10",
+      "question": "Với Op-Amp có Z_out(op) = 100 Ω, A_ol = 100 000 và hệ số hồi tiếp B = 0.05, trở kháng ra vòng kín Z_out là bao nhiêu?",
+      "image": null,
+      "options": [
+        "2.0 Ω",
+        "0.02 Ω",
+        "0.20 Ω",
+        "500 kΩ"
+      ],
+      "answer_index": 1,
+      "explanation": "Z_out = Z_out(op) / (1 + A_ol · B) = 100 / (1 + 5000) ≈ 0.02 Ω.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q27",
+      "level": "van_dung",
+      "topic": "Chứng minh độ lợi mạch đảo bằng KCL",
+      "slide_ref": "Buổi 09, tr. 10, 22",
+      "question": "Trong mạch khuếch đại đảo (V+ nối mass), với R_i = 2 kΩ, R_f = 10 kΩ và V_in = 0.4 V, dòng điện qua R_i và điện áp V_out lần lượt là gì?",
+      "image": "../hinh/ch06_opamp_basic.png",
+      "options": [
+        "0.2 mA và +2.0 V",
+        "0.4 mA và −4.0 V",
+        "0.2 mA và −2.0 V",
+        "0.04 mA và −2.0 V"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì V− ≈ 0 V nên I_Ri = (0.4 − 0) / 2 kΩ = 0.2 mA. Dòng này chạy tiếp qua R_f nên V_out = 0 − 0.2 mA × 10 kΩ = −2.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q28",
+      "level": "van_dung",
+      "topic": "Hai tầng khuếch đại Op-Amp nối tiếp",
+      "slide_ref": "Buổi 09, tr. 6–10",
+      "question": "Ghép nối tiếp tầng 1 (không đảo, R_i = 10 kΩ, R_f = 30 kΩ) với tầng 2 (đảo, R_i = 5 kΩ, R_f = 15 kΩ). Độ lợi áp tổng A_v(tong) là bao nhiêu?",
+      "image": null,
+      "options": [
+        "+12",
+        "−7",
+        "+7",
+        "−12"
+      ],
+      "answer_index": 3,
+      "explanation": "Tầng 1 có A_cl1 = 1 + 30/10 = +4. Tầng 2 có A_cl2 = −15/5 = −3. Độ lợi tổng A_v(tong) = A_cl1 · A_cl2 = 4 × (−3) = −12.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q29",
+      "level": "van_dung",
+      "topic": "Biên độ V_in tối đa trước khi bão hòa",
+      "slide_ref": "Buổi 08, tr. 28; Buổi 09, tr. 9",
+      "question": "Mạch khuếch đại đảo có R_i = 10 kΩ, R_f = 65 kΩ và ngõ ra bão hòa ở ±13 V. Biên độ điện áp sin ngõ vào tối đa để ngõ ra không bị xén là bao nhiêu?",
+      "image": null,
+      "options": [
+        "2.0 V",
+        "1.3 V",
+        "6.5 V",
+        "2.6 V"
+      ],
+      "answer_index": 0,
+      "explanation": "|A_cl| = 65 / 10 = 6.5. Để không xén, |V_in| ≤ V_MAX / |A_cl| = 13 / 6.5 = 2.0 V.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce124_c06cb_q30",
+      "level": "van_dung",
+      "topic": "Tính GBW từ băng thông ở 2 độ lợi",
+      "slide_ref": "Buổi 09, tr. 16–19",
+      "question": "Một Op-Amp cho băng thông 100 kHz khi mắc độ lợi A_cl = 10. Nếu đổi mạch sang độ lợi A_cl = 25 thì băng thông mới bằng bao nhiêu?",
+      "image": null,
+      "options": [
+        "250 kHz",
+        "40 kHz",
+        "10 kHz",
+        "50 kHz"
+      ],
+      "answer_index": 1,
+      "explanation": "GBW = 10 × 100 kHz = 1 MHz. Khi A_cl = 25 thì BW_moi = 1 000 kHz / 25 = 40 kHz.",
+      "verified_by_script": true
+    }
+  ]
+}

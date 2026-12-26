@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 5: Transistor hiệu ứng trường (FET — JFET &amp; MOSFET)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1>Chương 5: Transistor hiệu ứng trường (FET — JFET &amp; MOSFET)</h1>
+<blockquote><p><strong>Nguồn slide:</strong></p>
+<ul><li><code>Buổi 05. Chương 05 - Transistor hiệu ứng trường (FET).pdf</code> (43 trang; tên chương trong slide: <em>Chương 5 — Transistor Hiệu ứng trường FET</em>).  </li><li><code>Buổi 06. Chương 05 - Transistor hiệu ứng trường (FET) (tt).pdf</code> (7 trang; 7 bài tập JFET / D-MOSFET).  </li></ul>
+<p><strong>Đối chiếu đề thi:</strong> Có mặt dày đặc trong <strong>Đề CK HKI 2024–2025</strong> (khác biệt JFET vs MOSFET, E-MOSFET kênh n, quan hệ $V_P$ và $V_{GS(\text{off})}$, đọc đặc tuyến truyền đạt JFET tính $I_D, U_{GS}, I_{DSS}$) và <code>Buổi 07 -TestGK.pdf</code> (câu 16–20).</p></blockquote>
+<h2>1. Mục tiêu chương</h2>
+<ul><li>Hiểu cấu tạo, ký hiệu và nguyên lý điều khiển bằng điện trường của <strong>JFET</strong>, <strong>D-MOSFET</strong> (kênh liên tục) và <strong>E-MOSFET</strong> (kênh gián đoạn).</li><li>So sánh rõ FET với BJT và JFET với MOSFET.</li><li>Vận dụng phương trình Shockley, tính độ hỗ dẫn $g_m$, phân cực tự động / cầu chia áp và độ lợi áp $A_v$.</li></ul>
+<h2>2. Kiến thức trọng tâm</h2>
+<h3>2.1. Tổng quan &amp; so sánh FET vs BJT (<code>Buổi 05</code> tr. 2–7)</h3>
+<ul><li>Ba cực của FET: <strong>Gate (G — cổng)</strong>, <strong>Drain (D — máng)</strong>, <strong>Source (S — nguồn)</strong>. Kênh dẫn nối giữa <strong>D và S</strong> (<code>TestGK</code> câu 16).</li><li>FET là linh kiện <strong>điều khiển bằng điện áp</strong> ($V_{GS}$ điều khiển $I_D$), dòng cực cổng $I_G \approx 0 \implies I_D = I_S$.</li><li><strong>Ưu điểm so với BJT <em>(tr. 7)</em>:</strong> Trở kháng vào rất cao, ít tiếng ồn, ổn định nhiệt tốt, tần số làm việc cao.</li><li><strong>Nhược điểm so với BJT <em>(tr. 7)</em>:</strong> Hệ số khuếch đại thấp hơn nhiều so với BJT.</li></ul>
+<h3>2.2. JFET (Junction Field-Effect Transistor) (<code>Buổi 05</code> tr. 4–31)</h3>
+<ul><li><strong>Cấu tạo <em>(tr. 4–6)</em>:</strong> Kênh dẫn bằng bán dẫn loại n (hoặc p) nối D–S; cực G nối với hai vùng bán dẫn p (hoặc n) tạo <strong>hai tiếp giáp P–N đối xứng</strong>. Ở trạng thái bình thường ($V_{GS} = 0$), kênh dẫn <strong>mở sẵn</strong> (công tắc đóng).</li><li><strong>Nguyên lý hoạt động <em>(tr. 8–12)</em>:</strong><ul><li>Phân cực <strong>nghịch</strong> mối nối G–S ($V_{GS} &lt; 0$ với kênh n) → vùng nghèo mở rộng vào kênh → <strong>thu hẹp kênh dẫn</strong> → giảm dòng $I_D$.</li><li>Khi $V_{GS} = V_{GS(\text{off})}$ (điện áp ngắt): kênh đóng hoàn toàn bởi vùng nghèo, $I_D = 0$ <em>(cut-off)</em>.</li><li>Khi $V_{DS} \ge |V_P|$ (với $V_{GS}=0$): xảy ra <strong>thắt kênh (pinch-off)</strong>, dòng $I_D$ bão hòa không đổi bằng $I_{DSS}$.</li><li><strong>★ Quan hệ $V_P$ và $V_{GS(\text{off})}$ <em>(tr. 20–21, Đề CK Câu 12)</em>:</strong></li></ul></li></ul>
+<p>$$V_{GS(\text{off})} = -V_P \iff |V_P| = |V_{GS(\text{off})}|$$ Ví dụ: nếu datasheet ghi $V_{GS(\text{off})} = -4\,\text{V}$ thì $V_P = +4\,\text{V}$.</p>
+<ul><li><strong>★ Phương trình Shockley và độ hỗ dẫn $g_m$ <em>(tr. 21)</em>:</strong></li></ul>
+<p>$$I_D = I_{DSS}\left(1 - \frac{V_{GS}}{V_{GS(\text{off})}}\right)^2, \qquad I_G \approx 0, \quad I_D = I_S$$</p>
+<p>$$g_{m0} = \frac{2 I_{DSS}}{|V_{GS(\text{off})}|}, \qquad g_m = g_{m0}\left(1 - \frac{V_{GS}}{V_{GS(\text{off})}}\right) \quad (\text{S hoặc mS})$$</p>
+<ul><li>Độ lợi điện áp mạch khuếch đại CS đơn giản (không tụ bypass/chưa xét $r_d$): $A_v = -g_m R_D$ (hoặc tổng quát $-g_m Z_o$).</li></ul>
+<figure><img src="../hinh/ch05_fet_curves.png" alt="Đặc tuyến truyền đạt của JFET, D-MOSFET và E-MOSFET kênh n" loading="lazy" /><figcaption>Đặc tuyến truyền đạt của JFET, D-MOSFET và E-MOSFET kênh n</figcaption></figure>
+<p><em>Hình 5.1: So sánh đặc tuyến truyền đạt $I_D$–$V_{GS}$ của 3 loại FET kênh n: (Trái) JFET chỉ làm việc khi $V_{GS} \le 0$. (Giữa) D-MOSFET làm việc cả ở chế độ suy giảm ($V_{GS} &lt; 0$) và tăng cường ($V_{GS} &gt; 0$). (Phải) E-MOSFET chỉ dẫn khi $V_{GS} &gt; V_{GS(\text{th})}$.</em></p>
+<ul><li><strong>Các kiểu phân cực JFET <em>(tr. 23–31)</em>:</strong></li></ul>
+<table><thead><tr><th style="text-align:left">Kiểu phân cực</th><th style="text-align:left">Công thức $V_{GS}$</th><th style="text-align:left">Phương trình ngõ ra</th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Cố định (Fixed-bias)</strong></td><td style="text-align:left">$V_{GS} = V_{GG} &lt; 0$</td><td style="text-align:left">$V_{DS} = V_{DD} - I_D R_D$</td><td style="text-align:left">Dùng nguồn âm $V_{GG}$</td></tr><tr><td style="text-align:left"><strong>Tự phân cực (Self-bias)</strong> ★</td><td style="text-align:left">$V_{GS} = -I_D R_S$</td><td style="text-align:left">$V_{DS} = V_{DD} - I_D(R_D + R_S)$</td><td style="text-align:left">$R_G$ nối mass, $V_G = 0$, $V_S = I_D R_S$</td></tr><tr><td style="text-align:left"><strong>Cầu chia áp (Voltage-divider)</strong></td><td style="text-align:left">$V_G = V_{DD}\dfrac{R_2}{R_1+R_2}$, $V_{GS} = V_G - I_D R_S$</td><td style="text-align:left">$V_{DS} = V_{DD} - I_D(R_D + R_S)$</td><td style="text-align:left">Ổn định hơn tự phân cực; cần $V_{GS} &lt; 0$</td></tr></tbody></table>
+<h3>2.3. ★ MOSFET: D-MOSFET và E-MOSFET (<code>Buổi 05</code> tr. 32–40)</h3>
+<ul><li><strong>Điểm khác biệt cốt lõi giữa JFET và MOSFET <em>(tr. 32, Đề CK Câu 5, TestGK câu 20)</em>:</strong><ul><li><strong>JFET</strong> dựa trên <strong>chuyển tiếp P–N</strong> (không có lớp cách điện ở cực Gate).</li><li><strong>MOSFET</strong> dựa trên <strong>cấu trúc MOS</strong> — cực Gate được <strong>cách ly bởi lớp oxit $\text{SiO}_2$</strong>, nên không có mối nối P–N ở cực cổng và trở kháng vào cực lớn.</li></ul></li><li><strong>Hai loại MOSFET:</strong></li></ul>
+<table><thead><tr><th style="text-align:left">Loại MOSFET</th><th style="text-align:left">Tên tiếng Anh</th><th style="text-align:left">Chế độ làm việc (kênh n)</th><th style="text-align:left">Phương trình $I_D$</th><th style="text-align:left">Phân cực đặc trưng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>D-MOSFET</strong> (kênh liên tục)</td><td style="text-align:left">Depletion-type</td><td style="text-align:left">$V_{GS} &lt; 0$ (suy giảm) <strong>và</strong> $V_{GS} &gt; 0$ (tăng cường)</td><td style="text-align:left">Shockley: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_{GS(\text{off})}}\right)^2$</td><td style="text-align:left"><strong>Zero-bias:</strong> nối Gate xuống GND ($V_{GS} = 0 \implies I_D = I_{DSS}$) <em>(tr. 35)</em></td></tr><tr><td style="text-align:left"><strong>E-MOSFET</strong> (kênh gián đoạn)</td><td style="text-align:left">Enhancement-type</td><td style="text-align:left"><strong>Chỉ</strong> khi $V_{GS} &gt; V_{GS(\text{th})}$</td><td style="text-align:left">$I_D = K\left(V_{GS} - V_{GS(\text{th})}\right)^2$, với $K = \dfrac{I_{D(\text{on})}}{(V_{GS(\text{on})} - V_{GS(\text{th})})^2}$</td><td style="text-align:left">Cầu chia áp hoặc <strong>Drain-feedback</strong> ($V_{GS} = V_{DS}$) <em>(tr. 38–40)</em></td></tr></tbody></table>
+<blockquote><p><strong>Chú ý lỗi đánh máy trên slide tr. 36:</strong> Dòng đầu ghi <em>&quot;Cấu tạo của D-MOSFET bao gồm 3 phần...&quot;</em> nhưng tiêu đề và nội dung đang nói về <strong>E-MOSFET</strong> (kênh gián đoạn, chỉ có chế độ <em>Enhancement Mode</em>).</p></blockquote>
+<h2>3. Ví dụ giải từng bước</h2>
+<h3>Ví dụ 5.1 — JFET (<code>Buổi 06</code> Bài 1)</h3>
+<p>Cho JFET kênh n có $I_{DSS} = 1.65\,\text{mA}$, $V_{Po} = 2\,\text{V}$ ($\implies V_{GS(\text{off})} = -2\,\text{V}$). Điều kiện $V_{GS} + V_{Po} = 0.63$.</p>
+<ul><li><strong>a. $V_{GS}$:</strong> $V_{GS} = 0.63 - 2.0 = -1.37\,\text{V}$.</li><li><strong>b. $I_D$:</strong> $I_D = 1.65\left(1 - \dfrac{-1.37}{-2.0}\right)^2 = 1.65 \times (0.315)^2 \approx 0.164\,\text{mA}$.</li><li><strong>c. $g_m$:</strong></li></ul>
+<p>$$g_{m0} = \frac{2 \times 1.65\,\text{mA}}{2\,\text{V}} = 1.65\,\text{mS} \implies g_m = 1.65 \times \left(1 - \frac{-1.37}{-2.0}\right) \approx 0.520\,\text{mS}$$</p>
+<h3>Ví dụ 5.2 — Phân cực cố định &amp; độ lợi áp JFET (<code>Buổi 06</code> Bài 3)</h3>
+<p>Cho $I_{DSS} = 10\,\text{mA}$, $I_{GS} = 0$, $V_{GS(\text{off})} = -4\,\text{V}$, $V_{GG} = -1\,\text{V}$, $V_{DD} = 15\,\text{V}$, $R_D = 1.5\,\text{k}\Omega$, $R_G = 1\,\text{M}\Omega$.</p>
+<ul><li><strong>a. Điểm tĩnh $Q$:</strong><ul><li>$V_{GSQ} = V_{GG} = -1\,\text{V}$.</li><li>$I_{DQ} = 10\left(1 - \dfrac{-1}{-4}\right)^2 = 10 \times (0.75)^2 = 5.625\,\text{mA}$.</li><li>$V_{DSQ} = V_{DD} - I_{DQ} R_D = 15 - 5.625\,\text{mA} \times 1.5\,\text{k}\Omega = 6.56\,\text{V}$.</li></ul></li><li><strong>b. Độ hỗ dẫn $g_m$ và độ lợi áp $A_v$:</strong></li></ul>
+<p>$$g_m = \frac{2 \times 10}{4}\left(1 - \frac{-1}{-4}\right) = 5 \times 0.75 = 3.75\,\text{mS}$$</p>
+<p>$$A_v = -g_m R_D = -(3.75\,\text{mS})(1.5\,\text{k}\Omega) = -5.625$$</p>
+<h3>Ví dụ 5.3 — Tìm hằng số $K$ của E-MOSFET (<code>Buổi 05</code> tr. 39)</h3>
+<p>Biết $I_{D(\text{on})} = 200\,\text{mA}$ tại $V_{GS} = 4\,\text{V}$ và $V_{GS(\text{th})} = 2\,\text{V}$:</p>
+<p>$$K = \frac{I_{D(\text{on})}}{(V_{GS} - V_{GS(\text{th})})^2} = \frac{200}{(4 - 2)^2} = 50\,\text{mA/V}^2$$</p>
+<h2>4. Lỗi hay nhầm</h2>
+<ul><li><strong>Nhầm dấu $V_P$ và $V_{GS(\text{off})}$:</strong> Với JFET kênh n, $V_{GS(\text{off})} &lt; 0$ còn $V_P &gt; 0$.</li><li><strong>Dùng sai dấu trong ngoặc phương trình Shockley:</strong> $V_{GS}$ và $V_{GS(\text{off})}$ đều âm → tỉ số $\dfrac{V_{GS}}{V_{GS(\text{off})}}$ <strong>dương</strong> → $\left(1 - \dfrac{V_{GS}}{V_{GS(\text{off})}}\right)$ nhỏ hơn 1.</li><li><strong>Nhầm phương trình D-MOSFET và E-MOSFET:</strong> E-MOSFET <strong>không</strong> có $I_{DSS}$ và <strong>không</strong> dùng Shockley; nó dùng $I_D = K(V_{GS} - V_{GS(\text{th})})^2$.</li></ul>
+<h2>5. Tóm tắt công thức</h2>
+<table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th><th style="text-align:left">Đơn vị</th></tr></thead><tbody><tr><td style="text-align:left">Shockley (JFET, D-MOSFET)</td><td style="text-align:left">$I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_{GS(\text{off})}}\right)^2$</td><td style="text-align:left">mA</td></tr><tr><td style="text-align:left">Độ hỗ dẫn</td><td style="text-align:left">$g_{m0} = \dfrac{2I_{DSS}}{|V_{GS(\text{off})}|}$, $g_m = g_{m0}\left(1 - \dfrac{V_{GS}}{V_{GS(\text{off})}}\right)$</td><td style="text-align:left">mS</td></tr><tr><td style="text-align:left">E-MOSFET</td><td style="text-align:left">$I_D = K\left(V_{GS} - V_{GS(\text{th})}\right)^2$</td><td style="text-align:left">mA</td></tr><tr><td style="text-align:left">Tự phân cực JFET</td><td style="text-align:left">$V_{GS} = -I_D R_S$, $V_{DS} = V_{DD} - I_D(R_D + R_S)$</td><td style="text-align:left">V</td></tr><tr><td style="text-align:left">Độ lợi áp CS đơn giản</td><td style="text-align:left">$A_v = -g_m R_D$ (khi không tải, bỏ qua $r_d$)</td><td style="text-align:left">—</td></tr></tbody></table>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>

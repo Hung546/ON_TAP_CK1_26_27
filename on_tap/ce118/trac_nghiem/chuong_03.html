@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE118 — Chương 3: Thiết kế mức chuyển thanh ghi (FSMD, ASM, Left-edge, Graph-partitioning &amp; Scheduling)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --toolbar-bg: rgba(246, 248, 251, 0.96);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --hieu-bg: #e0e7ff;
+      --hieu-fg: #3730a3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --code-bg: #f1f5f9;
+      --opt-bg: #ffffff;
+      --track-bg: #e5e7eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #162033;
+      --toolbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --hieu-bg: rgba(129, 140, 248, 0.18);
+      --hieu-fg: #c7d2fe;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --code-bg: #0b1220;
+      --opt-bg: #0f172a;
+      --track-bg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: var(--track-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: var(--hieu-bg); color: var(--hieu-fg); }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; background: #f8fafc; padding: 4px; cursor: zoom-in; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.9); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #f8fafc; padding: 12px; border-radius: 12px; cursor: default; }
+    .lightbox-close { position: fixed; top: 16px; right: 20px; background: rgba(30,41,59,0.92); color: #f8fafc; border: 1px solid #475569; width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    html[data-theme="dark"] .q-img { filter: brightness(0.92); }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--opt-bg); color: var(--text); font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row"><a class="back" href="../../index.html">← Về trang chủ ôn tập</a><button id="themeToggle" type="button">☀ Sáng</button></div>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce118", "course_name": "CE118 — Thiết kế luận lý số", "chapter_id": "chuong_03", "title": "Chương 3: Thiết kế mức chuyển thanh ghi (FSMD, ASM, Left-edge, Graph-partitioning & Scheduling)", "source_files": ["Chapter03_RegisterTransferDesign_Part1.pdf", "Chapter03_RegisterTransferDesign_Part2.pdf", "Chapter03_RegisterTransferDesign_Part3.pdf"], "total_questions": 30}, "questions": [{"id": "ce118_c03_q01", "level": "nhan_biet", "topic": "Mô hình FSMD", "slide_ref": "Ch.3 P1, p7–p8", "question": "Mô hình FSMD (FSM with Datapath) mở rộng mô hình FSM bằng cách bổ sung thành phần nào?", "image": null, "options": ["Tập biến datapath V và tập tín hiệu trạng thái STAT", "Chỉ bổ sung thêm các cổng logic NAND và NOR nhiều ngõ vào", "Bộ nhớ đệm Cache L1 và L2 dùng tăng tốc truy cập bộ nhớ ngoài", "Bộ dự đoán nhánh động 2-bit dùng giảm penalty lệnh rẽ nhánh"], "answer_index": 0, "explanation": "Theo slide P1 p7–p8, FSMD bổ sung tập biến V của datapath và tín hiệu trạng thái STAT để tách f thành f_C, f_D và h thành h_C, h_D.", "verified_by_script": false}, {"id": "ce118_c03_q02", "level": "nhan_biet", "topic": "Ký hiệu biểu đồ ASM", "slide_ref": "Ch.3 P1, p13", "question": "Ba ký hiệu cơ bản của biểu đồ ASM (Algorithmic State Machine) gồm những hình nào?", "image": null, "options": ["Hình tròn trạng thái, hình tam giác logic và hình chữ nhật điều khiển", "State Box (chữ nhật), Decision Box (hình thoi) và Conditional Output Box (bo tròn)", "Chỉ gồm hai ký hiệu hình chữ nhật gán biến và các mũi tên hai chiều", "Hình elip bắt đầu, hình lục giác điều kiện và hình bình hành vào ra"], "answer_index": 1, "explanation": "Slide P1 p13 giới thiệu 3 ký hiệu: State Box, Decision Box và Conditional Output Box.", "verified_by_script": false}, {"id": "ce118_c03_q03", "level": "nhan_biet", "topic": "Thời lượng State Box", "slide_ref": "Ch.3 P1, p12–p16", "question": "Trong biểu đồ ASM, mỗi khối trạng thái (State Box) tương ứng với bao nhiêu chu kỳ đồng hồ?", "image": null, "options": ["Nửa chu kỳ clock", "Số chu kỳ bằng số phép gán bên trong hộp", "Đúng 1 chu kỳ clock", "Phụ thuộc ngẫu nhiên vào đầu vào"], "answer_index": 2, "explanation": "Mỗi State Box biểu diễn một trạng thái của FSM và kéo dài đúng 1 chu kỳ clock.", "verified_by_script": false}, {"id": "ce118_c03_q04", "level": "nhan_biet", "topic": "Quy tắc ASM", "slide_ref": "Ch.3 P1, p14", "question": "Quy tắc thứ 2 của biểu đồ ASM yêu cầu điều gì?", "image": null, "options": ["Mỗi trạng thái chỉ được phép chứa tối đa một phép gán chuyển thanh ghi", "Không được phép đặt quá hai hộp điều kiện liên tiếp trong cùng biểu đồ", "Mọi biểu đồ ASM bắt buộc phải kết thúc bằng một vòng lặp vô hạn kín", "Mọi nhánh đi ra từ mạng lưới Decision Box đều phải dẫn tới một trạng thái hợp lệ"], "answer_index": 3, "explanation": "Slide P1 p14 nêu 2 quy tắc: (1) xác định duy nhất một next-state; (2) mọi đường từ mạng Decision Box phải dẫn tới một state.", "verified_by_script": false}, {"id": "ce118_c03_q05", "level": "nhan_biet", "topic": "Định nghĩa Lifetime", "slide_ref": "Ch.3 P2, p8", "question": "Thời gian sống (lifetime) của một biến trong bài toán chia sẻ thanh ghi được tính từ đâu đến đâu?", "image": null, "options": ["Từ trạng thái ngay sau write state đến trạng thái đọc cuối cùng (last read state)", "Từ trạng thái khởi tạo s0 cho đến trạng thái kết thúc của toàn bộ biểu đồ ASM", "Chỉ tồn tại duy nhất trong một chu kỳ đúng tại trạng thái biến đó được ghi", "Kéo dài liên tục từ lúc cấp nguồn cho mạch đến khi ngắt nguồn hoàn toàn"], "answer_index": 0, "explanation": "Theo slide P2 p8, lifetime tính từ state ngay sau write state đến last read state, bao gồm tất cả các state ở giữa.", "verified_by_script": false}, {"id": "ce118_c03_q06", "level": "nhan_biet", "topic": "Mục tiêu Register Sharing", "slide_ref": "Ch.3 P2, p8", "question": "Hai thuật toán chính được trình bày trong Chương 3 cho bài toán chia sẻ thanh ghi (register sharing) là gì?", "image": null, "options": ["ASAP và ALAP dùng phân bổ thanh ghi theo mức độ ưu tiên tín hiệu", "Left-edge và Graph-partitioning", "Mô hình Moore và mô hình Mealy dùng rút gọn số lượng trạng thái FSM", "Hàng đợi FIFO và ngăn xếp LIFO dùng lưu tạm dữ liệu trung gian"], "answer_index": 1, "explanation": "Slide P2 p8 liệt kê 2 thuật toán chia sẻ thanh ghi là Left-edge và Graph-partitioning.", "verified_by_script": false}, {"id": "ce118_c03_q07", "level": "nhan_biet", "topic": "Cạnh nét đứt Compatibility Graph", "slide_ref": "Ch.3 P2, p13", "question": "Trong Compatibility Graph cho bài toán chia sẻ thanh ghi, một cạnh không tương thích (nét đứt) nối 2 biến biểu thị điều gì?", "image": null, "options": ["Hai biến có cùng khối chức năng nguồn và cùng thanh ghi đích trên Datapath", "Hai biến bắt buộc phải được gộp chung vào duy nhất một thanh ghi vật lý", "Hai biến có lifetime trùng nhau nên KHÔNG thể dùng chung thanh ghi", "Hai biến hoàn toàn không được sử dụng ở bất kỳ trạng thái nào trong ASM"], "answer_index": 2, "explanation": "Cạnh nét đứt (incompatibility edge) nối 2 biến trùng lifetime (dùng/sống cùng state) nên không thể ghép chung 1 thanh ghi.", "verified_by_script": false}, {"id": "ce118_c03_q08", "level": "nhan_biet", "topic": "Trọng số s/d", "slide_ref": "Ch.3 P2, p13, p25", "question": "Trên cạnh ưu tiên (priority edge) của Compatibility Graph, trọng số (s / d) biểu diễn ý nghĩa gì?", "image": null, "options": ["s là số state hoạt động, d là độ trễ (delay) lớn nhất của toàn bộ mạch", "s là độ rộng bit dữ liệu, d là số chân kết nối đầu ra của thanh ghi", "s là tốc độ xung nhịp tối đa, d là công suất tiêu thụ động của đơn vị", "s là số nguồn (source) chung, d là số đích (destination) chung có thể tiết kiệm kết nối/selector"], "answer_index": 3, "explanation": "Theo slide P2 p13 & p25, s đại diện số nguồn chung (right operands/sources) và d đại diện số đích chung giúp giảm bộ chọn MUX.", "verified_by_script": false}, {"id": "ce118_c03_q09", "level": "nhan_biet", "topic": "Chaining", "slide_ref": "Ch.3 P3, p3", "question": "Kỹ thuật Chaining trong tối ưu thiết kế RT cho phép thực hiện điều gì?", "image": null, "options": ["Thực hiện nối tiếp 2 hoặc nhiều phép toán trong cùng 1 state (1 chu kỳ clock)", "Thực hiện 1 phép toán phức tạp kéo dài trải qua nhiều chu kỳ clock liên tiếp", "Chia sẻ chung một thanh ghi vật lý cho tất cả các biến bị trùng lifetime", "Loại bỏ toàn bộ tín hiệu điều khiển và trạng thái khỏi khối FSM Controller"], "answer_index": 0, "explanation": "Slide P3 p3 định nghĩa chaining là chạy nối tiếp từ 2 phép toán trở lên trong mỗi state để giảm số state.", "verified_by_script": false}, {"id": "ce118_c03_q10", "level": "nhan_biet", "topic": "Multicycling", "slide_ref": "Ch.3 P3, p3", "question": "Mục đích chính của kỹ thuật Multicycling là gì?", "image": null, "options": ["Tăng số lượng phép toán nối tiếp trong một chu kỳ nhằm giảm bớt số state", "Cho phép 1 phép toán chậm chạy qua nhiều chu kỳ để giảm kích thước FU và giữ clock ngắn", "Loại bỏ hoàn toàn mọi thanh ghi trung gian bên trong kiến trúc Datapath", "Thay thế toàn bộ bộ nhớ RAM dung lượng lớn bằng mảng Flip-Flop rời rạc"], "answer_index": 1, "explanation": "Multicycling cho 1 phép toán chạy trải qua 2 hoặc nhiều chu kỳ clock, giúp giảm kích thước khối chức năng (FU).", "verified_by_script": false}, {"id": "ce118_c03_q11", "level": "nhan_biet", "topic": "3 mức Pipelining", "slide_ref": "Ch.3 P3, p7", "question": "Ba mức áp dụng nguyên lý Pipelining trong Chương 3 (P3 p7) là gì?", "image": null, "options": ["Register, Bus và Memory pipelining dùng tối ưu kết nối dữ liệu", "Moore, Mealy và Hybrid pipelining dùng rút gọn số trạng thái FSM", "Unit, Control và Datapath pipelining", "ASAP, ALAP và RC pipelining dùng lập lịch tự động lưu đồ"], "answer_index": 2, "explanation": "Slide P3 p7 liệt kê 3 mức: (a) Units pipelining, (b) Control pipelining, và (c) Datapath pipelining.", "verified_by_script": false}, {"id": "ce118_c03_q12", "level": "nhan_biet", "topic": "Phân loại Scheduling", "slide_ref": "Ch.3 P3, p16", "question": "Hai bài toán lập lịch (Scheduling) lưu đồ chính được giới thiệu trong Chương 3 là gì?", "image": null, "options": ["Static scheduling (cố định) và Dynamic scheduling (linh hoạt theo clock)", "Moore scheduling (theo state) và Mealy scheduling (theo đầu vào ngoài)", "FIFO scheduling (vào trước ra trước) và LIFO scheduling (ngăn xếp)", "Resource-constrained (RC) và Time-constrained (TC)"], "answer_index": 3, "explanation": "Slide P3 p16 chia làm 2 loại: Resource-constrained (cho tài nguyên, tối thiểu thời gian) và Time-constrained (cho thời gian, tối thiểu tài nguyên).", "verified_by_script": false}, {"id": "ce118_c03_q13", "level": "hieu_ap_dung", "topic": "State-based vs Input-based ASM", "slide_ref": "Ch.3 P1, p16–p21", "question": "So với ASM State-based (Moore), phiên bản ASM Input-based (Mealy) cho bài toán One's-counter có ưu điểm gì?", "image": null, "options": ["Giảm số trạng thái và số FF cần dùng", "Luôn tăng gấp đôi số trạng thái để dễ vẽ hơn", "Không cần dùng tín hiệu Start hay Data nữa", "Chỉ hoạt động khi không có Datapath"], "answer_index": 0, "explanation": "Nhờ đưa thao tác vào hộp điều kiện (Mealy), bản Input-based gộp các trạng thái nên giảm từ 3 FF (p18) xuống còn 2 FF (p20–p21).", "verified_by_script": false}, {"id": "ce118_c03_q14", "level": "hieu_ap_dung", "topic": "Ưu tiên sắp xếp Left-edge", "slide_ref": "Ch.3 P2, p10", "question": "Trong thuật toán Left-edge, nếu hai biến có cùng trạng thái bắt đầu sống (write state + 1), ta ưu tiên xếp biến nào trước?", "image": null, "options": ["Biến có tên đứng trước theo bảng chữ cái", "Biến có thời gian sống (lifetime) dài hơn", "Biến có thời gian sống (lifetime) ngắn hơn", "Luôn ưu tiên biến chỉ được đọc đúng 1 lần"], "answer_index": 1, "explanation": "Slide P2 p10 nêu quy tắc ưu tiên khi trùng trạng thái bắt đầu: (1) biến có lifetime dài hơn; (2) nếu vẫn bằng thì chọn ngẫu nhiên.", "verified_by_script": false}, {"id": "ce118_c03_q15", "level": "hieu_ap_dung", "topic": "Biến t3 và t4 trong SRA", "slide_ref": "Ch.3 P2, p10", "question": "Trong bảng sử dụng biến của bài toán SRA (P2 p10), vì sao biến t4 được xếp trước t3 trong danh sách Left-edge?", "image": null, "options": ["Vì t4 được ghi ở s1 còn t3 được ghi ở s3", "Vì t4 và t3 hoàn toàn không trùng lifetime", "Vì cả hai đều bắt đầu sống ở s4, nhưng t4 sống 2 state (s4–s5) còn t3 chỉ sống 1 state (s4)", "Vì t4 là biến ngõ ra cuối cùng Out"], "answer_index": 2, "explanation": "Cả t3 và t4 đều được ghi ở s3 nên bắt đầu sống tại s4; vì t4 còn dùng ở s5 (dài 2 state) còn t3 chỉ dùng ở s4 (dài 1 state) nên t4 xếp trước.", "verified_by_script": false}, {"id": "ce118_c03_q16", "level": "hieu_ap_dung", "topic": "Functional-unit sharing", "slide_ref": "Ch.3 P2, p18, p25", "question": "Điều kiện tiên quyết để hai phép toán có thể gộp chung vào một khối chức năng (Functional Unit) là gì?", "image": null, "options": ["Hai phép toán bắt buộc phải có cùng độ rộng bit và thực thi ở cùng state", "Hai phép toán bắt buộc phải thuộc nhóm phép cộng, phép trừ hoặc dịch bit", "Không được phép sử dụng bất kỳ bộ chọn MUX nào ở cổng ngõ vào khối", "Hai phép toán không thực thi đồng thời (non-concurrent) trong cùng 1 state"], "answer_index": 3, "explanation": "Theo slide P2 p18 & p25, chỉ các phép toán không đồng thời (không có cạnh nét đứt nối nhau) mới chia sẻ chung 1 FU.", "verified_by_script": false}, {"id": "ce118_c03_q17", "level": "hieu_ap_dung", "topic": "Bus sharing", "slide_ref": "Ch.3 P2, p29–p30", "question": "Trong Compatibility Graph cho chia sẻ bus (connection merging), hai kết nối có thể gộp chung thành 1 bus khi nào?", "image": null, "options": ["Khi chúng không được sử dụng đồng thời (hoặc xuất phát từ cùng một nguồn)", "Khi chúng kết nối giữa hai Flip-Flop khác loại như D-FF và JK-FF", "Chỉ khi cả hai đường kết nối có cùng độ dài dây vật lý trên bo mạch", "Chỉ khi cả hai kết nối đều đi trực tiếp tới tín hiệu ngõ ra Done"], "answer_index": 0, "explanation": "Slide P2 p30 định nghĩa cạnh không tương thích là 2 kết nối khác nguồn nhưng dùng đồng thời; các kết nối còn lại có thể gộp bus.", "verified_by_script": false}, {"id": "ce118_c03_q18", "level": "hieu_ap_dung", "topic": "Register merging", "slide_ref": "Ch.3 P2, p35", "question": "Mục tiêu của bước Register merging (gom thanh ghi vào Register-file) ở cuối Chương 3 P2 là gì?", "image": null, "options": ["Loại bỏ hoàn toàn ALU khỏi Datapath", "Gộp các thanh ghi không truy cập đồng thời vào 1 Register-file để giảm số cổng và số bus", "Tăng số lượng dây kết nối song song lên gấp đôi", "Biến mạch đồng bộ thành mạch bất đồng bộ"], "answer_index": 1, "explanation": "Slide P2 p35: gộp các thanh ghi có truy cập không chồng lấn vào 1 register-file giúp giảm số port và do đó giảm số bus.", "verified_by_script": false}, {"id": "ce118_c03_q19", "level": "hieu_ap_dung", "topic": "Chọn vị trí áp dụng Chaining", "slide_ref": "Ch.3 P3, p3", "question": "Chaining và Multicycling thường được ưu tiên áp dụng trên các đường nào để tối ưu hiệu năng/tài nguyên?", "image": null, "options": ["Chỉ áp dụng trên hai đường tín hiệu toàn cục là xung nhịp clock và reset", "Áp dụng bắt buộc trên toàn bộ các thanh ghi chốt ngõ ra Done của mạch", "Trên các đường không tới hạn (noncritical paths)", "Chỉ áp dụng trên những khối mạch tổ hợp không có bất kỳ đầu vào nào"], "answer_index": 2, "explanation": "Slide P3 p3 nêu rõ chaining và multicycling được dùng trên các đường không tới hạn (noncritical paths) để tăng tận dụng tài nguyên mà không kéo dài chu kỳ tới hạn.", "verified_by_script": false}, {"id": "ce118_c03_q20", "level": "hieu_ap_dung", "topic": "Định nghĩa Mobility", "slide_ref": "Ch.3 P3, p20", "question": "Nếu một phép toán có mobility = 0 trong bài toán List Scheduling, điều đó có ý nghĩa gì?", "image": null, "options": ["Phép toán đó có thể bị xóa khỏi đồ thị luồng dữ liệu", "Phép toán đó có thể dời tự do sang bất kỳ state nào", "Phép toán đó bắt buộc phải chạy bằng Chaining", "Phép toán đó nằm trên đường tới hạn (critical path), không thể dời mà không tăng tổng số chu kỳ"], "answer_index": 3, "explanation": "mobility = ALAP − ASAP = 0 nghĩa là thời điểm sớm nhất trùng trễ nhất; dời phép toán này sẽ làm tăng tổng latency.", "verified_by_script": false}, {"id": "ce118_c03_q21", "level": "hieu_ap_dung", "topic": "Ý nghĩa của TC Scheduling", "slide_ref": "Ch.3 P3, p21–p24", "question": "Trong Time-Constrained (TC) Scheduling, công cụ đồ thị nào được dùng để giảm đỉnh sử dụng tài nguyên?", "image": null, "options": ["Biểu đồ phân bố xác suất", "Bảng Implication Table", "Bìa Karnaugh 5 biến", "Biểu đồ Gantt pipeline"], "answer_index": 0, "explanation": "Slide P3 p23–p24 sử dụng probability distribution graph để theo dõi và san phẳng phân bố xác suất sử dụng tài nguyên qua các state.", "verified_by_script": false}, {"id": "ce118_c03_q22", "level": "hieu_ap_dung", "topic": "Thứ tự Ready list", "slide_ref": "Ch.3 P3, p20", "question": "Trong thuật toán Resource-Constrained (RC) Scheduling ở slide P3 p20, danh sách Ready list được sắp xếp theo tiêu chí nào?", "image": null, "options": ["Giảm dần theo mobility (ưu tiên phép toán linh động nhất)", "Tăng dần theo mobility", "Theo thứ tự ngẫu nhiên", "Theo tên phép toán từ A đến Z"], "answer_index": 1, "explanation": "List/RC scheduling sắp xếp Ready list theo mobility tăng dần để ưu tiên các phép toán tới hạn (mobility = 0) được lập lịch trước.", "verified_by_script": false}, {"id": "ce118_c03_q23", "level": "hieu_ap_dung", "topic": "Phân biệt Control pipelining", "slide_ref": "Ch.3 P3, p14–p15", "question": "Để thực hiện Control Pipelining cho mô hình FSMD (slide P3 p14–p15), người ta bổ sung thêm các thanh ghi nào?", "image": null, "options": ["Chỉ thêm thanh ghi địa chỉ AR", "Thêm bộ nhớ Stack 1K", "Thêm status/control register giữa CU và Datapath", "Thêm bộ đếm BCD 4-bit"], "answer_index": 2, "explanation": "Slide P3 p15 minh họa Control pipeline bằng cách chèn status register (b) và cả control registers (c) để tách tầng điều khiển với đường dữ liệu.", "verified_by_script": false}, {"id": "ce118_c03_q24", "level": "hieu_ap_dung", "topic": "Xấp xỉ 0.875x bằng dịch bit", "slide_ref": "Ch.3 P2, p3", "question": "Trong thuật toán SRA xấp xỉ √(a²+b²) ≈ max(0.875x + 0.5y, x), hệ số 0.875x và 0.5y được hiện thực bằng phép toán phần cứng nào?", "image": null, "options": ["Nhân hai số thực dấu phẩy động", "Lấy căn bậc hai lặp bằng ROM", "Cộng lặp 7 lần rồi chia cho 8", "x − (x >> 3) và y >> 1"], "answer_index": 3, "explanation": "1 − 1/8 = 7/8 = 0.875 ⇒ x − (x >> 3), còn 0.5y = y >> 1 — thay hoàn toàn phép nhân bằng phép dịch bit và cộng/trừ.", "verified_by_script": false}, {"id": "ce118_c03_q25", "level": "van_dung", "topic": "Cận dưới thanh ghi Left-edge", "slide_ref": "Ch.3 P2, p10–p11", "question": "Trong bảng lifetime bài toán SRA (s1..s7), số biến sống lớn nhất tại cùng một state là 3 (ở s4 và s5). Thuật toán Left-edge gom 11 biến vào tối thiểu bao nhiêu thanh ghi?", "image": null, "options": ["3 thanh ghi", "2 thanh ghi", "4 thanh ghi", "5 thanh ghi"], "answer_index": 0, "explanation": "Vì có tối đa 3 biến sống đồng thời (s4: x, t3, t4; s5: x, t4, t5), cần tối thiểu 3 thanh ghi và Left-edge đạt đúng R1, R2, R3.", "verified_by_script": true}, {"id": "ce118_c03_q26", "level": "van_dung", "topic": "Tính SRA số học", "slide_ref": "Ch.3 P2, p3", "question": "Áp dụng công thức xấp xỉ SRA (dùng số thực) cho cặp đầu vào a = −6, b = 8, giá trị xấp xỉ Out = max(0.875x + 0.5y, x) bằng bao nhiêu?", "image": null, "options": ["9.5", "10.0", "10.5", "8.0"], "answer_index": 1, "explanation": "x = max(|−6|, |8|) = 8; y = min(|−6|, |8|) = 6; 0.875×8 + 0.5×6 = 7 + 3 = 10.0; max(10.0, 8) = 10.0 (khớp chính xác √(36+64)=10).", "verified_by_script": true}, {"id": "ce118_c03_q27", "level": "van_dung", "topic": "Tính mobility SRA", "slide_ref": "Ch.3 P3, p18, p20", "question": "Trong lịch biểu ASAP (7 chu kỳ) và ALAP (7 chu kỳ) của bài toán SRA (slide P3 p20), cặp phép toán nào có mobility = 1?", "image": null, "options": ["|a| và |b|", "max (tầng đầu) và +", "min và >>1", ">>3 và −"], "answer_index": 2, "explanation": "min chuyển từ s2 (ASAP) sang s3 (ALAP) nên mobility = 1; >>1 chuyển từ s3 sang s4 nên mobility = 1; các phép toán còn lại đều mobility = 0.", "verified_by_script": true}, {"id": "ce118_c03_q28", "level": "van_dung", "topic": "Độ trễ RC Schedule SRA", "slide_ref": "Ch.3 P3, p20", "question": "So với lịch biểu ASAP (7 chu kỳ) của bài toán SRA, khi áp dụng Resource-Constrained Scheduling ở slide P3 p20 với giới hạn tài nguyên nhỏ hơn (1 AU + 1 Shifter), tổng số chu kỳ là bao nhiêu?", "image": null, "options": ["6 chu kỳ", "7 chu kỳ", "10 chu kỳ", "8 chu kỳ"], "answer_index": 3, "explanation": "Theo slide P3 p20(d), lịch biểu RC kéo dài đến s8 (8 chu kỳ), tăng 1 chu kỳ so với ASAP (7 chu kỳ) để đổi lấy giảm phần cứng.", "verified_by_script": true}, {"id": "ce118_c03_q29", "level": "van_dung", "topic": "Tính số thanh ghi cho tập khoảng", "slide_ref": "Ch.3 P2, p9–p11", "question": "Cho 5 biến có lifetime lần lượt là v1:[s1,s2], v2:[s1,s3], v3:[s2,s4], v4:[s3,s4], v5:[s4,s5]. Số thanh ghi tối thiểu theo thuật toán Left-edge là bao nhiêu?", "image": null, "options": ["3 thanh ghi", "2 thanh ghi", "4 thanh ghi", "5 thanh ghi"], "answer_index": 0, "explanation": "Đếm số biến sống mỗi state: s1→2, s2→3 (v1,v2,v3), s3→3 (v2,v3,v4), s4→3 (v3,v4,v5), s5→1 ⇒ đỉnh là 3 nên cần tối thiểu 3 thanh ghi.", "verified_by_script": true}, {"id": "ce118_c03_q30", "level": "van_dung", "topic": "Phân biệt số bus SRA", "slide_ref": "Ch.3 P2, p33", "question": "Trong ví dụ chia sẻ bus (connection merging) cho Datapath SRA ở slide P2 p33, toàn bộ các kết nối vào và ra AU/SH được gom thành bao nhiêu bus?", "image": null, "options": ["2 bus", "4 bus", "6 bus", "8 bus"], "answer_index": 1, "explanation": "Slide P2 p33–p34 gom kết nối đầu vào thành Bus1=[A,C,D,E,H], Bus2=[B,F,G] và đầu ra thành Bus3=[I,K,M], Bus4=[J,L,N] ⇒ tổng 4 bus.", "verified_by_script": true}]};
+    const STORAGE_KEY = "ck1_quiz_ce118_chuong_03";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.addEventListener('click', function(e){
+        if (e.target && e.target.classList && e.target.classList.contains('q-img')) {
+          lbImg.src = e.target.src; lbImg.alt = e.target.alt || ''; lb.classList.add('open');
+        } else if (e.target === lb || e.target === lbClose) {
+          lb.classList.remove('open');
+        }
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+</html>

@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "course": "ce224",
+    "course_name": "CE224 — Thiết kế hệ thống nhúng",
+    "chapter_id": "chuong_05",
+    "title": "Chương 5 (Tuần 5): Thiết kế chương trình nhúng & Phân tích hệ thống",
+    "source_files": ["CE224 - Tuan 5.pptx"],
+    "total_questions": 36
+  },
+  "questions": [
+    {
+      "id": "ce224_c05_q01",
+      "level": "nhan_biet",
+      "topic": "DFG & CDFG",
+      "slide_ref": "Tuần 5, s4",
+      "question": "Trong ba mức mô hình hóa chương trình nhúng, một khối cơ bản (basic block) không có rẽ nhánh vào giữa hoặc ra giữa được biểu diễn bằng mô hình nào?",
+      "image": null,
+      "options": [
+        "Đồ thị luồng dữ liệu (DFG)",
+        "Đồ thị gọi hàm (Call graph)",
+        "Sơ đồ tuần tự (Sequence diagram)",
+        "Biểu đồ Gantt (Gantt chart)"
+      ],
+      "answer_index": 0,
+      "explanation": "Slide s4 chia 3 mức: khối cơ bản dùng DFG (Data Flow Graph), chương trình có rẽ nhánh/vòng lặp dùng CDFG, và nhiều hàm gọi nhau dùng Call graph.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q02",
+      "level": "nhan_biet",
+      "topic": "DFG & SSA",
+      "slide_ref": "Tuần 5, s5",
+      "question": "Điều kiện bắt buộc đối với các biến trong một khối cơ bản trước khi vẽ đồ thị DFG là gì?",
+      "image": null,
+      "options": [
+        "Mọi biến phải có kiểu số nguyên 32-bit",
+        "Mỗi biến chỉ được gán đúng một lần (dạng gán đơn / SSA)",
+        "Mọi biến phải được khai báo với từ khóa volatile",
+        "Số lượng biến đầu vào phải bằng số lượng biến đầu ra"
+      ],
+      "answer_index": 1,
+      "explanation": "Để cạnh trong DFG chỉ biểu diễn phụ thuộc dữ liệu thật sự và tránh tạo vòng lặp giả, mỗi biến chỉ được gán đúng một lần (single assignment / SSA); nếu biến bị gán lại thì phải đổi tên (ví dụ x1, x2).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q03",
+      "level": "nhan_biet",
+      "topic": "DFG",
+      "slide_ref": "Tuần 5, s6",
+      "question": "Trong đồ thị luồng dữ liệu (DFG), đường găng (critical path) cho biết thông tin gì?",
+      "image": "../hinh/c05_dfg_example.png",
+      "options": [
+        "Số lượng dòng mã C tối thiểu của chương trình",
+        "Kích thước bộ nhớ Flash cần để lưu trữ hàm",
+        "Chuỗi phụ thuộc dài nhất, giới hạn tốc độ thực thi dù có nhiều ALU",
+        "Địa chỉ bắt đầu của ngăn xếp (stack) trong SRAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Đường găng (critical path) là chuỗi phụ thuộc dữ liệu dài nhất từ đầu vào tới đầu ra trong DFG, quyết định giới hạn dưới của thời gian thực thi bất kể có bao nhiêu đơn vị ALU.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q04",
+      "level": "nhan_biet",
+      "topic": "CDFG",
+      "slide_ref": "Tuần 5, s7",
+      "question": "Trong đồ thị điều khiển/luồng dữ liệu (CDFG), vòng lặp được biểu diễn như thế nào?",
+      "image": null,
+      "options": [
+        "Bằng một thanh ghi đếm riêng biệt",
+        "Bằng cách xóa các nút quyết định bên trong hàm",
+        "Bằng một vùng bộ nhớ trên Heap",
+        "Bằng cạnh quay ngược (back-edge) về nút điều kiện"
+      ],
+      "answer_index": 3,
+      "explanation": "Trong CDFG, các khối cơ bản (hình chữ nhật) nối với nút quyết định (hình thoi), còn vòng lặp được biểu diễn bằng cạnh quay ngược (back-edge) trỏ về nút điều kiện.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q05",
+      "level": "nhan_biet",
+      "topic": "Toolchain biên dịch",
+      "slide_ref": "Tuần 5, s10–s11",
+      "question": "Thứ tự đúng của chuỗi tệp tin trong quá trình biên dịch với arm-none-eabi-gcc từ mã nguồn C đến ảnh nhị phân nạp vào Flash là:",
+      "image": "../hinh/c05_compile_memory.png",
+      "options": [
+        ".c → .i → .s → .o → .elf → .bin",
+        ".c → .s → .i → .elf → .o → .bin",
+        ".c → .o → .i → .s → .bin → .elf",
+        ".c → .i → .o → .s → .elf → .hex"
+      ],
+      "answer_index": 0,
+      "explanation": "Bốn công đoạn lần lượt là: tiền xử lý (.c → .i), biên dịch (.i → .s), hợp dịch (.s → .o), liên kết (.o → .elf) và cuối cùng dùng objcopy xuất ra ảnh nạp thuần (.bin hoặc .hex).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q06",
+      "level": "nhan_biet",
+      "topic": "Toolchain biên dịch",
+      "slide_ref": "Tuần 5, s11",
+      "question": "Trong bộ công cụ biên dịch GNU ARM, tệp tin nào liệt kê địa chỉ của từng hàm và từng biến, thường được dùng đầu tiên khi truy tìm lỗi bộ nhớ?",
+      "image": null,
+      "options": [
+        "Tệp .i",
+        "Tệp .map",
+        "Tệp .s",
+        "Tệp .bin"
+      ],
+      "answer_index": 1,
+      "explanation": "Tệp .map do linker sinh ra liệt kê chi tiết địa chỉ và kích thước của từng hàm, biến, section trong bộ nhớ, là công cụ số 1 khi kiểm tra phân bổ bộ nhớ.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q07",
+      "level": "nhan_biet",
+      "topic": "Toolchain biên dịch",
+      "slide_ref": "Tuần 5, s12",
+      "question": "Lệnh nào trong bộ arm-none-eabi được dùng để xem nhanh dung lượng các vùng text, data, bss của tệp app.elf?",
+      "image": null,
+      "options": [
+        "arm-none-eabi-objcopy -O binary app.elf app.bin",
+        "arm-none-eabi-gdb app.elf",
+        "arm-none-eabi-size app.elf",
+        "arm-none-eabi-cpp app.elf"
+      ],
+      "answer_index": 2,
+      "explanation": "Lệnh size app.elf in ra dung lượng các phân đoạn text, data, bss để đối chiếu với dung lượng Flash (512 KB) và SRAM (128 KB) của STM32F407.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q08",
+      "level": "nhan_biet",
+      "topic": "Mô hình bộ nhớ C",
+      "slide_ref": "Tuần 5, s15",
+      "question": "Biến toàn cục hoặc biến static đã được khởi tạo bằng giá trị khác 0 được lưu ở phân đoạn (section) nào trong SRAM?",
+      "image": null,
+      "options": [
+        ".text",
+        ".rodata",
+        ".bss",
+        ".data"
+      ],
+      "answer_index": 3,
+      "explanation": "Phân đoạn .data lưu biến toàn cục/static có giá trị khởi tạo khác 0; .bss lưu biến toàn cục/static chưa khởi tạo hoặc bằng 0; .text và .rodata nằm trong Flash.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q09",
+      "level": "nhan_biet",
+      "topic": "Mô hình bộ nhớ C",
+      "slide_ref": "Tuần 5, s15",
+      "question": "Biến cục bộ được khai báo với từ khóa const và chuỗi ký tự hằng thường được đặt ở đâu trên STM32F407?",
+      "image": null,
+      "options": [
+        "Phân đoạn .rodata trong bộ nhớ Flash",
+        "Vùng Heap trong bộ nhớ SRAM",
+        "Phân đoạn .bss trong bộ nhớ SRAM",
+        "Thanh ghi đa dụng R0–R12 của CPU"
+      ],
+      "answer_index": 0,
+      "explanation": "Dữ liệu chỉ đọc như biến const và chuỗi ký tự hằng được đẩy vào phân đoạn .rodata nằm trong Flash để tiết kiệm SRAM; cố ghi vào vùng này sẽ gây HardFault.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q10",
+      "level": "nhan_biet",
+      "topic": "Stack & ISR",
+      "slide_ref": "Tuần 5, s16",
+      "question": "Kỹ thuật stack painting dùng để đo mức sử dụng ngăn xếp cao nhất thường tô sẵn vùng nhớ stack bằng mẫu byte nào?",
+      "image": null,
+      "options": [
+        "0x00",
+        "0xAA",
+        "0xFF",
+        "0x7F"
+      ],
+      "answer_index": 1,
+      "explanation": "Slide s16 nêu kỹ thuật stack painting tô vùng stack bằng mẫu 0xAA trước khi chạy; sau đó kiểm tra vị trí cuối cùng bị ghi đè để biết mức dùng stack cao nhất.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q11",
+      "level": "nhan_biet",
+      "topic": "MPU",
+      "slide_ref": "Tuần 5, s20",
+      "question": "Khối bảo vệ bộ nhớ MPU tùy chọn trên Cortex-M4 / STM32F407 hỗ trợ tối đa bao nhiêu vùng lập trình được?",
+      "image": null,
+      "options": [
+        "2 vùng",
+        "4 vùng",
+        "8 vùng",
+        "16 vùng"
+      ],
+      "answer_index": 2,
+      "explanation": "MPU trên Cortex-M4 / STM32F407 có 8 vùng lập trình được (chọn qua thanh ghi MPU->RNR từ 0 đến 7), mỗi vùng có kích thước là lũy thừa của 2 từ 32 byte trở lên.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q12",
+      "level": "nhan_biet",
+      "topic": "Từ khóa volatile",
+      "slide_ref": "Tuần 5, s23",
+      "question": "Trong ba trường hợp sau, trường hợp nào KHÔNG bắt buộc phải dùng từ khóa volatile?",
+      "image": null,
+      "options": [
+        "Thanh ghi ngoại vi ánh xạ bộ nhớ",
+        "Biến toàn cục do ISR ghi và hàm main đọc",
+        "Bộ nhớ đệm dùng chung với bộ điều khiển DMA",
+        "Biến cục bộ dùng làm bộ đếm trong vòng lặp for chỉ truy cập bởi một luồng"
+      ],
+      "answer_index": 3,
+      "explanation": "Từ khóa volatile bắt buộc cho thanh ghi ngoại vi, biến dùng chung giữa ISR và main, và vùng nhớ dùng chung với DMA. Biến đếm cục bộ chỉ dùng trong một vòng lặp không nên gắn volatile vì sẽ làm chậm mã.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q13",
+      "level": "nhan_biet",
+      "topic": "Chế độ nguồn STM32F407",
+      "slide_ref": "Tuần 5, s28",
+      "question": "Ở chế độ nguồn nào của STM32F407, clock hệ thống tắt nhưng nội dung SRAM và thanh ghi vẫn được giữ nguyên, và có thể đánh thức bằng EXTI hoặc RTC?",
+      "image": null,
+      "options": [
+        "Stop",
+        "Run",
+        "Sleep",
+        "Standby"
+      ],
+      "answer_index": 0,
+      "explanation": "Chế độ Stop tắt clock nên dòng chỉ vài trăm µA nhưng vẫn giữ nguyên SRAM và thanh ghi, đánh thức bằng EXTI/RTC. Chế độ Sleep vẫn chạy ngoại vi/clock, còn Standby mất SRAM và reset khi đánh thức.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q14",
+      "level": "nhan_biet",
+      "topic": "Kiểm thử nhúng",
+      "slide_ref": "Tuần 5, s34",
+      "question": "Mức kiểm thử nào chạy lại các bài kiểm tra sau mỗi lần sửa lỗi/mã nguồn để đảm bảo không làm hỏng chức năng cũ?",
+      "image": null,
+      "options": [
+        "Unit test",
+        "Regression test",
+        "Integration test",
+        "System test"
+      ],
+      "answer_index": 1,
+      "explanation": "Regression test (kiểm thử hồi quy) được chạy lại sau mỗi lần sửa đổi; mỗi lỗi đã sửa thường được biến thành một test case mới để tránh tái diễn.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q15",
+      "level": "hieu_ap_dung",
+      "topic": "DFG & Pipeline",
+      "slide_ref": "Tuần 5, s8",
+      "question": "Trên Cortex-M4 có pipeline 3 tầng, đoạn lệnh `LDR r1, [r0]; ADD r2, r2, r1; LDR r3, [r0, #4]; ADD r4, r4, r3` bị stall do phụ thuộc dữ liệu. Cách sắp xếp nào dựa trên DFG giúp loại bỏ stall?",
+      "image": null,
+      "options": [
+        "Đổi chỗ hai lệnh ADD lên trước hai lệnh LDR",
+        "Thêm hai lệnh NOP sau mỗi lệnh ADD",
+        "Đưa `LDR r3, [r0, #4]` lên giữa `LDR r1, [r0]` và `ADD r2, r2, r1`",
+        "Thay cả hai lệnh LDR bằng lệnh STR"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì `LDR r3, [r0, #4]` không phụ thuộc vào kết quả của `LDR r1, [r0]`, việc chèn nó vào giữa để lấp khe (delay slot) giúp giá trị `r1` sẵn sàng khi `ADD r2, r2, r1` thực thi, loại bỏ stall.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q16",
+      "level": "hieu_ap_dung",
+      "topic": "ARM Thumb-2 & AAPCS",
+      "slide_ref": "Tuần 5, s13",
+      "question": "Theo quy ước gọi hàm AAPCS trên ARM Cortex-M4, khi gọi hàm `int add(int a, int b)`, tham số `a`, `b` và giá trị trả về lần lượt nằm ở đâu?",
+      "image": null,
+      "options": [
+        "a ở r1, b ở r2, giá trị trả về ở r3",
+        "a và b nằm trên Heap, giá trị trả về ở SP",
+        "a ở r12, b ở LR, giá trị trả về ở PC",
+        "a ở r0, b ở r1, giá trị trả về ở r0"
+      ],
+      "answer_index": 3,
+      "explanation": "Theo quy ước AAPCS, các tham số đầu tiên được truyền qua r0, r1, r2, r3 và giá trị trả về (kiểu 32-bit) được đặt trong thanh ghi r0.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q17",
+      "level": "hieu_ap_dung",
+      "topic": "Toolchain biên dịch",
+      "slide_ref": "Tuần 5, s10–s12",
+      "question": "Để chuyển từ tệp `app.elf` sang tệp ảnh nhị phân thuần `app.bin` (loại bỏ thông tin gỡ lỗi DWARF) nhằm nạp trực tiếp vào Flash, ta dùng công cụ nào?",
+      "image": null,
+      "options": [
+        "arm-none-eabi-objcopy",
+        "arm-none-eabi-objdump",
+        "arm-none-eabi-nm",
+        "arm-none-eabi-readelf"
+      ],
+      "answer_index": 0,
+      "explanation": "Lệnh `arm-none-eabi-objcopy -O binary app.elf app.bin` trích xuất ảnh nhị phân thuần từ ELF. Các công cụ objdump, nm, readelf chỉ dùng để kiểm tra/tháo rời nội dung tệp ELF.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q18",
+      "level": "hieu_ap_dung",
+      "topic": "Stack & ISR",
+      "slide_ref": "Tuần 5, s16",
+      "question": "Khi xảy ra ngắt (ISR) trên ARM Cortex-M (không tính phần mở rộng FPU), phần cứng tự động đẩy bao nhiêu byte ngữ cảnh lên ngăn xếp đang dùng?",
+      "image": null,
+      "options": [
+        "16 byte (4 word)",
+        "32 byte (8 word)",
+        "64 byte (16 word)",
+        "8 byte (2 word)"
+      ],
+      "answer_index": 1,
+      "explanation": "Phần cứng Cortex-M tự động đẩy 8 word gồm R0–R3, R12, LR, PC, xPSR lên stack, tương đương 8 × 4 = 32 byte.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q19",
+      "level": "hieu_ap_dung",
+      "topic": "Mô hình bộ nhớ C",
+      "slide_ref": "Tuần 5, s17",
+      "question": "Vì sao câu lệnh `return &b;` trong một hàm C (với `b` là biến cục bộ không static) là lỗi nghiêm trọng?",
+      "image": null,
+      "options": [
+        "Vì biến cục bộ nằm trong Flash nên không lấy được địa chỉ",
+        "Vì trình biên dịch cấm hoàn toàn toán tử & với kiểu int",
+        "Vì khung stack của hàm bị giải phóng khi trả về, vùng nhớ có thể bị ghi đè bởi hàm khác hoặc ISR",
+        "Vì con trỏ trả về sẽ tự động chuyển sang vùng .rodata"
+      ],
+      "answer_index": 2,
+      "explanation": "Biến cục bộ nằm trên stack; sau khi hàm kết thúc, vùng nhớ đó có thể bị hàm khác hoặc ISR ghi đè làm sai lệch dữ liệu. Cách sửa là trả về giá trị hoặc truyền con trỏ đầu ra.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q20",
+      "level": "hieu_ap_dung",
+      "topic": "Endianness",
+      "slide_ref": "Tuần 5, s18",
+      "question": "Trên ARM Cortex-M4 (little-endian), số nguyên 32-bit `0x12345678` được lưu trong bộ nhớ từ địa chỉ thấp đến địa chỉ cao như thế nào?",
+      "image": null,
+      "options": [
+        "0x12, 0x34, 0x56, 0x78",
+        "0x56, 0x78, 0x12, 0x34",
+        "0x34, 0x12, 0x78, 0x56",
+        "0x78, 0x56, 0x34, 0x12"
+      ],
+      "answer_index": 3,
+      "explanation": "Little-endian đặt byte có trọng số thấp nhất ở địa chỉ thấp nhất, nên 0x12345678 được lưu lần lượt là [0x78, 0x56, 0x34, 0x12].",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q21",
+      "level": "hieu_ap_dung",
+      "topic": "Alignment",
+      "slide_ref": "Tuần 5, s18",
+      "question": "Với quy tắc căn lề tự nhiên trên Cortex-M4 (`char` 1 byte, `int` 4 byte), kích thước `sizeof(struct Bad)` của `struct Bad { char a; int b; char c; };` là bao nhiêu byte?",
+      "image": null,
+      "options": [
+        "12 byte",
+        "6 byte",
+        "8 byte",
+        "10 byte"
+      ],
+      "answer_index": 0,
+      "explanation": "Trường `a` chiếm 1 byte + 3 byte đệm để `b` (4 byte) nằm ở địa chỉ chia hết cho 4; tiếp theo `c` chiếm 1 byte + 3 byte đệm cuối để tổng kích thước là bội của 4, tức 12 byte.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q22",
+      "level": "hieu_ap_dung",
+      "topic": "Alignment",
+      "slide_ref": "Tuần 5, s18",
+      "question": "Khi sắp xếp lại thành `struct Good { int b; char a; char c; };`, kích thước giảm xuống còn bao nhiêu byte?",
+      "image": null,
+      "options": [
+        "6 byte",
+        "8 byte",
+        "10 byte",
+        "12 byte"
+      ],
+      "answer_index": 1,
+      "explanation": "Xếp trường lớn trước: `b` (4 byte) + `a` (1 byte) + `c` (1 byte) + 2 byte đệm cuối = 8 byte, tiết kiệm 4 byte so với `struct Bad`.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q23",
+      "level": "hieu_ap_dung",
+      "topic": "Heap",
+      "slide_ref": "Tuần 5, s19",
+      "question": "Vì sao không nên gọi `malloc()` và `free()` bên trong trình phục vụ ngắt (ISR) trong hệ thống nhúng thời gian thực?",
+      "image": null,
+      "options": [
+        "Vì ISR không được phép truy cập vùng SRAM",
+        "Vì malloc chỉ chạy được ở chế độ Stop",
+        "Vì thời gian thực thi không xác định trước và có nguy cơ hỏng heap hoặc deadlock",
+        "Vì free sẽ tự động xóa luôn bộ nhớ Flash"
+      ],
+      "answer_index": 2,
+      "explanation": "Cấp phát động `malloc`/`free` có thời gian không xác định (non-deterministic), dễ gây phân mảnh, rò rỉ và không an toàn trong ngữ cảnh ngắt (ISR).",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q24",
+      "level": "hieu_ap_dung",
+      "topic": "MPU",
+      "slide_ref": "Tuần 5, s20",
+      "question": "Khác biệt chính giữa MPU trên Cortex-M4 và MMU trên các bộ xử lý ứng dụng (như Cortex-A) là gì?",
+      "image": null,
+      "options": [
+        "MPU chỉ bảo vệ được vùng nhớ Flash mà không bảo vệ SRAM",
+        "MPU bắt buộc phải dùng với hệ điều hành Linux",
+        "MPU có tốc độ chậm hơn MMU rất nhiều",
+        "MPU không thực hiện dịch địa chỉ và không hỗ trợ bộ nhớ ảo"
+      ],
+      "answer_index": 3,
+      "explanation": "MPU kiểm tra quyền truy cập trực tiếp trên địa chỉ vật lý, không dịch địa chỉ và không có bộ nhớ ảo nên nhanh và có tính xác định thời gian.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q25",
+      "level": "hieu_ap_dung",
+      "topic": "Từ khóa volatile",
+      "slide_ref": "Tuần 5, s23",
+      "question": "Nhận định nào sau đây về từ khóa `volatile` trong C là ĐÚNG?",
+      "image": null,
+      "options": [
+        "`volatile` không đảm bảo tính nguyên tử (atomicity) khi thực hiện thao tác đọc–sửa–ghi",
+        "`volatile` tự động khóa toàn bộ ngắt mỗi khi truy cập biến",
+        "`volatile` giúp trình biên dịch giữ biến trong thanh ghi để tăng tốc vòng lặp",
+        "`volatile` chỉ có tác dụng khi biên dịch ở mức -O0"
+      ],
+      "answer_index": 0,
+      "explanation": "`volatile` chỉ cấm trình biên dịch tối ưu hóa/lưu đệm biến trong thanh ghi, không đảm bảo tính nguyên tử. Muốn cập nhật nguyên tử phải dùng `__disable_irq()`/`__enable_irq()` hoặc `LDREX`/`STREX`.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q26",
+      "level": "hieu_ap_dung",
+      "topic": "WCET & DWT->CYCCNT",
+      "slide_ref": "Tuần 5, s24–s25",
+      "question": "Trên STM32F407 chạy ở tần số 168 MHz, một chu kỳ CPU có độ dài xấp xỉ bao nhiêu nano-giây (ns)?",
+      "image": null,
+      "options": [
+        "1,68 ns",
+        "5,95 ns",
+        "10,00 ns",
+        "16,80 ns"
+      ],
+      "answer_index": 1,
+      "explanation": "T = 1 / 168 MHz = 1 / (168 × 10^6) s ≈ 5,95 ns. Vì vậy công thức quy đổi chu kỳ sang micro-giây là `t (µs) = dt / 168.0f`.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q27",
+      "level": "hieu_ap_dung",
+      "topic": "WCET & DWT->CYCCNT",
+      "slide_ref": "Tuần 5, s25",
+      "question": "Nếu hiệu số chu kỳ đo được từ `DWT->CYCCNT` (đã trừ sai số đo) là `dt = 1680` chu kỳ ở 168 MHz, thời gian thực thi tương ứng là:",
+      "image": null,
+      "options": [
+        "1,0 µs",
+        "100,0 µs",
+        "10,0 µs",
+        "16,8 µs"
+      ],
+      "answer_index": 2,
+      "explanation": "Áp dụng `t (µs) = dt / 168.0f = 1680 / 168.0 = 10,0 µs`.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q28",
+      "level": "hieu_ap_dung",
+      "topic": "FPU",
+      "slide_ref": "Tuần 5, s22, s27",
+      "question": "Vì sao khi lập trình số thực trên STM32F407 (Cortex-M4F), ta nên viết hằng số dạng `3.14f` thay vì `3.14`?",
+      "image": null,
+      "options": [
+        "Vì trình biên dịch GCC không hỗ trợ kiểu double trên ARM",
+        "Vì hậu tố f làm hằng số được lưu trong SRAM thay vì Flash",
+        "Vì kiểu float có độ chính xác cao gấp đôi kiểu double",
+        "Vì FPU của Cortex-M4F chỉ hỗ trợ đơn chính xác (float); thiếu hậu tố f làm biểu thức bị nâng lên double và chạy chậm hơn"
+      ],
+      "answer_index": 3,
+      "explanation": "Hằng số `3.14` mặc định có kiểu `double` (64-bit). Do FPU trên Cortex-M4F chỉ hỗ trợ đơn chính xác (`fpv4-sp-d16`), thiếu hậu tố `f` khiến biểu thức bị nâng lên `double` và phải mô phỏng phần mềm.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q29",
+      "level": "hieu_ap_dung",
+      "topic": "Kiểm thử nhúng",
+      "slide_ref": "Tuần 5, s32",
+      "question": "Hạn chế chính của việc chỉ chạy Unit test (ví dụ dùng Unity) trên máy tính host mà không kiểm thử trên board thật (target) hoặc HIL là gì?",
+      "image": null,
+      "options": [
+        "Không bắt được lỗi thời gian thực, cấu hình thanh ghi, ngắt và đặc tính điện trên phần cứng thật",
+        "Không thể đo được độ phủ mã nguồn bằng gcov",
+        "Thời gian chạy mỗi lần test luôn kéo dài hàng giờ",
+        "Không thể đưa vào quy trình tích hợp liên tục (CI)"
+      ],
+      "answer_index": 0,
+      "explanation": "Host unit test chạy rất nhanh, dễ đo coverage (gcov) và đưa vào CI, nhưng vì mock phần cứng nên không phát hiện được lỗi timing, thanh ghi, ngắt, stack overflow hay điện áp.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q30",
+      "level": "van_dung",
+      "topic": "DFG & SSA",
+      "slide_ref": "Tuần 5, s5–s6, s36",
+      "question": "Cho khối cơ bản: `w = a + b; x = a - c; y = x + d; x = a + c; z = y + e;`. Sau khi chuyển sang dạng gán đơn (SSA), độ dài đường găng (tính theo số phép toán) là:",
+      "image": null,
+      "options": [
+        "2 phép toán",
+        "3 phép toán",
+        "4 phép toán",
+        "5 phép toán"
+      ],
+      "answer_index": 1,
+      "explanation": "Đổi tên biến `x` thành `x1 = a - c` và `x2 = a + c`. Chuỗi phụ thuộc dài nhất là `x1 → y → z` gồm 3 phép toán (`a - c`, `x1 + d`, `y + e`). Hai phép `w` và `x2` chỉ có độ dài 1 và độc lập.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q31",
+      "level": "van_dung",
+      "topic": "WCET & DWT->CYCCNT",
+      "slide_ref": "Tuần 5, s25",
+      "question": "Bộ đếm chu kỳ `DWT->CYCCNT` là thanh ghi 32-bit chạy ở tần số 168 MHz. Khoảng thời gian tối đa trước khi bộ đếm tràn một vòng là xấp xỉ bao nhiêu?",
+      "image": null,
+      "options": [
+        "~1,68 giây",
+        "~12,80 giây",
+        "~25,56 giây",
+        "~60,00 giây"
+      ],
+      "answer_index": 2,
+      "explanation": "Thời gian tràn = 2^32 / (168 × 10^6) ≈ 4.294.967.296 / 168.000.000 ≈ 25,56 giây.",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q32",
+      "level": "van_dung",
+      "topic": "FPU",
+      "slide_ref": "Tuần 5, s27",
+      "question": "Trong bảng thực nghiệm nhân 1000 số `float` ở 168 MHz, cấu hình `-mfloat-abi=hard` mất 1060 chu kỳ (~6,3 µs) còn `-mfloat-abi=soft` mất 22400 chu kỳ (~133,3 µs). Tốc độ tăng tốc (speedup) khi bật FPU cứng là xấp xỉ bao nhiêu lần?",
+      "image": null,
+      "options": [
+        "~3 lần",
+        "~7 lần",
+        "~12 lần",
+        "~21 lần"
+      ],
+      "answer_index": 3,
+      "explanation": "Speedup = 22400 / 1060 ≈ 21,1 lần (nhanh hơn khoảng 21 lần so với mô phỏng phần mềm).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q33",
+      "level": "van_dung",
+      "topic": "Alignment",
+      "slide_ref": "Tuần 5, s18",
+      "question": "Xét hai cấu trúc: `struct P { char a; short b; int c; char d; };` và `struct Q { int c; short b; char a; char d; };`. Kích thước của `struct P` và `struct Q` lần lượt là:",
+      "image": null,
+      "options": [
+        "12 byte và 8 byte",
+        "8 byte và 8 byte",
+        "16 byte và 12 byte",
+        "10 byte và 8 byte"
+      ],
+      "answer_index": 0,
+      "explanation": "`struct P`: a(1) + pad(1) + b(2) + c(4) + d(1) + pad(3) = 12 byte. `struct Q`: c(4) + b(2) + a(1) + d(1) = 8 byte (không cần byte đệm nào).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q34",
+      "level": "van_dung",
+      "topic": "Endianness",
+      "slide_ref": "Tuần 5, s18",
+      "question": "Khi gọi hàm nội tại CMSIS `__REV(0x12345678)` để chuyển đổi thứ tự byte giữa little-endian và big-endian (32-bit), kết quả trả về là:",
+      "image": null,
+      "options": [
+        "0x56781234",
+        "0x78563412",
+        "0x34127856",
+        "0x87654321"
+      ],
+      "answer_index": 1,
+      "explanation": "Lệnh `__REV` đảo ngược thứ tự 4 byte trong thanh ghi 32-bit: 0x12, 0x34, 0x56, 0x78 trở thành 0x78, 0x56, 0x34, 0x12 (tức `0x78563412`).",
+      "verified_by_script": true
+    },
+    {
+      "id": "ce224_c05_q35",
+      "level": "van_dung",
+      "topic": "MPU & Stack",
+      "slide_ref": "Tuần 5, s20",
+      "question": "Để phát hiện ngay lập tức lỗi tràn ngăn xếp (stack overflow) bằng MPU trên Cortex-M4, ta nên cấu hình như thế nào?",
+      "image": null,
+      "options": [
+        "Đặt vùng nhớ kích thước 16 byte có quyền ghi ngay đầu vùng .text",
+        "Tắt toàn bộ MPU và chỉ kiểm tra stack sau khi hệ thống reset",
+        "Đặt một vùng MPU cấm truy cập (kích thước lũy thừa của 2, ≥ 32 byte) ngay dưới đáy stack để kích hoạt MemManage fault",
+        "Di chuyển biến toàn cục trong .bss sang vùng CCM RAM"
+      ],
+      "answer_index": 2,
+      "explanation": "Vì stack mọc xuống, đặt một vùng MPU cấm đọc/ghi (tối thiểu 32 byte, lũy thừa 2) ngay dưới đáy stack sẽ sinh `MemManage_Handler` ngay khi stack tràn vào vùng đó.",
+      "verified_by_script": false
+    },
+    {
+      "id": "ce224_c05_q36",
+      "level": "van_dung",
+      "topic": "WCET & Đo thời gian",
+      "slide_ref": "Tuần 5, s26",
+      "question": "Cần quan sát trực quan cả độ trễ ngắt và jitter của một vòng điều khiển thời gian thực trong thời gian dài bằng máy đo ngoài mà hầu như không làm chậm CPU. Kỹ thuật nào phù hợp nhất?",
+      "image": null,
+      "options": [
+        "Gọi printf() qua UART mỗi chu kỳ điều khiển",
+        "Chỉ dùng `DWT->CYCCNT` mà không xuất tín hiệu ra ngoài",
+        "Dùng malloc() để lưu lại toàn bộ dấu thời gian trong ISR",
+        "Toggle một chân GPIO bằng thanh ghi `GPIOA->BSRR` rồi đo bằng oscilloscope / logic analyzer"
+      ],
+      "answer_index": 3,
+      "explanation": "Toggle chân GPIO bằng ghi trực tiếp `GPIOA->BSRR` rất nhanh (ít nhiễu), kết hợp oscilloscope hoặc logic analyzer cho phép quan sát trực tiếp jitter và sự kiện ngắt xen vào.",
+      "verified_by_script": false
+    }
+  ]
+}

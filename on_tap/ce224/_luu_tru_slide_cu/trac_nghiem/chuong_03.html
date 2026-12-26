@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE224 — Chương 3 (Tuần 3): CPU, Pipeline, Cơ chế I/O và Bộ nhớ Cache</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 248, 251, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 0; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats { font-size: 0.9rem; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .progress-wrap { width: 100%; height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge.van_dung { background: var(--warn-bg); color: var(--warn); }
+    .badge.hieu_ap_dung { background: #e0e7ff; color: #3730a3; }
+    .q-text { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+    .q-img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 12px; display: block; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 500; font-size: 0.94rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; opacity: 1; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .opt-key { font-weight: 700; min-width: 22px; }
+    .explain {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #f8fafc; border-left: 4px solid var(--primary); font-size: 0.9rem;
+    }
+    .explain.ok { border-left-color: var(--ok); }
+    .explain.bad { border-left-color: var(--bad); }
+    .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
+    a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a class="back" href="../../index.html">← Về trang chủ ôn tập</a></p>
+    <header>
+      <h1 id="title"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="statAnswered">Đã làm: 0/0</span>
+        <span id="statCorrect" style="color: var(--ok)">Đúng: 0</span>
+        <span id="statWrong" style="color: var(--bad)">Sai: 0</span>
+      </div>
+      <div class="controls">
+        <button id="fAll" class="active" data-filter="all">Tất cả</button>
+        <button id="fWrong" data-filter="wrong">Chỉ câu sai</button>
+        <button id="fUnanswered" data-filter="unanswered">Chưa làm</button>
+        <button id="btnShuffle">Trộn câu &amp; đáp án</button>
+        <button id="btnReset" class="danger">Làm lại</button>
+      </div>
+    </div>
+
+    <main id="quizList"></main>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"course": "ce224", "course_name": "CE224 - Thiết kế hệ thống nhúng", "chapter_id": "chuong_03", "title": "Chương 3 (Tuần 3): CPU, Pipeline, Cơ chế I/O và Bộ nhớ Cache", "source_files": ["CE224 - Tuan 3.pptx"], "total_questions": 36}, "questions": [{"id": "ce224_c03_q01", "level": "nhan_biet", "topic": "Kiến trúc CPU & ISA", "slide_ref": "Tuần 3, s4", "question": "Kiến trúc tập lệnh (ISA - Instruction Set Architecture) quy định nội dung nào sau đây?", "image": null, "options": ["Tập lệnh CPU thực thi và các ràng buộc cấu trúc, nhưng không ràng buộc thời gian", "Tần số xung nhịp tối đa và điện áp cấp nguồn của vi điều khiển", "Số tầng pipeline bắt buộc và kích thước bộ nhớ cache L1", "Chuẩn đóng gói chân IC và sơ đồ mạch nguồn trên board phát triển"], "answer_index": 0, "explanation": "ISA định nghĩa giao diện phần mềm - phần cứng gồm tập lệnh và ràng buộc cấu trúc, không quy định chi tiết thời gian thực thi nên hai chip cùng ISA vẫn có thể cho hiệu năng rất khác nhau.", "verified_by_script": false}, {"id": "ce224_c03_q02", "level": "nhan_biet", "topic": "Master & Slave Processor", "slide_ref": "Tuần 3, s4", "question": "Trên board STM32F407VET6 \"Black board\", thành phần nào đóng vai trò bộ xử lý chính (master processor)?", "image": null, "options": ["Khối điều khiển DMA1 và DMA2", "Lõi ARM Cortex-M4F hoạt động ở tần số tối đa 168 MHz", "Bộ điều khiển ngoại vi Ethernet MAC", "Vi điều khiển riêng tích hợp trên module NRF24L01"], "answer_index": 1, "explanation": "Master processor là bộ điều khiển trung tâm của hệ thống; trên STM32F407 đó là lõi ARM Cortex-M4F 168 MHz, còn DMA, USB OTG, Ethernet MAC hay chip trên NRF24L01 là các slave processor.", "verified_by_script": false}, {"id": "ce224_c03_q03", "level": "nhan_biet", "topic": "Họ kiến trúc ARM", "slide_ref": "Tuần 3, s5", "question": "Dòng vi xử lý ARM nào được thiết kế tối ưu cho vi điều khiển (MCU) tiêu thụ năng lượng thấp, sử dụng tập lệnh Thumb-2 và bộ điều khiển ngắt NVIC?", "image": null, "options": ["ARM Cortex-A", "ARM Cortex-R", "ARM Cortex-M", "ARM Cortex-X"], "answer_index": 2, "explanation": "ARM Cortex-M hướng đến các vi điều khiển như STM32 với Thumb-2, NVIC và công suất thấp. Cortex-A dùng cho hệ điều hành giàu tài nguyên (Linux/Android), còn Cortex-R chuyên cho thời gian thực cứng và kháng lỗi.", "verified_by_script": false}, {"id": "ce224_c03_q04", "level": "nhan_biet", "topic": "Tập thanh ghi Cortex-M4", "slide_ref": "Tuần 3, s7", "question": "Trên ARM Cortex-M4, thanh ghi nào có hai bản sao riêng biệt là MSP (Main Stack Pointer) và PSP (Process Stack Pointer)?", "image": null, "options": ["R14 (LR)", "R15 (PC)", "xPSR", "R13 (SP)"], "answer_index": 3, "explanation": "Con trỏ ngăn xếp R13 (SP) có hai bản là MSP dùng cho hệ thống/ngắt và PSP dùng cho tác vụ ứng dụng hoặc RTOS.", "verified_by_script": false}, {"id": "ce224_c03_q05", "level": "nhan_biet", "topic": "Tập thanh ghi Cortex-M4", "slide_ref": "Tuần 3, s7", "question": "Trên ARM Cortex-M4, thanh ghi R14 (LR - Link Register) được dùng để lưu thông tin gì?", "image": null, "options": ["Địa chỉ trả về sau lệnh gọi hàm BL hoặc giá trị EXC_RETURN khi vào ngắt", "Các cờ trạng thái N, Z, C, V và Q của ALU", "Địa chỉ nền của bảng vector ngắt NVIC", "Ngưỡng ưu tiên ngắt thấp nhất được phép phục vụ"], "answer_index": 0, "explanation": "LR lưu địa chỉ quay về sau lệnh rẽ nhánh có liên kết BL và lưu mã đặc biệt EXC_RETURN khi CPU chuyển vào phục vụ ngoại lệ/ngắt.", "verified_by_script": false}, {"id": "ce224_c03_q06", "level": "nhan_biet", "topic": "Tập thanh ghi Cortex-M4", "slide_ref": "Tuần 3, s7", "question": "Trong hệ thống thanh ghi mặt nạ ngắt của Cortex-M4, thanh ghi nào cho phép cấm chỉ những ngắt có mức ưu tiên thấp hơn một ngưỡng xác định?", "image": null, "options": ["PRIMASK", "BASEPRI", "CONTROL", "xPSR"], "answer_index": 1, "explanation": "BASEPRI đặt ngưỡng ưu tiên nên chỉ chặn các ngắt có độ ưu tiên thấp hơn ngưỡng đó. Trong khi đó, PRIMASK = 1 sẽ chặn toàn bộ các ngắt có thể che (maskable).", "verified_by_script": false}, {"id": "ce224_c03_q07", "level": "nhan_biet", "topic": "Điều khiển cứng vs Vi chương trình", "slide_ref": "Tuần 3, s8", "question": "Đặc điểm nổi bật của bộ điều khiển cứng (hardwired control) trên kiến trúc RISC như Cortex-M4 là gì?", "image": null, "options": ["Lưu chuỗi vi lệnh trong ROM điều khiển nên rất dễ thêm lệnh mới", "Luôn chậm hơn vi chương trình nhưng tiết kiệm cổng logic hơn", "Sinh tín hiệu điều khiển trực tiếp bằng mạch logic nên nhanh và thời gian dự đoán được", "Chỉ hoạt động được với tập lệnh CISC 64-bit"], "answer_index": 2, "explanation": "Hardwired tạo tín hiệu điều khiển trực tiếp từ mạch tổ hợp nên tốc độ cao và thời gian thực thi dễ dự đoán, đổi lại việc sửa hoặc bổ sung lệnh phức tạp hơn microprogrammed.", "verified_by_script": false}, {"id": "ce224_c03_q08", "level": "nhan_biet", "topic": "Tập lệnh Thumb-2", "slide_ref": "Tuần 3, s8", "question": "Tập lệnh Thumb-2 trên ARM Cortex-M4 mang lại lợi ích chính nào?", "image": null, "options": ["Chỉ dùng toàn bộ lệnh 8-bit để giảm dung lượng Flash tối đa", "Cho phép chạy trực tiếp mã máy x86 không cần biên dịch lại", "Loại bỏ hoàn toàn nhu cầu sử dụng bộ đếm chương trình PC", "Trộn lệnh 16-bit và 32-bit để vừa gọn mã như 16-bit vừa đạt hiệu năng cao như 32-bit"], "answer_index": 3, "explanation": "Thumb-2 kết hợp cả lệnh 16-bit lẫn 32-bit trong cùng một luồng lệnh, cân bằng giữa mật độ mã chương trình gọn nhẹ và hiệu năng xử lý.", "verified_by_script": false}, {"id": "ce224_c03_q09", "level": "nhan_biet", "topic": "Pipeline 3 tầng", "slide_ref": "Tuần 3, s10", "question": "Ba tầng của pipeline cơ bản trên lõi ARM Cortex-M4 theo đúng thứ tự là gì?", "image": null, "options": ["Fetch (F) → Decode (D) → Execute (E)", "Decode (D) → Fetch (F) → Write-back (W)", "Fetch (F) → Memory (M) → Execute (E)", "Issue (I) → Execute (E) → Commit (C)"], "answer_index": 0, "explanation": "Pipeline 3 tầng cổ điển của Cortex-M4 gồm nạp lệnh (Fetch), giải mã lệnh (Decode) và thực thi (Execute).", "verified_by_script": false}, {"id": "ce224_c03_q10", "level": "nhan_biet", "topic": "I/O trên STM32", "slide_ref": "Tuần 3, s18", "question": "Cấu trúc thanh ghi cơ bản của một ngoại vi trên vi điều khiển thường gồm ba nhóm nào?", "image": null, "options": ["Tag, Index và Offset", "Dữ liệu (DR), trạng thái (SR) và cấu hình/điều khiển (CR)", "Stack, Heap và Static", "Fetch, Decode và Execute"], "answer_index": 1, "explanation": "Các ngoại vi (như UART, GPIO) cung cấp thanh ghi dữ liệu (DR) để truyền/nhận, thanh ghi trạng thái (SR) như TXE/RXNE, và thanh ghi cấu hình/điều khiển (CR1–CR3, BRR, MODER...).", "verified_by_script": false}, {"id": "ce224_c03_q11", "level": "nhan_biet", "topic": "Cơ chế Polling vs Interrupt", "slide_ref": "Tuần 3, s21", "question": "Nhược điểm chính của phương pháp giao tiếp I/O bằng thăm dò liên tục (polling / busy-wait) là gì?", "image": null, "options": ["Không thể lập trình được bằng ngôn ngữ C trên STM32", "Luôn yêu cầu phần cứng NVIC với ít nhất 16 mức ưu tiên", "Chiếm dụng CPU liên tục để kiểm tra cờ trạng thái và gây tốn điện năng", "Làm thời gian đáp ứng trở nên hoàn toàn ngẫu nhiên và không phân tích được"], "answer_index": 2, "explanation": "Polling đơn giản và dễ phân tích thời gian, nhưng vòng lặp kiểm tra cờ liên tục làm lãng phí chu kỳ CPU và tăng mức tiêu thụ điện năng.", "verified_by_script": false}, {"id": "ce224_c03_q12", "level": "nhan_biet", "topic": "Nguyên lý Cache", "slide_ref": "Tuần 3, s24", "question": "Bộ nhớ cache hoạt động hiệu quả nhờ dựa trên hai tính chất nào của chương trình?", "image": null, "options": ["Tính tuần tự tuyệt đối và tính song song đa lõi", "Tính nguyên tử (atomicity) và tính loại trừ tương hỗ (mutual exclusion)", "Tính bất biến (immutability) và tính đóng gói (encapsulation)", "Tính cục bộ thời gian (temporal locality) và tính cục bộ không gian (spatial locality)"], "answer_index": 3, "explanation": "Dữ liệu vừa truy cập có xu hướng sớm được dùng lại (cục bộ thời gian), và dữ liệu ở các địa chỉ lân cận thường được truy cập nối tiếp nhau (cục bộ không gian).", "verified_by_script": false}, {"id": "ce224_c03_q13", "level": "nhan_biet", "topic": "Kỹ thuật ghi Cache", "slide_ref": "Tuần 3, s28", "question": "Trong kỹ thuật ghi cache kiểu write-back, bit \"dirty\" có vai trò gì?", "image": null, "options": ["Đánh dấu block dữ liệu trong cache đã bị sửa đổi và cần ghi lại xuống bộ nhớ chính khi bị thay thế", "Báo hiệu block dữ liệu bị lỗi phần cứng và không thể đọc được", "Cho biết block đó luôn thuộc vùng nhớ ngoại vi memory-mapped I/O", "Khóa cứng block đó trong cache để thuật toán LRU không bao giờ đẩy ra ngoài"], "answer_index": 0, "explanation": "Với write-back, dữ liệu chỉ ghi tạm vào cache và đặt dirty = 1. Khi block bẩn đó bị loại khỏi cache thì nội dung mới được cập nhật xuống bộ nhớ chính.", "verified_by_script": false}, {"id": "ce224_c03_q14", "level": "nhan_biet", "topic": "STM32F407 ART Accelerator", "slide_ref": "Tuần 3, s31–s33", "question": "Trên STM32F407, bộ tăng tốc ART Accelerator chủ yếu phục vụ mục đích nào?", "image": null, "options": ["Tăng dung lượng RAM CCM từ 64 KB lên 256 KB", "Bù đắp độ trễ wait-state khi CPU đọc lệnh từ bộ nhớ Flash ở tần số 168 MHz", "Cho phép DMA truy cập trực tiếp vào các thanh ghi lõi của CPU", "Thay thế hoàn toàn vai trò của bộ điều khiển ngắt NVIC"], "answer_index": 1, "explanation": "Ở 168 MHz và 3,3 V, bộ nhớ Flash cần 5 wait-state. ART Accelerator kết hợp cache lệnh (64 dòng × 128 bit), prefetch và cache hằng số để đạt hiệu năng gần tương đương 0 wait-state.", "verified_by_script": false}, {"id": "ce224_c03_q15", "level": "hieu_ap_dung", "topic": "Pipeline & Thanh ghi PC", "slide_ref": "Tuần 3, s7, s10", "question": "Phát biểu nào sau đây giải thích đúng nhất tác dụng của pipeline 3 tầng trên ARM Cortex-M4?", "image": "../hinh/c03_pipeline_hazard.png", "options": ["Pipeline làm thời gian thực thi của một lệnh đơn lẻ giảm đi ba lần", "Pipeline cho phép ba lệnh khác nhau đồng thời ở ba tầng F, D, E tại trạng thái ổn định để tăng thông lượng", "Pipeline khiến thanh ghi PC luôn trỏ về địa chỉ lệnh trước đó trừ 4", "Pipeline loại bỏ hoàn toàn mọi xung đột dữ liệu giữa các lệnh liên tiếp"], "answer_index": 1, "explanation": "Pipeline không làm một lệnh riêng lẻ chạy nhanh hơn mà tăng throughput toàn luồng lệnh bằng cách chồng lấp các tầng Fetch, Decode và Execute của các lệnh liên tiếp.", "verified_by_script": false}, {"id": "ce224_c03_q16", "level": "hieu_ap_dung", "topic": "Pipeline Hazards", "slide_ref": "Tuần 3, s11", "question": "Xét cặp lệnh liên tiếp sau: `ADD r0, r1, r2` ngay trước `SUB r3, r0, r4`. Tình huống này gây ra loại trở ngại pipeline nào?", "image": "../hinh/c03_pipeline_hazard.png", "options": ["Trở ngại cấu trúc (structural hazard)", "Trở ngại điều khiển (control hazard)", "Trở ngại dữ liệu (data hazard)", "Lỗi tràn ngăn xếp (stack overflow)"], "answer_index": 2, "explanation": "Lệnh SUB cần đọc thanh ghi r0 mà lệnh ADD phía trước chưa kịp ghi kết quả, nên đây là trở ngại dữ liệu (data hazard).", "verified_by_script": false}, {"id": "ce224_c03_q17", "level": "hieu_ap_dung", "topic": "Xử lý Pipeline Hazard", "slide_ref": "Tuần 3, s11–s12", "question": "Kỹ thuật phần cứng nào đưa thẳng kết quả từ ngõ ra ALU của lệnh trước tới đầu vào của lệnh sau để giảm chu kỳ chờ do data hazard?", "image": null, "options": ["Xả đường ống (pipeline flush)", "Chèn lệnh NOP (bubble)", "Thực thi suy đoán (speculative execution)", "Chuyển tiếp dữ liệu (forwarding / bypassing)"], "answer_index": 3, "explanation": "Forwarding truyền trực tiếp kết quả tính toán vừa xong từ tầng ALU sang lệnh kế tiếp mà không cần đợi ghi ngược vào tập thanh ghi.", "verified_by_script": false}, {"id": "ce224_c03_q18", "level": "hieu_ap_dung", "topic": "Song song mức lệnh (ILP)", "slide_ref": "Tuần 3, s14", "question": "So với kiến trúc superscalar, vì sao hệ thống nhúng thời gian thực thường ưu tiên kiến trúc VLIW hơn?", "image": null, "options": ["Vì VLIW chỉ định rõ công việc của từng đơn vị chức năng trong một lệnh dài nên thời gian thực thi lặp lại và dễ dự đoán", "Vì VLIW không cần trình biên dịch và luôn tự động phát hiện song song bằng phần cứng", "Vì VLIW chỉ sử dụng lệnh 8-bit nên mật độ mã luôn nhỏ hơn superscalar", "Vì VLIW tự động loại bỏ nhu cầu kiểm thử WCET trên board thật"], "answer_index": 0, "explanation": "Superscalar dùng phần cứng lập lịch động nên khó đoán thời gian thực thi. VLIW chuyển sự phức tạp cho trình biên dịch, giúp thời gian chạy ổn định và dễ dự đoán hơn.", "verified_by_script": false}, {"id": "ce224_c03_q19", "level": "hieu_ap_dung", "topic": "DSP/MAC trên Cortex-M4", "slide_ref": "Tuần 3, s15–s16", "question": "Một bộ xử lý được coi là có năng lực DSP thực thụ khi thỏa mãn khả năng nào sau đây?", "image": null, "options": ["Chạy được hệ điều hành Linux với bộ nhớ ảo MMU", "Thực hiện được 1 tap lọc FIR trong 1 chu kỳ lệnh (nhân, cộng tích lũy và tăng 2 con trỏ)", "Có ít nhất 4 lõi xử lý hoạt động song song cùng xung nhịp", "Hỗ trợ hoàn toàn tập lệnh x86-64"], "answer_index": 1, "explanation": "Theo slide Tuần 3, một bộ xử lý được gọi là DSP khi thực thi trọn vẹn 1 tap FIR trong 1 chu kỳ lệnh gồm nhân 2 toán hạng, cộng tích lũy (MAC) và cập nhật 2 con trỏ.", "verified_by_script": false}, {"id": "ce224_c03_q20", "level": "hieu_ap_dung", "topic": "Memory-Mapped I/O & volatile", "slide_ref": "Tuần 3, s19–s20", "question": "Khi truy cập thanh ghi ngoại vi theo kiểu memory-mapped I/O bằng ngôn ngữ C trên STM32, vì sao bắt buộc phải khai báo từ khóa `volatile`?", "image": null, "options": ["Để lưu trữ biến đó tự động vào vùng nhớ CCM RAM tốc độ cao", "Để biến con trỏ thành kiểu 64-bit tương thích với bus AHB", "Để ngăn trình biên dịch tối ưu hóa loại bỏ các thao tác đọc/ghi thanh ghi phần cứng", "Để cho phép phần cứng tự động bật ngắt ngoại vi tương ứng"], "answer_index": 2, "explanation": "Giá trị thanh ghi ngoại vi có thể thay đổi độc lập bởi phần cứng. Nếu thiếu `volatile`, trình biên dịch có thể cache giá trị cũ trong thanh ghi CPU hoặc bỏ qua lệnh đọc lặp lại.", "verified_by_script": false}, {"id": "ce224_c03_q21", "level": "hieu_ap_dung", "topic": "GPIO nguyên tử & Active-low", "slide_ref": "Tuần 3, s20", "question": "Lý do ưu tiên sử dụng thanh ghi `BSRR` thay vì `ODR` khi set/reset một chân GPIO trên STM32 là gì?", "image": null, "options": ["Thanh ghi BSRR có dung lượng lớn hơn gấp đôi ODR", "Thanh ghi ODR không thể dùng ở chế độ output push-pull", "BSRR tự động chống dội nút nhấn K0 bằng phần cứng", "BSRR thực hiện thao tác set/reset nguyên tử trong một lần ghi, tránh lỗi đọc-sửa-ghi khi có ngắt"], "answer_index": 3, "explanation": "Ghi vào BSRR chỉ tác động đến các bit tương ứng được đặt bằng 1 mà không cần chu trình đọc-sửa-ghi (read-modify-write), nên an toàn trước tranh chấp với ISR.", "verified_by_script": false}, {"id": "ce224_c03_q22", "level": "hieu_ap_dung", "topic": "Ngắt trên Cortex-M4 (NVIC)", "slide_ref": "Tuần 3, s22", "question": "Khi có ngắt xảy ra trên ARM Cortex-M4, nhóm thanh ghi nào được phần cứng tự động đẩy vào ngăn xếp (stacking) trước khi nhảy vào ISR?", "image": null, "options": ["R0–R3, R12, LR, PC và xPSR", "R4–R11 và BASEPRI", "Toàn bộ R0–R15 và CONTROL", "Chỉ duy nhất PC và SP"], "answer_index": 0, "explanation": "Phần cứng Cortex-M4 tự động lưu ngữ cảnh gồm 8 thanh ghi: R0, R1, R2, R3, R12, LR, PC và xPSR vào stack, giúp ISR có thể viết trực tiếp bằng hàm C thông thường.", "verified_by_script": false}, {"id": "ce224_c03_q23", "level": "hieu_ap_dung", "topic": "Tách trường địa chỉ Cache", "slide_ref": "Tuần 3, s25", "question": "Một bộ nhớ cache có cấu hình `(m, S, E, B) = (32, 8, 1, 8)` (địa chỉ 32-bit, 8 tập, direct-mapped, 8 byte/block). Số bit cho các trường `(t, s, b)` và dung lượng dữ liệu `C` lần lượt là bao nhiêu?", "image": "../hinh/c03_cache_address.png", "options": ["t = 24, s = 4, b = 4, C = 128 byte", "t = 26, s = 3, b = 3, C = 64 byte", "t = 26, s = 0, b = 6, C = 64 byte", "t = 25, s = 4, b = 3, C = 128 byte"], "answer_index": 1, "explanation": "Ta có b = log₂(8) = 3 bit, s = log₂(8) = 3 bit, t = 32 − 3 − 3 = 26 bit. Dung lượng dữ liệu cache C = S × E × B = 8 × 1 × 8 = 64 byte.", "verified_by_script": true}, {"id": "ce224_c03_q24", "level": "hieu_ap_dung", "topic": "Tách trường địa chỉ Cache", "slide_ref": "Tuần 3, s25", "question": "Một cache 4-way set-associative có cấu hình `(m, S, E, B) = (32, 64, 4, 32)`. Các trường `(t, s, b)` và dung lượng dữ liệu `C` là bao nhiêu?", "image": "../hinh/c03_cache_address.png", "options": ["t = 22, s = 5, b = 5, C = 4 KB", "t = 20, s = 6, b = 6, C = 16 KB", "t = 21, s = 6, b = 5, C = 8 KB", "t = 21, s = 5, b = 6, C = 8 KB"], "answer_index": 2, "explanation": "Ta có b = log₂(32) = 5 bit, s = log₂(64) = 6 bit, t = 32 − 6 − 5 = 21 bit. Dung lượng C = 64 × 4 × 32 = 8192 byte = 8 KB.", "verified_by_script": true}, {"id": "ce224_c03_q25", "level": "hieu_ap_dung", "topic": "So sánh ánh xạ Cache", "slide_ref": "Tuần 3, s26–s27", "question": "Loại ánh xạ cache nào không có trường `set index` (s = 0), không xảy ra lỗi xung đột giữa hai block cùng tập nhưng có chi phí phần cứng cao nhất?", "image": null, "options": ["Direct-mapped", "2-way set-associative", "4-way set-associative", "Fully associative"], "answer_index": 3, "explanation": "Cache ánh xạ toàn phần (fully associative) chỉ có 1 tập duy nhất (S = 1 ⇒ s = 0) nên phải so sánh tag đồng thời với tất cả các dòng, tốn nhiều bộ so sánh nhưng triệt tiêu lỗi xung đột.", "verified_by_script": false}, {"id": "ce224_c03_q26", "level": "hieu_ap_dung", "topic": "Tính AMAT", "slide_ref": "Tuần 3, s29, s35", "question": "Một hệ thống cache có `hit_cost = 3` chu kỳ, `miss_cost = 25` chu kỳ và `miss_rate = 15%`. Chi phí truy cập bộ nhớ trung bình (AMAT) bằng bao nhiêu?", "image": "../hinh/c03_amat_chart.png", "options": ["6,300 chu kỳ", "4,200 chu kỳ", "3,750 chu kỳ", "7,800 chu kỳ"], "answer_index": 0, "explanation": "AMAT = (1 − 0,15) × 3 + 0,15 × 25 = 0,85 × 3 + 3,75 = 2,55 + 3,75 = 6,300 chu kỳ.", "verified_by_script": true}, {"id": "ce224_c03_q27", "level": "hieu_ap_dung", "topic": "Tính AMAT", "slide_ref": "Tuần 3, s29", "question": "Với `miss_cost = 20` chu kỳ, một cache 4 KB có `miss_rate = 6,5%` và `hit_cost = 3` chu kỳ sẽ đạt AMAT bằng bao nhiêu?", "image": "../hinh/c03_amat_chart.png", "options": ["4,700 chu kỳ", "4,105 chu kỳ", "4,890 chu kỳ", "3,950 chu kỳ"], "answer_index": 1, "explanation": "AMAT = (1 − 0,065) × 3 + 0,065 × 20 = 0,935 × 3 + 1,300 = 2,805 + 1,300 = 4,105 chu kỳ.", "verified_by_script": true}, {"id": "ce224_c03_q28", "level": "hieu_ap_dung", "topic": "Tính AMAT", "slide_ref": "Tuần 3, s29", "question": "Một hệ thống nhúng có `hit_cost = 2` chu kỳ, `miss_cost = 30` chu kỳ và `miss_rate = 10%`. AMAT của hệ thống là bao nhiêu?", "image": null, "options": ["3,200 chu kỳ", "5,000 chu kỳ", "4,800 chu kỳ", "6,000 chu kỳ"], "answer_index": 2, "explanation": "AMAT = (1 − 0,10) × 2 + 0,10 × 30 = 1,80 + 3,00 = 4,800 chu kỳ.", "verified_by_script": true}, {"id": "ce224_c03_q29", "level": "hieu_ap_dung", "topic": "STM32F407 ART Accelerator", "slide_ref": "Tuần 3, s31", "question": "Cache lệnh của ART Accelerator trên STM32F407 gồm 64 dòng, mỗi dòng rộng 128 bit. Tổng dung lượng của cache lệnh này là bao nhiêu?", "image": null, "options": ["512 byte", "2048 byte", "8192 byte", "1024 byte (1 KB)"], "answer_index": 3, "explanation": "Mỗi dòng 128 bit = 16 byte. Tổng dung lượng cache lệnh là 64 × 16 = 1024 byte = 1 KB.", "verified_by_script": true}, {"id": "ce224_c03_q30", "level": "van_dung", "topic": "Thiết kế vị trí Set Index", "slide_ref": "Tuần 3, s25, s35", "question": "Vì sao trong thiết kế địa chỉ cache người ta đặt các bit `set index` ở giữa địa chỉ thay vì ở các bit cao nhất?", "image": "../hinh/c03_cache_address.png", "options": ["Để các block nhớ liên tiếp ánh xạ vào các tập khác nhau, tận dụng tính cục bộ không gian và giảm lỗi xung đột", "Để mạch phần cứng không cần dùng đến trường tag khi so sánh hit/miss", "Để tất cả phần tử của cùng một mảng luôn nằm chung trong một tập duy nhất", "Để tăng kích thước dung lượng bộ nhớ chính mà CPU có thể đánh địa chỉ"], "answer_index": 0, "explanation": "Nếu đặt set index ở bit cao, một vùng nhớ liên tiếp có chung bit cao sẽ dồn vào cùng một tập gây xung đột liên tục. Đặt ở giữa giúp các block liền kề phân tán sang các tập khác nhau.", "verified_by_script": false}, {"id": "ce224_c03_q31", "level": "van_dung", "topic": "Tính số Cache Miss (Cold Miss)", "slide_ref": "Tuần 3, s35", "question": "Cho cache direct-mapped `(m, S, E, B) = (32, 8, 1, 8)` đang trống. Khi chương trình duyệt tuần tự mảng `int data[16]` (mỗi `int` chiếm 4 byte) bắt đầu từ địa chỉ `0x0`, sẽ xảy ra bao nhiêu lần cache miss?", "image": null, "options": ["4 lần miss", "8 lần miss", "16 lần miss", "64 lần miss"], "answer_index": 1, "explanation": "Mảng gồm 16 × 4 = 64 byte. Mỗi block chứa B = 8 byte (tức 2 phần tử int), nên 64 byte trải trên 64 / 8 = 8 block. Khi duyệt tuần tự lần đầu sẽ phát sinh 8 cold miss.", "verified_by_script": true}, {"id": "ce224_c03_q32", "level": "van_dung", "topic": "Tính số Cache Miss (Cold Miss)", "slide_ref": "Tuần 3, s25, s35", "question": "Với cache trống có kích thước block `B = 16 byte`, khi duyệt tuần tự mảng `int arr[32]` (4 byte/phần tử) căn chỉnh theo biên block 16 byte, số lần cold miss xảy ra là bao nhiêu?", "image": null, "options": ["4 lần miss", "16 lần miss", "8 lần miss", "32 lần miss"], "answer_index": 2, "explanation": "Tổng kích thước mảng là 32 × 4 = 128 byte. Với mỗi block 16 byte (4 phần tử int), CPU cần nạp 128 / 16 = 8 block nên xảy ra 8 cold miss.", "verified_by_script": true}, {"id": "ce224_c03_q33", "level": "van_dung", "topic": "Đánh đổi kích thước Cache & AMAT", "slide_ref": "Tuần 3, s29", "question": "Theo số liệu minh họa ở Tuần 3, khi tăng dung lượng cache từ 4 KB lên 8 KB (cùng `miss_cost = 20`), AMAT lại tăng từ 4,105 lên 4,890 chu kỳ. Nguyên nhân cốt lõi là gì?", "image": "../hinh/c03_amat_chart.png", "options": ["Do dung lượng cache càng lớn thì thuật toán thay thế càng không thể hoạt động", "Do bộ nhớ Flash bắt buộc tăng số wait-state khi cache vượt 4 KB", "Do tỷ lệ miss ở 8 KB luôn cao hơn tỷ lệ miss ở 4 KB", "Do chi phí truy cập hit (hit_cost) tăng nhanh hơn lợi ích giảm tỷ lệ miss (miss_rate)"], "answer_index": 3, "explanation": "Ở 4 KB hit_cost = 3 (miss = 6,5%) cho AMAT = 4,105; lên 8 KB miss chỉ giảm nhẹ còn 5,565% nhưng hit_cost tăng lên 4 làm AMAT xấu đi thành 4,890 chu kỳ.", "verified_by_script": true}, {"id": "ce224_c03_q34", "level": "van_dung", "topic": "Cấu hình Clock & Flash Wait-State", "slide_ref": "Tuần 3, s33", "question": "Một kỹ sư nâng SYSCLK của STM32F407 lên 168 MHz trước rồi mới gọi lệnh đặt `FLASH_ACR_LATENCY_5WS` dẫn đến vi điều khiển bị treo. Cách khắc phục đúng là gì?", "image": null, "options": ["Đặt `FLASH_ACR_LATENCY_5WS` và chờ thanh ghi xác nhận trước khi nâng SYSCLK lên 168 MHz", "Tắt hoàn toàn ART Accelerator và đặt wait-state về 0 WS ở 168 MHz", "Chuyển toàn bộ hàm ngắt sang chế độ polling", "Giảm điện áp nguồn xuống 1,8 V để Flash đọc nhanh hơn"], "answer_index": 0, "explanation": "Nếu nâng xung nhịp lên 168 MHz khi Flash vẫn ở wait-state thấp, CPU sẽ đọc sai lệnh và bị treo (HardFault). Bắt buộc phải cấu hình 5 WS trước khi đổi nguồn clock lên 168 MHz.", "verified_by_script": false}, {"id": "ce224_c03_q35", "level": "van_dung", "topic": "Write-back Cache & DMA", "slide_ref": "Tuần 3, s28", "question": "Vì sao việc sử dụng cache kiểu write-back có thể gây mất nhất quán dữ liệu khi hệ thống dùng DMA hoặc đa lõi?", "image": null, "options": ["Vì write-back không lưu được địa chỉ bộ nhớ lớn hơn 16 bit", "Vì dữ liệu mới có thể còn nằm trong cache (dirty = 1) chưa được ghi xuống bộ nhớ chính khi DMA/lõi khác đọc", "Vì write-back tự động xóa sạch bộ nhớ chính mỗi khi xảy ra ngắt", "Vì DMA chỉ tương thích với kiến trúc fully associative"], "answer_index": 1, "explanation": "Với write-back, bản cập nhật mới nhất chỉ có ở cache mà chưa xuất hiện ở RAM. Do đó DMA hoặc lõi khác đọc trực tiếp RAM có thể lấy phải dữ liệu cũ nếu không quản lý nhất quán.", "verified_by_script": false}, {"id": "ce224_c03_q36", "level": "van_dung", "topic": "CCM RAM & DMA trên STM32F407", "slide_ref": "Tuần 3, s31–s33", "question": "Trong một dự án STM32F407 cần tốc độ cao, kỹ sư đặt buffer nhận dữ liệu từ UART qua DMA vào vùng nhớ CCM RAM (64 KB) nhưng DMA không truyền được dữ liệu. Nguyên nhân là gì?", "image": null, "options": ["CCM RAM có dung lượng tối đa chỉ 4 KB nên không đủ chứa buffer", "CCM RAM là bộ nhớ chỉ đọc (ROM) giống Flash", "CCM RAM nối riêng vào D-bus của lõi Cortex-M4 nên DMA và các ngoại vi không thể truy cập được", "CCM RAM bắt buộc phải cấu hình 5 wait-state trước khi sử dụng"], "answer_index": 2, "explanation": "CCM RAM (Core Coupled Memory) 64 KB hoạt động ở 0 wait-state nhưng chỉ nối trực tiếp với D-bus của CPU, do đó các master như DMA không thể truy cập vùng nhớ này.", "verified_by_script": false}]};
+    const STORAGE_KEY = "ck1_quiz_ce224_chuong_03";
+    const LEVEL_LABEL = {
+      nhan_biet: "Nhận biết",
+      hieu_ap_dung: "Hiểu / Áp dụng",
+      van_dung: "Vận dụng / Tính toán",
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        answers: {},
+        order: DATA.questions.map((q) => q.id),
+        optOrder: {},
+        filter: "all",
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const qById = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+    if (!Array.isArray(state.order) || state.order.length !== DATA.questions.length) {
+      state.order = DATA.questions.map((q) => q.id);
+    }
+
+    document.getElementById("title").textContent = `${DATA.meta.course.toUpperCase()} — ${DATA.meta.title}`;
+    document.getElementById("meta").textContent = `${DATA.meta.course_name} • ${DATA.questions.length} câu • Nguồn: ${(DATA.meta.source_files || []).join(", ")}`;
+
+    function getOptOrder(q) {
+      if (!state.optOrder[q.id] || state.optOrder[q.id].length !== 4) {
+        state.optOrder[q.id] = [0, 1, 2, 3];
+      }
+      return state.optOrder[q.id];
+    }
+
+    function render() {
+      const total = DATA.questions.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of DATA.questions) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer_index) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `Đã làm: ${answered}/${total}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("statWrong").textContent = `Sai: ${wrong}`;
+      document.getElementById("progressBar").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const list = document.getElementById("quizList");
+      const visible = state.order.map((id) => qById[id]).filter((q) => {
+        if (!q) return false;
+        const a = state.answers[q.id];
+        if (state.filter === "wrong") return a !== undefined && a !== q.answer_index;
+        if (state.filter === "unanswered") return a === undefined;
+        return true;
+      });
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = visible.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        const isDone = chosen !== undefined;
+        const isCorrect = isDone && chosen === q.answer_index;
+        const optIdxList = getOptOrder(q);
+        const imgHtml = q.image ? `<img class="q-img" src="${escapeHtml(q.image)}" alt="Hình minh họa" />` : "";
+        const optsHtml = optIdxList.map((origIdx, dispIdx) => {
+          let cls = "opt-btn";
+          if (isDone) {
+            if (origIdx === q.answer_index) cls += " correct";
+            else if (origIdx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" ${isDone ? "disabled" : ""} data-qid="${escapeHtml(q.id)}" data-orig="${origIdx}">
+            <span class="opt-key">${letters[dispIdx]}.</span>
+            <span>${escapeHtml(q.options[origIdx])}</span>
+          </button>`;
+        }).join("");
+        const explainHtml = isDone ? `
+          <div class="explain ${isCorrect ? "ok" : "bad"}">
+            <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
+            Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
+            <span>${escapeHtml(q.explanation)}</span><br/>
+            <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
+          </div>` : "";
+        return `
+          <article class="card">
+            <div class="q-head">
+              <span><strong>Câu ${idx + 1}</strong> • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${escapeHtml(q.level)}">${escapeHtml(LEVEL_LABEL[q.level] || q.level)}</span>
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            ${imgHtml}
+            <div class="options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const orig = Number(btn.dataset.orig);
+          state.answers[qid] = orig;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.order = shuffle(DATA.questions.map((q) => q.id));
+      state.optOrder = {};
+      for (const q of DATA.questions) state.optOrder[q.id] = shuffle([0, 1, 2, 3]);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và bắt đầu lại?")) return;
+      state = { answers: {}, order: DATA.questions.map((q) => q.id), optOrder: {}, filter: "all" };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
