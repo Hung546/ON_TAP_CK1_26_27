@@ -106,20 +106,24 @@ $$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song 
   - $t_{\text{song song}}$ *(ms)*: phần công việc chia đều được cho $p$ lõi xử lý ($p$: số lõi).
   - $t_1, t_2$ *(ms)*: thời gian của 2 nhánh độc lập chạy đồng thời; $t_{\text{ghép}}$ *(ms)*: thời gian gộp kết quả sau cùng.
 
-### 9.3. Ví dụ giải theo bước
-- **Dữ kiện:** 3 tầng lần lượt `2 ms`, `6 ms`, `4 ms`.
-- Mẫu đầu: `0 → 2 → 8 → 12` ⇒ **$\text{latency}_{\text{first}} = 12\text{ ms}$**.
-- Tầng chậm nhất: `6 ms` ⇒ **nhịp ra = `6 ms/mẫu`**.
-- `5` mẫu hoàn tất lần lượt tại: `12, 18, 24, 30, 36 ms` (tuần tự trên 1 lõi cần $5 \times 12 = 60\text{ ms}$).
+### 9.3. Hiểu trực quan & giải chi tiết 1 bài gốc (`CE224_On_tap.docx` tr. 19)
 
-### 9.4. Tự luyện & đáp số
-- **Đề:** Tầng xử lý giảm từ `6 ms` xuống `3 ms` (`2, 3, 4 ms`). Tầng nào giới hạn? Mẫu thứ `5` xong lúc nào?
-- **Đáp số:** Tầng gửi **`4 ms`** trở thành tầng chậm nhất. Mẫu đầu xong lúc `2 + 3 + 4 = 9 ms`; mẫu thứ `5` xong lúc $9 + 4 \times 4 = \mathbf{25\text{ ms}}$.
+- **Hiểu "Pipeline" trong 5 giây:** Hãy tưởng tượng **dây chuyền rửa xe 3 công đoạn** chạy song song trên 3 khoang riêng: `Khoang 1 (2 ms)` → `Khoang 2 (6 ms — lâu nhất!)` → `Khoang 3 (4 ms)`. **Chiếc xe đầu tiên** phải đi hết cả 3 khoang nên tốn `2 + 6 + 4 = 12 ms`. Nhưng khi cả 3 khoang đã có xe, **khoang giữa (6 ms)** quyết định tốc độ — cứ đúng `6 ms` lại có 1 chiếc xe rời dây chuyền!
 
-### 9.5. Dạng câu trong Đề A & Đề B
+![Dây chuyền 3 tầng giải thích trực quan pipeline](../hinh/intuition_pipeline_conveyor.png)
+
+- **Giải chậm từng bước (`2, 6, 4 ms`, `K = 5` mẫu):**
+  1. **Mẫu 1 (`M1`):** `0→2` (Tầng 1), `2→8` (Tầng 2), `8→12` (Tầng 3) → **xong lúc `12 ms`**.
+  2. **Nhịp đầu ra ổn định:** vì Tầng 2 mất `6 ms` lâu nhất, các mẫu rời Tầng 3 cách nhau đúng **`6 ms`**.
+  3. **5 mẫu hoàn tất lúc:** `12, 18, 24, 30, 36 ms` *(tiết kiệm hẳn `24 ms` so với tuần tự `5 × 12 = 60 ms`)*.
+
+### 9.4. Tự luyện tương tự *(giải nhanh)*
+- **Đề (dựa theo bài gốc):** Tầng 2 giảm từ `6 ms` xuống `3 ms` (`2, 3, 4 ms`). Tầng nào nghẽn mới? Mẫu thứ `5` xong lúc nào?
+- **Giải nhanh:** Tầng 3 (**`4 ms`**) nghẽn mới · Mẫu 1 xong lúc `2 + 3 + 4 = 9 ms` · Mẫu 5 xong lúc $9 + 4 \times 4 = \mathbf{25\text{ ms}}$.
+
+### 9.5. Hai câu đa lõi trong Đề A & Đề B
 - **Đề A câu 24:** Hai lõi chạy 2 phần độc lập `8 ms` và `5 ms`, sau đó ghép `2 ms` → $\max(8,5) + 2 = \mathbf{10\text{ ms}}$.
 - **Đề B câu 24:** `30 ms` tuần tự + `60 ms` chia đều `3` lõi → $30 + 60/3 = \mathbf{50\text{ ms}}$.
-- **Đề B câu 25:** 2 tầng chạy song song `3 ms` và `8 ms` → nhịp đầu ra ổn định là **`8 ms/mẫu`**.
 
 ---
 

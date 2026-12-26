@@ -83,21 +83,24 @@ $$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc �
 
 > **Lưu ý từ Đề B câu 4:** ADC 12-bit nhưng lưu mỗi mẫu trong ô `16 bit` (`2 byte`) thì dung lượng phải nhân **`2 byte/mẫu`**, *không* lấy `1,5 byte/mẫu`!
 
-### 2.3. Ví dụ giải theo bước
-- **Dữ kiện:** $V_{\text{ref}} = 4{,}096\text{ V}$, $N = 10$ bit, $V_{\text{in}} = 1{,}503\text{ V}$. Có `250 × 8 = 2000` mẫu, mỗi mẫu `2 byte`.
-- **Bước 1:** $q = 4{,}096 / 2^{10} = 4{,}096 / 1024 = 0{,}004\text{ V} = 4\text{ mV}$.
-- **Bước 2:** $V_{\text{in}} / q = 1{,}503 / 0{,}004 = 1503 / 4 = 375{,}75$ → lấy phần nguyên: **`code = 375`**.
-- **Bước 3 (kiểm tra ngược):** Khoảng điện áp của mã `375` là $[375 \times 0{,}004;\ 376 \times 0{,}004) = [1{,}500\text{ V};\ 1{,}504\text{ V})$ — chứa đúng `1,503 V`.
-- **Bước 4:** Dung lượng = $2000 \times 2 = \mathbf{4000\text{ byte}}$.
+### 2.3. Hiểu trực quan & giải chi tiết 1 bài gốc (`CE224_On_tap.docx` tr. 5)
 
-### 2.4. Tự luyện & đáp số
-- **Đề:** ADC 12-bit, $V_{\text{ref}} = 3{,}072\text{ V}$: tính $q$, số bước ứng với `3 mV`, và bộ nhớ cho `1200` mẫu `16 bit`.
-- **Đáp số:** $q = 3{,}072 / 4096 = 0{,}00075\text{ V} = \mathbf{0{,}75\text{ mV}}$ · Số bước = $3 / 0{,}75 = \mathbf{4\text{ bước}}$ · Bộ nhớ = $1200 \times 2 = \mathbf{2400\text{ byte}}$.
+- **Hiểu "bước lượng tử $q$" trong 5 giây:** Hãy tưởng tượng ADC như **một chiếc thước kẻ chia vạch đều nhau**. Dải điện áp từ `0` đến $V_{\text{ref}}$ được chia thành $2^N$ **bậc thang nhỏ bằng nhau** — **độ rộng của đúng 1 bậc thang chính là bước lượng tử $q$**. Ví dụ thước chia vạch `4 mV`: nếu bạn đo được `1503 mV` (nằm giữa vạch `375 = 1500 mV` và vạch `376 = 1504 mV`), theo quy ước **cắt phần nguyên** thì kim rơi về **vạch `375`**!
 
-### 2.5. Dạng câu trong Đề A & Đề B
-- **Đề A câu 1:** Ghi âm liên tục `6 giờ` — thông số còn thiếu để tính dung lượng là **số byte ghi mỗi giây** (`đổi 6 giờ = 21 600 s` rồi nhân tốc độ byte/s).
-- **Đề A câu 4:** ADC `4096` mức trên `2,048 V` → $q = 0{,}5\text{ mV}$; nhiễu `2 mV` tương ứng $2/0{,}5 = \mathbf{4}$ **bước lượng tử**.
-- **Đề B câu 4:** `150` mẫu `12-bit` lưu trong ô `16-bit` (`2 byte`) → **`300 byte`**.
+![Cầu thang điện áp minh họa bước lượng tử q](../hinh/intuition_adc_stairs.png)
+
+*Cách đọc hình:* Mỗi bậc ngang là 1 mã số duy nhất, rộng đúng $q = 4\text{ mV}$. Vạch đỏ `1,503 V` nằm trên bậc `375` nên cho ra mã `375`.
+
+- **Đề gốc:** $V_{\text{ref}} = 4{,}096\text{ V}$, ADC `10-bit`, điện áp vào $V_{\text{in}} = 1{,}503\text{ V}$. Có `250 × 8 = 2000` mẫu, mỗi mẫu lưu `2 byte`.
+- **Giải chậm từng bước:**
+  1. **Tìm độ rộng 1 bậc thang ($q$):** `10-bit` tạo ra $2^{10} = 1024$ bậc → $q = 4{,}096 / 1024 = \mathbf{0{,}004\text{ V} = 4\text{ mV}}$.
+  2. **Xem $V_{\text{in}}$ cao tới bậc mấy:** đổi cùng đơn vị mV cho dễ chia: $1503 / 4 = 375{,}75$ → cắt bỏ phần lẻ `.75`, còn **`code = 375`**.
+  3. **Kiểm tra ngược để chắc chắn:** bậc `375` chứa từ $375 \times 4 = 1500\text{ mV}$ đến dưới $376 \times 4 = 1504\text{ mV}$ → `1503 mV` nằm gọn bên trong (đúng!).
+  4. **Tính dung lượng bộ nhớ:** cứ 1 mẫu chiếm 1 ô `2 byte` → $2000 \times 2 = \mathbf{4000\text{ byte}}$.
+
+### 2.4. Tự luyện tương tự *(giải nhanh)*
+- **Đề (dựa theo bài gốc):** ADC `12-bit`, $V_{\text{ref}} = 3{,}072\text{ V}$. Tính bước lượng tử $q$, số bước ứng với `3 mV`, và bộ nhớ lưu `1200` mẫu (mỗi mẫu lưu trong ô `16-bit`).
+- **Giải nhanh:** $q = 3{,}072 / 4096 = \mathbf{0{,}75\text{ mV}}$ · Số bước $= 3 / 0{,}75 = \mathbf{4\text{ bước}}$ · Bộ nhớ $= 1200 \times 2\text{ byte} = \mathbf{2400\text{ byte}}$.
 
 ---
 
@@ -130,19 +133,21 @@ $$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$
   - $T_{\text{high}}$: thời gian tín hiệu ở **mức cao** (cạnh lên tới cạnh xuống kế tiếp).
   - $D$: **hệ số công tác (*duty cycle*)**, viết dạng thập phân (`0,30`) hoặc phần trăm (`30%`).
 
-### 3.3. Ví dụ giải theo bước
-- **Dữ kiện:** Timer 8-bit ($M = 256$), $T_{\text{tick}} = 2\ \mu\text{s}$. Cạnh lên ở `230`, cạnh xuống ở `4`, cạnh lên kế tiếp ở `74`.
-- **Bước 1:** Từ `230` đến `4`: $(4 - 230) \bmod 256 = 26 + 4 = 30$ nhịp → $T_{\text{high}} = 30 \times 2 = \mathbf{60\ \mu\text{s}}$.
-- **Bước 2:** Từ `230` đến `74`: $(74 - 230) \bmod 256 = 26 + 74 = 100$ nhịp → $T = 100 \times 2 = \mathbf{200\ \mu\text{s}}$.
-- **Bước 3:** $f = 1 / 200\ \mu\text{s} = \mathbf{5\text{ kHz}}$ · $D = 60 / 200 = \mathbf{30\%}$.
+### 3.3. Hiểu trực quan & giải chi tiết 1 bài gốc (`CE224_On_tap.docx` tr. 7)
 
-### 3.4. Tự luyện & đáp số
-- **Đề:** Timer `2 MHz` ($T_{\text{tick}} = 0{,}5\ \mu\text{s}$), chu kỳ `800` nhịp, mức cao `300` nhịp. Tính $T, f, D$ và giải thích vì sao không cần giả định bộ đếm bắt đầu từ `0`.
-- **Đáp số:** $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$ · $f = \mathbf{2{,}5\text{ kHz}}$ · $T_{\text{high}} = 300 \times 0{,}5 = 150\ \mu\text{s}$ → $D = 150/400 = \mathbf{37{,}5\%}$. Không cần bắt đầu từ `0` vì phép đo chỉ dùng **hiệu** giữa hai ảnh chụp (theo modulo $M$ nếu có 1 lần tràn).
+- **Hiểu "tràn modulo" trong 5 giây:** Hãy tưởng tượng **timer 8-bit** giống **một mặt đồng hồ tròn có 256 vạch** (`0, 1, ..., 255`). Đếm tới vạch `255`, nhịp kế tiếp kim **quay về lại vạch `0`** (gọi là *tràn*). Muốn biết từ vạch `230` kim đi tới vạch `4` bao nhiêu nhịp, chỉ cần **đếm nốt đoạn đến 256 rồi cộng đoạn từ 0 đến 4**!
 
-### 3.5. Dạng câu trong Đề A & Đề B
-- **Đề A câu 3:** Bộ đếm 8-bit không dấu đang ở `253`, sau `6` xung tăng → $(253 + 6) \bmod 256 = 259 \bmod 256 = \mathbf{3}$.
-- **Đề B câu 6:** Tick `2 µs`, hai mốc `140` và `365` không tràn → $(365 - 140) \times 2 = 225 \times 2 = \mathbf{450\ \mu\text{s}}$.
+![Mặt đồng hồ tròn 256 vạch giải thích timer tràn modulo](../hinh/intuition_timer_clock.png)
+
+- **Đề gốc:** Timer `8-bit` ($M = 256$), mỗi nhịp dài `2 µs`. Chụp được cạnh lên ở `230`, cạnh xuống ở `4`, cạnh lên kế tiếp ở `74`.
+- **Giải chậm từng bước:**
+  1. **Mức cao $T_{\text{high}}$ (từ `230` đến `4`):** đi từ `230` đến hết vòng `256` là `26` nhịp, đi tiếp từ `0` đến `4` là `4` nhịp → tổng **`30` nhịp** × `2 µs` = **`60 µs`**. *(Viết gọn: $(4 - 230) \bmod 256 = 30$.)*
+  2. **Chu kỳ $T$ (từ `230` đến `74`):** `26` nhịp hết vòng + `74` nhịp vòng mới = **`100` nhịp** × `2 µs` = **`200 µs`**.
+  3. **Tần số & Duty:** $f = 1 / 200\ \mu\text{s} = \mathbf{5\text{ kHz}}$ · $D = 60 / 200 = \mathbf{30\%}$ *(nghĩa là 30% thời gian xung bật mức cao)*.
+
+### 3.4. Tự luyện tương tự *(giải nhanh)*
+- **Đề (dựa theo bài gốc):** Timer `2 MHz` ($T_{\text{tick}} = 0{,}5\ \mu\text{s}$), đo được chu kỳ `800` nhịp và mức cao `300` nhịp. Tính $T, f, D$. *(Cùng dạng Đề A câu 3: 8-bit đang ở `253`, sau `6` xung là bao nhiêu?)*
+- **Giải nhanh:** $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$ · $f = \mathbf{2{,}5\text{ kHz}}$ · $D = 300/800 = \mathbf{37{,}5\%}$ *(không cần bắt đầu từ `0` vì chỉ lấy hiệu)*. *(Đề A câu 3: $(253+6)\bmod 256 = \mathbf{3}$.)*
 
 ---
 
@@ -173,26 +178,24 @@ $$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}}
   - $\text{miss\_penalty}$ *(ns hoặc chu kỳ)*: thời gian phạt **cộng thêm** khi trượt cache (MISS) để nạp khối từ bộ nhớ dưới.
   - $\text{AMAT}$ *(ns hoặc chu kỳ)*: thời gian truy cập bộ nhớ trung bình (*Average Memory Access Time*).
 
-### 4.3. Ví dụ giải theo bước
-- **Dữ kiện:** Block = `16 byte`, Cache có `4` dòng (ban đầu rỗng). Chuỗi truy cập: `2, 7, 18, 66, 2`. $t_{\text{hit}} = 2\text{ ns}$, miss penalty = `30 ns`.
+### 4.3. Hiểu trực quan & giải chi tiết 1 bài gốc (`CE224_On_tap.docx` tr. 9)
 
-| Lượt | Địa chỉ | Khối ($\lfloor a/16\rfloor$) | Dòng ($\text{khối} \bmod 4$) | Trước lượt | Kết quả |
-| :-: | :-: | :-: | :-: | :--- | :---: |
-| 1 | `2` | `0` | `0` | rỗng | **MISS** (nạp khối `0`) |
-| 2 | `7` | `0` | `0` | khối `0` | **HIT** |
-| 3 | `18` | `1` | `1` | rỗng | **MISS** (nạp khối `1`) |
-| 4 | `66` | `4` *(64–79)* | `0` | khối `0` | **MISS** (thay khối `0` → `4`) |
-| 5 | `2` | `0` | `0` | khối `4` | **MISS** (thay khối `4` → `0`) |
+- **Hiểu "Cache ánh xạ trực tiếp" trong 5 giây:** Hãy coi **4 dòng cache** như **4 ngăn tủ (Ngăn 0, 1, 2, 3)**. Bộ nhớ chính có rất nhiều **khối** (`K0, K1, K2, K3, K4...`), nhưng mỗi khối **bắt buộc** cất vào đúng ngăn `số khối mod 4`. Vì vậy `K0` và `K4` đều nhét vào **Ngăn 0** — muốn cất `K4` thì phải **lôi `K0` ra (đá mất `K0`)**!
 
-- **Tổng kết:** `4` miss / `5` lượt → $\text{miss\_rate} = 0{,}8$ → $\text{AMAT} = 2 + 0{,}8 \times 30 = \mathbf{26\text{ ns}}$.
+![4 ngăn tủ giải thích trực quan cache ánh xạ trực tiếp](../hinh/intuition_cache_lockers.png)
 
-### 4.4. Tự luyện & đáp số
-- **Đề:** Cùng cache rỗng trên, truy cập `14, 15, 16, 17, 14`.
-- **Đáp số:** `14` (K0, D0 → **MISS**), `15` (K0, D0 → **HIT**), `16` (K1, D1 → **MISS**), `17` (K1, D1 → **HIT**), `14` (K0, D0 → **HIT**). Khối `1` vào dòng `1` nên **không thay khối `0`** ở dòng `0`.
+- **Đề gốc:** Khối `16 byte`, `4` ngăn tủ (ban đầu rỗng). Đọc lần lượt các địa chỉ: `2, 7, 18, 66, 2`. Thời gian trúng `2 ns`, trượt phạt thêm `30 ns`.
+- **Giải chậm từng bước:** *(nhìn đúng 5 khung hình trên từ trái sang phải)*
+  1. `addr = 2` → $\lfloor 2/16 \rfloor = \mathbf{K0}$ → Ngăn `0 mod 4 = 0`. Tủ trống → **MISS**, nạp `K0`.
+  2. `addr = 7` → vẫn là **K0** → Ngăn `0` đang có sẵn `K0` → **HIT**!
+  3. `addr = 18` → $\lfloor 18/16 \rfloor = \mathbf{K1}$ → Ngăn `1` trống → **MISS**, nạp `K1`.
+  4. `addr = 66` → $\lfloor 66/16 \rfloor = \mathbf{K4}$ → Ngăn `4 mod 4 = 0` đang chứa `K0` → **MISS**, **đá `K0` ra** để nạp `K4`.
+  5. `addr = 2` → lại cần **K0** ở Ngăn `0`, nhưng `K0` vừa bị đá rồi → **MISS**!
+  - **AMAT:** `4` miss / `5` lượt $= 0{,}8$ → $2 + 0{,}8 \times 30 = \mathbf{26\text{ ns}}$.
 
-### 4.5. Dạng câu trong Đề A & Đề B
-- **Đề A câu 8:** Cache rỗng, dòng `16 byte`, đọc tuần tự `32 byte` từ biên dòng → $32 / 16 = \mathbf{2}$ lần trượt.
-- **Đề B câu 8:** `500` lần đọc, `35` miss → hit = `465` → hit rate = $465/500 = \mathbf{93\%}$.
+### 4.4. Tự luyện tương tự *(giải nhanh)*
+- **Đề (dựa theo bài gốc):** Cùng cache `4` ngăn rỗng (`B = 16`), đọc chuỗi `14, 15, 16, 17, 14`. Lượt nào trúng, vì sao lượt cuối trúng?
+- **Giải nhanh:** `14` (K0, N0 → **MISS**), `15` (K0, N0 → **HIT**), `16` (K1, N1 → **MISS**), `17` (K1, N1 → **HIT**), `14` (K0, N0 → **HIT** vì `K1` nằm ở Ngăn `1`, **không đá** `K0`!).
 
 ---
 
