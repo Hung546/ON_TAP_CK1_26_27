@@ -83,26 +83,55 @@ $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 
 ## Chuyên đề 8. Ngắt (ISR), tác vụ và dữ liệu chia sẻ (`CE224_On_tap.docx`, tr. 16–17)
 
-### 8.1. Ý tưởng cốt lõi ★
-- **ISR phải thoát nhanh:** chỉ xác nhận ngắt, ghi dữ liệu tối thiểu/báo hiệu rồi chuyển việc xử lý nặng (phân tích gói, in log) sang **task** (Đề A câu 20).
+### 8.1. Ý tưởng cốt lõi *(cho người mới)* ★
+- **Ngắt (ISR) phải thoát nhanh:** tưởng tượng **ISR như tiếng chuông cửa reo** — chỉ mở cửa nhận nhanh mảnh giấy ghi chú rồi đóng lại ngay, còn việc nặng (đọc kỹ, phân tích gói, in log) giao lại cho **tác vụ nền (`task`)** làm (Đề A câu 20).
 - **Cờ đơn vs Hàng đợi (Queue):**
-  - *Cờ đơn* chỉ cho biết **ít nhất một** sự kiện đã xảy ra (không đếm được hay giữ dấu thời gian nhiều sự kiện).
-  - *Hàng đợi* giữ được **từng sự kiện, dữ liệu kèm theo (`payload`), số lượng và đúng thứ tự**.
-- **Race condition & tính nguyên tử:** **`volatile` KHÔNG làm thao tác đọc–sửa–ghi (`dem = dem + 1`) trở nên nguyên tử!** Phải dùng **mutex** hoặc **thao tác nguyên tử** (Đề B câu 22: bảo vệ cả cặp tọa độ `x, y`).
+  - *Cờ đơn* giống **1 cái đèn báo sáng** — chỉ biết *"có ít nhất 1 sự kiện đã xảy ra"*, không đếm được có mấy lần hay lưu giờ xảy ra.
+  - *Hàng đợi* giống **1 cái khay xếp phiếu theo thứ tự** — giữ được **từng sự kiện, dữ liệu kèm theo (`payload`), số lượng và đúng thứ tự đến**.
+- **Tại sao `dem = dem + 1` lại dễ bị sai (Race condition)?**
+  - Trong máy tính, câu lệnh `dem = dem + 1` **KHÔNG làm xong trong 1 nhịp**, mà bị tách thành **3 bước nhỏ**:
+    1. **Đọc** giá trị `dem` từ bộ nhớ RAM.
+    2. **Sửa** (tự cộng thêm `1` trong thanh ghi CPU).
+    3. **Ghi** kết quả mới trả lại vào RAM.
+  - Nếu 2 tác vụ cùng xen ngang giữa 3 bước này, chúng sẽ **ghi đè mất công của nhau** → gọi là **race condition** (*điều kiện tranh chấp*).
+- **Từ khóa hay bẫy:** **`volatile` KHÔNG khóa 3 bước trên lại!** Nó chỉ ép CPU đọc từ RAM thật (tránh dùng giá trị cũ trong thanh ghi), chứ **không** biến `dem = dem + 1` thành **nguyên tử** (*atomic*). Muốn an toàn phải dùng **mutex** *(chìa khóa phòng)* hoặc **thao tác nguyên tử** (Đề B câu 22: bảo vệ cả cặp tọa độ `x, y`).
 
 ![ISR đưa sự kiện vào hàng đợi để tác vụ xử lý](../hinh/docx_cd08_isr_queue.png)
 
-*Cách đọc hình:* ISR nằm ở đầu chuỗi (chạy ngắn), đẩy bản tin sự kiện vào hàng đợi, tác vụ nền lấy ra theo đúng thứ tự FIFO để xử lý.
+*Cách đọc hình:* ISR nằm ở đầu chuỗi (chạy rất ngắn), đẩy từng sự kiện vào hàng đợi, tác vụ nền lấy ra lần lượt theo đúng thứ tự FIFO để xử lý.
 
 ### 8.2. Ví dụ giải theo bước
 - **Đề bài:** Biến chung `dem` đang bằng `5`. Hai tác vụ đều thực hiện tăng `dem = dem + 1` mà **không** khóa bảo vệ (cùng đọc `5` trước khi ghi).
   **Yêu cầu:** Cho biết giá trị cuối cùng của `dem`, giải thích vì sao bị sai và cách khắc phục để ra đúng `7`.
-- **Lời giải:** Cả hai cùng đọc `5`, tự tính ra `6` rồi cùng ghi `6` → **kết quả chỉ còn `6` (mất 1 lần tăng)**. Cách sửa: dùng **mutex** hoặc **thao tác nguyên tử** bao toàn bộ chuỗi *đọc–sửa–ghi* để ra đúng **`7`**.
-- *(Cùng dạng — Đề A câu 19):* Bắt đầu từ `12`, hai tác vụ cùng đọc `12` rồi ghi `13` → kết quả cuối là **`13`**.
+- **Hiểu yêu cầu đề:**
+  - *Giá trị cuối cùng của `dem`*: con số còn lại trong RAM sau khi **cả 2 tác vụ** đều chạy xong `dem = dem + 1`.
+  - *Vì sao bị sai*: đúng ra `5` tăng 2 lần phải thành `7`, nhưng do không có khóa nên 1 lần tăng bị ghi đè mất.
+  - *Cách khắc phục*: làm sao để tác vụ này **làm xong trọn 3 bước Đọc → Cộng → Ghi** rồi tác vụ kia mới được vào.
+- **Bước 1 — Theo dõi từng nhịp khi KHÔNG có khóa *(ra kết quả sai)*:**
+
+| Nhịp | Tác vụ 1 làm gì | Tác vụ 2 làm gì | `dem` trong RAM |
+| :---: | :--- | :--- | :---: |
+| 0 | *(chưa chạy)* | *(chưa chạy)* | **`5`** |
+| 1 | **Đọc** `dem` → nhớ số `5` | — | `5` |
+| 2 | *(bị tạm dừng)* | **Đọc** `dem` → cũng nhớ số `5` | `5` |
+| 3 | *(đang chờ)* | **Cộng 1** (`5+1=6`) → **Ghi** `6` | **`6`** |
+| 4 | **Cộng 1** (`5+1=6`) → **Ghi** `6` *(đè lên!)* | *(đã xong)* | **`6`** ❌ |
+
+  - **Kết quả lỗi:** cả hai đều lấy mốc **`5`** để cộng `1`, nên đều ghi **`6`**. Đáng lẽ phải là **`7`**, nhưng bị **mất 1 lần tăng**!
+- **Bước 2 — Cách sửa để ra đúng `7` *(dùng Mutex hoặc thao tác nguyên tử)*:**
+  1. **Tác vụ 1 lấy khóa (`lock`)** → đọc `5` → cộng thành `6` → ghi `dem = 6` → **mở khóa (`unlock`)**.
+  2. Lúc này **Tác vụ 2 mới được lấy khóa** → đọc **`6`** *(số mới nhất!)* → cộng thành `7` → ghi `dem = 7` → **mở khóa**.
+  3. **Kết quả đúng:** **`7`** *(không mất lần tăng nào)*.
+- **Bài tương tự *(Đề A câu 19 — giải nhanh)*:** Ban đầu `dem = 12`, hai tác vụ cùng đọc `12` rồi lần lượt cộng `1` và ghi `13` → kết quả cuối cùng trong RAM chỉ là **`13`** (mất 1 lần tăng; nếu có khóa thì phải ra **`14`**).
 
 ### 8.3. Tự luyện & đáp số
-- **Đề:** Ba sự kiện đến trước khi tác vụ chạy. So sánh cờ đơn và hàng đợi 3 chỗ trống khi cần lưu dấu thời gian từng sự kiện.
-- **Đáp số:** **Cờ đơn** không phân biệt được `1` hay `3` sự kiện và mất dấu thời gian; **hàng đợi 3 chỗ** lưu đủ cả `3` sự kiện kèm dấu thời gian theo đúng thứ tự.
+- **Đề:** Ba sự kiện đến trước khi tác vụ kịp chạy.
+  **Yêu cầu:** So sánh **cờ đơn** và **hàng đợi 3 chỗ trống** khi chương trình cần lưu **dấu thời gian** của từng sự kiện.
+- **Hiểu yêu cầu đề:**
+  - *Dấu thời gian (timestamp)*: thời điểm chính xác lúc mỗi sự kiện xảy ra (ví dụ sự kiện 1 lúc `10 ms`, sự kiện 2 lúc `14 ms`, sự kiện 3 lúc `21 ms`).
+- **Đáp số:**
+  - **Cờ đơn:** chỉ bật từ `0 → 1` ở sự kiện đầu, nên **không phân biệt được `1` hay `3` sự kiện** và **mất sạch dấu thời gian**.
+  - **Hàng đợi 3 chỗ:** lưu đủ cả **`3` sự kiện** kèm dấu thời gian của từng cái theo **đúng thứ tự đến (FIFO)**.
 
 ---
 
