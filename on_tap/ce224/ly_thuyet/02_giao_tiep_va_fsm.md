@@ -31,10 +31,11 @@ $$\text{Tỷ lệ byte hữu ích} = \frac{\text{payload}}{\text{payload} + \tex
   - $\text{header}$ *(byte)*: số byte tiêu đề / thông tin phụ kèm theo gói tin.
 
 ### 5.3. Ví dụ giải theo bước
-- **UART 8N1:** `24 byte` ở `38 400 bit/s`:
-  - $\text{bits} = 24 \times 10 = 240$ bit → $t = 240 / 38400 = 0{,}00625\text{ s} = \mathbf{6{,}25\text{ ms}}$.
-- **SPI:** `24 byte` ở `1 MHz`:
-  - $\text{clocks} = 24 \times 8 = 192$ clock → $t = 192 / 10^6 = \mathbf{192\ \mu\text{s}}$. (Dù gửi và nhận đồng thời vẫn chỉ `192` clock!)
+- **Đề bài:** Cần truyền bản tin `24 byte` qua **UART 8N1** ở tốc độ `38 400 bit/s`, và so sánh với truyền `24 byte` qua **SPI** ở xung clock `1 MHz` (vừa gửi vừa nhận đồng thời).
+  **Yêu cầu:** Tính thời gian truyền của UART 8N1 và số xung clock / thời gian truyền của SPI.
+- **Lời giải:**
+  - **UART 8N1:** `24 byte` × `10 bit/byte` = `240 bit` → $t = 240 / 38400 = 0{,}00625\text{ s} = \mathbf{6{,}25\text{ ms}}$.
+  - **SPI:** `24 byte` × `8 clock/byte` = `192 clock` → $t = 192 / 10^6 = \mathbf{192\ \mu\text{s}}$. *(Vì gửi & nhận diễn ra cùng lúc trên 2 dây riêng nên không nhân đôi số clock!)*
 
 ### 5.4. Tự luyện & đáp số
 - **Đề:** I2C gửi `1` byte địa chỉ + `1` byte chọn thanh ghi + `2` byte dữ liệu; mỗi byte có ACK. Ở `100 kHz`, tính thời gian SCL (chưa tính START/STOP).
@@ -85,9 +86,11 @@ $$\text{state}_{\text{next}} = \delta(\text{state},\ \text{event})$$
   - *(Với FSM vòng hoặc bộ đệm vòng kích thước $M$ ô đánh số $0..M-1$):* $\text{idx}_{\text{mới}} = (\text{idx}_{\text{cũ}} + k) \bmod M$, trong đó $k$ là số xung / số lần ghi thêm.
 
 ### 6.3. Ví dụ giải theo bước
-- **Hệ thống:** 3 trạng thái `Chờ → Đang chạy → Hoàn tất`.
+- **Đề bài:** Một máy có 3 trạng thái `Chờ → Đang chạy → Hoàn tất` (ban đầu ở `Chờ`, đèn tắt).
+  **Yêu cầu:** Xác định trạng thái kế tiếp và trạng thái đèn khi nhận lần lượt các sự kiện: `Bắt đầu`, `Bắt đầu` lần nữa, `Hết giờ`, `Xác nhận`.
+- **Lời giải:**
   - Từ `Chờ` nhận `Bắt đầu` → sang `Đang chạy`, **bật đèn**.
-  - Đang ở `Đang chạy` mà nhận `Bắt đầu` lần nữa (không có cung) → **giữ nguyên** `Đang chạy`.
+  - Đang ở `Đang chạy` mà nhận `Bắt đầu` lần nữa (không có cung đi ra) → **giữ nguyên** `Đang chạy`, đèn vẫn sáng.
   - Nhận `Hết giờ` → sang `Hoàn tất`, **đèn nháy**.
   - Nhận `Xác nhận` → về `Chờ`, **tắt đèn**.
 

@@ -29,7 +29,8 @@ $$t_{\text{drain}} = \frac{\text{backlog}}{\text{send\_rate} - \text{arrival\_ra
   - $t_{\text{drain}}$ *(s)*: thời gian cần để **xả cạn** toàn bộ lượng tồn đọng $\text{backlog}$ (chỉ tồn tại khi $\text{send\_rate} > \text{arrival\_rate}$).
 
 ### 10.3. Ví dụ giải theo bước
-- **Dữ kiện:** Sinh `3` gói/s, đã có sẵn `60` gói, mất mạng `60 s`, mỗi gói `20 byte`. Khi có mạng lại gửi `9` gói/s.
+- **Đề bài:** Một nút IoT sinh đều `3` gói/s (mỗi gói `20 byte`), trong bộ đệm đã có sẵn `60` gói thì bị **mất mạng `60 s`**. Khi có mạng lại, nút gửi được `9` gói/s.
+  **Yêu cầu:** Tính số gói và số byte tồn đọng lúc vừa có mạng lại, và thời gian cần thiết để xả hết tồn đọng (`t_drain`).
 - **Tồn sau mất mạng:** $60 + 3 \times 60 = \mathbf{240\text{ gói}}$ ($\times 20 = \mathbf{4800\text{ byte}}$).
 - **Tốc độ dọn ròng:** $9 - 3 = 6\text{ gói/s}$ → **$t_{\text{drain}} = 240 / 6 = \mathbf{40\text{ s}}$**.
 
@@ -73,7 +74,8 @@ $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \
   - $t_{\text{ideal}}$ *(giờ)*: **thời gian chạy pin lý tưởng** (thực tế thường thấp hơn do hao phí mạch nguồn và giới hạn xả pin).
 
 ### 11.3. Ví dụ giải theo bước
-- **Dữ kiện:** Chu kỳ `10 s`: đo `12 mA` (`1 s`), gửi `36 mA` (`1 s`), ngủ `0,5 mA` (`8 s`). Pin lý tưởng `1040 mAh`.
+- **Đề bài:** Trong mỗi chu kỳ `10 s`, thiết bị đo `12 mA` trong `1 s`, gửi `36 mA` trong `1 s`, và ngủ `0,5 mA` trong `8 s`. Dùng pin lý tưởng `1040 mAh`.
+  **Yêu cầu:** Tính điện lượng mỗi chu kỳ, dòng trung bình $I_{\text{avg}}$, tuổi thọ pin lý tưởng, và so sánh xem giảm nửa dòng ngủ hay giảm nửa dòng gửi tiết kiệm điện hơn.
 - **Điện lượng:** $12\times 1 + 36\times 1 + 0{,}5\times 8 = 12 + 36 + 4 = \mathbf{52\text{ mA}\cdot\text{s}}$.
 - **Dòng trung bình:** $I_{\text{avg}} = 52 / 10 = \mathbf{5{,}2\text{ mA}}$ → thời gian pin $= 1040 / 5{,}2 = \mathbf{200\text{ giờ}}$.
 - **So sánh tối ưu:** giảm nửa dòng ngủ tiết kiệm `2 mA·s/chu kỳ`; giảm nửa dòng gửi tiết kiệm **`18 mA·s/chu kỳ`** (hiệu quả hơn nhiều khi giữ nguyên thời gian!).
@@ -117,8 +119,9 @@ $$\text{Đạt hạn nếu } R_{\max} \le D$$
   - $D$ *(ms)*: **hạn chót (*deadline*)** yêu cầu của hệ thống.
 
 ### 12.3. Ví dụ giải theo bước
-- Đọc chân mỗi `20 ms`, cần `2` mẫu cùng mức, xử lý `4 ms`, bật đèn `3 ms`, hạn $D = 50\text{ ms}$.
-- $R_{\max} = 20 \times 2 + 4 + 3 = \mathbf{47\text{ ms}} \le 50\text{ ms}$ (**đạt**, còn dư `3 ms`).
+- **Đề bài:** MCU đọc chân cảm biến mỗi `20 ms`, cần `2` mẫu liên tiếp cùng mức để xác nhận, xử lý mất `4 ms`, bật đèn mất `3 ms`. Hạn chót của hệ thống là $D = 50\text{ ms}$.
+  **Yêu cầu:** Tính cận trên độ trễ xấu nhất $R_{\max}$ và kết luận hệ thống có đạt hạn không.
+- **Lời giải:** $R_{\max} = 20 \times 2 + 4 + 3 = \mathbf{47\text{ ms}} \le 50\text{ ms}$ (**đạt**, còn dư `3 ms`).
 
 ### 12.4. Tự luyện & đáp số
 - **Đề:** Tăng chu kỳ đọc lên `25 ms`, xử lý + đầu ra = `7 ms`. Cận trên? Chu kỳ nguyên lớn nhất để đạt hạn `50 ms`?

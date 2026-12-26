@@ -33,10 +33,11 @@ $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
   - $\text{Jitter}$ *(ms)*: **độ lệch thời gian** lớn nhất so với lịch lý tưởng.
 
 ### 7.3. Ví dụ giải theo bước
-- **Dữ kiện:** A phát hành lúc `0 ms`, cần `4 ms` CPU, hạn $D_A = 6\text{ ms}$. B ưu tiên cao hơn đến lúc `2 ms`, cần `3 ms`.
+- **Đề bài:** Tác vụ A phát hành lúc `0 ms`, cần `4 ms` CPU, hạn chót $D_A = 6\text{ ms}$. Tác vụ B có ưu tiên cao hơn, đến lúc `2 ms` và cần `3 ms` CPU.
+  **Yêu cầu:** Tính thời gian đáp ứng $R_A$, xem A có trễ hạn không, và tính tổng tải CPU $U$ nếu chu kỳ $T_A = 10\text{ ms}$, $T_B = 12\text{ ms}$.
 - **Diễn biến:** A chạy `0–2 ms` (còn `2 ms`) → B chiếm CPU chạy `2–5 ms` → A chạy tiếp `5–7 ms`.
 - **Kết quả:** $R_A = 7 - 0 = \mathbf{7\text{ ms}}$ → **trễ hạn `1 ms`**.
-- **Kiểm tra tải CPU:** Nếu $T_A = 10\text{ ms}, T_B = 12\text{ ms}$ thì $U = 4/10 + 3/12 = 40\% + 25\% = \mathbf{65\%}$ — vẫn `< 100%` nhưng vẫn **trễ hạn**!
+- **Kiểm tra tải CPU:** $U = 4/10 + 3/12 = 40\% + 25\% = \mathbf{65\%}$ — vẫn `< 100%` nhưng vẫn **trễ hạn**!
 
 ### 7.4. Tự luyện & đáp số
 - **Đề:** Giữ nguyên A; đổi B đến lúc `3 ms` và chỉ cần `2 ms` CPU. A xong lúc nào, đạt hạn `6 ms` không?
@@ -73,8 +74,10 @@ $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 *Cách đọc hình:* ISR nằm ở đầu chuỗi (chạy ngắn), đẩy bản tin sự kiện vào hàng đợi, tác vụ nền lấy ra theo đúng thứ tự FIFO để xử lý.
 
 ### 8.2. Ví dụ giải theo bước
-- Hai tác vụ cùng đọc `dem = 5` trước khi ghi → cả hai tính `6` và ghi `6` → **mất một lần tăng**. Dùng mutex/nguyên tử bao toàn bộ chuỗi *đọc–sửa–ghi* để ra **`7`**.
-- *(Cùng dạng — Đề A câu 19):* Bắt đầu từ `12`, hai tác vụ cùng đọc `12` rồi ghi `13` → kết quả cuối là **`13`** (nếu không khóa/nguyên tử đọc-sửa-ghi).
+- **Đề bài:** Biến chung `dem` đang bằng `5`. Hai tác vụ đều thực hiện tăng `dem = dem + 1` mà **không** khóa bảo vệ (cùng đọc `5` trước khi ghi).
+  **Yêu cầu:** Cho biết giá trị cuối cùng của `dem`, giải thích vì sao bị sai và cách khắc phục để ra đúng `7`.
+- **Lời giải:** Cả hai cùng đọc `5`, tự tính ra `6` rồi cùng ghi `6` → **kết quả chỉ còn `6` (mất 1 lần tăng)**. Cách sửa: dùng **mutex** hoặc **thao tác nguyên tử** bao toàn bộ chuỗi *đọc–sửa–ghi* để ra đúng **`7`**.
+- *(Cùng dạng — Đề A câu 19):* Bắt đầu từ `12`, hai tác vụ cùng đọc `12` rồi ghi `13` → kết quả cuối là **`13`**.
 
 ### 8.3. Tự luyện & đáp số
 - **Đề:** Ba sự kiện đến trước khi tác vụ chạy. So sánh cờ đơn và hàng đợi 3 chỗ trống khi cần lưu dấu thời gian từng sự kiện.
@@ -110,11 +113,15 @@ $$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song 
 
 ### 9.3. Hiểu trực quan & giải chi tiết 1 bài gốc (`CE224_On_tap.docx` tr. 19)
 
-- **Hiểu "Pipeline" trong 5 giây:** Hãy tưởng tượng **dây chuyền rửa xe 3 công đoạn** chạy song song trên 3 khoang riêng: `Khoang 1 (2 ms)` → `Khoang 2 (6 ms — lâu nhất!)` → `Khoang 3 (4 ms)`. **Chiếc xe đầu tiên** phải đi hết cả 3 khoang nên tốn `2 + 6 + 4 = 12 ms`. Nhưng khi cả 3 khoang đã có xe, **khoang giữa (6 ms)** quyết định tốc độ — cứ đúng `6 ms` lại có 1 chiếc xe rời dây chuyền!
+- **Hiểu "Pipeline" trong 5 giây:** Hãy tưởng tượng **dây chuyền rửa xe 3 công đoạn** chạy song song trên 3 khoang riêng. **Chiếc xe đầu tiên** phải đi qua cả 3 khoang nên tốn **tổng** thời gian. Nhưng khi cả 3 khoang đều đầy, **khoang chậm nhất** quyết định cứ bao lâu lại có 1 chiếc xe rời dây chuyền!
+- **Đề bài:** Một pipeline gồm 3 tầng chạy trên 3 tài nguyên riêng (có bộ đệm giữa các tầng) lần lượt tốn **`2 ms`**, **`6 ms`**, và **`4 ms`**. Cần xử lý liên tiếp **`5` mẫu** (`M1`..`M5`).
+  **Yêu cầu:** Tính thời gian hoàn tất mẫu đầu tiên, khoảng cách giữa 2 mẫu liên tiếp khi dây chuyền đã đầy, và thời điểm hoàn tất mẫu thứ `5` (so với chạy tuần tự).
 
-![Dây chuyền 3 tầng giải thích trực quan pipeline](../hinh/intuition_pipeline_conveyor.png)
+![Dây chuyền 3 tầng minh họa đúng số đề 9.3](../hinh/intuition_pipeline_conveyor.png)
 
-- **Giải chậm từng bước (`2, 6, 4 ms`, `K = 5` mẫu):**
+*Cách đọc hình:* Hình vẽ **riêng cho đề 9.3** (`2 – 6 – 4 ms`, `5` mẫu).
+
+- **Giải chậm từng bước:**
   1. **Mẫu 1 (`M1`):** `0→2` (Tầng 1), `2→8` (Tầng 2), `8→12` (Tầng 3) → **xong lúc `12 ms`**.
   2. **Nhịp đầu ra ổn định:** vì Tầng 2 mất `6 ms` lâu nhất, các mẫu rời Tầng 3 cách nhau đúng **`6 ms`**.
   3. **5 mẫu hoàn tất lúc:** `12, 18, 24, 30, 36 ms` *(tiết kiệm hẳn `24 ms` so với tuần tự `5 × 12 = 60 ms`)*.
