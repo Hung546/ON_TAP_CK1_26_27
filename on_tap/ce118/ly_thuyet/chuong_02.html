@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,52 +300,52 @@
     </div>
   </nav>
   <main>
-<h1>Chương 2: Các thành phần lưu trữ (Storage Components)</h1>
+<h1 id="chuong-2-cac-thanh-phan-luu-tru">Chương 2: Các thành phần lưu trữ (Storage Components)</h1>
 <blockquote><p><strong>Nguồn slide:</strong> <code>Chapter02_StorageComponents - Part1.pdf</code> (31 trang) và <code>Chapter02_StorageComponents - Part2.pdf</code> (12 trang). <strong>Tham chiếu chéo:</strong> Nguyên lý Latch/FF và quy trình tổng hợp FSM xem <a href="chuong_01.html">Chương 1</a>.</p></blockquote>
 <hr />
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Thiết kế và đọc bảng hoạt động của <strong>Register</strong>, <strong>Shift Register with Parallel Load (SRwPL)</strong>, <strong>Synchronous/Asynchronous/BCD/Mixed-mode Counter</strong>. (P1 p4–p19)</li><li>Tính toán <strong>trễ truyền lan cộng dồn</strong> và <strong>tần số xung nhịp tối đa <code>F_max</code></strong> trong bộ đếm bất đồng bộ (Ripple Counter). (P1 p16–p17)</li><li>Hiểu cấu trúc <strong>Register-file</strong> (1-port và 3-port: 1 write, 2 read) và tổ chức <strong>SRAM/DRAM</strong>. (P1 p20–p23)</li><li>Thực hiện <strong>mở rộng độ rộng bit</strong> và <strong>mở rộng dung lượng từ nhớ</strong> của RAM. (P1 p24–p25)</li><li>Trình bày nguyên lý <strong>Push-down Stack (LIFO)</strong> và <strong>FIFO Queue</strong> dùng thanh ghi dịch hoặc RAM. (P1 p26–p31)</li><li>Kết hợp <strong>Datapath</strong> (với 3-port Register-file, ALU, Shifter) và <strong>Controller (FSM)</strong> qua ví dụ <strong>One&#x27;s-counter</strong>. (P2 p3–p11)</li></ul>
 <hr />
-<h2>2. Kiến thức trọng tâm (★ Dễ thi)</h2>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm (★ Dễ thi)</h2>
 <table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:center">Mức độ</th><th style="text-align:left">Căn cứ từ slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>★ Ripple Counter: điều kiện <code>T_clk ≥ N·t_pd</code> &amp; <code>F_max</code></strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P1 p16–p17; bài toán tính toán đặc trưng rất hay ra thi</td></tr><tr><td style="text-align:left"><strong>★ Mở rộng RAM (độ rộng bit &amp; dung lượng)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">P1 p24–p25; <code>16K×32</code> và <code>64K×8</code> từ chip <code>16K×8</code></td></tr><tr><td style="text-align:left"><strong>★ Bộ đếm đồng bộ vs bất đồng bộ, BCD, Mixed-mode</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">P1 p9–p19</td></tr><tr><td style="text-align:left"><strong>Shift Register with Parallel Load (SRwPL)</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">P1 p7–p8; dùng lại trong Stack (p27) và One&#x27;s-counter (Ch.3)</td></tr><tr><td style="text-align:left"><strong>Push-down Stack &amp; FIFO Queue trên RAM</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">P1 p26–p31; chú ý quy ước <code>Top</code>, <code>Front</code>, <code>Back</code>, điều kiện Full/Empty</td></tr><tr><td style="text-align:left"><strong>★ Datapath + Controller (One&#x27;s-counter)</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">P2 p3–p11; nền tảng trực tiếp cho mô hình FSMD ở Chương 3</td></tr></tbody></table>
 <hr />
-<h2>3. Cơ chế và phương pháp</h2>
-<h3>3.1. Thanh ghi và thanh ghi dịch (P1 p4–p8)</h3>
+<h2 id="3-co-che-va-phuong-phap">3. Cơ chế và phương pháp</h2>
+<h3 id="3-1-thanh-ghi-va-thanh-ghi-dich">3.1. Thanh ghi và thanh ghi dịch (P1 p4–p8)</h3>
 <ul><li><strong>Register (p4):</strong> mở rộng Flip-Flop theo từng bit để lưu 1 từ dữ liệu (<code>Q_i = I_i</code> tại cạnh <code>CLK</code>). Có thể thêm tín hiệu <code>Set/Reset</code> bất đồng bộ (p5) hoặc <code>Load</code> song song (<code>Load=0</code> giữ dữ liệu, <code>Load=1</code> nạp mới, p6).</li><li><strong>Serial-in, Parallel-out Shift Register (p7):</strong> chuyển luồng dữ liệu nối tiếp thành song song (dùng <code>MUX 2-to-1</code>).</li><li><strong>Shift Register with Parallel Load (SRwPL, p8):</strong> dùng <code>MUX 4-to-1</code> với 2 bit điều khiển <code>S1 S0</code>:<ul><li><code>D_0 = S1&#x27;S0&#x27;Q_0 + S1&#x27;S0I_0 + S1S0&#x27;I_R + S1S0Q_1</code></li><li><code>D_i = S1&#x27;S0&#x27;Q_i + S1&#x27;S0I_i + S1S0&#x27;Q_{i-1} + S1S0Q_{i+1}</code> (<code>1 ≤ i ≤ 2</code>)</li><li><code>D_3 = S1&#x27;S0&#x27;Q_3 + S1&#x27;S0I_3 + S1S0&#x27;Q_2 + S1S0I_L</code></li><li>4 chế độ chuẩn: <code>00</code> Giữ (Hold), <code>01</code> Nạp song song (Load), <code>10</code> Dịch phải (Shift right), <code>11</code> Dịch trái (Shift left).</li></ul></li></ul>
 <hr />
-<h3>3.2. Bộ đếm (Counter) và trễ Ripple Counter (P1 p9–p19)</h3>
+<h3 id="3-2-bo-dem-va-tre-ripple-counter">3.2. Bộ đếm (Counter) và trễ Ripple Counter (P1 p9–p19)</h3>
 <ul><li><strong>Bộ đếm nhị phân đồng bộ 4-bit (p9–p11):</strong> dùng các khối Half-Adder (HA) mắc nối tiếp: <code>D_i = Q_i ⊕ C_i</code>, <code>C_{i+1} = Q_i · C_i</code>. Tất cả FF dùng chung <code>CLK</code> nên đổi trạng thái <em>đồng thời</em>. Phiên bản <code>presettable</code> (p11) hỗ trợ nạp song song giá trị đầu.</li><li><strong>Bộ đếm BCD (p12):</strong><ul><li>Đếm lên: <code>0 → 1 → … → 9 (1001) → 0</code>.</li><li>Đếm xuống: <code>0 → 9 → 8 → … → 1 → 0</code>.</li><li>Cơ chế: nạp <code>0</code> khi đang ở <code>9 (1001)</code> và <code>D = 0</code>; nạp <code>9</code> khi đang ở <code>0 (0000)</code> và <code>D = 1</code>.</li></ul></li><li><strong>So sánh Đồng bộ vs Bất đồng bộ (p13):</strong></li></ul>
 <table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Đồng bộ (Synchronous)</th><th style="text-align:left">Bất đồng bộ (Ripple / Asynchronous)</th></tr></thead><tbody><tr><td style="text-align:left">Clock</td><td style="text-align:left">Chung <code>CLK</code> cho mọi FF</td><td style="text-align:left">Ngõ ra <code>Q</code> tầng trước kích <code>CLK</code> tầng sau</td></tr><tr><td style="text-align:left">Thời điểm đổi trạng thái</td><td style="text-align:left">Đồng thời</td><td style="text-align:left">Lệch nhau theo trễ cộng dồn</td></tr><tr><td style="text-align:left">Chi phí / cổng</td><td style="text-align:left">Nhiều cổng hơn</td><td style="text-align:left">Đơn giản, ít linh kiện nhất</td></tr><tr><td style="text-align:left">Tốc độ</td><td style="text-align:left">Cao hơn</td><td style="text-align:left">Bị giới hạn bởi <code>N × t_pd</code></td></tr></tbody></table>
 <ul><li><strong>Điều kiện hoạt động đúng của Ripple Counter (p16–p17):</strong><ul><li><code>T_clock ≥ N × t_pd</code></li><li><code>F_max = 1 / (N × t_pd)</code></li><li>Trong đó <code>N</code> là số Flip-Flop, <code>t_pd</code> là trễ truyền lan của 1 Flip-Flop.</li></ul></li><li><strong>Mixed-mode Counter (p18–p19):</strong> kết hợp ưu điểm cả hai loại (vd bộ đếm 8-bit: đồng bộ với các <em>slice</em> bất đồng bộ 4-bit ở p18, hoặc bất đồng bộ nối tiếp các <em>slice</em> đồng bộ 4-bit ở p19).</li></ul>
 <figure><img src="../hinh/c02_ripple_counter_timing.png" alt="Giản đồ xung Ripple Counter 3-bit với t_pd = 50 ns" loading="lazy" /><figcaption>Giản đồ xung Ripple Counter 3-bit với t_pd = 50 ns</figcaption></figure>
 <p><em>Cách đọc hình:</em> Ở hình trên (<code>T = 1000 ns ≥ 150 ns</code>), mọi bit ổn định trước cạnh lấy mẫu tiếp theo nên chuỗi <code>CBA</code> đếm đúng <code>000→001→010→011→100</code>. Ở hình dưới (<code>T = 100 ns &lt; 150 ns</code>), trễ cộng dồn <code>3×50 = 150 ns</code> vượt quá chu kỳ <code>CLK</code>, khiến trạng thái <code>CBA = 100</code> không kịp xuất hiện đúng hạn.</p>
 <hr />
-<h3>3.3. Register-file, RAM và mở rộng bộ nhớ (P1 p20–p25)</h3>
+<h3 id="3-3-register-file-ram-va-mo-rong-bo-nho">3.3. Register-file, RAM và mở rộng bộ nhớ (P1 p20–p25)</h3>
 <ul><li><strong>Register-file (p20–p21):</strong> vùng lưu trữ tạm tốc độ cao. Loại <strong>3-port</strong> (1 Write port, 2 Read ports, p21) cho phép trong <em>mỗi chu kỳ clock</em> đọc đồng thời 2 toán hạng và ghi 1 kết quả.</li><li><strong>RAM (p22–p23):</strong> điều khiển qua <code>CS</code> (Chip Select) và <code>RWS</code> (Read/Write Select: <code>0 = Read</code>, <code>1 = Write</code>).<ul><li><strong>SRAM (Static RAM):</strong> không mất dữ liệu theo thời gian (khi còn cấp nguồn).</li><li><strong>DRAM (Dynamic RAM):</strong> phải làm tươi (<em>refresh</em>) định kỳ.</li></ul></li><li><strong>Quy trình mở rộng RAM (p24–p25):</strong><ol><li><strong>Mở rộng độ rộng bit (<code>M × (k·B)</code> từ <code>M × B</code>):</strong> dùng <code>k</code> chip <em>song song</em>, nối <strong>chung</strong> bus địa chỉ, <code>CS</code>, <code>RWS</code>; ghép các bus dữ liệu riêng biệt.</li><li><strong>Mở rộng dung lượng từ nhớ (<code>(k·M) × B</code> từ <code>M × B</code>):</strong> dùng <code>k</code> chip, nối <strong>chung</strong> bus địa chỉ thấp (<code>log2(M)</code> bit) và bus dữ liệu (tri-state); dùng <code>⌈log2(k)⌉</code> bit địa chỉ cao qua bộ giải mã <strong>Decoder</strong> để kích hoạt đúng 1 chip qua <code>CS_i</code>.</li></ol></li></ul>
 <figure><img src="../hinh/c02_ram_expansion.png" alt="Mở rộng RAM theo độ rộng bit và theo dung lượng" loading="lazy" /><figcaption>Mở rộng RAM theo độ rộng bit và theo dung lượng</figcaption></figure>
 <p><em>Cách đọc hình:</em> Bên trái ghép 4 chip <code>16K×8</code> song song để được <code>16K×32</code> (bus địa chỉ chung <code>A[13:0]</code>, tách <code>D[31:0]</code>). Bên phải dùng Decoder <code>2-to-4</code> trên <code>A[15:14]</code> để chọn 1 trong 4 bank <code>16K×8</code>, ghép thành <code>64K×8</code> (chung <code>A[13:0]</code> và <code>D[7:0]</code>).</p>
 <hr />
-<h3>3.4. Stack (LIFO) và FIFO Queue (P1 p26–p31)</h3>
+<h3 id="3-4-stack-va-fifo-queue">3.4. Stack (LIFO) và FIFO Queue (P1 p26–p31)</h3>
 <ul><li><strong>Push-down Stack — LIFO (p26–p28):</strong><ul><li>Bằng <strong>SRwPL</strong> (4 từ, p27): <code>Push</code> = dịch phải + đếm lên; <code>Pop</code> = dịch trái + đếm xuống.</li><li>Bằng <strong>RAM 1K</strong> (p28): dùng con trỏ <code>Top</code>:<ul><li><code>Push</code>: <code>RAM[Top] ← Data; Top ← Top + 1</code></li><li><code>Pop</code>: <code>Top ← Top − 1; Data ← RAM[Top]</code> <em>(slide ghi <code>RAM(Top−1) → Data; Decrement Top</code>)</em></li><li>Điều kiện theo slide p28: <code>Empty</code> khi <code>Top = 0</code>; <code>Full</code> khi <code>Top = 1023</code> (lưu ý: theo quy ước này ô địa chỉ <code>1023</code> không bao giờ được nạp!).</li></ul></li></ul></li><li><strong>FIFO Queue (p29–p31):</strong><ul><li>Bằng <strong>thanh ghi dịch</strong> (4 từ, p30): <code>Write</code> = dịch phải + đếm lên; <code>Read</code> = không dịch + đếm xuống.</li><li>Bằng <strong>RAM 1K</strong> (p31): dùng 2 con trỏ <code>Front</code> (đọc) và <code>Back</code> (ghi):<ul><li><code>Write</code>: <code>RAM[Back] ← Data; Back ← Back + 1</code></li><li><code>Read</code>: <code>Data ← RAM[Front]; Front ← Front + 1</code></li><li>Theo slide p31: <code>Full/Empty</code> đều xảy ra khi <code>Front = Back</code> (thực tế cần thêm 1 cờ phân biệt đầy/rỗng).</li></ul></li></ul></li></ul>
 <figure><img src="../hinh/c02_stack_fifo_ram.png" alt="Nguyên lý Stack và FIFO trên RAM 1K" loading="lazy" /><figcaption>Nguyên lý Stack và FIFO trên RAM 1K</figcaption></figure>
 <hr />
-<h3>3.5. Datapath và Controller — Ví dụ One&#x27;s-counter (P2 p3–p11)</h3>
+<h3 id="3-5-datapath-va-controller-vi-du-one-s-counter">3.5. Datapath và Controller — Ví dụ One&#x27;s-counter (P2 p3–p11)</h3>
 <p>Mọi bộ xử lý/IC chuyên dụng gồm 2 khối chính:</p>
 <ul><li><strong>Datapath (đường dữ liệu, P2 p3–p4):</strong> thực hiện tính toán số học/logic/dịch bit (gồm Register/Register-file, ALU, Shifter). Dùng <strong>từ điều khiển (Control word)</strong> gồm các trường <code>IE, WA, WE, RAA, REA, RAB, REB, S[2:0], Sh[2:0], OE</code>.</li><li><strong>Controller (bộ điều khiển, P2 p7–p9):</strong> là một FSM sinh ra chuỗi Control word theo từng chu kỳ và nhận tín hiệu trạng thái (<code>Status</code>, vd <code>Data ≠ 0</code>) từ Datapath để quyết định chuyển trạng thái.</li></ul>
 <figure><img src="../hinh/c02_datapath_ones_counter.png" alt="Sơ đồ Datapath 3-port Register-file và Controller cho One&#x27;s-counter" loading="lazy" /><figcaption>Sơ đồ Datapath 3-port Register-file và Controller cho One&#x27;s-counter</figcaption></figure>
 <p><em>Cách đọc hình:</em> Ở mỗi chu kỳ clock, Controller (dựa trên trạng thái <code>Q2Q1Q0</code>, <code>Start</code> và <code>Status: Data ≠ 0</code>) xuất Control word điều khiển MUX, RF 3-port, ALU, Shifter và thanh ghi ngõ ra <code>OE</code>.</p>
 <hr />
-<h2>4. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 1: Tính tần số cực đại Ripple Counter</h3>
+<h2 id="4-vi-du-giai-tung-buoc">4. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-1-tinh-tan-so-cuc-dai-ripple-counter">Ví dụ 1: Tính tần số cực đại Ripple Counter</h3>
 <p>Một Ripple Counter <code>N = 4</code> bit dùng FF có <code>t_pd = 25 ns</code>. Hỏi chu kỳ nhỏ nhất và tần số tối đa?</p>
 <ol><li>Tổng trễ cộng dồn: <code>T_min = N × t_pd = 4 × 25 = 100 ns</code>.</li><li>Tần số tối đa: <code>F_max = 1 / T_min = 1 / (100 × 10^-9 s) = 10 MHz</code>.</li></ol>
-<h3>Ví dụ 2: Mở rộng bộ nhớ RAM <code>256K × 16</code> từ chip <code>64K × 8</code></h3>
+<h3 id="vi-du-2-mo-rong-bo-nho-ram-256k-16-tu-chip-64k-8">Ví dụ 2: Mở rộng bộ nhớ RAM <code>256K × 16</code> từ chip <code>64K × 8</code></h3>
 <ol><li>Số chip theo độ rộng bit: <code>k_w = 16 / 8 = 2</code> chip song song cho mỗi bank.</li><li>Số bank theo dung lượng: <code>k_d = 256K / 64K = 4</code> bank.</li><li>Tổng số chip: <code>N = 2 × 4 = 8</code> chip <code>64K × 8</code>.</li><li>Bus địa chỉ tổng: <code>256K = 2^18</code> → cần <code>18</code> bit địa chỉ (<code>A[15:0]</code> nối chung cho 8 chip, <code>A[17:16]</code> đưa vào Decoder <code>2-to-4</code> tạo 4 tín hiệu <code>CS0..CS3</code>).</li></ol>
 <hr />
-<h2>5. Lỗi hay nhầm</h2>
+<h2 id="5-loi-hay-nham">5. Lỗi hay nhầm</h2>
 <ol><li><strong>Dùng công thức <code>F_max = 1/t_pd</code> cho Ripple Counter:</strong> sai vì quên nhân số tầng <code>N</code>! Phải là <code>F_max = 1 / (N × t_pd)</code>.</li><li><strong>Nhầm số bit địa chỉ khi mở rộng độ rộng bit:</strong> mở rộng từ <code>16K×8</code> lên <code>16K×32</code> <strong>không</strong> tăng số bit địa chỉ (vẫn 14 bit <code>A[13:0]</code>).</li><li><strong>Nhầm Stack và FIFO:</strong> Stack là <strong>LIFO</strong> (1 con trỏ <code>Top</code>), FIFO là <strong>FIFO</strong> (2 con trỏ <code>Front</code> và <code>Back</code>).</li><li><strong>Bỏ quên điều kiện <code>Top = 1023</code> trong slide p28:</strong> với bộ RAM <code>1K</code> (<code>0..1023</code>), slide quy ước đầy khi <code>Top = 1023</code> nên ô <code>1023</code> không được nạp (dung lượng dùng được 1023 từ).</li></ol>
 <hr />
-<h2>6. Tóm tắt công thức</h2>
+<h2 id="6-tom-tat-cong-thuc">6. Tóm tắt công thức</h2>
 <ul><li>Ripple Counter: <code>T_clock ≥ N × t_pd</code>; <code>F_max = 1 / (N × t_pd)</code>. (P1 p16)</li><li>Dung lượng RAM <code>2^m × B</code> bit: <code>m</code> bit địa chỉ, <code>B</code> bit dữ liệu.</li><li>Số chip cần để ghép RAM <code>D_target × W_target</code> từ chip <code>D_chip × W_chip</code>: <code>N = (D_target / D_chip) × (W_target / W_chip)</code>. (P1 p24–p25)</li><li>Số bit chọn bank (đưa vào Decoder): <code>k = log2(D_target / D_chip)</code>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -355,6 +378,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

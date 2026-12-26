@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,15 +300,15 @@
     </div>
   </nav>
   <main>
-<h1>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE124 (Các Thiết Bị và Mạch Điện Tử)</h1>
-<h2>1. Danh mục tài liệu gốc đã đọc</h2>
+<h1 id="tong-hop-nguon-ra-soat-chat-luong-ce124">Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE124 (Các Thiết Bị và Mạch Điện Tử)</h1>
+<h2 id="1-danh-muc-tai-lieu-goc-da-doc">1. Danh mục tài liệu gốc đã đọc</h2>
 <p>Thư mục gốc: <code>CK1/Thiết kế mạch điện tử/</code> (14 file PDF = 475 trang + 1 file DOCX, không sửa/xóa/đổi tên file gốc).</p>
 <table><thead><tr><th style="text-align:left">File gốc</th><th style="text-align:left">Ghi chú số chương bên trong</th><th style="text-align:left">Ánh xạ tài liệu ôn tập</th></tr></thead><tbody><tr><td style="text-align:left"><code>Buổi 01. Chương 01 - Đại cương và các linh kiện điện tử cơ bản.pdf</code></td><td style="text-align:left">Ch.1</td><td style="text-align:left"><code>ly_thuyet/chuong_01.md</code>, <code>trac_nghiem/chuong_01.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 02. Chương 02 - Diode.pdf</code></td><td style="text-align:left">Ch.2</td><td style="text-align:left"><code>ly_thuyet/chuong_02.md</code>, <code>trac_nghiem/chuong_02.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 03. Chương 03 - Transistor.pdf</code></td><td style="text-align:left">Ch.3</td><td style="text-align:left"><code>ly_thuyet/chuong_03.md</code>, <code>trac_nghiem/chuong_03.json</code></td></tr><tr><td style="text-align:left"><code>Buồi 04. Chương 04 - Transistor tt.pdf</code></td><td style="text-align:left">Ch.4</td><td style="text-align:left"><code>ly_thuyet/chuong_04.md</code>, <code>trac_nghiem/chuong_04.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 05. Chương 05 - Transistor hiệu ứng trường (FET).pdf</code></td><td style="text-align:left">Ch.5</td><td style="text-align:left"><code>ly_thuyet/chuong_05.md</code>, <code>trac_nghiem/chuong_05.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 06. Chương 05 - Transistor hiệu ứng trường (FET) (tt).pdf</code></td><td style="text-align:left">Bài tập FET</td><td style="text-align:left"><code>ly_thuyet/chuong_05.md</code>, <code>trac_nghiem/chuong_05.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 07 -TestGK.pdf</code></td><td style="text-align:left">Ngân hàng GK (80 tr)</td><td style="text-align:left">Tham chiếu dạng câu hỏi Ch.1–Ch.5</td></tr><tr><td style="text-align:left"><code>Buổi 08. Chương 6 - Mạch khuếch đại thuật toán Opamp.pdf</code></td><td style="text-align:left">Ch.6</td><td style="text-align:left"><code>ly_thuyet/chuong_06_opamp_cb.md</code>, <code>trac_nghiem/chuong_06_opamp_cb.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 09. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.7</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_opamp_cb.md</code>, <code>trac_nghiem/chuong_06_opamp_cb.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 10. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.8</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code>, <code>trac_nghiem/chuong_06_ung_dung.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 11. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code></td><td style="text-align:left"><strong>Ch.9</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code>, <code>trac_nghiem/chuong_06_ung_dung.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 12 - Ôn tập chương 6.pdf</code></td><td style="text-align:left">Ôn tập Ch.6</td><td style="text-align:left"><code>ly_thuyet/chuong_06_ung_dung.md</code></td></tr><tr><td style="text-align:left"><code>Buổi 13. Chương 7 - Mạch lọc.pdf</code></td><td style="text-align:left"><strong>Ch.9</strong> <em>(trùng Buổi 11)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_07.md</code>, <code>trac_nghiem/chuong_07.json</code></td></tr><tr><td style="text-align:left"><code>Buổi 14. Chương 7 - Mạch lọc tt (lọc tích cực).pdf</code></td><td style="text-align:left"><strong>Ch.11</strong> <em>(lệch số chương)</em></td><td style="text-align:left"><code>ly_thuyet/chuong_07.md</code>, <code>trac_nghiem/chuong_07.json</code></td></tr><tr><td style="text-align:left"><code>đề thi CK -HKII-2024-2025-hoàn chỉnh.docx</code></td><td style="text-align:left">Tiêu đề bên trong: <strong>HKI 2024–2025</strong> (75 phút, 6 đ TN + 4 đ TL 2 bài)</td><td style="text-align:left">Tham chiếu dạng đề thi thật</td></tr></tbody></table>
-<h2>2. Thống kê sản phẩm đã tạo</h2>
+<h2 id="2-thong-ke-san-pham-da-tao">2. Thống kê sản phẩm đã tạo</h2>
 <ul><li><strong>Lý thuyết (<code>ly_thuyet/</code>):</strong> <strong>8 file</strong> (773 dòng) covering Ch.1–Ch.7 (<code>chuong_06</code> tách thành <code>opamp_cb</code> và <code>ung_dung</code>).</li><li><strong>Hình vẽ (<code>hinh/</code>):</strong> <strong>12 hình PNG</strong> (mạch điện <code>schemdraw</code> + đặc tuyến/đường tải/Bode <code>matplotlib</code>), <strong>0 liên kết ảnh hỏng</strong>.</li><li><strong>Trắc nghiệm (<code>trac_nghiem/</code>):</strong> <strong>8 file JSON + 8 file HTML</strong>, tổng <strong>240 câu</strong> (30 câu/file, <code>12/12/6</code>, <code>8/8/7/7</code>), <strong><code>validate_json.py</code> 8/8 PASS, 0 cảnh báo</strong>.</li><li><strong>Đề luyện thi (<code>de_thi/</code>):</strong> <strong>6 đề JSON + 6 file HTML</strong>, mỗi đề <strong>40 TN + 4 TL</strong> (tổng <strong>240 TN + 24 TL</strong>), <code>16/16/8</code>, <code>10/10/10/10</code>, <strong><code>validate_json.py</code> 6/6 PASS, 0 cảnh báo</strong>.</li><li><strong>Tỷ lệ trùng câu:</strong><ul><li>Giữa đề thi và trắc nghiệm chương: <strong><code>0 / 240 (0,00%)</code></strong> (đạt yêu cầu <code>≤ 20%</code>).</li><li>Giữa các đề thi (<code>de_01</code>..<code>de_06</code>, 15 cặp): <strong><code>0</code> câu trùng</strong>.</li></ul></li></ul>
-<h2>3. Kết quả kiểm chứng tính toán bằng Python</h2>
+<h2 id="3-ket-qua-kiem-chung-tinh-toan-bang-python">3. Kết quả kiểm chứng tính toán bằng Python</h2>
 <ul><li><code>hinh/script/verify_theory_calc.py</code>: <strong>51/51 PASS</strong>.</li><li><code>hinh/script/verify_quizzes.py</code>: <strong>166/166 assertions PASS</strong> (141 câu tính toán; đã sửa <code>ce124_c07_q29</code> từ <code>7.28 kHz</code> → <code>7.12 kHz</code>).</li><li><code>hinh/script/verify_exams.py</code>: <strong>144/144 câu tính toán TN PASS</strong>, kiểm chứng 24 bài TL và biểu điểm (4,0 đ/đề) <strong>0 lỗi</strong>.</li></ul>
-<h2>4. Lỗi gốc trong slide đã ghi chú minh bạch</h2>
+<h2 id="4-loi-goc-trong-slide-da-ghi-chu-minh-bach">4. Lỗi gốc trong slide đã ghi chú minh bạch</h2>
 <ul><li><code>Buồi 02</code> tr. 49 (bài Zener): hình slide không ghi giá trị nguồn $V_i$ → bài mẫu ghi rõ giả thiết $V_i = 30\,\text{V}$.</li><li><code>Buồi 03</code> tr. 20: ghi thiếu dấu chia ở $\beta = \alpha(1-\alpha)$ → đúng là $\beta = \alpha/(1-\alpha)$.</li><li><code>Buồi 03</code> tr. 73: ghi nhầm <code>3.59 Ohm</code> thay vì <code>3.59 kΩ</code>.</li><li><code>Buổi 05</code> tr. 36: ghi nhầm &quot;D-MOSFET&quot; trong mục cấu tạo E-MOSFET.</li><li><code>Buổi 09</code> tr. 8: ghi nhầm Voltage Follower là trường hợp đặc biệt của mạch đảo → đúng là mạch <strong>không đảo</strong>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -318,6 +341,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

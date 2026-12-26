@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,55 +300,55 @@
     </div>
   </nav>
   <main>
-<h1>Nhóm 4: IoT, Pin và Kiểm thử <em>(Chuyên đề 10–12)</em></h1>
+<h1 id="nhom-4-iot-pin-va-kiem-thu">Nhóm 4: IoT, Pin và Kiểm thử <em>(Chuyên đề 10–12)</em></h1>
 <blockquote><p><strong>Nguồn duy nhất:</strong> <code>CE224_On_tap.docx</code> (V5, Chuyên đề 10–12) và phạm vi câu hỏi <code>CE224_De_A.docx</code> (câu 25–30) &amp; <code>CE224_De_B.docx</code> (câu 26–30).</p></blockquote>
 <hr />
-<h2>Chuyên đề 10. Bộ đệm khi mạng gián đoạn <code>[MỞ RỘNG]</code> (<code>CE224_On_tap.docx</code>, tr. 20–21)</h2>
-<h3>10.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-10-bo-dem-khi-mang-gian-doan-mo-rong">Chuyên đề 10. Bộ đệm khi mạng gián đoạn <code>[MỞ RỘNG]</code> (<code>CE224_On_tap.docx</code>, tr. 20–21)</h2>
+<h3 id="10-1-y-tuong-cot-loi">10.1. Ý tưởng cốt lõi ★</h3>
 <ul><li>Khi <strong>mất mạng</strong>: gói mới tiếp tục sinh, không gửi đi được → tồn đọng (<em>backlog</em>) tăng lên.</li><li>Khi <strong>có mạng lại</strong>: dữ liệu cũ được gửi đi <strong>trong khi gói mới vẫn tiếp tục sinh</strong> → tốc độ giảm tồn ròng là <code>send_rate - arrival_rate</code>.</li><li>Nếu <code>send_rate ≤ arrival_rate</code>, backlog <strong>không bao giờ tự vơi</strong>!</li></ul>
 <figure><img src="../hinh/docx_cd10_buffer.png" alt="Đồ thị backlog khi mất mạng và khi kết nối lại" loading="lazy" /><figcaption>Đồ thị backlog khi mất mạng và khi kết nối lại</figcaption></figure>
 <p><em>Cách đọc hình:</em> Đoạn tăng dốc ứng với lúc mất mạng (tốc độ $+r_{\text{in}}$); đoạn giảm dốc ứng với lúc kết nối lại (tốc độ ròng $r_{\text{send}} - r_{\text{in}}$).</p>
-<h3>10.2. Công thức</h3>
+<h3 id="10-2-cong-thuc">10.2. Công thức</h3>
 <p>$$\text{backlog}_{\text{final}} = \text{backlog}_{\text{initial}} + \text{arrivals} - \text{sent}$$</p>
 <p>$$t_{\text{drain}} = \frac{\text{backlog}}{\text{send\_rate} - \text{arrival\_rate}} \qquad (\text{cần } \text{send\_rate} &gt; \text{arrival\_rate})$$</p>
-<h3>10.3. Ví dụ giải theo bước</h3>
+<h3 id="10-3-vi-du-giai-theo-buoc">10.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>Dữ kiện:</strong> Sinh <code>3</code> gói/s, đã có sẵn <code>60</code> gói, mất mạng <code>60 s</code>, mỗi gói <code>20 byte</code>. Khi có mạng lại gửi <code>9</code> gói/s.</li><li><strong>Tồn sau mất mạng:</strong> $60 + 3 \times 60 = \mathbf{240\text{ gói}}$ ($\times 20 = \mathbf{4800\text{ byte}}$).</li><li><strong>Tốc độ dọn ròng:</strong> $9 - 3 = 6\text{ gói/s}$ → <strong>$t_{\text{drain}} = 240 / 6 = \mathbf{40\text{ s}}$</strong>.</li></ul>
-<h3>10.4. Tự luyện &amp; đáp số</h3>
+<h3 id="10-4-tu-luyen-dap-so">10.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Có <code>240</code> gói tồn (<code>20 byte/gói</code>), muốn dọn hết trong <code>30 s</code> trong khi vẫn sinh <code>3</code> gói/s. Tính tốc độ gửi tối thiểu (<code>gói/s</code> và <code>byte/s</code>).</li><li><strong>Đáp số:</strong> Tốc độ dọn ròng $= 240 / 30 = 8\text{ gói/s}$ → tốc độ gửi tối thiểu $= 8 + 3 = \mathbf{11\text{ gói/s}} = \mathbf{220\text{ byte/s}}$ hữu ích.</li></ul>
-<h3>10.5. Dạng câu IoT trong Đề A &amp; Đề B ★</h3>
+<h3 id="10-5-dang-cau-iot-trong-de-a-de-b">10.5. Dạng câu IoT trong Đề A &amp; Đề B ★</h3>
 <ul><li><strong>Đề A câu 25:</strong> Mất mạng <code>90 s</code>, sinh <code>2</code> bản ghi/s → cần tối thiểu $90 \times 2 = \mathbf{180}$ chỗ trống.</li><li><strong>Đề A câu 26:</strong> Gói MQTT gửi lại sau khi mất xác nhận → tránh ghi trùng ở máy chủ bằng <strong>mã thiết bị + số thứ tự (<code>sequence</code>) duy nhất</strong>.</li><li><strong>Đề B câu 26:</strong> Cảm biến chỉ có giao tiếp nối tiếp cục bộ → chuyển bản tin lên mạng IP nhờ <strong>Gateway</strong> có 2 giao diện tương ứng.</li><li><strong>Đề B câu 27:</strong> Nhận các số thứ tự <code>70, 71, 74, 75</code> (liên tiếp, không quay vòng) → thiếu <code>72, 73</code> (<strong><code>2</code> bản tin</strong>).</li><li><strong>Đề B câu 28:</strong> <code>3</code> nút, mỗi nút gửi <code>80 byte</code> mỗi <code>200 ms</code> (<code>5</code> gói/s) → tổng tốc độ $= 3 \times 5 \times 80 = \mathbf{1200\text{ byte/s}}$.</li></ul>
 <hr />
-<h2>Chuyên đề 11. Dòng trung bình, pin và chu kỳ hoạt động <code>[MỞ RỘNG]</code> (<code>CE224_On_tap.docx</code>, tr. 22–23)</h2>
-<h3>11.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-11-dong-trung-binh-pin-va-chu-ky-hoat-dong-mo-rong">Chuyên đề 11. Dòng trung bình, pin và chu kỳ hoạt động <code>[MỞ RỘNG]</code> (<code>CE224_On_tap.docx</code>, tr. 22–23)</h2>
+<h3 id="11-1-y-tuong-cot-loi">11.1. Ý tưởng cốt lõi ★</h3>
 <ul><li><strong>Dòng đỉnh</strong> quyết định nguồn có cấp đủ tức thời hay không.</li><li><strong>Dòng trung bình</strong> dùng để ước lượng thời gian pin lý tưởng (cộng điện lượng $I_i t_i$ từng chế độ rồi chia tổng thời gian $\sum t_i$).</li><li>Khi làm thật cần nhớ hiệu suất chuyển đổi và dung lượng dùng được làm thời gian pin thật thấp hơn giá trị lý tưởng.</li></ul>
 <figure><img src="../hinh/docx_cd11_pin.png" alt="Chu kỳ dòng tiêu thụ đo — gửi — ngủ" loading="lazy" /><figcaption>Chu kỳ dòng tiêu thụ đo — gửi — ngủ</figcaption></figure>
 <p><em>Cách đọc hình:</em> Diện tích dưới đường dòng điện trong một chu kỳ chính là điện lượng tiêu thụ ($\text{mA}\cdot\text{s}$).</p>
-<h3>11.2. Công thức</h3>
+<h3 id="11-2-cong-thuc">11.2. Công thức</h3>
 <p>$$I_{\text{avg}} = \frac{\sum (I_i \, t_i)}{\sum t_i}$$</p>
 <p>$$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \text{ (mA)}}$$</p>
-<h3>11.3. Ví dụ giải theo bước</h3>
+<h3 id="11-3-vi-du-giai-theo-buoc">11.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>Dữ kiện:</strong> Chu kỳ <code>10 s</code>: đo <code>12 mA</code> (<code>1 s</code>), gửi <code>36 mA</code> (<code>1 s</code>), ngủ <code>0,5 mA</code> (<code>8 s</code>). Pin lý tưởng <code>1040 mAh</code>.</li><li><strong>Điện lượng:</strong> $12\times 1 + 36\times 1 + 0{,}5\times 8 = 12 + 36 + 4 = \mathbf{52\text{ mA}\cdot\text{s}}$.</li><li><strong>Dòng trung bình:</strong> $I_{\text{avg}} = 52 / 10 = \mathbf{5{,}2\text{ mA}}$ → thời gian pin $= 1040 / 5{,}2 = \mathbf{200\text{ giờ}}$.</li><li><strong>So sánh tối ưu:</strong> giảm nửa dòng ngủ tiết kiệm <code>2 mA·s/chu kỳ</code>; giảm nửa dòng gửi tiết kiệm <strong><code>18 mA·s/chu kỳ</code></strong> (hiệu quả hơn nhiều khi giữ nguyên thời gian!).</li></ul>
-<h3>11.4. Tự luyện &amp; đáp số</h3>
+<h3 id="11-4-tu-luyen-dap-so">11.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Giữ <code>1 s</code> đo và <code>1 s</code> gửi, tăng ngủ lên <code>18 s</code> (chu kỳ <code>20 s</code>). Tính $I_{\text{avg}}$ và số bản tin/phút.</li><li><strong>Đáp số:</strong> Điện lượng $= 12 + 36 + 0{,}5\times 18 = 57\text{ mA}\cdot\text{s}$ → $I_{\text{avg}} = 57 / 20 = \mathbf{2{,}85\text{ mA}}$ · Số bản tin $= 60 / 20 = \mathbf{3\text{ bản tin/phút}}$.</li></ul>
-<h3>11.5. Dạng câu trong Đề A &amp; Đề B</h3>
+<h3 id="11-5-dang-cau-trong-de-a-de-b">11.5. Dạng câu trong Đề A &amp; Đề B</h3>
 <ul><li><strong>Đề A câu 28:</strong> <code>20 mA</code> (<code>1 s</code>) + <code>2 mA</code> (<code>9 s</code>) → $(20 + 18)/10 = \mathbf{3{,}8\text{ mA}}$.</li><li><strong>Đề B câu 1:</strong> Pin <code>240 mAh</code>, chạy <code>48 h</code> → $I_{\text{avg,max}} = 240 / 48 = \mathbf{5\text{ mA}}$.</li></ul>
 <hr />
-<h2>Chuyên đề 12. Thiết kế để có thể kiểm thử (<code>CE224_On_tap.docx</code>, tr. 24–25)</h2>
-<h3>12.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-12-thiet-ke-de-co-the-kiem-thu">Chuyên đề 12. Thiết kế để có thể kiểm thử (<code>CE224_On_tap.docx</code>, tr. 24–25)</h2>
+<h3 id="12-1-y-tuong-cot-loi">12.1. Ý tưởng cốt lõi ★</h3>
 <ul><li>Biến các từ mơ hồ (<em>&quot;nhanh&quot;, &quot;ổn định&quot;, &quot;ít hao pin&quot;, &quot;dễ dùng&quot;</em>) thành <strong>đại lượng đo được</strong>, có nêu <strong>tải, khoảng quan sát và ngưỡng chấp nhận</strong> (Đề B câu 30).</li><li>Với lấy mẫu định kỳ, để tìm <strong>cận trễ xấu nhất</strong>: đặt sự kiện <strong>sát ngay sau lần lấy mẫu vừa xong</strong> → phải chờ gần <code>1</code> chu kỳ tới mẫu đầu, cộng thêm <code>(N_samples - 1)</code> chu kỳ xác nhận nếu cần nhiều mẫu liên tiếp (tài liệu gộp thành <code>T_sample × N_samples</code> cho trường hợp xác nhận <code>N</code> mẫu liên tiếp!).</li></ul>
 <figure><img src="../hinh/docx_cd12_kiem_thu.png" alt="Phân tích cận trễ lớn nhất khi lấy mẫu định kỳ" loading="lazy" /><figcaption>Phân tích cận trễ lớn nhất khi lấy mẫu định kỳ</figcaption></figure>
 <p><em>Cách đọc hình:</em> Sự kiện đến ngay sau mốc <code>t = 0</code> chịu trễ lớn nhất qua đủ $N_{\text{samples}}$ chu kỳ đọc + thời gian xử lý + thời gian đầu ra.</p>
-<h3>12.2. Công thức</h3>
+<h3 id="12-2-cong-thuc">12.2. Công thức</h3>
 <p>$$R_{\max} \approx T_{\text{sample}} \times N_{\text{samples}} + T_{\text{process}} + T_{\text{output}}$$</p>
 <p>$$\text{Đạt hạn nếu } R_{\max} \le D$$</p>
-<h3>12.3. Ví dụ giải theo bước</h3>
+<h3 id="12-3-vi-du-giai-theo-buoc">12.3. Ví dụ giải theo bước</h3>
 <ul><li>Đọc chân mỗi <code>20 ms</code>, cần <code>2</code> mẫu cùng mức, xử lý <code>4 ms</code>, bật đèn <code>3 ms</code>, hạn $D = 50\text{ ms}$.</li><li>$R_{\max} = 20 \times 2 + 4 + 3 = \mathbf{47\text{ ms}} \le 50\text{ ms}$ (<strong>đạt</strong>, còn dư <code>3 ms</code>).</li></ul>
-<h3>12.4. Tự luyện &amp; đáp số</h3>
+<h3 id="12-4-tu-luyen-dap-so">12.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Tăng chu kỳ đọc lên <code>25 ms</code>, xử lý + đầu ra = <code>7 ms</code>. Cận trên? Chu kỳ nguyên lớn nhất để đạt hạn <code>50 ms</code>?</li><li><strong>Đáp số:</strong> $R_{\max} = 2 \times 25 + 7 = \mathbf{57\text{ ms}}$ (không đạt). Giải $2T + 7 \le 50 \Rightarrow T \le 21{,}5\text{ ms}$ → chu kỳ nguyên lớn nhất là <strong><code>21 ms</code></strong>.</li></ul>
-<h3>12.5. Các ý kiểm thử &amp; độ tin cậy trong Đề A &amp; Đề B ★</h3>
+<h3 id="12-5-cac-y-kiem-thu-do-tin-cay-trong-de-a-de-b">12.5. Các ý kiểm thử &amp; độ tin cậy trong Đề A &amp; Đề B ★</h3>
 <ul><li><strong>Watchdog (Đề A câu 27):</strong> làm mới (<em>kick</em>) watchdog trong <strong>ngắt định kỳ</strong> trong khi luồng chính bị treo → <strong>watchdog có thể bỏ sót lỗi treo</strong>!</li><li><strong>So sánh 2 bản firmware (Đề A câu 29):</strong> muốn cô lập ảnh hưởng của thay đổi mã → <strong>phát lại cùng chuỗi đầu vào trên cùng bo mạch</strong>.</li><li><strong>Thời gian thực cứng (Đề A câu 30):</strong> giảm trung bình nhưng <strong>vẫn có lần vượt hạn cứng</strong> → <strong>CHƯA ĐẠT</strong>.</li><li><strong>Đo overhead ghi log (Đề B câu 21):</strong> so sánh <strong>cùng tải</strong> khi <strong>bật và tắt</strong> ghi log.</li><li><strong>Thử mất điện khi lưu cấu hình (Đề B câu 29):</strong> tiêu chí đúng là <strong>khởi động lại với bản cũ hoặc bản mới hợp lệ</strong> (không chấp nhận bản lai/nửa vời).</li></ul>
 <hr />
-<h2>Tóm tắt công thức Nhóm 4</h2>
+<h2 id="tom-tat-cong-thuc-nhom-4">Tóm tắt công thức Nhóm 4</h2>
 <table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th><th style="text-align:left">Lưu ý</th></tr></thead><tbody><tr><td style="text-align:left">Tồn đọng sau mất mạng</td><td style="text-align:left">$\text{backlog}_0 + r_{\text{in}}\cdot t_{\text{off}}$</td><td style="text-align:left">Cộng thêm gói có sẵn trước đó</td></tr><tr><td style="text-align:left">Thời gian xả tồn đọng</td><td style="text-align:left">$\text{backlog} / (r_{\text{send}} - r_{\text{in}})$</td><td style="text-align:left">Chỉ hội tụ khi $r_{\text{send}} &gt; r_{\text{in}}$</td></tr><tr><td style="text-align:left">Dòng trung bình</td><td style="text-align:left">$I_{\text{avg}} = \sum(I_i t_i)/\sum t_i$</td><td style="text-align:left">Cộng <code>mA·s</code> rồi chia tổng <code>s</code></td></tr><tr><td style="text-align:left">Thời gian pin lý tưởng</td><td style="text-align:left">$t = C(\text{mAh}) / I_{\text{avg}}(\text{mA})$</td><td style="text-align:left">Kết quả ra đơn vị giờ (<code>h</code>)</td></tr><tr><td style="text-align:left">Cận trên trễ lấy mẫu</td><td style="text-align:left">$T_{\text{sample}} N_{\text{samples}} + T_{\text{proc}} + T_{\text{out}}$</td><td style="text-align:left">Kiểm chứng $R_{\max} \le D$</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -358,6 +381,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

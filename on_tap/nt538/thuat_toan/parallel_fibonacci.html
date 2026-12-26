@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Parallel Fibonacci (Dãy Fibonacci bằng Fork–Join)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="parallel-fibonacci">Parallel Fibonacci (Dãy Fibonacci bằng Fork–Join)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Tính số Fibonacci thứ $n$ với định nghĩa $F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2)$. <strong>Đầu vào:</strong> số nguyên không âm $n$. <strong>Đầu ra:</strong> giá trị $F(n)$. <strong>Mô hình tính toán:</strong> Fork–Join (binary forking) / Work–Depth.</p>
 <ul><li><strong>[Ý1] Khai thác song song từ hai lời gọi đệ quy:</strong> Hai bài toán con <code>F(n-1)</code> và <code>F(n-2)</code> hoàn toàn độc lập về dữ liệu, không chia sẻ vùng nhớ ghi, nên có thể chạy song song (<code>In parallel</code> / <code>cilk_spawn</code>) rồi cộng kết quả khi cả hai hoàn thành.</li><li><strong>[Ý2] Minh họa hạn chế của song song hóa ngây thơ:</strong> Thuật toán cho depth tuyến tính $\Theta(n)$ (rất nhỏ so với work mũ), tạo độ song song cực lớn. Tuy nhiên, nó tính đi tính lại cùng một bài toán con (<code>F(n-2)</code>, <code>F(n-3)</code>...) dẫn đến tổng số phép toán tăng theo hàm mũ $\Theta(\phi^n)$ với $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618$.</li><li><strong>[Ý3] Không work-efficient:</strong> Bản tuần tự tối ưu (vòng lặp/quy hoạch động) chỉ tốn $W = \Theta(n)$. Do đó, Parallel Fibonacci ngây thơ chỉ là ví dụ kinh điển minh họa khái niệm Work–Depth và DAG Fork–Join chứ không nên dùng trực tiếp trong thực tế nếu không dùng nhân ma trận song song $O(\log n)$ hoặc quy hoạch động.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L2.pptx</code> (s35).</em></p>
 <pre><code class="language-text">1. int F(int n) {
 2.   if (n &lt;= 1) return n;
@@ -293,7 +316,7 @@
 8.   }
 9. }</code></pre>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2</td><td style="text-align:center">[Ý1]</td><td style="text-align:left">Điều kiện dừng: trả về <code>0</code> khi $n=0$, <code>1</code> khi $n=1$.</td></tr><tr><td style="text-align:left">dòng 4–6</td><td style="text-align:center">[Ý1], [Ý2]</td><td style="text-align:left"><strong>Chạy song song (Fork):</strong> sinh hai tác vụ độc lập <code>F(n-1)</code> và <code>F(n-2)</code> (không có race).</td></tr><tr><td style="text-align:left">dòng 7</td><td style="text-align:center">[Ý1]</td><td style="text-align:left"><strong>Join:</strong> đợi cả <code>A</code> và <code>B</code> xong rồi trả về <code>A + B</code>.</td></tr></tbody></table>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <ul><li><strong>Work $W(n)$:</strong></li></ul>
 <p>$$W(n) = W(n-1) + W(n-2) + \Theta(1), \quad W(0) = W(1) = \Theta(1)$$ Giải phương trình đặc trưng $r^2 - r - 1 = 0$ thu được nghiệm dương $\phi = \dfrac{1+\sqrt{5}}{2} \approx 1.618$. Do số lời gọi chính xác là $C(n) = 2F(n+1) - 1$, ta có:</p>
 <p>$$W(n) = \Theta(\phi^n) \approx \Theta(1.618^n)$$ <em>(Không thể dùng Master Theorem vì kích thước bài toán giảm theo phép trừ $n-1, n-2$ thay vì chia tỉ lệ $n/b$.)</em></p>
@@ -301,7 +324,7 @@
 <p>$$D(n) = \max\big(D(n-1),\, D(n-2)\big) + \Theta(1) = D(n-1) + \Theta(1)$$ Giải truy hồi tuyến tính với $D(0) = D(1) = \Theta(1)$:</p>
 <p>$$D(n) = \Theta(n)$$</p>
 <ul><li><strong>Parallelism ($W/D$) và so sánh tuần tự:</strong><ul><li>$\text{Parallelism} = \dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{\phi^n}{n}\right)$ (độ song song rất cao nhưng do <strong>work phình to</strong> chứ không phải do thuật toán tốt).</li><li>So với bản tuần tự quy hoạch động ($W = \Theta(n), D = \Theta(n)$): <strong>không work-efficient</strong> ($\phi^n \gg n$).</li></ul></li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Chạy tay tính <strong><code>F(5)</code></strong>:</p>
 <ol><li>Gọi <code>F(5)</code> (dòng 1) → fork song song <code>F(4)</code> và <code>F(3)</code> (dòng 4–6, [Ý1]).</li><li><strong>Đường găng (Critical path, quyết định Depth):</strong> <code>F(5) → F(4) → F(3) → F(2) → F(1)</code> (độ dài 4 bước cộng/gọi).</li><li><strong>Các bài toán con bị tính lặp ([Ý2]):</strong><ul><li><code>F(3)</code> được gọi <strong>2 lần</strong> (một ở nhánh trái của <code>F(4)</code>, một ở nhánh phải của <code>F(5)</code>).</li><li><code>F(2)</code> được gọi <strong>3 lần</strong>.</li><li>Tổng số lời gọi đệ quy là $C(5) = 2 \cdot F(6) - 1 = 2 \cdot 8 - 1 = 15$ lời gọi.</li></ul></li><li><strong>Kết hợp ngược từ lá lên (dòng 7, [Ý1]):</strong> <code>F(2) = 1</code>, <code>F(3) = 1+1 = 2</code>, <code>F(4) = 2+1 = 3</code>, cuối cùng <code>F(5) = 3 + 2 = 5</code>.</li></ol>
 <figure><img src="../hinh/parallel_fibonacci.png" alt="Cây gọi đệ quy Fork-Join cho F(5)" loading="lazy" /><figcaption>Cây gọi đệ quy Fork-Join cho F(5)</figcaption></figure>
@@ -337,6 +360,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

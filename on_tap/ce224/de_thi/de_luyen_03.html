@@ -175,24 +175,108 @@
 
     function getReviewInfo(topic, ref) {
       const text = `${topic || ""} ${ref || ""}`;
+      const low = text.toLowerCase();
       if (DATA.meta.course === "ce224") {
         const m = text.match(/CĐ\s*(\d+)/i);
-        if (m) {
-          const cd = Number(m[1]);
-          if (cd >= 1 && cd <= 4) return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html", label: `Nhóm 1 · CĐ ${cd} (Tín hiệu & Phần cứng)` };
-          if (cd === 5 || cd === 6) return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html", label: `Nhóm 2 · CĐ ${cd} (Giao tiếp & FSM)` };
-          if (cd >= 7 && cd <= 9) return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html", label: `Nhóm 3 · CĐ ${cd} (Thời gian thực & Pipeline)` };
-          if (cd >= 10 && cd <= 12) return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html", label: `Nhóm 4 · CĐ ${cd} (IoT, Pin & Kiểm thử)` };
+        const cd = m ? Number(m[1]) : 0;
+        // Exact sub-section anchor matching for CE224
+        if (cd === 1) {
+          if (/chống dội|flash|sram|gpio|bit|polling|xung ngắn|mất cảm biến/.test(low))
+            return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#1-5-diem-hay-ra-trac-nghiem", label: "CĐ 1 · Điểm hay ra TN (Flash/GPIO/Chống dội)" };
+          return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-1-tu-yeu-cau-den-so-do-khoi", label: "CĐ 1 · Từ yêu cầu đến sơ đồ khối" };
         }
-        return { href: "../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html", label: "Bài tích hợp & Tự luận mẫu" };
+        if (cd === 2) {
+          if (/dung lượng|byte|mẫu|6 giờ/.test(low))
+            return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#2-2-cong-thuc", label: "CĐ 2 · ADC & Dung lượng lưu" };
+          return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-2-adc-ma-so-va-dung-luong-luu", label: "CĐ 2 · Lượng tử hóa ADC" };
+        }
+        if (cd === 3) {
+          if (/modulo|tràn|đếm vòng/.test(low))
+            return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#3-5-dang-cau-trong-de-a-de-b", label: "CĐ 3 · Timer & Đếm vòng modulo" };
+          return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-3-timer-chu-ky-duty-va-tran-mo-rong", label: "CĐ 3 · Timer, chu kỳ & duty" };
+        }
+        if (cd === 4) {
+          if (/amat|miss|hit|tỷ lệ|tuần tự/.test(low))
+            return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#4-2-cong-thuc", label: "CĐ 4 · Hit/Miss & AMAT" };
+          return { href: "../ly_thuyet/01_tin_hieu_va_phan_cung.html#chuyen-de-4-cache-anh-xa-truc-tiep", label: "CĐ 4 · Cache ánh xạ trực tiếp" };
+        }
+        if (cd === 5) {
+          if (/cs|cpol|cpha|mux|trùng địa chỉ|ack|nack|half-duplex|song công|framing|thoát ký tự|đóng khung|crc|phân xử|bus|dma|coherency|payload|hữu ích|byte\/s/.test(low))
+            return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html#5-5-bang-tong-hop-cac-diem-hay-thi", label: "CĐ 5 · Bảng giao tiếp, CRC & DMA" };
+          return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html#chuyen-de-5-giao-tiep-va-thoi-gian-truyen", label: "CĐ 5 · Thời gian truyền UART/SPI/I2C" };
+        }
+        if (cd === 6) {
+          if (/vòng|fifo|ring|hàng đợi|đệm/.test(low))
+            return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html#6-5-cac-bai-toan-vong-hang-doi-kem-theo", label: "CĐ 6 · FSM vòng, FIFO & Ring buffer" };
+          return { href: "../ly_thuyet/02_giao_tiep_va_fsm.html#chuyen-de-6-may-trang-thai-va-su-kien", label: "CĐ 6 · Máy trạng thái FSM" };
+        }
+        if (cd === 7) {
+          if (/nhánh rẽ|jitter|cpu|semaphore|deadlock|khóa|ưu tiên|chờ sự kiện|mốc cố định|đáp ứng/.test(low))
+            return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#7-5-bang-diem-hay-thi", label: "CĐ 7 · Jitter, CPU%, Semaphore & Deadlock" };
+          return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#chuyen-de-7-lich-tac-vu-dap-ung-va-han", label: "CĐ 7 · Lịch tác vụ & Deadline" };
+        }
+        if (cd === 8) {
+          if (/race|tăng đếm|nguyên tử|volatile|cặp/.test(low))
+            return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#8-2-vi-du-giai-theo-buoc", label: "CĐ 8 · Race condition & Dữ liệu chia sẻ" };
+          return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#chuyen-de-8-ngat-tac-vu-va-du-lieu-chia-se", label: "CĐ 8 · ISR & Hàng đợi" };
+        }
+        if (cd === 9) {
+          if (/đa lõi|song song/.test(low))
+            return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#9-5-dang-cau-trong-de-a-de-b", label: "CĐ 9 · Song song đa lõi & Pipeline" };
+          return { href: "../ly_thuyet/03_thoi_gian_thuc_va_pipeline.html#chuyen-de-9-do-tre-va-thong-luong-pipeline", label: "CĐ 9 · Độ trễ & Thông lượng pipeline" };
+        }
+        if (cd === 10) {
+          if (/mqtt|gateway|mất gói|seq|tải tổng|nút iot/.test(low))
+            return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html#10-5-dang-cau-iot-trong-de-a-de-b", label: "CĐ 10 · Gateway, MQTT & Mất gói" };
+          return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-10-bo-dem-khi-mang-gian-doan-mo-rong", label: "CĐ 10 · Bộ đệm khi mất mạng" };
+        }
+        if (cd === 11) {
+          return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-11-dong-trung-binh-pin-va-chu-ky-hoat-dong-mo-rong", label: "CĐ 11 · Dòng trung bình & Pin" };
+        }
+        if (cd === 12) {
+          if (/watchdog|log|overhead|mất điện|phục hồi|đo được|thời gian thực cứng|cô lập|so sánh|cảm biến/.test(low))
+            return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html#12-5-cac-y-kiem-thu-do-tin-cay-trong-de-a-de-b", label: "CĐ 12 · Kiểm thử & Độ tin cậy" };
+          return { href: "../ly_thuyet/04_iot_pin_va_kiem_thu.html#chuyen-de-12-thiet-ke-de-co-the-kiem-thu", label: "CĐ 12 · Thiết kế kiểm thử & Cận trễ" };
+        }
+        return { href: "../ly_thuyet/05_bai_tich_hop_va_tu_luan_mau.html#0-huong-dan-ve-so-do-khoi-tu-luan", label: "Hướng dẫn vẽ sơ đồ & Tự luận mẫu" };
       }
       if (DATA.meta.course === "ce124") {
         const m = text.match(/Ch\.?\s*(\d+)/i);
         if (m) {
           const ch = Number(m[1]);
-          if (ch >= 1 && ch <= 5) return { href: `../ly_thuyet/chuong_0${ch}.html`, label: `Chương ${ch}` };
-          if (ch === 6) return { href: "../ly_thuyet/chuong_06_opamp_cb.html", label: "Chương 6 (Op-Amp)" };
-          if (ch === 7) return { href: "../ly_thuyet/chuong_07.html", label: "Chương 7 (Mạch lọc)" };
+          if (ch === 1) return { href: "../ly_thuyet/chuong_01.html#2-kien-thuc-trong-tam", label: "Chương 1 · Linh kiện cơ bản" };
+          if (ch === 2) {
+            if (/zener|ổn áp/.test(low)) return { href: "../ly_thuyet/chuong_02.html#2-4-diode-zener-va-mach-on-ap", label: "Ch.2 · Diode Zener & ổn áp" };
+            if (/chỉnh lưu|lọc nguồn/.test(low)) return { href: "../ly_thuyet/chuong_02.html#2-3-mach-chinh-luu-va-loc-nguon-dc", label: "Ch.2 · Chỉnh lưu & lọc nguồn" };
+            return { href: "../ly_thuyet/chuong_02.html#2-2-diode-tiep-giap-pn-cau-tao-nguyen-ly-dac-tuyen-3-mo-hinh", label: "Ch.2 · Diode tiếp giáp P-N" };
+          }
+          if (ch === 3) {
+            if (/đường tải|điểm q/.test(low)) return { href: "../ly_thuyet/chuong_03.html#2-4-duong-tai-dc-va-diem-tinh-q", label: "Ch.3 · Đường tải DC & điểm Q" };
+            if (/phân cực/.test(low)) return { href: "../ly_thuyet/chuong_03.html#2-5-cac-kieu-phan-cuc-bjt", label: "Ch.3 · Phân cực BJT" };
+            return { href: "../ly_thuyet/chuong_03.html#2-kien-thuc-trong-tam", label: "Ch.3 · BJT cơ bản" };
+          }
+          if (ch === 4) {
+            if (/cc\b|emitter follower/.test(low)) return { href: "../ly_thuyet/chuong_04.html#2-3-mach-khuech-dai-cc", label: "Ch.4 · Khuếch đại CC" };
+            return { href: "../ly_thuyet/chuong_04.html#2-2-mach-khuech-dai-ce", label: "Ch.4 · Khuếch đại CE (AC)" };
+          }
+          if (ch === 5) {
+            if (/mosfet/.test(low)) return { href: "../ly_thuyet/chuong_05.html#2-3-mosfet-d-mosfet-va-e-mosfet", label: "Ch.5 · MOSFET" };
+            return { href: "../ly_thuyet/chuong_05.html#2-2-jfet", label: "Ch.5 · JFET" };
+          }
+          if (ch === 6) {
+            if (/schmitt|so sánh/.test(low)) return { href: "../ly_thuyet/chuong_06_ung_dung.html#2-1-mach-so-sanh-va-schmitt-trigger", label: "Ch.6 · So sánh & Schmitt trigger" };
+            if (/cộng|dac/.test(low)) return { href: "../ly_thuyet/chuong_06_ung_dung.html#2-2-mach-cong-ung-dung-dac", label: "Ch.6 · Mạch cộng" };
+            if (/tích phân|vi phân/.test(low)) return { href: "../ly_thuyet/chuong_06_ung_dung.html#2-3-mach-tich-phan-va-vi-phan", label: "Ch.6 · Tích phân & vi phân" };
+            if (/dao động|wien/.test(low)) return { href: "../ly_thuyet/chuong_06_ung_dung.html#2-5-mach-dao-dong", label: "Ch.6 · Mạch dao động" };
+            if (/đa hài/.test(low)) return { href: "../ly_thuyet/chuong_06_ung_dung.html#2-4-mach-da-hai-dung-hai-transistor-bjt", label: "Ch.6 · Mạch đa hài" };
+            if (/hồi tiếp/.test(low)) return { href: "../ly_thuyet/chuong_06_opamp_cb.html#2-4-hoi-tiep-am-va-3-mach-khuech-dai-co-ban", label: "Ch.6 · Hồi tiếp âm Op-Amp" };
+            return { href: "../ly_thuyet/chuong_06_opamp_cb.html#2-kien-thuc-trong-tam", label: "Ch.6 · Op-Amp cơ bản" };
+          }
+          if (ch === 7) {
+            if (/thông dải|mfb|triệt/.test(low)) return { href: "../ly_thuyet/chuong_07.html#2-4-mach-loc-thong-dai-triet-thong", label: "Ch.7 · Lọc thông dải & MFB" };
+            if (/tích cực|sallen|butterworth/.test(low)) return { href: "../ly_thuyet/chuong_07.html#2-3-mach-loc-tich-cuc", label: "Ch.7 · Lọc tích cực" };
+            return { href: "../ly_thuyet/chuong_07.html#2-2-mach-loc-thu-dong-rc", label: "Ch.7 · Lọc thụ động RC" };
+          }
         }
       }
       return null;

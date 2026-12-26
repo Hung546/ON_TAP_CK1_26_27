@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,27 +300,27 @@
     </div>
   </nav>
   <main>
-<h1>Chương 4: Thiết kế bộ xử lý (Processor Design)</h1>
+<h1 id="chuong-4-thiet-ke-bo-xu-ly">Chương 4: Thiết kế bộ xử lý (Processor Design)</h1>
 <blockquote><p><strong>Nguồn slide:</strong> <code>Chapter04_ProcessorDesign.pdf</code> (39 trang). <strong>Tham chiếu chéo:</strong> Nguyên lý Pipelining mức Datapath/Control xem <a href="chuong_03.html#33-chaining-multicycling-và-pipelining-p3-p3p15">Chương 3, mục 3.3</a>; mô hình Datapath 3-port RF xem <a href="chuong_02.html#35-datapath-và-controller--ví-dụ-ones-counter-p2-p3p11">Chương 2, mục 3.5</a>.</p></blockquote>
 <hr />
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Phân biệt <strong>Processor</strong>, <strong>ASIC</strong> (bộ tăng tốc chuyên dụng) và <strong>ASIP</strong> (bộ xử lý có tập lệnh chuyên biệt). (p4)</li><li>So sánh hiệu năng và kích thước mã theo số trường địa chỉ (<strong>3-address, 2-address, 1-address, Register-Register</strong>). (p9–p13)</li><li>Phân biệt <strong>6 chế độ định địa chỉ</strong> (<em>Addressing modes</em>): Implied, Immediate, Direct, Indirect, Relative, Indexed. (p14–p15)</li><li>Nắm quy trình thiết kế bộ xử lý từ <strong>Instruction Set → IS flowchart → Component allocation → ASM chart → Schematic</strong>. (p17–p28)</li><li>So sánh <strong>CISC 16-bit</strong> vs <strong>RISC 32-bit</strong> và tính toán chu kỳ thực thi trên <strong>RISC 4-stage pipeline</strong> có/không <strong>Data-forwarding</strong> và <strong>Branch prediction</strong>. (p18, p29–p38)</li></ul>
 <hr />
-<h2>2. Kiến thức trọng tâm (★ Dễ thi)</h2>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm (★ Dễ thi)</h2>
 <table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:center">Mức độ</th><th style="text-align:left">Căn cứ từ slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>★ Số trường địa chỉ &amp; số lần truy cập bộ nhớ</strong></td><td style="text-align:center">Cao</td><td style="text-align:left">p9–p13; ví dụ tính <code>C = (a+b)(a−b)</code> cho cả 5 kiểu mã lệnh</td></tr><tr><td style="text-align:left"><strong>★ 6 chế độ định địa chỉ (Addressing modes)</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p14–p15; đặc biệt phân biệt <code>Relative</code> và <code>Indexed</code></td></tr><tr><td style="text-align:left"><strong>★ So sánh CISC vs RISC</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p18; đánh đổi giữa kích thước mã và độ phức tạp/pipeline</td></tr><tr><td style="text-align:left"><strong>★ Pipeline RISC 4 tầng: <code>4n</code> vs <code>n + 3</code> chu kỳ</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p29, p32–p33</td></tr><tr><td style="text-align:left"><strong>★ Data-forwarding (F1, F2) &amp; giảm No-op</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p34–p36; <code>sum = a + b; total = sum + c</code> (14 chu kỳ vs 9 chu kỳ)</td></tr><tr><td style="text-align:left"><strong>★ Branch prediction &amp; Pipeline flush</strong></td><td style="text-align:center">Rất cao</td><td style="text-align:left">p37–p38; so sánh nhánh taken / not taken</td></tr></tbody></table>
 <hr />
-<h2>3. Cơ chế và phương pháp</h2>
-<h3>3.1. Phân loại bộ xử lý và Tập lệnh (ISA, p4–p13)</h3>
+<h2 id="3-co-che-va-phuong-phap">3. Cơ chế và phương pháp</h2>
+<h3 id="3-1-phan-loai-bo-xu-ly-va-tap-lenh">3.1. Phân loại bộ xử lý và Tập lệnh (ISA, p4–p13)</h3>
 <ul><li><strong>Processor (p4):</strong> điều khiển toàn hệ thống, đồng bộ I/O và thực hiện tác vụ tính toán.</li><li><strong>ASIC (Application-Specific Integrated Circuit):</strong> bộ đồng xử lý/tăng tốc (<em>accelerator</em>) chạy tác vụ chuyên biệt nhanh hơn nhiều so với CPU đa dụng.</li><li><strong>ASIP (Application-Specific Instruction Processor):</strong> bộ xử lý có bổ sung tập lệnh chuyên biệt cho một nhóm ứng dụng.</li><li><strong>4 nhóm lệnh tiêu biểu (p7–p8):</strong> <em>Register</em> (số học, logic, dịch bit), <em>Move</em> (<code>Load</code>/<code>Store</code>), <em>Control</em> (<code>Jump</code>/<code>Branch</code>), và <em>Miscellaneous</em> (<code>No-op</code>, <code>Clear</code>, <code>Status</code>).</li></ul>
-<h4>So sánh số trường địa chỉ trên biểu thức <code>C = (a + b)(a − b)</code> (p9–p13)</h4>
+<h4 id="so-sanh-so-truong-dia-chi-tren-bieu-thuc-c">So sánh số trường địa chỉ trên biểu thức <code>C = (a + b)(a − b)</code> (p9–p13)</h4>
 <table><thead><tr><th style="text-align:left">Kiểu tập lệnh</th><th style="text-align:center">Số lệnh</th><th style="text-align:center">Truy cập lệnh (fetch)</th><th style="text-align:center">Truy cập dữ liệu (data)</th><th style="text-align:left">Nhận xét chính</th></tr></thead><tbody><tr><td style="text-align:left"><strong>3-address (bộ nhớ)</strong> (p9)</td><td style="text-align:center">3</td><td style="text-align:center">9 <em>(giả sử mỗi lệnh 3 từ)</em></td><td style="text-align:center">9</td><td style="text-align:left">Mã rất ngắn nhưng độ dài bit lệnh lớn (80–90 bit)</td></tr><tr><td style="text-align:left"><strong>2-address (bộ nhớ)</strong> (p10)</td><td style="text-align:center">5</td><td style="text-align:center">10</td><td style="text-align:center">13</td><td style="text-align:left">Cần biến tạm <code>X</code> trong RAM</td></tr><tr><td style="text-align:left"><strong>1-address (Accumulator)</strong> (p11)</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:left">Lưu tạm trong thanh ghi <code>ACC</code></td></tr><tr><td style="text-align:left"><strong>2-address (Register-file)</strong> (p12)</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:center"><strong>3</strong> (<code>2 Load + 1 Store</code>)</td><td style="text-align:left">Giảm mạnh truy cập bộ nhớ dữ liệu</td></tr><tr><td style="text-align:left"><strong>3-address reg + 2-address mem</strong> (p13)</td><td style="text-align:center">6</td><td style="text-align:center">6</td><td style="text-align:center"><strong>3</strong> (<code>2 Load + 1 Store</code>)</td><td style="text-align:left">Cân bằng tốt nhất giữa số lệnh và truy cập RAM</td></tr></tbody></table>
 <hr />
-<h3>3.2. Các chế độ định địa chỉ — Addressing Modes (p14–p15)</h3>
+<h3 id="3-2-cac-che-do-dinh-dia-chi-addressing-modes">3.2. Các chế độ định địa chỉ — Addressing Modes (p14–p15)</h3>
 <figure><img src="../hinh/c04_addressing_modes.png" alt="6 chế độ định địa chỉ trong CE118" loading="lazy" /><figcaption>6 chế độ định địa chỉ trong CE118</figcaption></figure>
 <p><em>Cách đọc hình:</em> Phân biệt điểm dễ nhầm nhất (slide p15):</p>
 <ul><li><strong>Relative:</strong> địa chỉ hiệu dụng = <code>PC + Offset</code> (dùng cho lệnh rẽ nhánh <code>Branch</code>) hoặc <code>Base + Offset</code> (tra bảng).</li><li><strong>Indexed:</strong> địa chỉ hiệu dụng = <code>Base + RF[Index]</code> (dùng duyệt mảng, truy cập <code>stack</code>/<code>queue</code>).</li></ul>
 <hr />
-<h3>3.3. Quy trình thiết kế bộ xử lý &amp; So sánh CISC vs RISC (p17–p32)</h3>
+<h3 id="3-3-quy-trinh-thiet-ke-bo-xu-ly-so-sanh-cisc-vs-risc">3.3. Quy trình thiết kế bộ xử lý &amp; So sánh CISC vs RISC (p17–p32)</h3>
 <p>Quy trình 4 bước (lặp được nhiều lần, p17):</p>
 <ol><li><strong>Instruction Set (IS):</strong> xác định thao tác và định dạng bit từng lệnh.</li><li><strong>IS Flowchart:</strong> mô tả chính xác trình tự thao tác của từng lệnh (chưa phụ thuộc phần cứng/clock).</li><li><strong>ASM Chart (scheduled IS chart):</strong> phân chia thao tác từng lệnh vào các chu kỳ clock cụ thể.</li><li><strong>Design Datapath / Schematic:</strong> cấp phát linh kiện (Memory, RF, ALSU, <code>IR</code>, <code>PC</code>, <code>AR</code>, <code>DR</code>, <code>Status</code>, CU) và nối dây/MUX theo ASM chart.</li></ol>
 <table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">CISC (vd 16-bit, p18–p28)</th><th style="text-align:left">RISC (vd 32-bit, p18, p29–p32)</th></tr></thead><tbody><tr><td style="text-align:left">Tập lệnh</td><td style="text-align:left">Phức tạp, mạnh, nhiều chế độ địa chỉ</td><td style="text-align:left">Đơn giản, cố định (chỉ Immediate &amp; Relative)</td></tr><tr><td style="text-align:left">Kích thước chương trình</td><td style="text-align:left">Ngắn hơn</td><td style="text-align:left">Dài hơn</td></tr><tr><td style="text-align:left">Datapath &amp; Control Unit</td><td style="text-align:left">Phức tạp</td><td style="text-align:left">Đơn giản</td></tr><tr><td style="text-align:left">Số chu kỳ / lệnh</td><td style="text-align:left">Nhiều chu kỳ</td><td style="text-align:left">Gần 1 chu kỳ (nhờ pipeline)</td></tr><tr><td style="text-align:left">Chu kỳ clock</td><td style="text-align:left">Dài hơn</td><td style="text-align:left">Ngắn hơn</td></tr><tr><td style="text-align:left">Hiệu quả Pipeline</td><td style="text-align:left">Kém</td><td style="text-align:left"><strong>Rất tốt</strong></td></tr></tbody></table>
@@ -306,27 +329,27 @@
 <p><em>Cách đọc hình:</em> RISC gộp chung bước lấy toán hạng với lấy địa chỉ, gộp thực thi phép toán với tính địa chỉ hiệu dụng → rút chu trình lệnh còn <strong>4 tầng</strong>: <code>IF → ID/RF → EX/EA → WB/MEM</code> (p29). Với <code>n</code> lệnh độc lập:</p>
 <ul><li>Không pipeline (tuần tự): <strong><code>4n</code> chu kỳ</strong>.</li><li>Pipeline 4 tầng lý tưởng: <strong><code>n + 3</code> chu kỳ</strong>. (p33)</li></ul>
 <hr />
-<h3>3.4. Data-Forwarding (p34–p36)</h3>
+<h3 id="3-4-data-forwarding">3.4. Data-Forwarding (p34–p36)</h3>
 <p>Khi lệnh sau dùng ngay kết quả của lệnh trước (<strong>data dependency</strong> / phụ thuộc dữ liệu RAW):</p>
 <ul><li>Nếu <strong>không có Data-Forwarding (p34):</strong> phải chèn các lệnh <strong><code>No-op</code></strong> để chờ lệnh trước ghi xong vào Register-file (<code>WB</code>).</li><li>Nếu <strong>có Data-Forwarding (p35–p36):</strong> bổ sung 2 đường chuyển tiếp (bypass) trực tiếp từ đầu ra tầng sau quay về đầu vào tầng trước:<ul><li><strong>F1 (1-stage forward path):</strong> chuyển tiếp kết quả cách 1 tầng.</li><li><strong>F2 (2-stage forward path):</strong> chuyển tiếp kết quả cách 2 tầng.</li></ul></li></ul>
 <figure><img src="../hinh/c04_risc_pipeline_forwarding.png" alt="So sánh pipeline RISC có và không có Data-Forwarding" loading="lazy" /><figcaption>So sánh pipeline RISC có và không có Data-Forwarding</figcaption></figure>
 <p><em>Cách đọc hình:</em> Trên đoạn lệnh <code>sum = a + b; total = sum + c</code>:</p>
 <ul><li><strong>Không forwarding (p34):</strong> có <strong>11 lệnh</strong> (gồm <strong>5 lệnh <code>No-op</code></strong>, chiếm <code>5/11 ≈ 45%</code>), hoàn tất hết chu kỳ 13 (<strong>14 chu kỳ</strong>: <code>0..13</code>).</li><li><strong>Có forwarding (p35–p36):</strong> chỉ <strong>6 lệnh</strong> (<code>0 No-op</code>), hoàn tất hết chu kỳ 8 (<strong>9 chu kỳ</strong>: <code>0..8</code>), tăng tốc <code>14 / 9 ≈ 1.56×</code>.</li></ul>
 <hr />
-<h3>3.5. Branch Prediction &amp; Pipeline Flush (p37–p38)</h3>
+<h3 id="3-5-branch-prediction-pipeline-flush">3.5. Branch Prediction &amp; Pipeline Flush (p37–p38)</h3>
 <p>Khi gặp lệnh rẽ nhánh có điều kiện (<code>Bgoeq a, b, +offset</code>), ở chu kỳ nạp tiếp theo chưa có kết quả so sánh (đến tầng <code>EX</code>/chu kỳ 2 mới có <code>Status</code>):</p>
 <ul><li><strong>Không dự đoán nhánh (p37):</strong> chèn <strong>3 lệnh <code>No-op</code></strong> sau <code>Bgoeq</code> và <strong>3 lệnh <code>No-op</code></strong> sau <code>Jump</code>. Tổng cộng dù nhánh <em>not taken</em> hay <em>taken</em> đều mất đến chu kỳ 10 để nạp lệnh đích <code>112</code>.</li><li><strong>Có dự đoán nhánh — luôn dự đoán NOT taken (p38):</strong> bỏ hết <code>No-op</code>, cứ nạp tuần tự các lệnh sau <code>Bgoeq</code>:<ul><li>Nếu <strong>đoán ĐÚNG (NOT taken, <code>a &lt; b</code>):</strong> chỉ tốn <strong>1 flush</strong> sau lệnh <code>Jump</code> → nạp lệnh kế tiếp (<code>106</code>) ở chu kỳ 7 (8 chu kỳ).</li><li>Nếu <strong>đoán SAI (TAKEN, <code>a ≥ b</code>):</strong> phải <strong>pipeline flush</strong> 2 lệnh đã nạp sai sau <code>Bgoeq</code> → hoàn tất ở chu kỳ 8 (9 chu kỳ).</li></ul></li></ul>
 <figure><img src="../hinh/c04_risc_branch_prediction.png" alt="Hiệu quả Branch Prediction trên đoạn if (a &gt;= b)" loading="lazy" /><figcaption>Hiệu quả Branch Prediction trên đoạn if (a &gt;= b)</figcaption></figure>
 <hr />
-<h2>4. Ví dụ giải từng bước</h2>
-<h3>Ví dụ: Tính số chu kỳ thực thi &amp; tốc độ tăng tốc (Speedup)</h3>
+<h2 id="4-vi-du-giai-tung-buoc">4. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-tinh-so-chu-ky-thuc-thi-toc-do-tang-toc">Ví dụ: Tính số chu kỳ thực thi &amp; tốc độ tăng tốc (Speedup)</h3>
 <p>Cho chương trình gồm <code>n = 20</code> lệnh độc lập chạy trên bộ xử lý RISC 4 tầng pipeline:</p>
 <ol><li>Chạy tuần tự (không pipeline): <code>T_seq = 4 × n = 4 × 20 = 80</code> chu kỳ.</li><li>Chạy pipeline lý tưởng: <code>T_pipe = n + 3 = 20 + 3 = 23</code> chu kỳ.</li><li>Hệ số tăng tốc (Speedup): <code>S = 80 / 23 ≈ 3.48×</code> (tiệm cận <code>4×</code> khi <code>n → ∞</code>).</li></ol>
 <hr />
-<h2>5. Lỗi hay nhầm</h2>
+<h2 id="5-loi-hay-nham">5. Lỗi hay nhầm</h2>
 <ol><li><strong>Nhầm <code>Indirect</code> và <code>Direct</code>:</strong> <code>Direct</code> lấy <code>Mem[Addr]</code>; <code>Indirect</code> lấy <strong><code>Mem[Mem[Addr]]</code></strong> (2 lần truy cập bộ nhớ cho dữ liệu).</li><li><strong>Nhầm công thức <code>n + 3</code> thành <code>n + 4</code>:</strong> pipeline <code>k</code> tầng cho <code>n</code> lệnh độc lập tốn <strong><code>n + k − 1</code></strong> chu kỳ; với <code>k = 4</code> là <code>n + 3</code> (tính từ chu kỳ 0 thì kết thúc ở cuối chu kỳ <code>n + 2</code>).</li><li><strong>Nghĩ Data-forwarding giảm được độ dài chương trình về 0 stall trong mọi trường hợp:</strong> nó chỉ loại bỏ các <code>No-op</code> do phụ thuộc dữ liệu từ ALU/RF có đường bypass; với <em>branch hazard</em> vẫn cần <em>branch prediction</em> hoặc <em>pipeline flush</em>.</li><li><strong>Nhầm <code>ASIC</code> và <code>ASIP</code>:</strong> <code>ASIC</code> là mạch cứng chuyên dụng (bộ tăng tốc offload tác vụ); <code>ASIP</code> vẫn là một <em>processor</em> lập trình được nhưng có thêm lệnh chuyên biệt.</li></ol>
 <hr />
-<h2>6. Tóm tắt công thức</h2>
+<h2 id="6-tom-tat-cong-thuc">6. Tóm tắt công thức</h2>
 <ul><li>Thời gian chạy <code>n</code> lệnh độc lập trên RISC <code>k = 4</code> tầng:<ul><li>Tuần tự: <code>T_seq = 4n</code> chu kỳ. (p33)</li><li>Pipeline lý tưởng: <code>T_pipe = n + k − 1 = n + 3</code> chu kỳ. (p33)</li><li>Speedup: <code>S = T_seq / T_pipe = 4n / (n + 3)</code> → tiệm cận <code>4</code> khi <code>n</code> lớn.</li></ul></li><li>Tỷ lệ <code>No-op</code> trong ví dụ không forwarding (p34): <code>5 / 11 ≈ 45.5%</code>.</li><li>Speedup ví dụ Data-forwarding (p34–p35): <code>14 / 9 ≈ 1.56×</code>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -359,6 +382,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

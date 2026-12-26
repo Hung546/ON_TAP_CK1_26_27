@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,20 +300,20 @@
     </div>
   </nav>
   <main>
-<h1>Chương 2: Linh kiện bán dẫn 1 — Diode</h1>
+<h1 id="chuong-2-linh-kien-ban-dan-1-diode">Chương 2: Linh kiện bán dẫn 1 — Diode</h1>
 <blockquote><p><strong>Nguồn slide:</strong> <code>Buồi 02. Chương 02 - Diode.pdf</code> (50 trang; tên chương trong slide: <em>Chương 2 — Linh kiện bán dẫn 1</em>). <strong>Lưu ý tên file:</strong> File gốc viết <code>Buồi 02</code> (giữ nguyên không sửa). <strong>Đối chiếu đề thi:</strong> Có mặt trực tiếp trong <strong>Đề CK HKI 2024–2025</strong> (trắc nghiệm vùng nghèo, $R_D$ thuận/nghịch, mạch chỉnh lưu; <strong>Tự luận Bài 1 — ổn áp Diode Zener</strong>) và <code>Buổi 07 -TestGK.pdf</code> (câu 1–10).</p></blockquote>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Giải thích cơ chế dẫn điện của bán dẫn Si/Ge, pha tạp loại P/N và sự hình thành vùng nghèo tại chuyển tiếp P–N.</li><li>Phân tích đặc tuyến V–I và áp dụng 3 mô hình tuyến tính hóa Diode (lý tưởng, thực, hoàn chỉnh).</li><li>Tính toán mạch chỉnh lưu bán chu kỳ, toàn chu kỳ (cầu / biến áp điểm giữa), mạch lọc nguồn tụ $C$ và mạch ổn áp Diode Zener.</li></ul>
-<h2>2. Kiến thức trọng tâm</h2>
-<h3>2.1. Vật liệu bán dẫn và chuyển tiếp P–N (tr. 2–9)</h3>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm</h2>
+<h3 id="2-1-vat-lieu-ban-dan-va-chuyen-tiep-pn">2.1. Vật liệu bán dẫn và chuyển tiếp P–N (tr. 2–9)</h3>
 <ul><li><strong>Vì sao dùng Silicon (Si) phổ biến hơn Germanium (Ge) <em>(tr. 3–4)</em>:</strong> Si có 4 electron lớp hóa trị (vỏ thứ 3), gần hạt nhân hơn Ge (vỏ thứ 4) nên lực hút mạnh hơn → <strong>Si hoạt động ổn định nhiệt hơn Ge</strong> (hay hỏi trong <code>TestGK</code> câu 1, 2, 21).</li><li><strong>Hai loại dòng điện trong bán dẫn <em>(tr. 6)</em>:</strong><ul><li><strong>Dòng electron (Electron current):</strong> ở vùng dẫn điện (conduction band), chạy từ cực âm sang cực dương.</li><li><strong>Dòng lỗ trống (Hole current):</strong> chỉ xảy ra ở vỏ hóa trị (valence shell) do electron lân cận lấp vào chỗ trống.</li></ul></li><li><strong>Pha tạp (Doping) <em>(tr. 7–8)</em>:</strong> Vật liệu pha tạp vẫn <strong>trung hòa về điện</strong>.<ul><li><strong>Bán dẫn loại N:</strong> pha nguyên tố nhóm V → dư electron tự do (hạt tải đa số là electron).</li><li><strong>Bán dẫn loại P:</strong> pha nguyên tố nhóm III → dư lỗ trống (hạt tải đa số là lỗ trống).</li></ul></li><li><strong>★ Vùng nghèo / vùng hiếm (Depletion region) <em>(tr. 9–10)</em>:</strong> Hình thành tại mặt tiếp giáp P–N khi electron từ N khuếch tán sang P tái hợp với lỗ trống. <strong>Đặc trưng: không có hạt tải điện tự do</strong> (xuất hiện trực tiếp trong Đề CK HKI 2024–2025, Câu 3).</li></ul>
-<h3>2.2. Diode tiếp giáp P–N: cấu tạo, nguyên lý, đặc tuyến &amp; 3 mô hình (tr. 10–25)</h3>
+<h3 id="2-2-diode-tiep-giap-pn-cau-tao-nguyen-ly-dac-tuyen-3-mo-hinh">2.2. Diode tiếp giáp P–N: cấu tạo, nguyên lý, đặc tuyến &amp; 3 mô hình (tr. 10–25)</h3>
 <ul><li><strong>Cấu tạo &amp; ký hiệu <em>(tr. 10)</em>:</strong> Anode (A) nối bán dẫn P, Cathode (K) nối bán dẫn N.</li><li><strong>Nguyên lý hoạt động <em>(tr. 11–14)</em>:</strong><ul><li><strong>Phân cực thuận (Forward bias):</strong> $V_A &gt; V_K$ (dương nối P, âm nối N). Vùng nghèo thu hẹp. Khi $V_F \ge V_\gamma$ ($0.7\,\text{V}$ với Si, $0.3\,\text{V}$ với Ge), dòng $I_F$ tăng nhanh; cần điện trở hạn dòng để tránh cháy diode.</li><li><strong>Phân cực nghịch (Reverse bias):</strong> $V_A &lt; V_K$ (dương nối N, âm nối P). Vùng nghèo mở rộng → dòng rò rất nhỏ (xem như $I \approx 0$). Khi điện áp nghịch vượt ngưỡng <strong>đánh thủng (breakdown / avalanche effect)</strong>, dòng tăng vọt gây hỏng nếu không hạn dòng.</li></ul></li></ul>
 <figure><img src="../hinh/ch02_diode_vi.png" alt="Đặc tuyến V–I của Diode và so sánh 3 mô hình tuyến tính hóa" loading="lazy" /><figcaption>Đặc tuyến V–I của Diode và so sánh 3 mô hình tuyến tính hóa</figcaption></figure>
 <p><em>Hình 2.1: (Trái) Đặc tuyến V–I thực tế của Diode Si với ngưỡng dẫn thuận $V_F \approx 0.7\,\text{V}$ và vùng đánh thủng Zener tại $-V_Z$. (Phải) Ba mô hình tuyến tính hóa dùng để giải mạch nhanh.</em></p>
 <table><thead><tr><th style="text-align:left">Mô hình <em>(tr. 19–25)</em></th><th style="text-align:left">Mạch tương đương khi thuận</th><th style="text-align:center">Điện áp ngưỡng $V_\gamma$</th><th style="text-align:center">Điện trở thuận $r&#x27;_d$</th><th style="text-align:center">Điện trở nghịch $r&#x27;_R$</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Lý tưởng (Ideal)</strong></td><td style="text-align:left">Công tắc đóng</td><td style="text-align:center">$0\,\text{V}$</td><td style="text-align:center">$0\,\Omega$</td><td style="text-align:center">$\infty$</td></tr><tr><td style="text-align:left"><strong>Thực (Practical)</strong> ★</td><td style="text-align:left">Nguồn áp $0.7\,\text{V}$</td><td style="text-align:center">$0.7\,\text{V}$ (Si)</td><td style="text-align:center">$0\,\Omega$</td><td style="text-align:center">$\infty$</td></tr><tr><td style="text-align:left"><strong>Hoàn chỉnh (Complete)</strong></td><td style="text-align:left">Nguồn áp $0.7\,\text{V}$ nối tiếp $r&#x27;_d$</td><td style="text-align:center">$0.7\,\text{V}$ (Si)</td><td style="text-align:center">Rất nhỏ (vài $\Omega$)</td><td style="text-align:center">Rất lớn (cỡ $\text{M}\Omega$)</td></tr></tbody></table>
 <blockquote><p><strong>★ Tham khảo đề thi:</strong> Đề CK HKI 2024–2025 hỏi giá trị điện trở diode $R_D$ ở trạng thái thuận (nhỏ, cỡ vài trăm $\Omega$) và trạng thái nghịch (rất lớn, cỡ $\text{M}\Omega$, tùy đồ thị đề cho).</p></blockquote>
-<h3>2.3. ★ Mạch chỉnh lưu và lọc nguồn DC (tr. 27–43)</h3>
+<h3 id="2-3-mach-chinh-luu-va-loc-nguon-dc">2.3. ★ Mạch chỉnh lưu và lọc nguồn DC (tr. 27–43)</h3>
 <ul><li><strong>Biến áp (Transformer) <em>(tr. 28)</em>:</strong> Hạ áp và cách ly vật lý nguồn lưới AC để an toàn:</li></ul>
 <p>$$V_{sec} = \frac{N_{sec}}{N_{pri}}\, V_{pri}$$</p>
 <ul><li><strong>So sánh chỉnh lưu bán chu kỳ và toàn chu kỳ <em>(tr. 29–36)</em>:</strong></li></ul>
@@ -301,7 +324,7 @@
 <ul><li><strong>Mạch lọc nguồn tụ điện $C$ song song tải $R_L$ <em>(tr. 37–41)</em>:</strong> Tụ nạp đến đỉnh khi diode dẫn và xả qua $R_L$ khi diode khóa.</li></ul>
 <p>$$V_{r(pp)} \approx \left(\frac{1}{f R_L C}\right) V_{p(rect)}, \qquad V_{DC} \approx \left(1 - \frac{1}{2 f R_L C}\right) V_{p(rect)}, \qquad r = \frac{V_{r(pp)}}{V_{DC}}$$ Trong đó $f$ là <strong>tần số sau chỉnh lưu</strong> ($f_{out} = f_{in}$ với bán chu kỳ; $f_{out} = 2 f_{in}$ với toàn chu kỳ), $R_L$ ($\Omega$), $C$ (F). Hệ số nhấp nhô $r$ càng nhỏ thì điện áp DC càng phẳng.</p>
 <ul><li><strong>Dòng tăng vọt (Surge current) <em>(tr. 42–43)</em>:</strong> Khi mới cấp điện, tụ $C$ chưa tích áp (coi như nối tắt) nên dòng khởi động rất lớn; đặt cầu chì (fuse) nối tiếp phía trước để bảo vệ.</li></ul>
-<h3>2.4. ★ Diode Zener và mạch ổn áp (tr. 44–49)</h3>
+<h3 id="2-4-diode-zener-va-mach-on-ap">2.4. ★ Diode Zener và mạch ổn áp (tr. 44–49)</h3>
 <blockquote><p><strong>★ Cực kỳ dễ thi:</strong> Là <strong>Bài 1 Tự luận</strong> của Đề CK HKI 2024–2025.</p></blockquote>
 <ul><li><strong>Cấu tạo &amp; nguyên lý <em>(tr. 44–46)</em>:</strong> Diode Zener được pha tạp đặc biệt để <strong>hoạt động bình thường ở vùng đánh thủng phân cực nghịch</strong>. Trong miền dòng $I_{ZK} \le I_Z \le I_{ZM}$, điện áp giữa hai đầu Zener gần như không đổi bằng $V_Z$ (hay $U_Z$).</li><li><strong>Mạch tương đương khi đánh thủng:</strong> Nguồn áp $V_Z$ nối tiếp điện trở động $Z_Z$ (trong bài tập cơ bản thường bỏ qua $Z_Z$).</li></ul>
 <figure><img src="../hinh/ch02_zener_reg.png" alt="Mạch ổn áp Diode Zener có tải RL" loading="lazy" /><figcaption>Mạch ổn áp Diode Zener có tải RL</figcaption></figure>
@@ -309,11 +332,11 @@
 <ul><li><strong>Quy trình phân tích mạch ổn áp Zener (khi $V_i, R_S, R_L, V_Z, I_{Z\min}, I_{Z\max}$ đã biết):</strong><ol><li><strong>Kiểm tra điều kiện ổn áp (bước quyết định!):</strong> Tháo tạm Zener ra, tính áp chia áp $V_{RL}&#x27; = V_i \dfrac{R_L}{R_S + R_L}$.<ul><li>Nếu $V_{RL}&#x27; &lt; V_Z$: Zener <strong>chưa đánh thủng (tắt)</strong> → $V_o = V_{RL}&#x27;$, $I_Z = 0$.</li><li>Nếu $V_{RL}&#x27; \ge V_Z$: Zener <strong>ổn áp</strong> → $V_o = V_Z$.</li></ul></li><li><strong>Tính các dòng điện:</strong></li></ol></li></ul>
 <p>$$I_{RS} = \frac{V_i - V_Z}{R_S}, \qquad I_L = \frac{V_Z}{R_L}, \qquad I_Z = I_{RS} - I_L$$</p>
 <ol><li><strong>Kiểm tra trạng thái an toàn:</strong> Zener ổn áp tốt khi $I_{Z\min} \le I_Z \le I_{Z\max}$.</li><li><strong>Tìm dải biến thiên của $R_L$ để mạch luôn ổn áp</strong> <em>(dạng Bài 1b Đề CK)</em>:<ul><li>$R_{L\min}$ ứng với $I_{Z\min} \Rightarrow I_{L\max} = I_{RS} - I_{Z\min} \Rightarrow R_{L\min} = \dfrac{V_Z}{I_{L\max}}$.</li><li>$R_{L\max}$ ứng với $I_{Z\max} \Rightarrow I_{L\min} = I_{RS} - I_{Z\max}$ (nếu $I_{RS} \le I_{Z\max}$ thì hở tải $R_{L\max} = \infty$ vẫn an toàn!).</li></ul></li></ol>
-<h2>3. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 2.1 — Chỉnh lưu bán chu kỳ và cầu toàn chu kỳ</h3>
+<h2 id="3-vi-du-giai-tung-buoc">3. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-2-1-chinh-luu-ban-chu-ky-va-cau-toan-chu-ky">Ví dụ 2.1 — Chỉnh lưu bán chu kỳ và cầu toàn chu kỳ</h3>
 <p>Cho nguồn sin $V_{p(in)} = 12\,\text{V}$, $f_{in} = 50\,\text{Hz}$, dùng diode Si ($V_\gamma = 0.7\,\text{V}$):</p>
 <ul><li><strong>Bán chu kỳ:</strong> $V_{p(out)} = 12 - 0.7 = 11.3\,\text{V}$; $V_{AVG} = \dfrac{11.3}{\pi} \approx 3.60\,\text{V}$; $f_{out} = 50\,\text{Hz}$.</li><li><strong>Cầu toàn chu kỳ:</strong> $V_{p(out)} = 12 - 2(0.7) = 10.6\,\text{V}$; $V_{AVG} = \dfrac{2 \times 10.6}{\pi} \approx 6.75\,\text{V}$; $f_{out} = 100\,\text{Hz}$.</li></ul>
-<h3>Ví dụ 2.2 — Mạch ổn áp Diode Zener <em>(theo <code>Buồi 02</code> tr. 49)</em></h3>
+<h3 id="vi-du-2-2-mach-on-ap-diode-zener">Ví dụ 2.2 — Mạch ổn áp Diode Zener <em>(theo <code>Buồi 02</code> tr. 49)</em></h3>
 <blockquote><p><strong>Lưu ý đề gốc:</strong> Trên hình slide tr. 49 không ghi trị số nguồn $V_i$; dưới đây minh họa cách giải với <strong>$V_i = 30\,\text{V}$</strong> (giữ nguyên các thông số còn lại trên slide: $V_Z = 20\,\text{V}$, $I_{Z\min} = 5\,\text{mA}$, $I_{Z\max} = 200\,\text{mA}$, $R_S = 100\,\Omega$, $R_L = 400\,\Omega$).</p></blockquote>
 <ul><li><strong>a. Kiểm tra ổn áp &amp; điện áp ngõ ra:</strong></li></ul>
 <p>$$V_{RL}&#x27; = 30 \times \frac{400}{100 + 400} = 24\,\text{V} &gt; V_Z = 20\,\text{V} \implies \text{Zener dẫn ổn áp} \implies V_o = V_{RL} = 20\,\text{V}$$</p>
@@ -322,9 +345,9 @@
 <p>$$I_Z = I_{RS} - I_L = 100 - 50 = 50\,\text{mA}$$ Vì $5\,\text{mA} \le 50\,\text{mA} \le 200\,\text{mA}$ nên diode hoạt động <strong>ổn định tốt</strong>.</p>
 <ul><li><strong>c. Khi hở tải ($R_L = \infty$):</strong> $I_L = 0 \implies I_Z = I_{RS} = 100\,\text{mA} \le I_{Z\max} = 200\,\text{mA}$ → diode <strong>vẫn hoạt động tốt</strong>.</li><li><strong>d. Công suất tiêu tán trên $R_S$:</strong></li></ul>
 <p>$$P_{RS} = I_{RS}^2 R_S = (0.1)^2 \times 100 = 1.0\,\text{W}$$ (Thực tế nên chọn điện trở có công suất định mức lớn hơn, ví dụ $\ge 2\,\text{W}$, để đảm bảo độ bền nhiệt.)</p>
-<h2>4. Lỗi hay nhầm</h2>
+<h2 id="4-loi-hay-nham">4. Lỗi hay nhầm</h2>
 <ul><li><strong>Quên nhân đôi tần số sau chỉnh lưu toàn chu kỳ</strong> khi tính độ gợn áp $V_{r(pp)}$ và $V_{DC}$.</li><li><strong>Bỏ qua 2 diode dẫn đồng thời</strong> trong mạch chỉnh lưu cầu → phải trừ <strong>$1.4\,\text{V}$</strong>, không phải $0.7\,\text{V}$.</li><li><strong>Giả định Zener luôn ổn áp</strong> mà không kiểm tra $V_{RL}&#x27; \ge V_Z$ (hoặc $I_Z \ge I_{Z\min}$).</li><li><strong>Nhầm cực Zener:</strong> trong mạch ổn áp, Zener phải mắc <strong>ngược</strong> (Cathode hướng về nguồn dương).</li></ul>
-<h2>5. Tóm tắt công thức</h2>
+<h2 id="5-tom-tat-cong-thuc">5. Tóm tắt công thức</h2>
 <table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left">Biến áp</td><td style="text-align:left">$V_{sec} = \dfrac{N_{sec}}{N_{pri}} V_{pri}$</td><td style="text-align:left">Hạ/tăng áp AC</td></tr><tr><td style="text-align:left">Chỉnh lưu bán chu kỳ</td><td style="text-align:left">$V_{p(out)} = V_{p(in)} - 0.7$, $V_{AVG} = \dfrac{V_{p(out)}}{\pi}$</td><td style="text-align:left">$f_{out} = f_{in}$</td></tr><tr><td style="text-align:left">Chỉnh lưu cầu</td><td style="text-align:left">$V_{p(out)} = V_{p(sec)} - 1.4$, $V_{AVG} = \dfrac{2V_{p(out)}}{\pi}$</td><td style="text-align:left">$f_{out} = 2f_{in}$</td></tr><tr><td style="text-align:left">Gợn áp &amp; hệ số nhấp nhô</td><td style="text-align:left">$V_{r(pp)} \approx \dfrac{V_{p(rect)}}{f R_L C}$, $V_{DC} \approx \left(1 - \dfrac{1}{2fR_LC}\right)V_{p(rect)}$, $r = \dfrac{V_{r(pp)}}{V_{DC}}$</td><td style="text-align:left">$f = f_{out}$</td></tr><tr><td style="text-align:left">Ổn áp Zener</td><td style="text-align:left">$I_{RS} = \dfrac{V_i - V_Z}{R_S}$, $I_L = \dfrac{V_Z}{R_L}$, $I_Z = I_{RS} - I_L$</td><td style="text-align:left">Cần $I_{Z\min} \le I_Z \le I_{Z\max}$</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -357,6 +380,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

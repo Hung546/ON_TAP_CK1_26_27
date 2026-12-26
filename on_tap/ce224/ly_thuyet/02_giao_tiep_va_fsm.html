@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,40 +300,40 @@
     </div>
   </nav>
   <main>
-<h1>Nhóm 2: Giao tiếp và Máy trạng thái <em>(Chuyên đề 5–6)</em></h1>
+<h1 id="nhom-2-giao-tiep-va-may-trang-thai">Nhóm 2: Giao tiếp và Máy trạng thái <em>(Chuyên đề 5–6)</em></h1>
 <blockquote><p><strong>Nguồn duy nhất:</strong> <code>CE224_On_tap.docx</code> (V5, Chuyên đề 5–6) và phạm vi câu hỏi <code>CE224_De_A.docx</code> (câu 9–18) &amp; <code>CE224_De_B.docx</code> (câu 9–17).</p></blockquote>
 <hr />
-<h2>Chuyên đề 5. Giao tiếp và thời gian truyền (<code>CE224_On_tap.docx</code>, tr. 10–11)</h2>
-<h3>5.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-5-giao-tiep-va-thoi-gian-truyen">Chuyên đề 5. Giao tiếp và thời gian truyền (<code>CE224_On_tap.docx</code>, tr. 10–11)</h2>
+<h3 id="5-1-y-tuong-cot-loi">5.1. Ý tưởng cốt lõi ★</h3>
 <ul><li><strong>Tốc độ truyền (<code>bit/s</code> hay <code>baud</code>)</strong> cho biết số bit đi trên dây trong 1 giây — <em>đừng đổi nhầm <code>bit/s</code> thành <code>byte/s</code>!</em></li><li><strong>UART 8N1:</strong> mỗi byte chiếm <strong><code>10 bit</code></strong> trên dây (<code>1 start + 8 data + 1 stop</code>).</li><li><strong>SPI:</strong> song công toàn phần (<em>full-duplex</em>) — truyền đồng thời <code>1 bit</code> mỗi chiều trên cùng <code>1</code> xung clock → <strong><code>8 clock/byte</code></strong> (<em>không nhân đôi số clock khi gửi &amp; nhận đồng thời!</em>).</li><li><strong>I2C:</strong> <code>8 bit</code> dữ liệu + <strong><code>1 bit ACK/NACK</code></strong> ở xung clock thứ 9 → <strong><code>9 clock/byte</code></strong>. Nếu đề chưa yêu cầu cộng <code>START/STOP</code> hay kéo dài xung (<em>clock stretching</em>), không tự cộng.</li></ul>
 <figure><img src="../hinh/docx_cd05_giao_tiep.png" alt="So sánh khung truyền UART, SPI và I2C" loading="lazy" /><figcaption>So sánh khung truyền UART, SPI và I2C</figcaption></figure>
 <p><em>Cách đọc hình:</em> Đếm chính xác số bit/xung <strong>thực sự xuất hiện trên dây</strong> cho từng giao thức trước khi chia cho tốc độ.</p>
-<h3>5.2. Công thức</h3>
+<h3 id="5-2-cong-thuc">5.2. Công thức</h3>
 <p>$$t_{\text{transmit}} = \frac{\text{bits\_on\_wire}}{\text{bit\_rate}} \qquad \text{hoặc} \qquad t_{\text{transmit}} = \frac{\text{bytes}}{\text{byte\_rate hữu ích}}$$</p>
 <p>$$\text{UART 8N1: } \text{bits} = 10 \times \text{bytes} \qquad \text{SPI: } 8\text{ clock/byte} \qquad \text{I2C: } 9\text{ clock/byte}$$</p>
 <p>$$\text{Tỷ lệ byte hữu ích} = \frac{\text{payload}}{\text{payload} + \text{header}}$$</p>
-<h3>5.3. Ví dụ giải theo bước</h3>
+<h3 id="5-3-vi-du-giai-theo-buoc">5.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>UART 8N1:</strong> <code>24 byte</code> ở <code>38 400 bit/s</code>:<ul><li>$\text{bits} = 24 \times 10 = 240$ bit → $t = 240 / 38400 = 0{,}00625\text{ s} = \mathbf{6{,}25\text{ ms}}$.</li></ul></li><li><strong>SPI:</strong> <code>24 byte</code> ở <code>1 MHz</code>:<ul><li>$\text{clocks} = 24 \times 8 = 192$ clock → $t = 192 / 10^6 = \mathbf{192\ \mu\text{s}}$. (Dù gửi và nhận đồng thời vẫn chỉ <code>192</code> clock!)</li></ul></li></ul>
-<h3>5.4. Tự luyện &amp; đáp số</h3>
+<h3 id="5-4-tu-luyen-dap-so">5.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> I2C gửi <code>1</code> byte địa chỉ + <code>1</code> byte chọn thanh ghi + <code>2</code> byte dữ liệu; mỗi byte có ACK. Ở <code>100 kHz</code>, tính thời gian SCL (chưa tính START/STOP).</li><li><strong>Đáp số:</strong> Tổng <code>4 byte</code> × <code>9 clock/byte</code> = <strong><code>36 clock</code></strong> → $t = 36 / 100\,000 = \mathbf{360\ \mu\text{s}}$.</li></ul>
-<h3>5.5. Bảng tổng hợp các điểm hay thi <em>(từ Đề A &amp; Đề B)</em> ★</h3>
+<h3 id="5-5-bang-tong-hop-cac-diem-hay-thi">5.5. Bảng tổng hợp các điểm hay thi <em>(từ Đề A &amp; Đề B)</em> ★</h3>
 <table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:left">Ý chốt cần nhớ</th><th style="text-align:center">Tham chiếu</th></tr></thead><tbody><tr><td style="text-align:left"><strong>SPI multi-slave</strong></td><td style="text-align:left"><code>3</code> chip dùng chung SCLK/MOSI, không dùng bộ giải mã → cần <strong><code>3</code> đường CS riêng</strong></td><td style="text-align:center">Đề A câu 9</td></tr><tr><td style="text-align:left"><strong>SPI mode</strong></td><td style="text-align:left">Lỗi sai cạnh lấy mẫu → kiểm tra cặp <strong><code>CPOL</code> (mức nghỉ clock) &amp; <code>CPHA</code> (cạnh lấy mẫu/đổi dữ liệu)</strong></td><td style="text-align:center">Đề A câu 15</td></tr><tr><td style="text-align:left"><strong>SPI full-duplex</strong></td><td style="text-align:left">Gửi &amp; nhận đồng thời <code>3 byte</code> mỗi chiều → <strong><code>24</code> xung clock</strong> (<code>3 × 8</code>)</td><td style="text-align:center">Đề B câu 10</td></tr><tr><td style="text-align:left"><strong>I2C trùng địa chỉ</strong></td><td style="text-align:left">Hai cảm biến cố định cùng địa chỉ → tách bằng <strong>bộ chuyển kênh I2C (I2C mux)</strong></td><td style="text-align:center">Đề A câu 10</td></tr><tr><td style="text-align:left"><strong>I2C bit thứ 9</strong></td><td style="text-align:left">Dùng cho bên nhận phản hồi <strong><code>ACK</code> hoặc <code>NACK</code></strong></td><td style="text-align:center">Đề B câu 11</td></tr><tr><td style="text-align:left"><strong>Chế độ truyền</strong></td><td style="text-align:left">Hai đầu luân phiên phát trên cùng kênh → <strong>bán song công (<em>half-duplex</em>)</strong></td><td style="text-align:center">Đề B câu 12</td></tr><tr><td style="text-align:left"><strong>Tốc độ <code>byte/s</code> vs <code>bit/s</code></strong></td><td style="text-align:left"><code>48 byte</code> ở <code>2400 byte/s</code> hữu ích → $48/2400 = \mathbf{20\text{ ms}}$ <em>(Cảnh báo: bảng giải thích gốc Đề A câu 11 ghi nhầm sang <code>bit/s</code>!)</em></td><td style="text-align:center">Đề A câu 11</td></tr><tr><td style="text-align:left"><strong>Tỷ lệ hữu ích (payload)</strong></td><td style="text-align:left"><code>36 byte</code> dữ liệu + <code>12 byte</code> tiêu đề = <code>48 byte</code> → $36/48 = \mathbf{75\%}$</td><td style="text-align:center">Đề B câu 15</td></tr><tr><td style="text-align:left"><strong>Đồng bộ khung (framing)</strong></td><td style="text-align:left">Nghe giữa luồng byte liên tục → dùng <strong>dấu đầu khung riêng có cơ chế thoát ký tự (<em>byte stuffing/escape</em>)</strong></td><td style="text-align:center">Đề B câu 13</td></tr><tr><td style="text-align:left"><strong>CRC</strong></td><td style="text-align:left">Phát hiện khung không vượt qua kiểm tra toàn vẹn; bản thân CRC <strong>không</strong> tự chỉ ra vị trí bit lỗi hay mã hóa dữ liệu</td><td style="text-align:center">Đề A câu 13</td></tr><tr><td style="text-align:left"><strong>Phân xử bus độc quyền</strong></td><td style="text-align:left">Bus phục vụ A (<code>12 µs</code>) rồi B (<code>9 µs</code>); B chờ ngay khi A bắt đầu → xong sau $12 + 9 = \mathbf{21\ \mu\text{s}}$</td><td style="text-align:center">Đề A câu 14</td></tr><tr><td style="text-align:left"><strong>DMA &amp; double buffering</strong></td><td style="text-align:left">DMA ghi 1 vùng, CPU xử lý vùng kia → <strong>dùng 2 vùng nhớ đổi vai</strong> khi hoàn tất</td><td style="text-align:center">Đề A câu 12</td></tr><tr><td style="text-align:left"><strong>Cache–DMA coherency</strong></td><td style="text-align:left">DMA vừa ghi xong vào RAM, cache cũ còn hợp lệ → <strong>vô hiệu hóa (<em>invalidate</em>) dòng cache cũ</strong> trước khi CPU đọc</td><td style="text-align:center">Đề B câu 14</td></tr></tbody></table>
 <hr />
-<h2>Chuyên đề 6. Máy trạng thái (FSM) và sự kiện (<code>CE224_On_tap.docx</code>, tr. 12–13)</h2>
-<h3>6.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-6-may-trang-thai-va-su-kien">Chuyên đề 6. Máy trạng thái (FSM) và sự kiện (<code>CE224_On_tap.docx</code>, tr. 12–13)</h2>
+<h3 id="6-1-y-tuong-cot-loi">6.1. Ý tưởng cốt lõi ★</h3>
 <ul><li>Một <strong>FSM</strong> ghi nhớ <strong>lịch sử cần thiết</strong>, không chỉ phụ thuộc mức đầu vào tức thời (ví dụ máy bán vé: chỉ in vé khi <em>đã trả tiền</em>, Đề A câu 16).</li><li>Mỗi cung chuyển trạng thái cần ghi rõ <strong>sự kiện / điều kiện kích hoạt</strong>.</li><li>Cần xác định rõ: <strong>(1)</strong> trạng thái ban đầu, <strong>(2)</strong> hành động khi vào/ở trạng thái, <strong>(3)</strong> quy tắc cho <strong>sự kiện không hợp lệ</strong> (không có cung → giữ nguyên hoặc theo quy ước), <strong>(4)</strong> ưu tiên nếu <strong>hai sự kiện đến cùng lúc</strong>.</li><li>Nút nhấn vật lý có dội (<em>bounce</em>) phải <strong>lọc dội / phát hiện cạnh</strong> trước khi phát sự kiện cho FSM.</li></ul>
 <figure><img src="../hinh/docx_cd06_fsm.png" alt="Sơ đồ máy trạng thái Chờ — Đang chạy — Hoàn tất" loading="lazy" /><figcaption>Sơ đồ máy trạng thái Chờ — Đang chạy — Hoàn tất</figcaption></figure>
 <p><em>Cách đọc hình:</em> Chỉ đi theo đúng <strong>1 trạng thái hiện tại</strong> tại mỗi thời điểm; kiểm tra xem sự kiện có cung đi ra từ trạng thái đó hay không.</p>
-<h3>6.2. Công thức</h3>
+<h3 id="6-2-cong-thuc">6.2. Công thức</h3>
 <p>$$\text{state}_{\text{next}} = \delta(\text{state},\ \text{event})$$</p>
-<h3>6.3. Ví dụ giải theo bước</h3>
+<h3 id="6-3-vi-du-giai-theo-buoc">6.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>Hệ thống:</strong> 3 trạng thái <code>Chờ → Đang chạy → Hoàn tất</code>.<ul><li>Từ <code>Chờ</code> nhận <code>Bắt đầu</code> → sang <code>Đang chạy</code>, <strong>bật đèn</strong>.</li><li>Đang ở <code>Đang chạy</code> mà nhận <code>Bắt đầu</code> lần nữa (không có cung) → <strong>giữ nguyên</strong> <code>Đang chạy</code>.</li><li>Nhận <code>Hết giờ</code> → sang <code>Hoàn tất</code>, <strong>đèn nháy</strong>.</li><li>Nhận <code>Xác nhận</code> → về <code>Chờ</code>, <strong>tắt đèn</strong>.</li></ul></li></ul>
-<h3>6.4. Tự luyện &amp; đáp số</h3>
+<h3 id="6-4-tu-luyen-dap-so">6.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Thêm cung <code>Hủy</code> từ <code>Đang chạy</code> về <code>Chờ</code>, <strong>ưu tiên hơn <code>Hết giờ</code></strong>. Sau <code>Bắt đầu</code>, cả <code>Hủy</code> và <code>Hết giờ</code> cùng đến — nêu trạng thái và đầu ra.</li><li><strong>Đáp số:</strong> <code>Chờ → Bắt đầu → Đang chạy</code>. Khi <code>Hủy</code> và <code>Hết giờ</code> cùng đến, <code>Hủy</code> được ưu tiên nên <strong>về <code>Chờ</code> và đèn tắt</strong>.</li></ul>
-<h3>6.5. Các bài toán vòng / hàng đợi kèm theo <em>(từ Đề A &amp; Đề B)</em> ★</h3>
+<h3 id="6-5-cac-bai-toan-vong-hang-doi-kem-theo">6.5. Các bài toán vòng / hàng đợi kèm theo <em>(từ Đề A &amp; Đề B)</em> ★</h3>
 <ul><li><strong>FSM vòng (Đề B câu 16):</strong> <code>X → Y → Z → X</code>. Bắt đầu ở <code>Y</code>, sau <code>5</code> xung: <code>Y(0) → Z(1) → X(2) → Y(3) → Z(4) → X(5)</code> → <strong><code>X</code></strong>. <em>(Mẹo: đánh số <code>X=0, Y=1, Z=2</code> → $(1 + 5) \bmod 3 = 0 \Rightarrow \mathbf{X}$.)</em></li><li><strong>Hàng đợi FIFO (Đề A câu 18):</strong> FIFO chứa <code>[P, Q, R]</code> (cũ → mới). Lấy ra <code>2</code> lần (<code>P</code>, <code>Q</code>) còn <code>[R]</code>. Thêm <code>S</code> → <code>[R, S]</code>. Phần tử tiếp theo được lấy là <strong><code>R</code></strong>.</li><li><strong>Bộ đệm vòng / ring buffer (Đề B câu 17):</strong> <code>8</code> ô đánh số <code>0–7</code>, chỉ số ghi đang là <code>6</code>. Sau <code>5</code> lần ghi: $(6 + 5) \bmod 8 = 11 \bmod 8 = \mathbf{3}$.</li></ul>
 <hr />
-<h2>Tóm tắt công thức Nhóm 2</h2>
+<h2 id="tom-tat-cong-thuc-nhom-2">Tóm tắt công thức Nhóm 2</h2>
 <table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th><th style="text-align:left">Lưu ý</th></tr></thead><tbody><tr><td style="text-align:left">Thời gian truyền bit</td><td style="text-align:left">$t = \text{bits\_on\_wire} / \text{bit\_rate}$</td><td style="text-align:left">UART 8N1 = <code>10</code>, SPI = <code>8</code>, I2C = <code>9</code> clock/byte</td></tr><tr><td style="text-align:left">Thời gian truyền <code>byte/s</code></td><td style="text-align:left">$t = \text{bytes} / \text{byte\_rate}$</td><td style="text-align:left">Đọc kỹ đơn vị <code>byte/s</code> vs <code>bit/s</code>!</td></tr><tr><td style="text-align:left">Tỷ lệ hữu ích (payload)</td><td style="text-align:left">$\text{payload} / (\text{payload} + \text{header})$</td><td style="text-align:left">Đổi ra <code>%</code></td></tr><tr><td style="text-align:left">Chỉ số bộ đệm vòng / FSM vòng</td><td style="text-align:left">$(idx + k) \bmod M$</td><td style="text-align:left">Kiểm tra đánh số từ <code>0</code></td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -343,6 +366,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

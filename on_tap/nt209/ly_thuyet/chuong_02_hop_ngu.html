@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,37 +300,37 @@
     </div>
   </nav>
   <main>
-<h1>Chương 2: Giới thiệu Hợp ngữ x86-64 (Assembly)</h1>
+<h1 id="chuong-2-gioi-thieu-hop-ngu-x86-64">Chương 2: Giới thiệu Hợp ngữ x86-64 (Assembly)</h1>
 <p><strong>Nguồn:</strong> <code>3- GioiThieuHopNgu.pdf</code> (46 trang — Thái Hùng Văn, <code>vanth@uit.edu.vn</code>). Có bổ sung bảng tổ hợp <code>movl</code> &amp; chế độ đánh địa chỉ <code>D(Rb,Ri,S)</code> từ <code>Tuan05-machine-exercise.pdf</code> (tr. 6–12) để tránh lặp lại ở Chương 3.</p>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Hiểu vai trò của hợp ngữ trong chuỗi biên dịch (<code>C/C++ → Assembly → Machine code → CPU</code>) và dịch ngược (<code>Binary → Disassembler → Assembly</code>) (<code>3-GHN</code>, tr. 3–8).</li><li>Phân biệt rõ 3 trụ cột độc lập: <strong>Syntax</strong> (cú pháp), <strong>ISA</strong> (kiến trúc tập lệnh) và <strong>OS/ABI</strong> (<code>3-GHN</code>, tr. 9–11).</li><li>Chuyển đổi qua lại giữa <strong>Intel syntax</strong> (IDA Pro, Ghidra, NASM) và <strong>AT&amp;T syntax</strong> (GCC, GDB, <code>objdump</code>) (<code>3-GHN</code>, tr. 12, 17, 27).</li><li>Nắm tập thanh ghi x86-64, quy tắc phân rã (<code>RAX/EAX/AX/AH/AL</code>) và <strong>zero-extension</strong> (<code>3-GHN</code>, tr. 13–16).</li><li>Đọc hiểu các lệnh cơ bản: <code>MOV</code>, <code>LEA</code>, <code>PUSH</code>/<code>POP</code>, <code>ADD</code>/<code>SUB</code>/<code>INC</code>/<code>DEC</code>, <code>AND</code>/<code>OR</code>/<code>XOR</code>/<code>SHL</code>/<code>SHR</code>/<code>SAR</code>, <code>CMP</code>/<code>TEST</code>, <code>Jcc</code>, <code>CALL</code>/<code>RET</code>, <code>SYSCALL</code> (<code>3-GHN</code>, tr. 18–28).</li><li>Nắm bố cục bộ nhớ tiến trình (<strong>Text/Data/BSS/Heap/Stack/Kernel</strong>), <strong>Calling Convention</strong> (<code>System V AMD64</code> vs <code>Microsoft x64</code>) và <strong>System Call</strong> (<code>Ring 3 → Ring 0</code>) (<code>3-GHN</code>, tr. 29–46).</li></ul>
 <hr />
-<h2>2. Kiến thức trọng tâm ★ (dễ thi)</h2>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm ★ (dễ thi)</h2>
 <p>Căn cứ từ <code>DeCuong</code> (<code>G2.1</code>, <code>G3.1</code>) và slide <code>3-GHN</code> / <code>Tuan05</code>:</p>
 <ol><li>★ <strong>Intel vs AT&amp;T syntax:</strong> đảo ngược thứ tự toán hạng (<code>dest, src</code> vs <code>src, dest</code>), tiền tố <code>%</code> và <code>$</code>, hậu tố kích thước <code>b/w/l/q</code>, truy cập bộ nhớ <code>[base+index*scale+disp]</code> vs <code>disp(base,index,scale)</code> (<code>3-GHN</code>, tr. 12, 17).</li><li>★ <strong>Phân biệt <code>MOV</code> vs <code>LEA</code>:</strong> <code>MOV</code> đọc bộ nhớ (dereference), <code>LEA</code> chỉ tính địa chỉ hiệu dụng và <strong>không sửa cờ <code>RFLAGS</code></strong> (<code>3-GHN</code>, tr. 19; <code>Tuan05</code>, tr. 10).</li><li>★ <strong>Chế độ đánh địa chỉ <code>D(Rb,Ri,S)</code></strong> = <code>Mem[Reg[Rb] + S*Reg[Ri] + D]</code> với <code>S ∈ {1, 2, 4, 8}</code> (<code>Tuan05</code>, tr. 9, 17).</li><li>★ <strong>Zero-extension khi ghi vào thanh ghi 32-bit</strong> (vd <code>mov eax, 0</code> hay <code>xor eax, eax</code> tự xóa 32 bit cao của <code>RAX</code>) (<code>3-GHN</code>, tr. 16, 22).</li><li>★ <strong>Quy tắc cấm memory-to-memory</strong> trong 1 lệnh <code>mov</code> (<code>3-GHN</code>, tr. 18; <code>Tuan05</code>, tr. 8).</li><li>★ <strong>System V AMD64 vs Windows x64:</strong> thứ tự thanh ghi truyền tham số và shadow space (<code>3-GHN</code>, tr. 33–34, 40).</li></ol>
 <hr />
-<h2>3. Cơ chế &amp; phương pháp</h2>
-<h3>3.1. Chuỗi biên dịch &amp; 3 trụ cột Assembly (<code>3-GHN</code>, tr. 5–11)</h3>
+<h2 id="3-co-che-phuong-phap">3. Cơ chế &amp; phương pháp</h2>
+<h3 id="3-1-chuoi-bien-dich-3-tru-cot-assembly">3.1. Chuỗi biên dịch &amp; 3 trụ cột Assembly (<code>3-GHN</code>, tr. 5–11)</h3>
 <ul><li><strong>Compiler</strong> (<code>gcc -S</code>) → file <code>.s</code> (Assembly); <strong>Assembler</strong> (<code>as</code>/<code>nasm</code>) → file <code>.o</code> (Machine code); <strong>Linker</strong> (<code>ld</code>) → file thực thi (ELF trên Linux, PE trên Windows). CPU <strong>chỉ thực thi machine code</strong>.</li><li><strong>3 trụ cột độc lập:</strong><ol><li><strong>Syntax:</strong> Intel/NASM/MASM vs AT&amp;T/GAS.</li><li><strong>ISA / Architecture:</strong> IA-32 (<code>x86-32</code>), <code>x86-64</code> (<code>AMD64</code>), <code>ARM64</code>, <code>RISC-V</code>.</li><li><strong>OS / ABI:</strong> Linux System V AMD64 vs Microsoft x64 (khác quy ước truyền tham số, syscall numbers và shadow space dù cùng ISA <code>x86-64</code>).</li></ol></li></ul>
-<h3>3.2. Bảng đối chiếu Intel Syntax vs AT&amp;T Syntax (<code>3-GHN</code>, tr. 12, 17, 27)</h3>
+<h3 id="3-2-bang-doi-chieu-intel-syntax-vs-at-t-syntax">3.2. Bảng đối chiếu Intel Syntax vs AT&amp;T Syntax (<code>3-GHN</code>, tr. 12, 17, 27)</h3>
 <table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Intel Syntax (IDA, Ghidra, NASM)</th><th style="text-align:left">AT&amp;T Syntax (GCC, GDB, <code>objdump</code>)</th></tr></thead><tbody><tr><td style="text-align:left">Thứ tự toán hạng</td><td style="text-align:left"><code>dest, src</code> (<code>mov eax, ebx</code>)</td><td style="text-align:left"><code>src, dest</code> (<code>movl %ebx, %eax</code>)</td></tr><tr><td style="text-align:left">Thanh ghi</td><td style="text-align:left">Không tiền tố (<code>rax</code>, <code>ebx</code>)</td><td style="text-align:left">Tiền tố <code>%</code> (<code>%rax</code>, <code>%ebx</code>)</td></tr><tr><td style="text-align:left">Hằng số (Immediate)</td><td style="text-align:left">Không tiền tố (<code>10</code>, <code>0x10</code>)</td><td style="text-align:left">Tiền tố <code>$</code> (<code>$10</code>, <code>$0x10</code>)</td></tr><tr><td style="text-align:left">Truy cập bộ nhớ</td><td style="text-align:left"><code>[base + index*scale + disp]</code></td><td style="text-align:left"><code>disp(base, index, scale)</code></td></tr><tr><td style="text-align:left">Kích thước dữ liệu</td><td style="text-align:left"><code>byte</code>, <code>word</code>, <code>dword</code>, <code>qword ptr</code></td><td style="text-align:left">Hậu tố: <code>b</code> (1B), <code>w</code> (2B), <code>l</code> (4B), <code>q</code> (8B)</td></tr></tbody></table>
-<h3>3.3. Tập thanh ghi x86-64 &amp; Zero-Extension (<code>3-GHN</code>, tr. 13–16)</h3>
+<h3 id="3-3-tap-thanh-ghi-x86-64-zero-extension">3.3. Tập thanh ghi x86-64 &amp; Zero-Extension (<code>3-GHN</code>, tr. 13–16)</h3>
 <figure><img src="../hinh/ch02_registers_hierarchy.png" alt="Phân rã thanh ghi RAX và 16 thanh ghi x86-64" loading="lazy" /><figcaption>Phân rã thanh ghi RAX và 16 thanh ghi x86-64</figcaption></figure>
 <p><em>Cách đọc hình:</em> Phần trên cho thấy các thanh ghi con chồng lấp nhau (<code>AL</code> là byte 0, <code>AH</code> là byte 1, <code>AX</code> là 2 byte thấp, <code>EAX</code> là 4 byte thấp). Ghi vào <code>EAX</code> tự động xóa sạch 32 bit cao của <code>RAX</code> (zero-extension), còn ghi vào <code>AX</code>/<code>AH</code>/<code>AL</code> <strong>không</strong> xóa các bit cao hơn. Phần dưới tóm tắt 16 thanh ghi đa dụng theo System V AMD64 ABI.</p>
 <p>Ngoài GPR còn có:</p>
 <ul><li><strong>Con trỏ lệnh:</strong> <code>RIP</code> / <code>EIP</code> (trỏ tới lệnh kế tiếp — mục tiêu của control-flow hijacking).</li><li><strong>Thanh ghi cờ:</strong> <code>RFLAGS</code> / <code>EFLAGS</code> (các cờ quan trọng <code>ZF</code>, <code>SF</code>, <code>CF</code>, <code>OF</code> — chi tiết ở Chương 3, mục 3.1).</li></ul>
-<h3>3.4. Chế độ đánh địa chỉ &amp; tổ hợp toán hạng (<code>Tuan05</code>, tr. 6–9; <code>3-GHN</code>, tr. 18)</h3>
+<h3 id="3-4-che-do-danh-dia-chi-to-hop-toan-hang">3.4. Chế độ đánh địa chỉ &amp; tổ hợp toán hạng (<code>Tuan05</code>, tr. 6–9; <code>3-GHN</code>, tr. 18)</h3>
 <ul><li><strong>3 loại toán hạng:</strong> Immediate (<code>$0x400</code>), Register (<code>%eax</code>), Memory (<code>0x100</code>, <code>(%eax)</code>).</li><li><strong>Dạng tổng quát AT&amp;T:</strong> <code>D(Rb, Ri, S)</code> $\leftrightarrow$ <code>Mem[Reg[Rb] + S * Reg[Ri] + D]</code>:<ul><li><code>D</code>: displacement (hằng số 1/2/4 byte).</li><li><code>Rb</code>: base register (bất kỳ GPR nào).</li><li><code>Ri</code>: index register (bất kỳ GPR nào, <strong>trừ <code>%rsp</code>/<code>%esp</code></strong>).</li><li><code>S</code>: scale factor $\in \{1, 2, 4, 8\}$ (khớp kích thước phần tử <code>char/short/int/long</code>).</li></ul></li><li><strong>Quy tắc vàng bộ nhớ:</strong> <code>mov</code> <strong>không</strong> cho phép cả <code>src</code> và <code>dest</code> đều là bộ nhớ. Muốn chép <code>mem1 ← mem2</code> phải qua thanh ghi trung gian.</li><li><strong>Kích thước phải khớp hậu tố</strong> trong AT&amp;T (vd <code>movl %eax, %bl</code> là <strong>lỗi</strong> vì <code>%eax</code> 4B còn <code>%bl</code> 1B).</li></ul>
-<h3>3.5. Nhóm lệnh cốt lõi (<code>3-GHN</code>, tr. 18–26; <code>Tuan05</code>, tr. 10–12)</h3>
+<h3 id="3-5-nhom-lenh-cot-loi">3.5. Nhóm lệnh cốt lõi (<code>3-GHN</code>, tr. 18–26; <code>Tuan05</code>, tr. 10–12)</h3>
 <table><thead><tr><th style="text-align:left">Nhóm</th><th style="text-align:left">Lệnh (AT&amp;T)</th><th style="text-align:left">Ý nghĩa / Lưu ý</th></tr></thead><tbody><tr><td style="text-align:left">Dữ liệu</td><td style="text-align:left"><code>movq src, dst</code></td><td style="text-align:left">Chép dữ liệu; có truy cập RAM nếu toán hạng là bộ nhớ</td></tr><tr><td style="text-align:left">Địa chỉ</td><td style="text-align:left"><code>leaq src, dst</code></td><td style="text-align:left">Tính địa chỉ hiệu dụng, <strong>không</strong> đọc RAM, <strong>không</strong> đổi cờ <code>RFLAGS</code>; hay dùng tính <code>a + k*b + d</code></td></tr><tr><td style="text-align:left">Stack</td><td style="text-align:left"><code>pushq src</code> / <code>popq dst</code></td><td style="text-align:left"><code>push</code>: <code>RSP -= 8; [RSP] = src</code>. <code>pop</code>: <code>dst = [RSP]; RSP += 8</code> (IA32: ±4 byte)</td></tr><tr><td style="text-align:left">Số học 2 toán hạng</td><td style="text-align:left"><code>add</code>, <code>sub</code>, <code>imul</code></td><td style="text-align:left"><code>dst = dst op src</code> (cẩn thận <code>subl %ebx, %eax</code> là <code>eax = eax - ebx</code>!)</td></tr><tr><td style="text-align:left">Số học 1 toán hạng</td><td style="text-align:left"><code>inc</code>, <code>dec</code>, <code>neg</code>, <code>not</code></td><td style="text-align:left"><code>inc</code>/<code>dec</code> <strong>không</strong> sửa cờ <code>CF</code></td></tr><tr><td style="text-align:left">Bitwise &amp; dịch</td><td style="text-align:left"><code>and</code>, <code>or</code>, <code>xor</code>, <code>shl</code>/<code>sal</code>, <code>shr</code>, <code>sar</code></td><td style="text-align:left"><code>shr</code>: dịch phải luận lý (chèn <code>0</code>); <code>sar</code>: dịch phải số học (giữ bit dấu). <strong><code>xor eax, eax</code></strong> ngắn hơn (2B vs 5B) và không chứa byte <code>0x00</code></td></tr><tr><td style="text-align:left">So sánh</td><td style="text-align:left"><code>cmp</code> / <code>test</code></td><td style="text-align:left"><code>cmp s2, s1</code> tính <code>s1 - s2</code>; <code>test s2, s1</code> tính <code>s1 &amp; s2</code> (chi tiết xem Chương 3)</td></tr><tr><td style="text-align:left">Điều khiển</td><td style="text-align:left"><code>jmp</code>, <code>jX</code>, <code>call</code>, <code>ret</code></td><td style="text-align:left"><code>call</code>: push <code>RIP</code> kế tiếp &amp; nhảy; <code>ret</code>: pop vào <code>RIP</code> (chi tiết xem Chương 4)</td></tr></tbody></table>
-<h3>3.6. Bố cục bộ nhớ tiến trình &amp; System Call (<code>3-GHN</code>, tr. 30–40)</h3>
+<h3 id="3-6-bo-cuc-bo-nho-tien-trinh-system-call">3.6. Bố cục bộ nhớ tiến trình &amp; System Call (<code>3-GHN</code>, tr. 30–40)</h3>
 <ul><li><strong>Thứ tự từ địa chỉ thấp → cao:</strong> <code>Text/Code [R-X]</code> → <code>Data [RW-]</code> → <code>BSS [RW-]</code> → <code>Heap [RW-]</code> (mọc lên) … <code>Stack [RW-]</code> (mọc xuống) → <code>Kernel Space [Ring 0]</code>.</li><li><strong>DEP/NX bit:</strong> ngăn vùng có quyền ghi (<code>W</code>) đồng thời có quyền thực thi (<code>X</code>) để chống chạy shellcode trên Stack/Heap.</li><li><strong>Buffer Overflow (<code>3-GHN</code>, tr. 32):</strong> ghi tràn mảng cục bộ <code>buf</code> đè lên <code>Saved RBP</code> và <code>Return Address</code>; khi <code>ret</code> chạy, CPU nạp địa chỉ bị đè vào <code>RIP</code> → chiếm quyền điều khiển.</li><li><strong>System Call (<code>3-GHN</code>, tr. 36–40):</strong> khác <strong>function call</strong> (chỉ trong User Space), <code>syscall</code> chuyển đặc quyền từ <strong>Ring 3 → Ring 0</strong>.<ul><li><strong>Linux x86-64 (<code>syscall</code>):</strong> <code>RAX</code> = số hiệu (<code>write = 1</code>, <code>execve = 59</code>, <code>exit = 60</code>), tham số: <code>RDI, RSI, RDX, ...</code>.</li><li><strong>Linux x86-32 (<code>int 0x80</code>):</strong> <code>EAX</code> = số hiệu (<code>write = 4</code>, <code>exit = 1</code>), tham số: <code>EBX, ECX, EDX</code>.</li><li><strong>Calling Convention x86-64:</strong> xem bảng so sánh chi tiết Linux System V AMD64 vs Windows x64 (<code>3-GHN</code>, tr. 34, 40) và đối chiếu IA32 vs x86-64 ở <strong>Chương 5, mục 3.1</strong>.</li></ul></li></ul>
 <hr />
-<h2>4. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 1: Đọc chế độ đánh địa chỉ (<code>Tuan05</code>, tr. 17, Bài tập 1)</h3>
+<h2 id="4-vi-du-giai-tung-buoc">4. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-1-doc-che-do-danh-dia-chi">Ví dụ 1: Đọc chế độ đánh địa chỉ (<code>Tuan05</code>, tr. 17, Bài tập 1)</h3>
 <p>Cho <code>%eax = 0x100</code>, <code>%ecx = 0x1</code>, <code>%edx = 0x3</code>. Bộ nhớ: <code>[0x100]=0xFF</code>, <code>[0x104]=0xAB</code>, <code>[0x108]=0x13</code>, <code>[0x10C]=0x11</code>.</p>
 <table><thead><tr><th style="text-align:left">Lệnh <code>movl X, %ebx</code></th><th style="text-align:left">Địa chỉ hiệu dụng</th><th style="text-align:left">Giá trị nạp vào <code>%ebx</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>%eax</code></td><td style="text-align:left">(thanh ghi)</td><td style="text-align:left"><code>0x100</code></td></tr><tr><td style="text-align:left"><code>$0x108</code></td><td style="text-align:left">(hằng số)</td><td style="text-align:left"><code>0x108</code></td></tr><tr><td style="text-align:left"><code>0x104</code></td><td style="text-align:left"><code>0x104</code></td><td style="text-align:left"><code>0xAB</code></td></tr><tr><td style="text-align:left"><code>(%eax)</code></td><td style="text-align:left"><code>0x100</code></td><td style="text-align:left"><code>0xFF</code></td></tr><tr><td style="text-align:left"><code>9(%eax, %edx)</code></td><td style="text-align:left"><code>0x100 + 0x3 + 9 = 0x10C</code></td><td style="text-align:left"><code>0x11</code></td></tr></tbody></table>
-<h3>Ví dụ 2: Vòng lặp tính tổng <code>10 + 9 + … + 1</code> (<code>3-GHN</code>, tr. 28)</h3>
+<h3 id="vi-du-2-vong-lap-tinh-tong-10-9-1">Ví dụ 2: Vòng lặp tính tổng <code>10 + 9 + … + 1</code> (<code>3-GHN</code>, tr. 28)</h3>
 <pre><code class="language-asm">; AT&amp;T syntax (x86-64)
 xorl %eax, %eax      ; %eax = 0 (biến sum), xóa 32 bit cao của %rax
 movl $10, %ecx       ; %ecx = 10 (biến đếm i)
@@ -316,7 +339,7 @@ loop_start:
   decl %ecx          ; %ecx -= 1 (cập nhật cờ ZF)
   jnz loop_start     ; nếu %ecx != 0 (ZF == 0) thì lặp tiếp</code></pre>
 <ul><li>Vòng 1: <code>eax = 0+10 = 10</code>, <code>ecx = 9</code> (<code>ZF=0</code>) → lặp.</li><li>…</li><li>Vòng 10: <code>eax = 54+1 = 55</code>, <code>ecx = 0</code> (<code>ZF=1</code>) → thoát. Kết quả: <strong><code>%eax = 55</code></strong>.</li></ul>
-<h3>Ví dụ 3: So sánh biên dịch <code>mul12(int x)</code> (<code>Tuan05</code>, tr. 10) với <code>gcc -O1</code> (15.2.0)</h3>
+<h3 id="vi-du-3-so-sanh-bien-dich-mul12-voi-gcc-o1">Ví dụ 3: So sánh biên dịch <code>mul12(int x)</code> (<code>Tuan05</code>, tr. 10) với <code>gcc -O1</code> (15.2.0)</h3>
 <pre><code class="language-asm"># Slide (IA32):
 leal (%eax,%eax,2), %eax   # t = x + 2*x = 3*x
 sall $2, %eax              # t &lt;&lt;= 2 = 12*x
@@ -328,10 +351,10 @@ sall $2, %eax              # t &lt;&lt;= 2 = 12*x
 11bc: c3             ret                       # trả về 84 với x=7</code></pre>
 <p><em>Ghi chú khác biệt:</em> <code>gcc 15.2.0</code> sinh thêm <code>endbr64</code> (bảo vệ nhánh gián tiếp), <code>objdump</code> bỏ hậu tố <code>l</code>, và trên x86-64 tham số <code>x</code> nằm ở <code>%rdi</code> thay vì <code>%eax</code>.</p>
 <hr />
-<h2>5. Lỗi hay nhầm</h2>
+<h2 id="5-loi-hay-nham">5. Lỗi hay nhầm</h2>
 <ul><li><strong>Ngược thứ tự phép trừ/so sánh AT&amp;T vs Intel:</strong> <code>subl %ebx, %eax</code> tính <code>%eax - %ebx</code>, ngược với Intel <code>sub eax, ebx</code>.</li><li><strong>Quên dấu <code>$</code> trước hằng số trong AT&amp;T:</strong> <code>movl 0x104, %ebx</code> là đọc <strong>giá trị tại địa chỉ</strong> <code>0x104</code>, không phải gán hằng số <code>0x104</code>.</li><li><strong>Nhầm <code>lea</code> có đọc RAM:</strong> <code>leaq 8(%rbx), %rax</code> chỉ tính <code>%rbx + 8</code>, ngay cả khi <code>%rbx = 0</code> cũng <strong>không</strong> gây segfault.</li><li><strong>Lệnh <code>mov</code> trong slide <code>Tuan05</code> tr. 7:</strong> trong 5 lệnh <code>movl %eax,%ebx</code>, <code>movb $123,%bl</code>, <code>movl %eax,%bl</code>, <code>movb $3,(%ecx)</code>, <code>mov (%eax),%bl</code> thì <strong><code>movl %eax, %bl</code> KHÔNG hợp lệ</strong> do lệch kích thước (4B vs 1B); 4 lệnh còn lại hợp lệ.</li><li><strong>Lỗi <code>sall %ecx, %eax</code> (<code>Tuan05</code>, tr. 27 Bonus):</strong> trên x86, số bit dịch động bắt buộc nằm ở thanh ghi <strong>8-bit <code>%cl</code></strong> (byte thấp của <code>%ecx</code>), nên đúng phải là <strong><code>sall %cl, %eax</code></strong> và <strong><code>sarl %cl, %eax</code></strong>. Hàm C tương ứng: <code>return (x &gt;&gt; n) &amp; 1;</code> (trích bit thứ <code>n</code> của <code>x</code>).</li></ul>
 <hr />
-<h2>6. Tóm tắt công thức / lệnh</h2>
+<h2 id="6-tom-tat-cong-thuc-lenh">6. Tóm tắt công thức / lệnh</h2>
 <ul><li>Địa chỉ bộ nhớ AT&amp;T: <code>D(Rb, Ri, S)</code> = <code>Rb + S*Ri + D</code> (<code>S ∈ {1,2,4,8}</code>, <code>Ri ≠ %rsp/%esp</code>).</li><li>Intel ↔ AT&amp;T: <code>op dst, src</code> ↔ <code>op{b,w,l,q} src, dst</code>.</li><li>Linux x86-64 Syscall: <code>RAX = ID</code> (<code>write=1</code>, <code>execve=59</code>, <code>exit=60</code>), args: <code>RDI, RSI, RDX</code>.</li><li>Linux x86-32 Syscall: <code>EAX = ID</code> (<code>write=4</code>, <code>exit=1</code>), args: <code>EBX, ECX, EDX</code>, lệnh <code>int 0x80</code>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -364,6 +387,33 @@ sall $2, %eax              # t &lt;&lt;= 2 = 12*x
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

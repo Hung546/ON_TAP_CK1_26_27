@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Parallel Quicksort (Sắp xếp nhanh song song dùng Filter Partition)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="parallel-quicksort">Parallel Quicksort (Sắp xếp nhanh song song dùng Filter Partition)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Cho mảng <code>A</code> gồm $n$ phần tử, sắp xếp <code>A</code> theo thứ tự tăng dần. <strong>Đầu vào:</strong> <code>(A, n)</code>. <strong>Đầu ra:</strong> mảng đã sắp xếp. <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join (dựa trên <code>filter/partition</code> song song).</p>
 <ul><li><strong>[Ý1] Khung chia để trị giữ nguyên như bản tuần tự:</strong> Chọn một phần tử chốt (<em>pivot</em> <code>p</code>), phân hoạch (<em>partition</em>) mảng <code>A</code> thành hai phần: <code>L</code> (gồm các phần tử <code>&lt; p</code>) và <code>R</code> (gồm các phần tử <code>&gt; p</code>, tách riêng phần <code>= p</code>). Sau đó gọi đệ quy <strong>song song</strong> trên <code>L</code> và <code>R</code>.</li><li><strong>[Ý2] Song song hóa bước <code>partition</code> bằng <code>filter</code>:</strong> Bản tuần tự dùng hai con trỏ <code>i, j</code> chạy ngược chiều và hoán đổi <code>swap</code> tuần tự ($\Theta(n)$ depth). Bản song song thay thế hoàn toàn bằng thuật toán <strong>Parallel Filter / Partition</strong> (dựa trên <code>scan</code>, xem <code>parallel_filter.md</code>), cho phép tách cả hai phía <code>&lt; p</code> và <code>&gt; p</code> chỉ với <strong>1 lần <code>scan</code></strong>, đạt Work $\Theta(n)$ và Depth $\Theta(\log n)$.</li><li><strong>[Ý3] Khác biệt với bản tuần tự về bộ nhớ:</strong> Quicksort tuần tự là <em>in-place</em> nên nhanh nhờ cache locality. Bản song song dùng <code>filter</code> cần mảng phụ <code>B</code> để ghi song song không race (không <em>in-place</em>), đổi lại đạt độ song song rất cao $\Theta(n / \log n)$.</li><li><strong>[Ý4] Vai trò của pivot:</strong> Nếu chọn pivot tốt (cân bằng hoặc chọn ngẫu nhiên), độ sâu cây đệ quy là $O(\log n)$ kỳ vọng (hoặc w.h.p.), cho tổng Work $O(n \log n)$ và Depth $O(\log^2 n)$ kỳ vọng. Nếu chọn pivot xấu nhất (như luôn lấy phần tử đầu trên mảng đã sắp), Depth thoái hóa về $O(n \log n)$ và Work về $O(n^2)$.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L4.pptx</code> (s11–12, s16, s19–21), <code>L5.pptx</code> (s2).</em></p>
 <p><em>(Slide <code>L4.pptx</code> trình bày ý tưởng khung đệ quy ở s16 và mã giả <code>filter</code> ở s19; dưới đây ghép thành hàm <code>ParallelQuicksort</code> hoàn chỉnh theo đúng quy ước <code>filter</code> của slide.)</em></p>
 <pre><code class="language-text">1. ParallelQuicksort(A, n) {
@@ -302,7 +325,7 @@
 16. }</code></pre>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2–3</td><td style="text-align:center">[Ý1], [Ý4]</td><td style="text-align:left">Base case; chọn pivot <code>p</code> quyết định độ cân bằng cây đệ quy.</td></tr><tr><td style="text-align:left">dòng 4–5</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> gắn cờ <code>1</code> nếu <code>A[i] &lt; p</code>, ngược lại <code>0</code>.</td></tr><tr><td style="text-align:left">dòng 6–7</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> 1 lần <code>scan(flag)</code> cho biết cả vị trí nhóm trái và tổng <code>m</code>.</td></tr><tr><td style="text-align:left">dòng 8–11</td><td style="text-align:center">[Ý2], [Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> ghi đồng thời nhóm <code>&lt; p</code> và <code>≥ p</code> vào mảng <code>B</code> (race-free).</td></tr><tr><td style="text-align:left">dòng 12–15</td><td style="text-align:center">[Ý1]</td><td style="text-align:left"><strong>Chạy song song (Fork–Join):</strong> sắp xếp đồng thời hai đoạn con trái/phải độc lập.</td></tr></tbody></table>
 <p><em>(Ghi chú: Trong mã giả dòng 14 giả sử <code>p</code> được đặt đúng tại <code>B[m+1]</code> như khi lọc riêng <code>=</code> pivot; nếu có nhiều phần tử trùng <code>p</code> thì cần tách 3 nhóm <code>&lt; p</code>, <code>= p</code>, <code>&gt; p</code>.)</em></p>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <p>Trong trường hợp <strong>phân hoạch cân bằng</strong> (hoặc <strong>kỳ vọng</strong> khi chọn pivot ngẫu nhiên, khớp <code>L5.pptx</code> s2):</p>
 <ul><li><strong>Chi phí mỗi tầng <code>partition</code> (<code>filter</code>):</strong></li></ul>
 <p>$$W_{\text{part}}(n) = \Theta(n), \qquad D_{\text{part}}(n) = \Theta(\log n)$$</p>
@@ -313,7 +336,7 @@
 <p>$$D(n) = \max\big(D(n/2), D(n/2)\big) + \Theta(\log n) = D(n/2) + \Theta(\log n)$$ Áp dụng <strong>Master Theorem</strong>: $a = 1, b = 2 \Rightarrow \log_2 1 = 0$, $f(n) = \Theta(\log n) = \Theta(n^0 \log^1 n)$ ($k = 1$) $\Rightarrow$ <strong>Trường hợp 2:</strong></p>
 <p>$$D(n) = \Theta(\log^{k+1} n) = \Theta(\log^2 n)$$</p>
 <ul><li><strong>Parallelism ($W/D$):</strong> $\dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li><li><strong>So với bản tuần tự:</strong> <strong>Work-efficient</strong> ($O(n \log n)$ kỳ vọng), giảm depth từ $O(n \log n)$ xuống $O(\log^2 n)$ kỳ vọng (hoặc w.h.p. khi chọn pivot ngẫu nhiên).</li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Sắp xếp mảng <code>A = [6, 2, 9, 4, 1, 3, 5, 8, 7, 0]</code> (dữ liệu từ <code>L4.pptx</code> s19–21, minh họa chọn pivot phần tử đầu trừ nhánh phải chọn <code>8</code> để cân bằng dễ nhìn):</p>
 <ol><li><strong>Tầng 0 (<code>n=10</code>, pivot <code>p = 6</code>, dòng 4–11, [Ý2]):</strong><ul><li><code>flag = [0, 1, 0, 1, 1, 1, 1, 0, 0, 1]</code></li><li><code>scan1 = [0, 1, 1, 2, 3, 4, 5, 5, 5, 6]</code>, <code>m = 6</code></li><li>Tách thành: trái <code>[2, 4, 1, 3, 5, 0]</code>, pivot <code>[6]</code>, phải <code>[9, 8, 7]</code>.</li></ul></li><li><strong>Tầng 1 (dòng 12–14, chạy SONG SONG, [Ý1]):</strong><ul><li>Nhánh trái <code>[2, 4, 1, 3, 5, 0]</code> với <code>p = 2</code> → <code>[1, 0]</code>, <code>[2]</code>, <code>[4, 3, 5]</code>.</li><li>Nhánh phải <code>[9, 8, 7]</code> với <code>p = 8</code> → <code>[7]</code>, <code>[8]</code>, <code>[9]</code> (tất cả đều chạm base case <code>n=1</code>).</li></ul></li><li><strong>Tầng 2 (song song):</strong><ul><li><code>[1, 0]</code> với <code>p = 1</code> → <code>[0]</code>, <code>[1]</code>.</li><li><code>[4, 3, 5]</code> với <code>p = 4</code> → <code>[3]</code>, <code>[4]</code>, <code>[5]</code>.</li></ul></li><li><strong>Kết quả cuối cùng:</strong> <strong><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></strong>.</li></ol>
 <figure><img src="../hinh/parallel_quicksort.png" alt="Cây đệ quy Parallel Quicksort dùng Filter Partition" loading="lazy" /><figcaption>Cây đệ quy Parallel Quicksort dùng Filter Partition</figcaption></figure>
@@ -349,6 +372,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

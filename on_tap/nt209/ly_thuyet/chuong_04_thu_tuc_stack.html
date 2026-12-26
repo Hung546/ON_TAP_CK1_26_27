@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,22 +300,22 @@
     </div>
   </nav>
   <main>
-<h1>Chương 4: Thủ tục (Procedures) &amp; Stack Frame IA32 (32-bit)</h1>
+<h1 id="chuong-4-thu-tuc-stack-frame-ia32">Chương 4: Thủ tục (Procedures) &amp; Stack Frame IA32 (32-bit)</h1>
 <p><strong>Nguồn:</strong> <code>Tuan06-machine-procedure.pdf</code> (55 trang — ThS. Đỗ Thị Thu Hiền, <code>hiendtt@uit.edu.vn</code>). <strong>Cú pháp slide:</strong> <strong>AT&amp;T syntax</strong>, <strong>IA32 (32-bit)</strong>. (Phần đối chiếu chi tiết sang x86-64 nằm ở <strong>Chương 5</strong> để tránh lặp.)</p>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Hiểu 3 nhiệm vụ của cơ chế gọi hàm mức máy: <strong>chuyển luồng</strong>, <strong>truyền dữ liệu</strong>, <strong>quản lý bộ nhớ cục bộ</strong> (<code>Tuan06</code>, tr. 3–4).</li><li>Thành thạo thao tác <strong>Stack IA32</strong> (<code>pushl</code>, <code>popl</code>, <code>%esp</code>) và cơ chế <strong><code>call</code> / <code>ret</code></strong> với <code>%eip</code> (<code>Tuan06</code>, tr. 6–15).</li><li>Dựng và đọc chính xác <strong>Stack Frame IA32</strong> (<code>Set Up / Prologue</code>, <code>Body</code>, <code>Finish / Epilogue</code>, lệnh <code>leave</code>) (<code>Tuan06</code>, tr. 17–36).</li><li>Xác định vị trí <strong>tham số</strong> (<code>%ebp + 8, +12, …</code>), <strong>địa chỉ trả về</strong> (<code>%ebp + 4</code>), <strong><code>Saved %ebp</code></strong> (<code>%ebp</code>) và <strong>biến cục bộ</strong> (<code>%ebp - 4, -8, …</code>) (<code>Tuan06</code>, tr. 38–47, 52–53).</li><li>Phân biệt quy ước lưu thanh ghi <strong>Caller-saved</strong> (<code>%eax, %edx, %ecx</code>) và <strong>Callee-saved</strong> (<code>%ebx, %esi, %edi</code>) (<code>Tuan06</code>, tr. 49–51).</li></ul>
 <hr />
-<h2>2. Kiến thức trọng tâm ★ (dễ thi)</h2>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm ★ (dễ thi)</h2>
 <p>Căn cứ <code>DeCuong</code> (<code>G2.1</code>, <code>G3.1</code>, Buổi 7 &amp; ôn tập giữa kỳ) và bài tập <code>Tuan06</code>:</p>
 <ol><li>★ <strong>Cơ chế <code>call</code> / <code>ret</code>:</strong> <code>call</code> đẩy <strong>return address (4B)</strong> vào stack và nhảy; <code>ret</code> pop 4B từ đỉnh stack vào <code>%eip</code> (<code>Tuan06</code>, tr. 13–15).</li><li>★ <strong>Địa chỉ tham số &amp; biến cục bộ theo <code>%ebp</code>:</strong> tham số thứ $n$ ở <code>%ebp + 4*(n+1)</code>; biến cục bộ ở <code>%ebp - 4, -8, …</code> (<code>Tuan06</code>, tr. 38, 52–53).</li><li>★ <strong>Trace giá trị <code>%esp</code>, <code>%ebp</code> và vẽ stack frame</strong> qua từng bước setup/finish (<code>Tuan06</code>, tr. 9, 34–35, 42–45).</li><li>★ <strong>Lệnh <code>leave</code></strong> tương đương <code>movl %ebp, %esp</code> rồi <code>popl %ebp</code> (<code>Tuan06</code>, tr. 36).</li><li>★ <strong>Caller-saved vs Callee-saved</strong> trên IA32 (<code>Tuan06</code>, tr. 50–51).</li></ol>
 <hr />
-<h2>3. Cơ chế &amp; phương pháp</h2>
-<h3>3.1. Stack IA32 &amp; thao tác <code>pushl</code> / <code>popl</code> (<code>Tuan06</code>, tr. 6–9)</h3>
+<h2 id="3-co-che-phuong-phap">3. Cơ chế &amp; phương pháp</h2>
+<h3 id="3-1-stack-ia32-thao-tac-pushl-popl">3.1. Stack IA32 &amp; thao tác <code>pushl</code> / <code>popl</code> (<code>Tuan06</code>, tr. 6–9)</h3>
 <ul><li>Stack hoạt động theo nguyên tắc <strong>LIFO</strong> (Last In, First Out) và phát triển <strong>từ địa chỉ cao xuống địa chỉ thấp</strong>.</li><li><strong><code>%esp</code></strong> (Stack Pointer) luôn trỏ vào <strong>đỉnh stack</strong> (địa chỉ thấp nhất hiện đang sử dụng).</li><li><strong><code>pushl Src</code>:</strong> <code>%esp = %esp - 4</code>; rồi ghi <code>Src</code> vào <code>Mem[%esp]</code>.</li><li><strong><code>popl Dest</code>:</strong> đọc <code>Dest = Mem[%esp]</code>; rồi <code>%esp = %esp + 4</code>.</li><li><em>(Xem sơ đồ bộ nhớ tổng thể Text/Data/BSS/Heap/Stack ở Chương 2, mục 3.6.)</em></li></ul>
-<h3>3.2. Chuyển luồng <code>call</code> / <code>ret</code> (<code>Tuan06</code>, tr. 12–15)</h3>
+<h3 id="3-2-chuyen-luong-call-ret">3.2. Chuyển luồng <code>call</code> / <code>ret</code> (<code>Tuan06</code>, tr. 12–15)</h3>
 <table><thead><tr><th style="text-align:left">Lệnh</th><th style="text-align:left">Tác động tương đương</th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left"><code>call label</code></td><td style="text-align:left"><code>pushl %eip_next</code> ; <code>jmp label</code></td><td style="text-align:left"><code>return address</code> = địa chỉ lệnh <strong>ngay sau</strong> lệnh <code>call</code> (vd <code>0x8048553</code>)</td></tr><tr><td style="text-align:left"><code>ret</code></td><td style="text-align:left"><code>popl %eip</code></td><td style="text-align:left">Nhảy về địa chỉ vừa lấy khỏi đỉnh stack</td></tr></tbody></table>
 <ul><li>Với chuỗi gọi hàm lồng nhau hoặc đệ quy (<code>yoo → who → amI → amI → …</code>, <code>Tuan06</code>, tr. 18–26), mỗi lần gọi tạo thêm <strong>một stack frame</strong> mới phía dưới (địa chỉ thấp hơn); khi return, các frame được thu hồi đúng theo thứ tự ngược lại.</li></ul>
-<h3>3.3. Cấu trúc Stack Frame IA32 (Prologue → Body → Epilogue) (<code>Tuan06</code>, tr. 34–38)</h3>
+<h3 id="3-3-cau-truc-stack-frame-ia32">3.3. Cấu trúc Stack Frame IA32 (Prologue → Body → Epilogue) (<code>Tuan06</code>, tr. 34–38)</h3>
 <figure><img src="../hinh/ch04_ia32_stack_frame.png" alt="Stack Frame IA32 minh họa gọi func(5, 6)" loading="lazy" /><figcaption>Stack Frame IA32 minh họa gọi func(5, 6)</figcaption></figure>
 <p><em>Cách đọc hình:</em> Địa chỉ tăng dần từ dưới lên trên. Trước <code>call</code>, caller (<code>main</code>) đẩy tham số ngược thứ tự (<code>y=6</code> rồi <code>x=5</code>). Lệnh <code>call func</code> đẩy Return Address (4B) vào <code>%ebp+4</code>. Sau <code>pushl %ebp; movl %esp, %ebp</code>, <code>%ebp</code> trở thành mốc cố định: tham số ở offset <strong>dương</strong> (<code>+8</code>, <code>+12</code>…), biến cục bộ ở offset <strong>âm</strong> (<code>-4</code>, <code>-8</code>…).</p>
 <ul><li><strong>Set Up (Prologue):</strong></li></ul>
@@ -301,11 +324,11 @@
   pushl %ebx         # (tùy chọn) lưu các thanh ghi callee-saved nếu hàm dùng
   subl  $N, %esp     # Cấp phát N byte cho biến cục bộ / tham số gọi hàm con</code></pre>
 <ul><li><strong>Truy xuất chuẩn:</strong><ul><li>Tham số 1: <code>8(%ebp)</code>; tham số 2: <code>12(%ebp)</code>; tham số thứ $n$: <strong><code>4*(n+1)(%ebp)</code></strong>.</li><li>Giá trị trả về (số nguyên / con trỏ): thanh ghi <strong><code>%eax</code></strong>.</li></ul></li><li><strong>Finish (Epilogue):</strong><ul><li>Cách 1 (khi có lưu callee-saved như <code>swap</code>): <code>addl $N, %esp</code> → <code>popl %ebx</code> → <code>popl %ebp</code> → <code>ret</code>.</li><li>Cách 2 (dùng <code>leave</code>): <code>leave</code> ($\equiv$ <code>movl %ebp, %esp; popl %ebp</code>) → <code>ret</code>.</li></ul></li><li><strong>Dọn tham số:</strong> theo quy ước cdecl (<code>Tuan06</code>, tr. 39), sau <code>call func</code>, <strong>caller</strong> dọn stack bằng <code>addl $8, %esp</code>.</li></ul>
-<h3>3.4. Quy ước lưu thanh ghi IA32 (<code>Tuan06</code>, tr. 49–51)</h3>
+<h3 id="3-4-quy-uoc-luu-thanh-ghi-ia32">3.4. Quy ước lưu thanh ghi IA32 (<code>Tuan06</code>, tr. 49–51)</h3>
 <table><thead><tr><th style="text-align:left">Phân loại</th><th style="text-align:left">Thanh ghi IA32</th><th style="text-align:left">Trách nhiệm</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Caller-saved</strong></td><td style="text-align:left"><code>%eax</code>, <code>%edx</code>, <code>%ecx</code></td><td style="text-align:left">Callee được quyền ghi đè tự do; nếu caller còn cần giá trị cũ sau <code>call</code> thì <strong>caller phải tự lưu</strong> trước khi gọi (<code>%eax</code> đồng thời giữ giá trị trả về)</td></tr><tr><td style="text-align:left"><strong>Callee-saved</strong></td><td style="text-align:left"><code>%ebx</code>, <code>%esi</code>, <code>%edi</code></td><td style="text-align:left">Nếu callee muốn dùng thì <strong>callee phải <code>push</code> lưu trước và <code>pop</code> khôi phục</strong> trước khi <code>ret</code></td></tr><tr><td style="text-align:left"><strong>Special (Callee)</strong></td><td style="text-align:left"><code>%esp</code>, <code>%ebp</code></td><td style="text-align:left">Callee phải khôi phục về đúng giá trị ban đầu khi thoát hàm</td></tr></tbody></table>
 <hr />
-<h2>4. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 1: <code>swap(&amp;course1, &amp;course2)</code> (<code>Tuan06</code>, tr. 40–45)</h3>
+<h2 id="4-vi-du-giai-tung-buoc">4. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-1-swap">Ví dụ 1: <code>swap(&amp;course1, &amp;course2)</code> (<code>Tuan06</code>, tr. 40–45)</h3>
 <pre><code class="language-c">void swap(int *xp, int *yp) {
     int t0 = *xp; int t1 = *yp; *xp = t1; *yp = t0;
 }</code></pre>
@@ -324,7 +347,7 @@
   popl  %ebp            # khôi phục %ebp = 0x11C; %esp = 0x104
   ret                   # pop RtnAddr vào %eip; %esp = 0x108</code></pre>
 <p><em>Lưu ý đối chiếu:</em> Ví dụ <code>swap</code> trên slide dùng <code>-m32</code>. Máy hiện tại không có <code>gcc -m32</code> multilib; phiên bản 64-bit <code>swap_l</code> đã kiểm chứng thực tế bằng <code>gcc -O1</code> tại <strong>Chương 5, mục 4.1</strong>.</p>
-<h3>Ví dụ 2: Bài tập gọi hàm 1 (<code>Tuan06</code>, tr. 55)</h3>
+<h3 id="vi-du-2-bai-tap-goi-ham-1">Ví dụ 2: Bài tập gọi hàm 1 (<code>Tuan06</code>, tr. 55)</h3>
 <pre><code class="language-asm">main: ... subl $16,%esp
   movl $1, -4(%ebp)     # local1 = 1
   movl $2, -8(%ebp)     # local2 = 2
@@ -336,13 +359,13 @@
   movl %eax, -12(%ebp)  # local3 = giá trị trả về</code></pre>
 <p>Trong <code>function</code>:</p>
 <ul><li><code>8(%ebp)</code> là tham số 1 (<code>x = 2</code>); <code>12(%ebp)</code> là tham số 2 (<code>y = 1</code>).</li><li><code>-4(%ebp)</code> là <code>a = 10</code>; tính <code>%edx = a + x = 10 + 2 = 12</code>; <code>%eax = y * %edx = 1 * 12 = 12</code>.</li><li>Kết quả <code>function(x, y) = (x + 10) * y</code>, với <code>(2, 1)</code> trả về <strong><code>12</code></strong>.</li></ul>
-<h3>Ví dụ 3: <code>func(5, 6)</code> (<code>Tuan06</code>, tr. 4, 39, 53)</h3>
+<h3 id="vi-du-3-func">Ví dụ 3: <code>func(5, 6)</code> (<code>Tuan06</code>, tr. 4, 39, 53)</h3>
 <ul><li><code>main</code> đẩy <code>$6</code> rồi <code>$5</code>, gọi <code>func</code>.</li><li><code>func</code> tính <code>sum = x + y = 11</code>, đặt vào <code>%eax</code>, <code>leave</code>, <code>ret</code>.</li><li>Kết quả chạy thực tế <code>func_add(5, 6)</code> bằng <code>gcc</code>: <strong><code>11</code></strong>.</li></ul>
 <hr />
-<h2>5. Lỗi hay nhầm</h2>
+<h2 id="5-loi-hay-nham">5. Lỗi hay nhầm</h2>
 <ul><li><strong>Nhầm thứ tự tham số khi đẩy stack:</strong> <code>pushl $6; pushl $5</code> nghĩa là tham số <strong>thứ 1 là <code>5</code></strong> (<code>8(%ebp)</code>), tham số <strong>thứ 2 là <code>6</code></strong> (<code>12(%ebp)</code>), <strong>không</strong> phải ngược lại.</li><li><strong>Nhầm vị trí tham số 1 là <code>%ebp + 4</code>:</strong> <code>%ebp + 4</code> là <strong>Return Address</strong>! Tham số 1 luôn bắt đầu từ <strong><code>%ebp + 8</code></strong>.</li><li><strong>Nhầm <code>pop</code> thứ tự:</strong> trong epilogue, phải <code>popl %ebx</code> <strong>trước</strong> <code>popl %ebp</code> (đúng ngược thứ tự với <code>pushl %ebp; pushl %ebx</code> ở prologue).</li><li><strong>Quên <code>push/pop</code> thanh ghi callee-saved (<code>%ebx, %esi, %edi</code>):</strong> làm hỏng biến của caller sau khi <code>ret</code>.</li></ul>
 <hr />
-<h2>6. Tóm tắt công thức / lệnh</h2>
+<h2 id="6-tom-tat-cong-thuc-lenh">6. Tóm tắt công thức / lệnh</h2>
 <ul><li><code>pushl Src</code>: <code>esp -= 4; [esp] = Src</code> | <code>popl Dest</code>: <code>Dest = [esp]; esp += 4</code>.</li><li><code>call label</code>: <code>pushl next_eip; jmp label</code> | <code>ret</code>: <code>popl eip</code>.</li><li><code>leave</code>: <code>movl %ebp, %esp; popl %ebp</code>.</li><li>Offset so với <code>%ebp</code> (IA32):<ul><li>Tham số $n$: <code>%ebp + 4*(n + 1)</code> (<code>n = 1 → +8</code>, <code>n = 2 → +12</code>).</li><li>Return address: <code>%ebp + 4</code> | Old <code>%ebp</code>: <code>%ebp</code> | Biến cục bộ: <code>%ebp - 4, -8, …</code>.</li></ul></li><li>Caller-saved: <code>%eax, %edx, %ecx</code> | Callee-saved: <code>%ebx, %esi, %edi</code> | Return value: <code>%eax</code>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -375,6 +398,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

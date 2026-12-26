@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,29 +300,29 @@
     </div>
   </nav>
   <main>
-<h1>Chương 4: Phân tích mạch khuếch đại dùng BJT (tín hiệu nhỏ AC)</h1>
+<h1 id="chuong-4-phan-tich-mach-khuech-dai-dung-bjt">Chương 4: Phân tích mạch khuếch đại dùng BJT (tín hiệu nhỏ AC)</h1>
 <blockquote><p><strong>Nguồn slide:</strong> <code>Buồi 04. Chương 04 - Transistor tt.pdf</code> (15 trang; tên chương trong slide: <em>Chương 4 — Phân tích các mạch khuếch đại</em>), kết hợp mô hình tương đương AC đã trình bày ở <code>Buồi 03. Chương 03 - Transistor.pdf</code> tr. 75, 81–97. <strong>Đối chiếu đề thi:</strong> Có câu hỏi về ảnh hưởng của tụ bypass $C_E$ trong mạch CE và thay đổi $R_E$ trong mạch CC ở <code>Buổi 07 -TestGK.pdf</code> (câu 14, 15).</p></blockquote>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Chuyển đổi từ mạch khuếch đại BJT thực tế sang mạch tương đương tín hiệu nhỏ AC (mô hình $r_e$).</li><li>Tính các thông số tín hiệu nhỏ: độ lợi điện áp $A_v$, độ lợi dòng điện $A_i$, độ lợi công suất $A_p$, trở kháng vào $Z_i$ ($R_{in}$) và trở kháng ra $Z_o$ ($R_{out}$) cho mạch <strong>CE</strong> và <strong>CC</strong>.</li><li>Đánh giá vai trò của tụ liên lạc ($C_1, C_2$) và tụ thoát cực phát ($C_E$).</li></ul>
-<h2>2. Kiến thức trọng tâm</h2>
-<h3>2.1. Quy tắc vẽ mạch tương đương xoay chiều (AC) (<code>Buồi 03</code> tr. 81–87)</h3>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm</h2>
+<h3 id="2-1-quy-tac-ve-mach-tuong-duong-xoay-chieu">2.1. Quy tắc vẽ mạch tương đương xoay chiều (AC) (<code>Buồi 03</code> tr. 81–87)</h3>
 <p>Để phân tích tín hiệu nhỏ AC quanh điểm tĩnh $Q$ (đã tính theo Chương 3):</p>
 <ol><li><strong>Nối tắt</strong> tất cả nguồn áp một chiều ($V_{CC} \to \text{GND}$).</li><li><strong>Nối tắt</strong> các tụ liên lạc ($C_1, C_2$) và tụ bypass ($C_E$) ở dải tần giữa.</li><li>Thay BJT bằng <strong>mô hình tương đương $r_e$</strong> (điện trở động mối nối B–E):</li></ol>
 <p>$$r_e = \frac{26\,\text{mV}}{I_{E(\text{DC})}} \approx \frac{26\,\text{mV}}{I_{C(\text{DC})}} \quad (\Omega)$$ <em>(Tương đương với mô hình thông số $h$: $h_{ie} = \beta r_e$, $h_{fe} = \beta$, $h_{ib} = r_e$, $h_{fb} = -\alpha \approx -1$ — <code>Buồi 03</code> tr. 87.)</em></p>
 <ol><li>Các thông số cần xác định:</li></ol>
 <p>$$A_v = \frac{v_o}{v_i}, \qquad A_i = \frac{i_o}{i_i} = -A_v \frac{Z_i}{R_C}, \qquad A_p = |A_v \cdot A_i|, \qquad Z_i = \frac{v_i}{i_i}, \qquad Z_o = \left.\frac{v_o}{i_o}\right|_{v_i = 0}$$</p>
-<h3>2.2. ★ Mạch khuếch đại CE (Common Emitter) (<code>Buồi 03</code> tr. 88–96; <code>Buồi 04</code> tr. 4–9)</h3>
+<h3 id="2-2-mach-khuech-dai-ce">2.2. ★ Mạch khuếch đại CE (Common Emitter) (<code>Buồi 03</code> tr. 88–96; <code>Buồi 04</code> tr. 4–9)</h3>
 <figure><img src="../hinh/ch04_bjt_ce_ac.png" alt="Mạch tương đương AC mô hình re của mạch khuếch đại CE" loading="lazy" /><figcaption>Mạch tương đương AC mô hình re của mạch khuếch đại CE</figcaption></figure>
 <p><em>Hình 4.1: Mạch tương đương xoay chiều (mô hình $r_e$) của tầng khuếch đại CE. Với mạch phân cực cầu chia áp, thay $R_B$ bằng $R_1 \parallel R_2$. Nếu có tụ bypass $C_E$ mắc song song $R_E$ thì nhánh $R_E$ bị nối tắt xuống mass.</em></p>
 <table><thead><tr><th style="text-align:left">Thông số</th><th style="text-align:center"><strong>Không có tụ $C_E$</strong> (còn $R_E$ trên AC)</th><th style="text-align:center"><strong>Có tụ bypass $C_E$</strong> (ngắn mạch $R_E$ trên AC)</th></tr></thead><tbody><tr><td style="text-align:left">Trở kháng vào nhìn vào cực B ($Z_b$)</td><td style="text-align:center">$\beta(r_e + R_E) \approx \beta R_E$</td><td style="text-align:center">$\beta r_e$</td></tr><tr><td style="text-align:left">Trở kháng vào toàn mạch ($Z_i$)</td><td style="text-align:center">$R_B \parallel Z_b$ (hoặc $R_1 \parallel R_2 \parallel Z_b$)</td><td style="text-align:center">$R_B \parallel \beta r_e$</td></tr><tr><td style="text-align:left">Độ lợi áp ($A_v$)</td><td style="text-align:center">$-\dfrac{R_C}{r_e + R_E} \approx -\dfrac{R_C}{R_E}$</td><td style="text-align:center">$-\dfrac{R_C}{r_e}$ <strong>(rất lớn!)</strong></td></tr><tr><td style="text-align:left">Trở kháng ra ($Z_o$)</td><td style="text-align:center">$R_C$</td><td style="text-align:center">$R_C$</td></tr><tr><td style="text-align:left">Độ lợi dòng ($A_i$)</td><td style="text-align:center">$-A_v \dfrac{Z_i}{R_C}$</td><td style="text-align:center">$-A_v \dfrac{Z_i}{R_C}$</td></tr></tbody></table>
 <ul><li><strong>★ Đặc trưng (dễ hỏi trắc nghiệm):</strong> Dấu âm ($-$) trong $A_v$ biểu thị ngõ ra <strong>ngược pha $180^\circ$</strong> với ngõ vào. Nếu <strong>bỏ tụ $C_E$</strong>, điện trở $R_E$ xuất hiện ở mẫu số của $A_v$ nên <strong>$|A_v|$ giảm mạnh</strong> nhưng $Z_i$ tăng và mạch ổn định hơn (<code>TestGK</code> câu 14).</li><li><strong>Tóm tắt slide (<code>Buồi 04</code> tr. 9):</strong> Mạch CE có <strong>độ lợi áp cao</strong> và <strong>độ lợi dòng cao</strong>.</li></ul>
-<h3>2.3. Mạch khuếch đại CC (Common Collector / Emitter Follower) (<code>Buồi 04</code> tr. 10–12)</h3>
+<h3 id="2-3-mach-khuech-dai-cc">2.3. Mạch khuếch đại CC (Common Collector / Emitter Follower) (<code>Buồi 04</code> tr. 10–12)</h3>
 <p>Tín hiệu vào ở cực Base, lấy ra ở cực Emitter (không có $R_C$ trên đường tín hiệu AC, cực Collector nối mass AC):</p>
 <ul><li><strong>Độ lợi áp:</strong> $A_v = \dfrac{R_E}{r_e + R_E} \approx 1$ (cùng pha, không đảo). <em>(Nếu tăng $R_E$ lên nhiều lần, $A_v$ tăng nhẹ tiến gần 1 — <code>TestGK</code> câu 15.)</em></li><li><strong>Trở kháng vào:</strong> $Z_i = R_B \parallel \beta(r_e + R_E)$ <strong>(rất lớn)</strong>.</li><li><strong>Trở kháng ra:</strong> $Z_o \approx R_E \parallel r_e$ <strong>(rất nhỏ)</strong>.</li><li><strong>Tóm tắt slide (<code>Buồi 04</code> tr. 12):</strong> Độ lợi áp $\approx 1$, trở kháng vào lớn, độ lợi dòng cao → chuyên dùng làm <strong>mạch đệm phối hợp trở kháng (buffer)</strong>.</li></ul>
-<h3>2.4. Bảng so sánh nhanh CE – CC – CB</h3>
+<h3 id="2-4-bang-so-sanh-nhanh-ce-cc-cb">2.4. Bảng so sánh nhanh CE – CC – CB</h3>
 <table><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:center">CE (phát chung)</th><th style="text-align:center">CC (thu chung)</th><th style="text-align:center">CB (nền chung)</th></tr></thead><tbody><tr><td style="text-align:left">Độ lợi áp $A_v$</td><td style="text-align:center">Lớn (đảo pha)</td><td style="text-align:center">$\approx 1$ (cùng pha)</td><td style="text-align:center">Lớn (cùng pha)</td></tr><tr><td style="text-align:left">Độ lợi dòng $A_i$</td><td style="text-align:center">Lớn</td><td style="text-align:center">Lớn</td><td style="text-align:center">$\approx 1$</td></tr><tr><td style="text-align:left">Trở kháng vào $Z_i$</td><td style="text-align:center">Trung bình</td><td style="text-align:center"><strong>Rất lớn</strong></td><td style="text-align:center">Nhỏ</td></tr><tr><td style="text-align:left">Trở kháng ra $Z_o$</td><td style="text-align:center">Trung bình ($\approx R_C$)</td><td style="text-align:center"><strong>Rất nhỏ</strong></td><td style="text-align:center">Lớn</td></tr></tbody></table>
-<h2>3. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 4.1 — Phân tích AC mạch khuếch đại CE (tiếp nối Chương 3, Hình 3.2)</h3>
+<h2 id="3-vi-du-giai-tung-buoc">3. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-4-1-phan-tich-ac-mach-khuech-dai-ce">Ví dụ 4.1 — Phân tích AC mạch khuếch đại CE (tiếp nối Chương 3, Hình 3.2)</h3>
 <p>Từ kết quả phân tích DC ở Chương 3 (Ví dụ 3.2, Thevenin): $R_{TH} = R_1 \parallel R_2 = 3.59\,\text{k}\Omega$, $I_C = 4.804\,\text{mA}$, $\beta = 100$, $R_C = 1.0\,\text{k}\Omega$, $R_E = 560\,\Omega$.</p>
 <ul><li><strong>Bước 1 (Tính $r_e$):</strong></li></ul>
 <p>$$r_e = \frac{26\,\text{mV}}{I_C} = \frac{26}{4.804} \approx 5.41\,\Omega$$</p>
@@ -311,9 +334,9 @@
 <p>$$A_v = -\frac{R_C}{r_e} = -\frac{1000}{5.41} \approx -184.8$$</p>
 <p>$$Z_b = \beta r_e = 100 \times 5.41 = 541\,\Omega \implies Z_i = 3.59\,\text{k}\Omega \parallel 541\,\Omega \approx 470.3\,\Omega$$</p>
 <p><em>(Nhận xét: Gắn thêm $C_E$ làm độ lợi áp $|A_v|$ tăng hơn 100 lần nhưng kéo trở kháng vào $Z_i$ giảm mạnh.)</em></p>
-<h2>4. Lỗi hay nhầm</h2>
+<h2 id="4-loi-hay-nham">4. Lỗi hay nhầm</h2>
 <ul><li><strong>Dùng $I_C$ tính bằng A trong công thức $r_e = \dfrac{26\,\text{mV}}{I_C}$:</strong> Nhớ đơn vị: $26\,\text{mV}$ chia cho <strong>mA</strong> ra trực tiếp <strong>$\Omega$</strong>.</li><li><strong>Nhầm $R_C$ song song $R_L$:</strong> Khi có tải ngoài $R_L$ ghép qua tụ $C_2$, phải thay $R_C$ trong công thức $A_v$ bằng $r_c = R_C \parallel R_L$.</li><li><strong>Quên tính lại $Z_i = R_1 \parallel R_2 \parallel Z_b$:</strong> Chỉ ghi $Z_b$ mà bỏ qua hai điện trở phân cực $R_1, R_2$.</li></ul>
-<h2>5. Tóm tắt công thức</h2>
+<h2 id="5-tom-tat-cong-thuc">5. Tóm tắt công thức</h2>
 <table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th><th style="text-align:left">Đơn vị</th></tr></thead><tbody><tr><td style="text-align:left">Điện trở động emitter</td><td style="text-align:left">$r_e = \dfrac{26\,\text{mV}}{I_{E(\text{DC})}} \approx \dfrac{26\,\text{mV}}{I_{C(\text{DC})}}$</td><td style="text-align:left">$\Omega$</td></tr><tr><td style="text-align:left">CE (có $C_E$)</td><td style="text-align:left">$A_v = -\dfrac{R_C}{r_e}$, $Z_i = R_B \parallel \beta r_e$, $Z_o = R_C$</td><td style="text-align:left">—, $\Omega$, $\Omega$</td></tr><tr><td style="text-align:left">CE (không $C_E$)</td><td style="text-align:left">$A_v = -\dfrac{R_C}{r_e + R_E}$, $Z_i = R_B \parallel \beta(r_e + R_E)$, $Z_o = R_C$</td><td style="text-align:left">—, $\Omega$, $\Omega$</td></tr><tr><td style="text-align:left">CC</td><td style="text-align:left">$A_v \approx \dfrac{R_E}{r_e + R_E} \approx 1$, $Z_i = R_B \parallel \beta(r_e + R_E)$</td><td style="text-align:left">—, $\Omega$</td></tr><tr><td style="text-align:left">Độ lợi dòng / công suất</td><td style="text-align:left">$A_i = -A_v \dfrac{Z_i}{R_C}$, $A_p = |A_v \cdot A_i|$</td><td style="text-align:left">—</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -346,6 +369,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

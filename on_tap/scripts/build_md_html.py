@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path("/home/hung/UIT/CK1/on_tap")
@@ -192,6 +193,29 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }}
     h3 {{ font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }}
     h4 {{ font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }}
+    h1, h2, h3, h4, h5, h6 {{ scroll-margin-top: 76px; }}
+    .jump-highlight {{
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }}
+    .jump-highlight-block {{
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }}
+    @keyframes jumpGlow {{
+      0%   {{ background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }}
+      22%  {{ background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }}
+      100% {{ background-color: transparent; box-shadow: none; }}
+    }}
+    @keyframes jumpBlockGlow {{
+      0%   {{ background-color: rgba(59, 130, 246, 0.20); }}
+      25%  {{ background-color: rgba(59, 130, 246, 0.14); }}
+      100% {{ background-color: transparent; }}
+    }}
     a {{ color: var(--accent); }}
     hr {{ border: 0; border-top: 1px solid var(--border); margin: 24px 0; }}
     blockquote {{
@@ -320,6 +344,33 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){{ if (e.target === lb) closeLb(); }});
       document.addEventListener('keydown', function(e){{ if (e.key === 'Escape') closeLb(); }});
+      function highlightHash(){{
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){{
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        }});
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){{
+          el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {{
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }}
+        }}, 60);
+      }}
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     }})();
   </script>
 </body>
@@ -554,11 +605,21 @@ def parse_list(lines: list[str], start: int) -> tuple[str, int]:
     return f"<{tag}>{''.join(items_html)}</{tag}>", i
 
 
-def md_to_html(md_text: str) -> str:
+def slugify(text: str) -> str:
+    t = re.sub(r"[`*_]", "", text)
+    t = re.sub(r"\(.*?\)", "", t)
+    t = t.replace("đ", "d").replace("Đ", "D")
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode("ascii")
+    t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
+    return t or "sec"
+
+
+def md_to_html(md_text: str, _seen_ids: dict[str, int] | None = None) -> str:
     lines = md_text.replace("\r\n", "\n").split("\n")
     out: list[str] = []
     i = 0
     n = len(lines)
+    seen_ids = _seen_ids if _seen_ids is not None else {}
 
     while i < n:
         line = lines[i]
@@ -600,11 +661,16 @@ def md_to_html(md_text: str) -> str:
             i += 1
             continue
 
-        # Heading
+        # Heading with deterministic unique anchor id
         m_h = re.match(r"^(#{1,6})\s+(.+)$", stripped)
         if m_h:
             lvl = len(m_h.group(1))
-            out.append(f"<h{lvl}>{render_inline(m_h.group(2).strip())}</h{lvl}>")
+            raw_title = m_h.group(2).strip()
+            base_id = slugify(raw_title)
+            cnt = seen_ids.get(base_id, 0)
+            seen_ids[base_id] = cnt + 1
+            hid = base_id if cnt == 0 else f"{base_id}-{cnt + 1}"
+            out.append(f'<h{lvl} id="{hid}">{render_inline(raw_title)}</h{lvl}>')
             i += 1
             continue
 
@@ -614,7 +680,7 @@ def md_to_html(md_text: str) -> str:
             while i < n and lines[i].strip().startswith(">"):
                 bq_lines.append(re.sub(r"^\s*>\s?", "", lines[i]))
                 i += 1
-            out.append(f"<blockquote>{md_to_html(chr(10).join(bq_lines))}</blockquote>")
+            out.append(f"<blockquote>{md_to_html(chr(10).join(bq_lines), seen_ids)}</blockquote>")
             continue
 
         # Table

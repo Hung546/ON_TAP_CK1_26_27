@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Prefix Sum / Scan (Tổng tiền tố song song)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="prefix-sum-scan">Prefix Sum / Scan (Tổng tiền tố song song)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Cho mảng <code>A</code> gồm $n$ phần tử và phép toán hai ngôi kết hợp <code>+</code>, tính mảng tổng tiền tố <code>B</code> (bản <em>inclusive scan</em>) sao cho $B[i] = \sum_{j=0}^{i} A[j]$ với mọi $0 \le i &lt; n$. <em>(Bản </em>exclusive scan<em> dịch phải 1 vị trí với <code>B[0] = 0</code>.)</em> <strong>Đầu vào:</strong> <code>(A, n)</code>. <strong>Đầu ra:</strong> mảng <code>B</code> kích thước $n$. <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join.</p>
 <ul><li><strong>[Ý1] Khối xây dựng nền tảng:</strong> Prefix sum là công cụ trung tâm trong thiết kế giải thuật song song (dùng trong <code>flatten</code>, <code>filter/pack</code>, <code>quicksort</code>...), vì giúp tính song song vị trí đích của các phần tử mà không cần biến đếm chung gây race.</li><li><strong>[Ý2] Cách 1 — Chia để trị hai pha (<code>scan_r</code> dùng cây <code>reduce</code>):</strong><ul><li><em>Pha 1 (Up-sweep / <code>reduce</code>):</em> Lưu toàn bộ tổng cây con của mảng <code>A</code> vào một cây nhị phân <code>reduce</code> (tổng của nửa trái là <code>leftSum</code>).</li><li><em>Pha 2 (Down-sweep / <code>scan_r</code>):</em> Duyệt từ gốc xuống lá truyền tham số <code>offset</code> = tổng tất cả phần tử nằm <strong>bên trái</strong> đoạn <code>[s, t)</code>. Gọi đệ quy <strong>song song</strong> cho con trái với <code>offset</code> giữ nguyên, và con phải với <code>offset + leftSum</code>. Tại lá (<code>s == t - 1</code>), gán <code>B[s] = offset + A[s]</code>.</li></ul></li><li><strong>[Ý3] Cách 2 — Giảm kích thước bài toán (<code>PrefixSum</code> co–giãn):</strong><ul><li><em>Co (Contract):</em> Cộng song song từng cặp phần tử liền kề <code>B[i] = In[2i] + In[2i+1]</code> để tạo mảng kích thước $n/2$.</li><li><em>Đệ quy:</em> Tính prefix sum <code>C</code> của mảng <code>B</code> ($n/2$ phần tử). Lúc này <code>C[k]</code> đã bằng tổng tiền tố tại chỉ số <strong>lẻ</strong> <code>2k + 1</code> của mảng gốc (theo 0-indexed).</li><li><em>Giãn (Expand):</em> Khôi phục song song mảng <code>Out</code> từ <code>C</code>: <code>Out[0] = In[0]</code>; tại chỉ số lẻ <code>i</code>, chép thẳng <code>C[i/2]</code>; tại chỉ số chẵn <code>i ≥ 2</code>, lấy <code>C[i/2 - 1] + In[i]</code>.</li></ul></li><li><strong>[Ý4] So với bản tuần tự:</strong> Tuần tự tốn $W = \Theta(n), D = \Theta(n)$ vì <code>B[i] = B[i-1] + A[i]</code> phụ thuộc nối tiếp. Cả hai thuật toán song song đều đạt $W = \Theta(n)$ (<strong>work-efficient</strong>) và $D = \Theta(\log n)$.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L2.pptx</code> (s9–10, s12–14, s25–26).</em></p>
 <p><strong>Cách 1 — Chia để trị <code>scan</code> / <code>scan_r</code> (mã giả theo slide <code>L2.pptx</code> s9, s25):</strong></p>
 <pre><code class="language-text">1. Function scan(A, B) {
@@ -313,15 +336,15 @@
 11. }</code></pre>
 <p><em>(Ghi chú: Slide <code>L2.pptx</code> s13 viết đảo điều kiện lẻ/chẵn so với 0-indexed và s26 có lỗi đánh máy nhỏ <code>n[2i]</code> thay vì <code>In[2i]</code>. Bản s26 đã đúng logic 0-indexed sau khi sửa typo <code>n[2i]</code> → <code>In[2i]</code>.)</em></p>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">Cách 1, dòng 2</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Pha 1: dựng cây <code>reduce</code> lưu tổng các đoạn con (cung cấp <code>leftSum</code>).</td></tr><tr><td style="text-align:left">Cách 1, dòng 3 &amp; 6–10</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Pha 2: truyền <code>offset</code> ban đầu = 0; tới lá thì <code>B[s] = offset + A[s]</code>.</td></tr><tr><td style="text-align:left">Cách 1, dòng 12–14</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> con trái giữ <code>offset</code>, con phải nhận <code>offset + leftSum</code>.</td></tr><tr><td style="text-align:left">Cách 2, dòng 2</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Trường hợp cơ sở: $n = 1$ gán <code>Out[0] = In[0]</code>.</td></tr><tr><td style="text-align:left">Cách 2, dòng 3–4</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> gom cặp giảm kích thước từ $n$ xuống $n/2$.</td></tr><tr><td style="text-align:left">Cách 2, dòng 5</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Đệ quy giải prefix sum trên mảng <code>B</code> kích thước $n/2$.</td></tr><tr><td style="text-align:left">Cách 2, dòng 6–10</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> giãn kết quả <code>C</code> ra <code>Out</code> (mỗi <code>i</code> ghi vào 1 ô độc lập).</td></tr></tbody></table>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <ul><li><strong>Cách 1 (Chia để trị <code>scan</code>):</strong><ul><li>Pha 1 (<code>reduce</code>): $W_1(n) = \Theta(n)$, $D_1(n) = \Theta(\log n)$.</li><li>Pha 2 (<code>scan_r</code>):<ul><li>Work: $W_2(n) = 2W_2(n/2) + \Theta(1) \Rightarrow a=2, b=2, \log_b a = 1, f(n)=\Theta(1)$ (Master Theorem Case 1) $\Rightarrow W_2(n) = \Theta(n)$.</li><li>Depth: $D_2(n) = D_2(n/2) + \Theta(1) \Rightarrow a=1, b=2, \log_b a = 0, f(n)=\Theta(1)$ (Master Theorem Case 2, $k=0$) $\Rightarrow D_2(n) = \Theta(\log n)$.</li></ul></li><li>Tổng: $W(n) = W_1(n) + W_2(n) = \Theta(n)$, $D(n) = D_1(n) + D_2(n) = \Theta(\log n)$.</li></ul></li><li><strong>Cách 2 (Giảm kích thước <code>PrefixSum</code>):</strong><ul><li>Work: $W(n) = W(n/2) + \Theta(n)$ (vòng co $n/2$ phép cộng + vòng giãn $n/2$ phép cộng). Master Theorem: $a=1, b=2, \log_b a = 0, f(n)=\Theta(n)$ (Case 3, điều kiện chính quy $n/2 \le cn$ với $c=1/2$) $\Rightarrow W(n) = \Theta(n)$.</li><li>Depth: $D(n) = D(n/2) + \Theta(1)$ (trong mô hình N-ary forking, mỗi <code>para_for</code> có depth $\Theta(1)$). Master Theorem Case 2 ($k=0$) $\Rightarrow D(n) = \Theta(\log n)$. <em>(Trong mô hình <strong>binary forking</strong>, mỗi <code>para_for</code> có depth $\Theta(\log n) \Rightarrow D(n) = D(n/2) + \Theta(\log n) = \Theta(\log^2 n)$.)</em></li></ul></li><li><strong>Parallelism &amp; so sánh tuần tự:</strong><ul><li>$\text{Parallelism} = \dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$ (N-ary fork).</li><li>Đạt <strong>work-efficient</strong> như bản tuần tự ($\Theta(n)$), nhưng rút ngắn depth từ $\Theta(n)$ xuống $\Theta(\log n)$.</li></ul></li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Cho mảng <code>A = [1, 2, 3, 4, 5, 6, 7, 8]</code> ($n = 8$, ví dụ từ <code>L2.pptx</code> s9–10, s12–13).</p>
-<h3>Minh họa Cách 1 (<code>scan_r</code>)</h3>
+<h3 id="minh-hoa-cach-1">Minh họa Cách 1 (<code>scan_r</code>)</h3>
 <ol><li><strong>Pha 1 (dòng 2, [Ý2]):</strong> Dựng cây <code>reduce</code>: mức lá <code>[1,2,3,4,5,6,7,8]</code>, mức cặp <code>[3,7,11,15]</code>, mức giữa <code>[10,26]</code>, gốc <code>36</code>.</li><li><strong>Pha 2 (dòng 6–14, [Ý2]):</strong><ul><li>Gốc <code>[0,8)</code> nhận <code>offset = 0</code> → fork <code>[0,4)</code> với <code>off = 0</code> và <code>[4,8)</code> với <code>off = 0 + 10 = 10</code>.</li><li>Hai nút giữa fork song song xuống 4 cặp với <code>off = [0, 3, 10, 21]</code>.</li><li>Bốn cặp fork song song xuống 8 lá với <code>off = [0, 1, 3, 6, 10, 15, 21, 28]</code>.</li><li>Tại mỗi lá (dòng 8): <code>B[s] = off + A[s]</code> → <strong><code>B = [1, 3, 6, 10, 15, 21, 28, 36]</code></strong>.</li></ul></li></ol>
 <figure><img src="../hinh/prefix_sum_dc.png" alt="Prefix Sum bằng chia để trị scan_r trên mảng 8 phần tử" loading="lazy" /><figcaption>Prefix Sum bằng chia để trị scan_r trên mảng 8 phần tử</figcaption></figure>
 <p><em>Cách đọc hình: mũi tên xanh truyền <code>offset</code> giữ nguyên sang con trái; mũi tên đỏ cộng thêm <code>leftSum</code> sang con phải; đáy cùng là kết quả <code>B[s] = off + A[s]</code>.</em></p>
-<h3>Minh họa Cách 2 (<code>PrefixSum</code> co–giãn)</h3>
+<h3 id="minh-hoa-cach-2">Minh họa Cách 2 (<code>PrefixSum</code> co–giãn)</h3>
 <ol><li><strong>Pha co (dòng 3–4, [Ý3]):</strong> <code>In = [1,2,3,4,5,6,7,8]</code> → <code>B = [3, 7, 11, 15]</code> → <code>B&#x27; = [10, 26]</code> → <code>B&#x27;&#x27; = [36]</code>.</li><li><strong>Trường hợp cơ sở (dòng 2, [Ý3]):</strong> <code>C&#x27;&#x27; = [36]</code>.</li><li><strong>Pha giãn (dòng 6–10, [Ý3]):</strong><ul><li><code>C&#x27; = [10, 10+26] = [10, 36]</code>.</li><li><code>C = [3, 10, 10+11, 36] = [3, 10, 21, 36]</code>.</li><li><code>Out</code>: <code>Out[0]=1</code>, <code>Out[1]=C[0]=3</code>, <code>Out[2]=C[0]+In[2]=6</code>, <code>Out[3]=C[1]=10</code>, <code>Out[4]=C[1]+In[4]=15</code>, <code>Out[5]=C[2]=21</code>, <code>Out[6]=C[2]+In[6]=28</code>, <code>Out[7]=C[3]=36</code>.</li><li>Kết quả: <strong><code>Out = [1, 3, 6, 10, 15, 21, 28, 36]</code></strong>.</li></ul></li></ol>
 <figure><img src="../hinh/prefix_sum_shrink.png" alt="Prefix Sum bằng phương pháp co-giãn trên mảng 8 phần tử" loading="lazy" /><figcaption>Prefix Sum bằng phương pháp co-giãn trên mảng 8 phần tử</figcaption></figure>
 <p><em>Cách đọc hình: nửa trái co mảng theo từng cặp xuống kích thước 1; nửa phải giãn ngược lại từ kết quả bài toán con <code>C</code> ra <code>Out</code>.</em></p>
@@ -356,6 +379,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,53 +300,53 @@
     </div>
   </nav>
   <main>
-<h1>Nhóm 3: Thời gian thực và Pipeline <em>(Chuyên đề 7–9)</em></h1>
+<h1 id="nhom-3-thoi-gian-thuc-va-pipeline">Nhóm 3: Thời gian thực và Pipeline <em>(Chuyên đề 7–9)</em></h1>
 <blockquote><p><strong>Nguồn duy nhất:</strong> <code>CE224_On_tap.docx</code> (V5, Chuyên đề 7–9) và phạm vi câu hỏi <code>CE224_De_A.docx</code> (câu 17–24) &amp; <code>CE224_De_B.docx</code> (câu 18–25).</p></blockquote>
 <hr />
-<h2>Chuyên đề 7. Lịch tác vụ, đáp ứng và hạn (<code>CE224_On_tap.docx</code>, tr. 14–15)</h2>
-<h3>7.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-7-lich-tac-vu-dap-ung-va-han">Chuyên đề 7. Lịch tác vụ, đáp ứng và hạn (<code>CE224_On_tap.docx</code>, tr. 14–15)</h2>
+<h3 id="7-1-y-tuong-cot-loi">7.1. Ý tưởng cốt lõi ★</h3>
 <ul><li><strong>Thời gian đáp ứng $R$</strong> gồm <strong>cả thời gian chạy lẫn thời gian chờ</strong> (do bị ngắt/chiếm quyền bởi tác vụ ưu tiên cao hơn).</li><li><strong>Trên 1 lõi</strong>, hai tác vụ <em>không</em> chạy đồng thời — ngắt chỉ đổi thứ tự dùng CPU.</li><li><strong>Lưu ý bẫy:</strong> Tổng tải CPU $U &lt; 100\%$ <strong>không</strong> tự đảm bảo mọi tác vụ đều kịp deadline! (Phải vẽ lịch kiểm tra trực tiếp.)</li></ul>
 <figure><img src="../hinh/docx_cd07_lich_tac_vu.png" alt="Biểu đồ Gantt tác vụ A và B cùng deadline" loading="lazy" /><figcaption>Biểu đồ Gantt tác vụ A và B cùng deadline</figcaption></figure>
 <p><em>Cách đọc hình:</em> Đánh dấu cùng lúc <strong>mốc phát hành (<code>release</code>)</strong>, đoạn <strong>chiếm CPU</strong>, và <strong>hạn chót (<code>deadline</code>)</strong> trên một trục thời gian.</p>
-<h3>7.2. Công thức</h3>
+<h3 id="7-2-cong-thuc">7.2. Công thức</h3>
 <p>$$R = t_{\text{finish}} - t_{\text{release}} \qquad \text{deadline}_{\text{abs}} = t_{\text{release}} + D$$</p>
 <p>$$U = \sum_i \frac{C_i}{T_i} \quad \text{(tải CPU định kỳ)}$$</p>
 <p>$$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$</p>
-<h3>7.3. Ví dụ giải theo bước</h3>
+<h3 id="7-3-vi-du-giai-theo-buoc">7.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>Dữ kiện:</strong> A phát hành lúc <code>0 ms</code>, cần <code>4 ms</code> CPU, hạn $D_A = 6\text{ ms}$. B ưu tiên cao hơn đến lúc <code>2 ms</code>, cần <code>3 ms</code>.</li><li><strong>Diễn biến:</strong> A chạy <code>0–2 ms</code> (còn <code>2 ms</code>) → B chiếm CPU chạy <code>2–5 ms</code> → A chạy tiếp <code>5–7 ms</code>.</li><li><strong>Kết quả:</strong> $R_A = 7 - 0 = \mathbf{7\text{ ms}}$ → <strong>trễ hạn <code>1 ms</code></strong>.</li><li><strong>Kiểm tra tải CPU:</strong> Nếu $T_A = 10\text{ ms}, T_B = 12\text{ ms}$ thì $U = 4/10 + 3/12 = 40\% + 25\% = \mathbf{65\%}$ — vẫn <code>&lt; 100%</code> nhưng vẫn <strong>trễ hạn</strong>!</li></ul>
-<h3>7.4. Tự luyện &amp; đáp số</h3>
+<h3 id="7-4-tu-luyen-dap-so">7.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Giữ nguyên A; đổi B đến lúc <code>3 ms</code> và chỉ cần <code>2 ms</code> CPU. A xong lúc nào, đạt hạn <code>6 ms</code> không?</li><li><strong>Đáp số:</strong> A chạy <code>0–3 ms</code> (còn <code>1 ms</code>) → B chạy <code>3–5 ms</code> → A chạy <code>5–6 ms</code>. $R_A = \mathbf{6\text{ ms}}$ → <strong>đúng hạn</strong> (<code>0 ms</code> dư).</li></ul>
-<h3>7.5. Bảng điểm hay thi <em>(từ Đề A &amp; Đề B)</em> ★</h3>
+<h3 id="7-5-bang-diem-hay-thi">7.5. Bảng điểm hay thi <em>(từ Đề A &amp; Đề B)</em> ★</h3>
 <table><thead><tr><th style="text-align:left">Chủ đề</th><th style="text-align:left">Ý chốt / ví dụ trong đề</th><th style="text-align:center">Tham chiếu</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Cận trên nhánh rẽ</strong></td><td style="text-align:left">Phần chung <code>3 ms</code> + đúng 1 nhánh (<code>4</code> hoặc <code>7 ms</code>) → cận trên $= 3 + \max(4,7) = \mathbf{10\text{ ms}}$</td><td style="text-align:center">Đề A câu 17</td></tr><tr><td style="text-align:left"><strong>Jitter</strong></td><td style="text-align:left">Bắt đầu <code>0, 11, 19, 30</code> so với lý tưởng <code>0, 10, 20, 30</code> → lệch <code>0, 1, 1, 0</code> → max = <strong><code>1 ms</code></strong></td><td style="text-align:center">Đề A câu 21</td></tr><tr><td style="text-align:left"><strong>Đáp ứng bị ngắt</strong></td><td style="text-align:left">Cần <code>6 ms</code>, bị ngắt <code>3 ms</code>, hạn <code>8 ms</code> → $R = 9\text{ ms}$ → <strong>trễ <code>1 ms</code></strong></td><td style="text-align:center">Đề A câu 22</td></tr><tr><td style="text-align:left"><strong>Phần trăm CPU</strong></td><td style="text-align:left">Hàm chạy <code>40</code> lần/s, mỗi lần <code>3 ms</code> → $40 \times 3 = 120\text{ ms/s} = \mathbf{12\%}$</td><td style="text-align:center">Đề B câu 18</td></tr><tr><td style="text-align:left"><strong>Semaphore đếm</strong></td><td style="text-align:left"><code>3</code> tác vụ dùng chung <code>2</code> bộ đệm giống nhau → <strong>Semaphore đếm khởi tạo <code>2</code></strong></td><td style="text-align:center">Đề A câu 23</td></tr><tr><td style="text-align:left"><strong>Tránh deadlock 2 khóa</strong></td><td style="text-align:left">Mọi tác vụ lấy khóa theo <strong>cùng thứ tự toàn cục</strong> (luôn <code>K1</code> trước <code>K2</code>)</td><td style="text-align:center">Đề B câu 19</td></tr><tr><td style="text-align:left"><strong>Chờ sự kiện (ready ≠ running)</strong></td><td style="text-align:left">Sự kiện đến lúc <code>12 ms</code> nhưng tác vụ vẫn có thể chạy trễ hơn vì <strong>tác vụ ưu tiên cao hơn đang giữ CPU</strong></td><td style="text-align:center">Đề B câu 20</td></tr><tr><td style="text-align:left"><strong>Đánh thức theo mốc cố định</strong></td><td style="text-align:left">Mốc cách nhau <code>25 ms</code>, bắt đầu đúng mốc và chạy <code>7 ms</code> → còn chờ $25 - 7 = \mathbf{18\text{ ms}}$</td><td style="text-align:center">Đề B câu 23</td></tr></tbody></table>
 <hr />
-<h2>Chuyên đề 8. Ngắt (ISR), tác vụ và dữ liệu chia sẻ (<code>CE224_On_tap.docx</code>, tr. 16–17)</h2>
-<h3>8.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-8-ngat-tac-vu-va-du-lieu-chia-se">Chuyên đề 8. Ngắt (ISR), tác vụ và dữ liệu chia sẻ (<code>CE224_On_tap.docx</code>, tr. 16–17)</h2>
+<h3 id="8-1-y-tuong-cot-loi">8.1. Ý tưởng cốt lõi ★</h3>
 <ul><li><strong>ISR phải thoát nhanh:</strong> chỉ xác nhận ngắt, ghi dữ liệu tối thiểu/báo hiệu rồi chuyển việc xử lý nặng (phân tích gói, in log) sang <strong>task</strong> (Đề A câu 20).</li><li><strong>Cờ đơn vs Hàng đợi (Queue):</strong><ul><li><em>Cờ đơn</em> chỉ cho biết <strong>ít nhất một</strong> sự kiện đã xảy ra (không đếm được hay giữ dấu thời gian nhiều sự kiện).</li><li><em>Hàng đợi</em> giữ được <strong>từng sự kiện, dữ liệu kèm theo (<code>payload</code>), số lượng và đúng thứ tự</strong>.</li></ul></li><li><strong>Race condition &amp; tính nguyên tử:</strong> <strong><code>volatile</code> KHÔNG làm thao tác đọc–sửa–ghi (<code>dem = dem + 1</code>) trở nên nguyên tử!</strong> Phải dùng <strong>mutex</strong> hoặc <strong>thao tác nguyên tử</strong> (Đề B câu 22: bảo vệ cả cặp tọa độ <code>x, y</code>).</li></ul>
 <figure><img src="../hinh/docx_cd08_isr_queue.png" alt="ISR đưa sự kiện vào hàng đợi để tác vụ xử lý" loading="lazy" /><figcaption>ISR đưa sự kiện vào hàng đợi để tác vụ xử lý</figcaption></figure>
 <p><em>Cách đọc hình:</em> ISR nằm ở đầu chuỗi (chạy ngắn), đẩy bản tin sự kiện vào hàng đợi, tác vụ nền lấy ra theo đúng thứ tự FIFO để xử lý.</p>
-<h3>8.2. Ví dụ giải theo bước</h3>
+<h3 id="8-2-vi-du-giai-theo-buoc">8.2. Ví dụ giải theo bước</h3>
 <ul><li>Hai tác vụ cùng đọc <code>dem = 5</code> trước khi ghi → cả hai tính <code>6</code> và ghi <code>6</code> → <strong>mất một lần tăng</strong>. Dùng mutex/nguyên tử bao toàn bộ chuỗi <em>đọc–sửa–ghi</em> để ra <strong><code>7</code></strong>.</li><li><em>(Cùng dạng — Đề A câu 19):</em> Bắt đầu từ <code>12</code>, hai tác vụ cùng đọc <code>12</code> rồi ghi <code>13</code> → kết quả cuối là <strong><code>13</code></strong> (nếu không khóa/nguyên tử đọc-sửa-ghi).</li></ul>
-<h3>8.3. Tự luyện &amp; đáp số</h3>
+<h3 id="8-3-tu-luyen-dap-so">8.3. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Ba sự kiện đến trước khi tác vụ chạy. So sánh cờ đơn và hàng đợi 3 chỗ trống khi cần lưu dấu thời gian từng sự kiện.</li><li><strong>Đáp số:</strong> <strong>Cờ đơn</strong> không phân biệt được <code>1</code> hay <code>3</code> sự kiện và mất dấu thời gian; <strong>hàng đợi 3 chỗ</strong> lưu đủ cả <code>3</code> sự kiện kèm dấu thời gian theo đúng thứ tự.</li></ul>
 <hr />
-<h2>Chuyên đề 9. Độ trễ và thông lượng — Pipeline (<code>CE224_On_tap.docx</code>, tr. 18–19)</h2>
-<h3>9.1. Ý tưởng cốt lõi ★</h3>
+<h2 id="chuyen-de-9-do-tre-va-thong-luong-pipeline">Chuyên đề 9. Độ trễ và thông lượng — Pipeline (<code>CE224_On_tap.docx</code>, tr. 18–19)</h2>
+<h3 id="9-1-y-tuong-cot-loi">9.1. Ý tưởng cốt lõi ★</h3>
 <ul><li><strong>Độ trễ (<em>latency</em>):</strong> thời gian 1 mẫu đi từ đầu vào đến đầu ra.</li><li><strong>Thông lượng (<em>throughput</em>):</strong> tốc độ hoàn tất mẫu ở trạng thái ổn định.</li><li>Khi các tầng chạy trên <strong>tài nguyên riêng có bộ đệm</strong>, mẫu đầu tốn <em>tổng</em> các tầng, còn các kết quả tiếp theo ra cách nhau bởi <strong>tầng chậm nhất</strong> (<em>bottleneck</em>). Trên 1 lõi <em>không</em> được giả định chồng lấp nếu dùng chung tài nguyên!</li></ul>
 <figure><img src="../hinh/docx_cd09_pipeline.png" alt="Sơ đồ pipeline 3 tầng và nhịp đầu ra" loading="lazy" /><figcaption>Sơ đồ pipeline 3 tầng và nhịp đầu ra</figcaption></figure>
 <p><em>Cách đọc hình:</em> Thời gian ra mẫu đầu là tổng độ dài 3 tầng; khoảng cách giữa 2 mẫu liên tiếp sau đó bằng tầng dài nhất.</p>
-<h3>9.2. Công thức</h3>
+<h3 id="9-2-cong-thuc">9.2. Công thức</h3>
 <p>$$\text{latency}_{\text{first}} = \sum_i t_{\text{stage},i}$$</p>
 <p>$$\text{throughput\_interval} \approx \max_i (t_{\text{stage},i})$$</p>
 <p>$$\text{time}(K\text{ mẫu}) = \text{latency}_{\text{first}} + (K - 1) \times \text{throughput\_interval}$$</p>
 <p>$$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song song}}}{p} \quad \text{(hoặc } \max(t_1, t_2) + t_{\text{ghép}}\text{)}$$</p>
-<h3>9.3. Ví dụ giải theo bước</h3>
+<h3 id="9-3-vi-du-giai-theo-buoc">9.3. Ví dụ giải theo bước</h3>
 <ul><li><strong>Dữ kiện:</strong> 3 tầng lần lượt <code>2 ms</code>, <code>6 ms</code>, <code>4 ms</code>.</li><li>Mẫu đầu: <code>0 → 2 → 8 → 12</code> ⇒ <strong>$\text{latency}_{\text{first}} = 12\text{ ms}$</strong>.</li><li>Tầng chậm nhất: <code>6 ms</code> ⇒ <strong>nhịp ra = <code>6 ms/mẫu</code></strong>.</li><li><code>5</code> mẫu hoàn tất lần lượt tại: <code>12, 18, 24, 30, 36 ms</code> (tuần tự trên 1 lõi cần $5 \times 12 = 60\text{ ms}$).</li></ul>
-<h3>9.4. Tự luyện &amp; đáp số</h3>
+<h3 id="9-4-tu-luyen-dap-so">9.4. Tự luyện &amp; đáp số</h3>
 <ul><li><strong>Đề:</strong> Tầng xử lý giảm từ <code>6 ms</code> xuống <code>3 ms</code> (<code>2, 3, 4 ms</code>). Tầng nào giới hạn? Mẫu thứ <code>5</code> xong lúc nào?</li><li><strong>Đáp số:</strong> Tầng gửi <strong><code>4 ms</code></strong> trở thành tầng chậm nhất. Mẫu đầu xong lúc <code>2 + 3 + 4 = 9 ms</code>; mẫu thứ <code>5</code> xong lúc $9 + 4 \times 4 = \mathbf{25\text{ ms}}$.</li></ul>
-<h3>9.5. Dạng câu trong Đề A &amp; Đề B</h3>
+<h3 id="9-5-dang-cau-trong-de-a-de-b">9.5. Dạng câu trong Đề A &amp; Đề B</h3>
 <ul><li><strong>Đề A câu 24:</strong> Hai lõi chạy 2 phần độc lập <code>8 ms</code> và <code>5 ms</code>, sau đó ghép <code>2 ms</code> → $\max(8,5) + 2 = \mathbf{10\text{ ms}}$.</li><li><strong>Đề B câu 24:</strong> <code>30 ms</code> tuần tự + <code>60 ms</code> chia đều <code>3</code> lõi → $30 + 60/3 = \mathbf{50\text{ ms}}$.</li><li><strong>Đề B câu 25:</strong> 2 tầng chạy song song <code>3 ms</code> và <code>8 ms</code> → nhịp đầu ra ổn định là <strong><code>8 ms/mẫu</code></strong>.</li></ul>
 <hr />
-<h2>Tóm tắt công thức Nhóm 3</h2>
+<h2 id="tom-tat-cong-thuc-nhom-3">Tóm tắt công thức Nhóm 3</h2>
 <table><thead><tr><th style="text-align:left">Đại lượng</th><th style="text-align:left">Công thức</th><th style="text-align:left">Lưu ý</th></tr></thead><tbody><tr><td style="text-align:left">Thời gian đáp ứng</td><td style="text-align:left">$R = t_{\text{finish}} - t_{\text{release}}$</td><td style="text-align:left">Gồm cả chạy + chờ bị chiếm CPU</td></tr><tr><td style="text-align:left">Tải CPU định kỳ</td><td style="text-align:left">$U = \sum (C_i / T_i)$</td><td style="text-align:left">$U &lt; 100\%$ vẫn có thể trễ deadline</td></tr><tr><td style="text-align:left">Jitter</td><td style="text-align:left">$\max \lvert t_{\text{actual}} - t_{\text{ideal}} \rvert$</td><td style="text-align:left">So từng mốc với lịch lý tưởng</td></tr><tr><td style="text-align:left">Thời gian hoàn tất $K$ mẫu pipeline</td><td style="text-align:left">$\sum t_i + (K-1)\max(t_i)$</td><td style="text-align:left">Cần tài nguyên riêng + bộ đệm</td></tr><tr><td style="text-align:left">Song song $p$ lõi</td><td style="text-align:left">$t_{\text{seq}} + t_{\text{par}}/p$</td><td style="text-align:left">Bỏ qua chi phí đồng bộ nếu đề ghi vậy</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -356,6 +379,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

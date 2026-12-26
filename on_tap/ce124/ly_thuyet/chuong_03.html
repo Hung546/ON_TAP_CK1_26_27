@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,42 +300,42 @@
     </div>
   </nav>
   <main>
-<h1>Chương 3: Transistor lưỡng cực (BJT)</h1>
+<h1 id="chuong-3-transistor-luong-cuc">Chương 3: Transistor lưỡng cực (BJT)</h1>
 <blockquote><p><strong>Nguồn slide:</strong> <code>Buồi 03. Chương 03 - Transistor.pdf</code> (98 trang; tên chương trong slide: <em>Chương 3 — Transistor</em>). <strong>Lưu ý:</strong> Slide tr. 80–97 đã giới thiệu mô hình AC ($r_e$, thông số $h$) và mạch khuếch đại CE; Chương 4 (<code>chuong_04.md</code>) sẽ đi sâu phân tích mạch khuếch đại CE/CC và không lặp lại định nghĩa nền ở đây. <strong>Đối chiếu đề thi:</strong> Có mặt trực tiếp trong <strong>Đề CK HKI 2024–2025</strong> (trắc nghiệm CE đảo pha, vị trí điểm $Q$ tối ưu, đường tải DC, $I_{C(sat)}$; <strong>Tự luận Bài 2 — tính $V_B$, điểm tĩnh $Q$ và vẽ đường tải DC</strong>) và <code>Buổi 07 -TestGK.pdf</code> (câu 11–15).</p></blockquote>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Hiểu cấu tạo, nguyên lý dẫn điện của BJT (NPN/PNP) và ba cấu hình mắc (CE, CB, CC).</li><li>Xác định chính xác vùng làm việc (Ngưng / Tuyến tính / Bão hòa) theo $V_{BE}$, $V_{CE}$ và phân cực mối nối.</li><li>Phân tích tín hiệu lớn (DC): tính điểm tĩnh $Q(V_{CEQ}, I_{CQ})$ cho 4 kiểu phân cực, viết phương trình và vẽ đường tải DC.</li></ul>
-<h2>2. Kiến thức trọng tâm</h2>
-<h3>2.1. Cấu tạo và nguyên lý hoạt động (tr. 8–16)</h3>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm</h2>
+<h3 id="2-1-cau-tao-va-nguyen-ly-hoat-dong">2.1. Cấu tạo và nguyên lý hoạt động (tr. 8–16)</h3>
 <ul><li><strong>Cấu tạo <em>(tr. 8)</em>:</strong> Gồm 3 lớp bán dẫn (NPN hoặc PNP) tạo 2 tiếp giáp P–N là $J_E$ (Base–Emitter) và $J_C$ (Base–Collector), với 3 chân: <strong>Emitter (E)</strong> pha tạp rất đậm ($N^+$), <strong>Base (B)</strong> rất mỏng và pha tạp rất nhẹ ($P^-$), <strong>Collector (C)</strong>. Tên &quot;lưỡng cực&quot; (Bipolar) vì dòng điện gồm cả <strong>electron và lỗ trống</strong>.</li><li><strong>Nguyên lý hoạt động (NPN trong vùng tuyến tính) <em>(tr. 11–13)</em>:</strong><ol><li>$J_E$ phân cực thuận ($V_{BE} \approx 0.7\,\text{V}$ với Si) → electron từ E phun sang B.</li><li>Vì B rất mỏng và ít lỗ trống, chỉ một phần rất nhỏ tái hợp tạo dòng $I_B$.</li><li>Phần lớn electron đi tới $J_C$ (đang phân cực nghịch) và bị cực dương C hút qua tạo dòng $I_C \gg I_B$.</li></ol></li><li><strong>Quan hệ dòng và hệ số khuếch đại <em>(tr. 13, 15, 20)</em>:</strong></li></ul>
 <p>$$I_E = I_B + I_C \approx I_C, \qquad \beta_{DC} = \frac{I_C}{I_B} \in [20, 200], \qquad \alpha_{DC} = \frac{I_C}{I_E} \in [0.95, 0.99]$$</p>
 <p>$$\beta = \frac{\alpha}{1 - \alpha}, \qquad \alpha = \frac{\beta}{\beta + 1}$$ <em>(Lưu ý ký hiệu slide tr. 20 bị thiếu dấu chia trong câu chữ <code>β = α(1-α)</code> — công thức đúng theo chính biến đổi đại số ngay phía trên trên cùng trang là $\beta = \dfrac{\alpha}{1 - \alpha}$.)</em></p>
-<h3>2.2. Ba dạng mắc cơ bản (tr. 17–26)</h3>
+<h3 id="2-2-ba-dang-mac-co-ban">2.2. Ba dạng mắc cơ bản (tr. 17–26)</h3>
 <table><thead><tr><th style="text-align:left">Dạng mắc</th><th style="text-align:center">Cực chung</th><th style="text-align:center">Ngõ vào</th><th style="text-align:center">Ngõ ra</th><th style="text-align:left">Đặc điểm chính</th></tr></thead><tbody><tr><td style="text-align:left"><strong>CE (EC)</strong> — Cực phát chung</td><td style="text-align:center">E</td><td style="text-align:center">B–E</td><td style="text-align:center">C–E</td><td style="text-align:left">Khuếch đại áp &amp; dòng cao; ngõ ra <strong>ngược pha ($180^\circ$)</strong> ngõ vào</td></tr><tr><td style="text-align:left"><strong>CB (BC)</strong> — Cực nền chung</td><td style="text-align:center">B</td><td style="text-align:center">E–B</td><td style="text-align:center">C–B</td><td style="text-align:left">Trở kháng vào nhỏ, độ lợi dòng $\approx 1$</td></tr><tr><td style="text-align:left"><strong>CC</strong> — Cực thu chung (Emitter follower)</td><td style="text-align:center">C</td><td style="text-align:center">B–C</td><td style="text-align:center">E–C</td><td style="text-align:left">Độ lợi áp $\approx 1$, trở kháng vào lớn, độ lợi dòng cao</td></tr></tbody></table>
-<h3>2.3. ★ Ba vùng hoạt động của BJT NPN (tr. 36–39, 57)</h3>
+<h3 id="2-3-ba-vung-hoat-dong-cua-bjt-npn">2.3. ★ Ba vùng hoạt động của BJT NPN (tr. 36–39, 57)</h3>
 <table><thead><tr><th style="text-align:left">Vùng làm việc</th><th style="text-align:center">Mối nối B–E</th><th style="text-align:center">Mối nối B–C</th><th style="text-align:left">Điều kiện áp (Si)</th><th style="text-align:left">Dòng điện</th><th style="text-align:left">Ứng dụng</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ngưng (Cut-off)</strong></td><td style="text-align:center">Nghịch</td><td style="text-align:center">Nghịch</td><td style="text-align:left">$V_{BE} &lt; 0.7\,\text{V}$</td><td style="text-align:left">$I_B = I_C = I_E \approx 0$</td><td style="text-align:left">Công tắc MỞ</td></tr><tr><td style="text-align:left"><strong>Tuyến tính / Tác động (Active / Linear)</strong></td><td style="text-align:center">Thuận</td><td style="text-align:center">Nghịch</td><td style="text-align:left">$V_{BE} \approx 0.7\,\text{V}$, $V_{CE} &gt; V_{CE(sat)}$</td><td style="text-align:left">$I_C = \beta_{DC} I_B$</td><td style="text-align:left">Khuếch đại</td></tr><tr><td style="text-align:left"><strong>Bão hòa (Saturation)</strong></td><td style="text-align:center">Thuận</td><td style="text-align:center">Thuận</td><td style="text-align:left">$V_{BE} \approx 0.7\,\text{V}$, $V_{CE} \le V_{CE(sat)} \approx 0.2\,\text{V}$</td><td style="text-align:left">$I_C$ đạt $I_{C(sat)}$, <strong>không</strong> còn phụ thuộc $I_B$</td><td style="text-align:left">Công tắc ĐÓNG</td></tr></tbody></table>
 <p><em>(Chú ý câu hỏi <code>TestGK</code> câu 13: Khi BJT chỉ làm việc ở 2 chế độ Cut-off và Saturation, nó hoạt động như <strong>công tắc (switch)</strong> — xem thêm tr. 76–79.)</em></p>
-<h3>2.4. ★ Đường tải DC (DC Load Line) và điểm tĩnh Q (tr. 27–30, 41–53)</h3>
+<h3 id="2-4-duong-tai-dc-va-diem-tinh-q">2.4. ★ Đường tải DC (DC Load Line) và điểm tĩnh Q (tr. 27–30, 41–53)</h3>
 <blockquote><p><strong>★ Cực kỳ dễ thi:</strong> Xuất hiện trong cả phần Trắc nghiệm lẫn <strong>Bài 2 Tự luận</strong> Đề CK HKI 2024–2025.</p></blockquote>
 <p>Với mạch EC (không có $R_E$):</p>
 <p>$$V_{CC} = I_C R_C + V_{CE} \implies I_C = -\frac{1}{R_C}\, V_{CE} + \frac{V_{CC}}{R_C}$$ Hai điểm đầu mút để vẽ đường tải DC trên đặc tuyến ra $I_C$–$V_{CE}$:</p>
 <ul><li><strong>Điểm ngưng $M$:</strong> $I_C = 0 \implies V_{CE} = V_{CC}$.</li><li><strong>Điểm bão hòa $N$:</strong> $V_{CE} = 0 \implies I_{C(sat)} = \dfrac{V_{CC}}{R_C}$ (nếu có $R_E$ thì $I_{C(sat)} = \dfrac{V_{CC}}{R_C + R_E}$).</li><li><strong>Điểm tĩnh $Q(V_{CEQ}, I_{CQ})$ tối ưu cho khuếch đại tuyến tính:</strong> đặt gần <strong>giữa đường tải DC</strong> ($V_{CEQ} \approx \dfrac{V_{CC}}{2}$) để tín hiệu AC dao động đối xứng, không bị méo xén (clipping) ở vùng bão hòa hay ngưng <em>(tr. 49–53)</em>.</li></ul>
 <figure><img src="../hinh/ch03_bjt_loadline.png" alt="Đặc tuyến ra BJT mắc CE, đường tải DC và điểm tĩnh Q" loading="lazy" /><figcaption>Đặc tuyến ra BJT mắc CE, đường tải DC và điểm tĩnh Q</figcaption></figure>
 <p><em>Hình 3.1: Họ đặc tuyến ra $I_C$–$V_{CE}$ theo $I_B$, đường tải DC nối điểm bão hòa $N$ và điểm ngưng $M$, và điểm tĩnh $Q$ tối ưu ở giữa đường tải.</em></p>
-<h3>2.5. ★ Các kiểu phân cực BJT (DC Biasing) (tr. 58–74)</h3>
+<h3 id="2-5-cac-kieu-phan-cuc-bjt">2.5. ★ Các kiểu phân cực BJT (DC Biasing) (tr. 58–74)</h3>
 <p>Phương pháp chung 3 bước <em>(tr. 58)</em>: <strong>(1)</strong> Dùng vòng ngõ vào (B–E) tìm $I_B$ hoặc $I_E$ → <strong>(2)</strong> Suy ra $I_C = \beta I_B$ → <strong>(3)</strong> Dùng vòng ngõ ra (C–E) tìm $V_{CE}, V_B, V_C, V_E$.</p>
 <table><thead><tr><th style="text-align:left">Kiểu phân cực</th><th style="text-align:left">Công thức dòng ngõ vào</th><th style="text-align:left">Phương trình vòng C–E</th><th style="text-align:center">$I_{C(sat)}$</th><th style="text-align:center">Slide</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Cố định (Fixed-bias)</strong></td><td style="text-align:left">$I_B = \dfrac{V_{CC} - V_{BE}}{R_B}$</td><td style="text-align:left">$V_{CE} = V_{CC} - I_C R_C$</td><td style="text-align:center">$\dfrac{V_{CC}}{R_C}$</td><td style="text-align:center">tr. 59–62</td></tr><tr><td style="text-align:left"><strong>Ổn định cực phát (Emitter-bias)</strong></td><td style="text-align:left">$I_B = \dfrac{V_{CC} - V_{BE}}{R_B + (\beta + 1)R_E}$</td><td style="text-align:left">$V_{CE} = V_{CC} - I_C(R_C + R_E)$</td><td style="text-align:center">$\dfrac{V_{CC}}{R_C + R_E}$</td><td style="text-align:center">tr. 63–65</td></tr><tr><td style="text-align:left"><strong>★ Cầu chia áp (Voltage-divider)</strong> — lý tưởng</td><td style="text-align:left">$V_B = V_{CC}\dfrac{R_2}{R_1+R_2}$, $I_E = \dfrac{V_B - V_{BE}}{R_E}$</td><td style="text-align:left">$V_{CE} = V_{CC} - I_E(R_C + R_E)$</td><td style="text-align:center">$\dfrac{V_{CC}}{R_C + R_E}$</td><td style="text-align:center">tr. 66–68, 71–74</td></tr><tr><td style="text-align:left"><strong>★ Cầu chia áp</strong> — chính xác (Thevenin)</td><td style="text-align:left">$V_{TH} = V_{CC}\dfrac{R_2}{R_1+R_2}$, $R_{TH} = R_1 \parallel R_2$, $I_B = \dfrac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}$</td><td style="text-align:left">$V_{CE} = V_{CC} - I_C R_C - I_E R_E$</td><td style="text-align:center">$\dfrac{V_{CC}}{R_C + R_E}$</td><td style="text-align:center">tr. 67, 73</td></tr><tr><td style="text-align:left"><strong>Hồi tiếp áp Collector (Collector-feedback)</strong></td><td style="text-align:left">$I_B = \dfrac{V_{CC} - V_{BE}}{R_B + \beta(R_C + R_E)}$</td><td style="text-align:left">$V_{CE} = V_{CC} - I_C(R_C + R_E)$</td><td style="text-align:center">$\dfrac{V_{CC}}{R_C + R_E}$</td><td style="text-align:center">tr. 69–70</td></tr></tbody></table>
 <p><em>(Kiểu cầu chia áp là mạch ổn định nhiệt tốt nhất và được dùng phổ biến nhất trong thực tế — tr. 71.)</em></p>
 <figure><img src="../hinh/ch03_bjt_voltage_divider.png" alt="Mạch phân cực BJT bằng cầu chia áp" loading="lazy" /><figcaption>Mạch phân cực BJT bằng cầu chia áp</figcaption></figure>
 <p><em>Hình 3.2: Mạch phân cực cầu chia áp dùng trong ví dụ slide tr. 72–73 ($V_{CC} = 10\,\text{V}$, $R_1 = 10\,\text{k}\Omega$, $R_2 = 5.6\,\text{k}\Omega$, $R_C = 1.0\,\text{k}\Omega$, $R_E = 560\,\Omega$, $\beta_{DC} = 100$).</em></p>
-<h2>3. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 3.1 — Mạch phân cực cố định hai nguồn <em>(tr. 32)</em></h3>
+<h2 id="3-vi-du-giai-tung-buoc">3. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-3-1-mach-phan-cuc-co-dinh-hai-nguon">Ví dụ 3.1 — Mạch phân cực cố định hai nguồn <em>(tr. 32)</em></h3>
 <p>Cho $V_{BB} = 6\,\text{V}$, $V_{CC} = 9\,\text{V}$, $R_B = 22\,\text{k}\Omega$, $R_C = 220\,\Omega$, $V_{BE} = 0.7\,\text{V}$, $\beta_{DC} = 90$.</p>
 <ul><li>$I_B = \dfrac{6 - 0.7}{22\,\text{k}\Omega} = 0.241\,\text{mA}$ <em>(slide làm tròn $0.24\,\text{mA}$)</em></li><li>$I_C = \beta_{DC} I_B = 90 \times 0.2409 = 21.68\,\text{mA}$ <em>(slide ghi $21.6\,\text{mA}$ do dùng $0.24$)</em></li><li>$I_E = I_B + I_C = 21.92\,\text{mA}$ <em>(slide ghi $21.84\,\text{mA}$)</em></li><li>$V_{CE} = 9 - 21.68\,\text{mA} \times 220\,\Omega = 4.23\,\text{V}$ <em>(slide ghi $4.25\,\text{V}$)</em></li><li>$V_{CB} = V_{CE} - V_{BE} = 4.23 - 0.7 = 3.53\,\text{V}$ <em>(slide ghi $3.55\,\text{V}$)</em></li></ul>
-<h3>Ví dụ 3.2 — Phân cực cầu chia áp: Lý tưởng vs Thevenin <em>(tr. 72–73, Hình 3.2)</em></h3>
+<h3 id="vi-du-3-2-phan-cuc-cau-chia-ap-ly-tuong-vs-thevenin">Ví dụ 3.2 — Phân cực cầu chia áp: Lý tưởng vs Thevenin <em>(tr. 72–73, Hình 3.2)</em></h3>
 <ol><li><strong>Cách gần đúng (cầu phân áp cứng, bỏ qua $I_B$, tr. 72):</strong><ul><li>$V_B = 10 \times \dfrac{5.6}{10 + 5.6} = 3.59\,\text{V}$</li><li>$V_E = V_B - 0.7 = 2.89\,\text{V} \implies I_C \approx I_E = \dfrac{2.89}{560} = 5.16\,\text{mA}$</li><li>$V_{CE} = 10 - 5.16\,\text{mA} \times (1000 + 560)\,\Omega = 1.95\,\text{V}$</li></ul></li><li><strong>Cách chính xác (Thevenin, tr. 73):</strong><ul><li>$V_{TH} = 3.59\,\text{V}$; $R_{TH} = 10\,\text{k}\Omega \parallel 5.6\,\text{k}\Omega = 3.59\,\text{k}\Omega$</li></ul><blockquote><p><strong>Ghi chú lỗi đơn vị trên slide tr. 73:</strong> Slide ghi <code>ĐS: 3.59 V, 3.59 Ohm, 4.85 mA, 2.43 V</code>. Giá trị đúng phải là <strong><code>3.59 kΩ</code></strong> (lỗi đánh máy thiếu tiền tố <code>k</code>), vì $10\,\text{k}\Omega \parallel 5.6\,\text{k}\Omega = 3.5897\,\text{k}\Omega$. Tính lại chính xác không làm tròn trung gian:</p></blockquote><ul><li>$I_B = \dfrac{3.5897 - 0.7}{3589.7 + 101 \times 560} = 48.04\,\mu\text{A}$</li><li>$I_C = 100 I_B = 4.80\,\text{mA}$; $I_E = 101 I_B = 4.85\,\text{mA}$</li><li>$V_{CE} = 10 - I_C R_C - I_E R_E = 2.48\,\text{V}$ <em>(slide xấp xỉ $I_C \approx I_E \approx 4.85\,\text{mA}$ nên ra $2.43\,\text{V}$)</em>.</li></ul></li></ol>
-<h2>4. Lỗi hay nhầm</h2>
+<h2 id="4-loi-hay-nham">4. Lỗi hay nhầm</h2>
 <ul><li><strong>Chưa kiểm tra bão hòa:</strong> Khi tính $I_C = \beta I_B$ ra lớn hơn $I_{C(sat)}$, thực tế BJT đã bão hòa → $I_C = I_{C(sat)}$ và $V_{CE} \approx 0.2\,\text{V}$ (không được để $V_{CE} &lt; 0$).</li><li><strong>Nhầm $\beta I_B$ với $I_E$:</strong> Luôn nhớ $I_E = (\beta + 1) I_B$ trong phương trình vòng B–E khi có $R_E$.</li><li><strong>Quên $R_E$ trong phương trình đường tải DC</strong> khi mạch có điện trở cực phát.</li></ul>
-<h2>5. Tóm tắt công thức</h2>
+<h2 id="5-tom-tat-cong-thuc">5. Tóm tắt công thức</h2>
 <table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th></tr></thead><tbody><tr><td style="text-align:left">Quan hệ dòng</td><td style="text-align:left">$I_E = I_B + I_C$, $I_C = \beta I_B$, $I_C = \alpha I_E$, $\beta = \dfrac{\alpha}{1 - \alpha}$</td></tr><tr><td style="text-align:left">Đường tải DC</td><td style="text-align:left">$I_C = -\dfrac{V_{CE}}{R_C + R_E} + \dfrac{V_{CC}}{R_C + R_E}$ (bỏ $R_E$ nếu không có)</td></tr><tr><td style="text-align:left">Thevenin cầu chia áp</td><td style="text-align:left">$V_{TH} = V_{CC}\dfrac{R_2}{R_1+R_2}$, $R_{TH} = R_1 \parallel R_2$</td></tr><tr><td style="text-align:left">Dòng nền chính xác</td><td style="text-align:left">$I_B = \dfrac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}$</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -345,6 +368,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

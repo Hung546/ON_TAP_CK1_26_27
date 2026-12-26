@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,13 +300,13 @@
     </div>
   </nav>
   <main>
-<h1>Nguồn Tài Liệu — NT538 (Giải thuật xử lý song song và phân bố)</h1>
-<h2>1. Tài liệu gốc (trong <code>/home/hung/UIT/CK1/Giải thuật xử lí song song/</code>)</h2>
+<h1 id="nguon-tai-lieu-nt538">Nguồn Tài Liệu — NT538 (Giải thuật xử lý song song và phân bố)</h1>
+<h2 id="1-tai-lieu-goc">1. Tài liệu gốc (trong <code>/home/hung/UIT/CK1/Giải thuật xử lí song song/</code>)</h2>
 <p>Không sửa, xóa hoặc đổi tên bất kỳ file gốc nào.</p>
 <table><thead><tr><th style="text-align:left">File</th><th style="text-align:center">Số slide / trang</th><th style="text-align:left">Nội dung ánh xạ sang tài liệu thuật toán</th></tr></thead><tbody><tr><td style="text-align:left"><code>Lecture1.pptx</code></td><td style="text-align:center">30 slide</td><td style="text-align:left">Mô hình Work–Depth, scheduler, <code>parallel_reduce</code> (s15, s20, s22–26)</td></tr><tr><td style="text-align:left"><code>L2.pptx</code></td><td style="text-align:center">44 slide</td><td style="text-align:left"><code>parallel_reduce</code> (s8, s38, s40), <code>prefix_sum</code> (s5–14, s25–26), mô hình PRAM / Fork–Join / Atomic (s16–33), <code>parallel_fibonacci</code> (s35)</td></tr><tr><td style="text-align:left"><code>L3.pptx</code></td><td style="text-align:center">38 slide</td><td style="text-align:left"><code>matrix_multiplication</code> (s6–8, s18), Master Theorem (s11–19), <code>flatten</code> (s21–23), <code>tableau_edit_distance</code> (s24–34), <code>parallel_filter</code> (s35–37)</td></tr><tr><td style="text-align:left"><code>L4.pptx</code></td><td style="text-align:center">34 slide</td><td style="text-align:left"><code>tableau_edit_distance</code> nhận xét cache (s4), <code>parallel_filter</code> &amp; partition 1 scan (s18–21), <code>parallel_quicksort</code> (s11–21), <code>parallel_mergesort</code> &amp; parallel merge (s8–9, s23–31)</td></tr><tr><td style="text-align:left"><code>L5.pptx</code></td><td style="text-align:center">51 slide</td><td style="text-align:left">Tóm tắt sorting (s2–3), determinacy races &amp; atomic (s8–19), <code>deterministic_parallelism</code> — Knuth Shuffle (s21–43) &amp; List Contraction (s3, s44–46)</td></tr><tr><td style="text-align:left"><code>Slide-masterTheorem-1.pdf</code></td><td style="text-align:center">12 trang</td><td style="text-align:left">Phụ lục CMPS 6610/4610: phát biểu 3 trường hợp Master Theorem và các ví dụ (merge sort, binary search, v.v.)</td></tr></tbody></table>
-<h2>2. Ghi chú trung thực về điểm thiếu / khác biệt trong slide gốc</h2>
+<h2 id="2-ghi-chu-trung-thuc-ve-diem-thieu-khac-biet-trong-slide-goc">2. Ghi chú trung thực về điểm thiếu / khác biệt trong slide gốc</h2>
 <ol><li><strong><code>parallel_reduce.md</code> (<code>Lecture1.pptx</code> s20, <code>L2.pptx</code> s8):</strong> Slide gốc viết <code>parallel_for i=1 to n/2</code> với <code>B[i]=A[2i]+A[2i+1]</code> trong khi điều kiện dừng là <code>return A[0]</code>. Tài liệu đã chuẩn hóa chỉ số 0-based <code>i=0 to n/2-1</code> và ghi chú rõ.</li><li><strong><code>prefix_sum.md</code> (<code>L2.pptx</code> s13 vs s26):</strong> Slide s13 đảo điều kiện <code>i%2</code> so với quy ước 0-indexed; slide s26 có lỗi đánh máy <code>n[2i]</code> thay vì <code>In[2i]</code>. Tài liệu giữ bản chuẩn 0-indexed theo s26 và đã ghi chú.</li><li><strong><code>matrix_multiplication.md</code> (<code>L3.pptx</code> s8, s18):</strong> Slide s8 ghi nhầm <code>Z22 := X21Y12 + X22Y21</code> (đúng phải là <code>X21Y12 + X22Y22</code>). Slide s18 phân tích <code>D(N) = O(log N) + D(N/2) = Θ(log² N)</code>; nếu dùng N-ary fork cộng từng ô mất $O(1)$ depth thì <code>D(N) = Θ(log N)</code>.</li><li><strong><code>tableau_edit_distance.md</code> (<code>L3.pptx</code> s26–27, s29–34):</strong> Slide không in mã giả đầy đủ cho 4-way/9-way D&amp;C mà trình bày bằng sơ đồ và ảnh công thức (<code>s29_image70.png</code>, <code>s31_image100.png</code>, <code>s32_image160.png</code>, <code>s34_image300.png</code>). Bản s26 dùng biên 0-based còn s27 viết 1-based.</li><li><strong><code>parallel_mergesort.md</code> (<code>L4.pptx</code> s27, s31 vs <code>L5.pptx</code> s2):</strong><ul><li>Slide <code>L4.pptx</code> s27 trộn quy ước 0-based/1-based ở dòng <code>C[m+m2+1] = A&#x27;[m]</code> và lời gọi đệ quy thứ hai.</li><li>Slide <code>L4.pptx</code> s31 ghi Parallel Merge có Depth <code>O(log² n)</code> và Mergesort có Depth <code>O(log³ n)</code> (cải tiến xuống <code>O(log n)</code> / <code>O(log² n)</code> là bài tập về nhà); slide <code>L5.pptx</code> s2 tóm tắt thẳng bản cải tiến <code>O(log n)</code> / <code>O(log² n)</code>.</li></ul></li><li><strong><code>deterministic_parallelism.md</code> (<code>L5.pptx</code> s38–42, s44–46):</strong><ul><li>Ở Vòng 1 ví dụ Knuth Shuffle, slide s39 cho <code>R = [2, 8, 6, 7, 5, 6, 7, 8]</code> đúng; tuy nhiên slide s40 hiển thị mảng sau vòng 1 là <code>ahgfedcb</code>, lệch so với kết quả chính xác của 3 phép swap <code>(8,2), (7,4), (6,3)</code> là <strong><code>ahfgecdb</code></strong>. Khi chạy hết các vòng <code>[6,7,8] → [4,5] → [3] → [2] → [1]</code>, kết quả cuối cùng là <strong><code>faeghcdb</code></strong>, khớp hoàn toàn với bản tuần tự ở slide s30.</li><li><code>L5.pptx</code> chỉ nêu ý tưởng, hình vòng lặp và độ phức tạp <code>Θ(log n)</code> vòng cho <em>Knuth Shuffle</em> và <em>List Contraction</em> mà không in chứng minh chi tiết hay mã giả của <em>List Contraction</em>.</li></ul></li></ol>
-<h2>3. Tài liệu sinh tự động &amp; kiểm chứng</h2>
+<h2 id="3-tai-lieu-sinh-tu-dong-kiem-chung">3. Tài liệu sinh tự động &amp; kiểm chứng</h2>
 <ul><li>Hình vẽ: <code>/home/hung/UIT/CK1/on_tap/nt538/hinh/*.png</code> (11 ảnh PNG)</li><li>Script vẽ hình: <code>/home/hung/UIT/CK1/on_tap/nt538/hinh/script/generate_figures.py</code></li><li>Script kiểm chứng toàn bộ ví dụ và công thức: <code>/home/hung/UIT/CK1/on_tap/nt538/hinh/script/verify_algorithms.py</code> (đã chạy và xác nhận <code>PASS</code> 10/10)</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -316,6 +339,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

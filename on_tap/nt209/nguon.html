@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,24 +300,24 @@
     </div>
   </nav>
   <main>
-<h1>Nguồn tài liệu &amp; Nhật ký kiểm chứng — NT209 (Lập trình hệ thống)</h1>
-<h2>1. Phạm vi &amp; thông tin đề cương</h2>
+<h1 id="nguon-tai-lieu-nhat-ky-kiem-chung-nt209">Nguồn tài liệu &amp; Nhật ký kiểm chứng — NT209 (Lập trình hệ thống)</h1>
+<h2 id="1-pham-vi-thong-tin-de-cuong">1. Phạm vi &amp; thông tin đề cương</h2>
 <ul><li><strong>Môn học:</strong> NT209 — Lập trình hệ thống (<em>Computer System Programming</em>), 3 tín chỉ (2 LT + 1 TH), Khoa Mạng máy tính và Truyền thông (UIT, ĐHQG-HCM).</li><li><strong>Giảng viên biên soạn đề cương:</strong> TS. Phạm Văn Hậu (<code>haupv@uit.edu.vn</code>, 14/10/2022).</li><li><strong>Đánh giá:</strong> Giữa kỳ 30% (<code>A1</code>), Thực hành 20% (<code>A2</code> — Data Lab, Hợp ngữ cơ bản, Reverse Engineering, Bomb Lab, Bufferbomb Lab), Cuối kỳ 50% (<code>A3</code>).</li><li><strong>Giáo trình chính theo đề cương:</strong> Bryant &amp; O&#x27;Hallaron (2015), <em>Computer Systems: A Programmer&#x27;s Perspective</em> (3rd ed.); Eagle (2008), <em>The IDA Pro Book</em>; Eilam (2011), <em>Reversing</em>.</li><li><strong>Lưu ý quy tắc <code>PLAN.md</code>:</strong> <strong>CHỈ</strong> sử dụng 7 file PDF có sẵn trong <code>/home/hung/UIT/CK1/NT209/</code> (không dùng nguồn web). <strong>KHÔNG</strong> tạo đề thi luyện tập cho NT209.</li></ul>
-<h2>2. Danh sách nguồn gốc &amp; cú pháp hợp ngữ theo từng slide</h2>
+<h2 id="2-danh-sach-nguon-goc-cu-phap-hop-ngu-theo-tung-slide">2. Danh sách nguồn gốc &amp; cú pháp hợp ngữ theo từng slide</h2>
 <table><thead><tr><th style="text-align:left">File PDF gốc</th><th style="text-align:left">Số trang</th><th style="text-align:left">Tác giả / Email</th><th style="text-align:left">Cú pháp hợp ngữ &amp; Kiến trúc</th><th style="text-align:left">Ánh xạ chương</th></tr></thead><tbody><tr><td style="text-align:left"><code>DeCuong.NT209-LapTrinhHeThong-LanDTH.pdf</code></td><td style="text-align:left">8</td><td style="text-align:left">TS. Phạm Văn Hậu</td><td style="text-align:left">— (đề cương môn học)</td><td style="text-align:left">Tổng quan (<code>nguon.md</code>)</td></tr><tr><td style="text-align:left"><code>C2 - Bieu dien DL.pdf</code></td><td style="text-align:left">23</td><td style="text-align:left">Thái Hùng Văn (<code>vanth@uit.edu.vn</code>)</td><td style="text-align:left">— (hệ số, bù 2, IEEE 754, NPU, ASCII/UTF)</td><td style="text-align:left"><strong>Chương 1</strong></td></tr><tr><td style="text-align:left"><code>3- GioiThieuHopNgu.pdf</code></td><td style="text-align:left">46</td><td style="text-align:left">Thái Hùng Văn (<code>vanth@uit.edu.vn</code>)</td><td style="text-align:left"><strong>Intel &amp; AT&amp;T song song</strong>, <strong>x86-64</strong> (có nhắc x86-32 <code>int 0x80</code>)</td><td style="text-align:left"><strong>Chương 2</strong></td></tr><tr><td style="text-align:left"><code>Tuan04-machine-control.pdf</code></td><td style="text-align:left">53</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, chủ yếu <strong>IA32</strong> (phần <code>setX</code>/<code>cmovX</code> dùng <strong>x86-64</strong>)</td><td style="text-align:left"><strong>Chương 3</strong></td></tr><tr><td style="text-align:left"><code>Tuan05-machine-exercise.pdf</code></td><td style="text-align:left">30</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>IA32</strong> (bổ sung addressing mode &amp; bài tập mới)</td><td style="text-align:left"><strong>Chương 2</strong> (tr. 6–12, 17) &amp; <strong>Chương 3</strong> (bài tập)</td></tr><tr><td style="text-align:left"><code>Tuan06-machine-procedure.pdf</code></td><td style="text-align:left">55</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>IA32</strong> (giới thiệu ngắn <code>%rsp</code> x86-64)</td><td style="text-align:left"><strong>Chương 4</strong></td></tr><tr><td style="text-align:left"><code>Tuan07-8-9-procedure64-reverse.pdf</code></td><td style="text-align:left">57</td><td style="text-align:left">ThS. Đỗ Thị Thu Hiền (<code>hiendtt@uit.edu.vn</code>)</td><td style="text-align:left"><strong>AT&amp;T</strong>, <strong>x86-64</strong> (<code>pcount_r</code> có cả IA32 &amp; x86-64; BT 1–3 là IA32)</td><td style="text-align:left"><strong>Chương 5</strong></td></tr></tbody></table>
 <p><strong>Tổng cộng:</strong> 7 file PDF, <strong>272 trang</strong>. Không có file gốc nào bị sửa, xóa hay đổi tên.</p>
-<h2>3. Thống kê sản phẩm đã tạo</h2>
+<h2 id="3-thong-ke-san-pham-da-tao">3. Thống kê sản phẩm đã tạo</h2>
 <table><thead><tr><th style="text-align:left">Chương</th><th style="text-align:left">File lý thuyết</th><th style="text-align:left">Số dòng</th><th style="text-align:left">Hình vẽ (<code>hinh/</code>)</th><th style="text-align:left">Trắc nghiệm JSON / HTML</th><th style="text-align:left">Số câu</th><th style="text-align:left">Mức độ (<code>NB / HAD / VD</code>)</th></tr></thead><tbody><tr><td style="text-align:left">Ch. 1</td><td style="text-align:left"><code>ly_thuyet/chuong_01_bieu_dien_dl.md</code></td><td style="text-align:left">176</td><td style="text-align:left"><code>ch01_endianness_ieee754.png</code></td><td style="text-align:left"><code>chuong_01.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 2</td><td style="text-align:left"><code>ly_thuyet/chuong_02_hop_ngu.md</code></td><td style="text-align:left">141</td><td style="text-align:left"><code>ch02_registers_hierarchy.png</code></td><td style="text-align:left"><code>chuong_02.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 3</td><td style="text-align:left"><code>ly_thuyet/chuong_03_dieu_khien.md</code></td><td style="text-align:left">175</td><td style="text-align:left"><code>ch03_control_flow.png</code></td><td style="text-align:left"><code>chuong_03.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 4</td><td style="text-align:left"><code>ly_thuyet/chuong_04_thu_tuc_stack.md</code></td><td style="text-align:left">135</td><td style="text-align:left"><code>ch04_ia32_stack_frame.png</code></td><td style="text-align:left"><code>chuong_04.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left">Ch. 5</td><td style="text-align:left"><code>ly_thuyet/chuong_05_proc64_reverse.md</code></td><td style="text-align:left">141</td><td style="text-align:left"><code>ch05_x86_64_stack_and_call.png</code></td><td style="text-align:left"><code>chuong_05.json</code> / <code>.html</code></td><td style="text-align:left">35</td><td style="text-align:left">14 / 14 / 7</td></tr><tr><td style="text-align:left"><strong>Tổng</strong></td><td style="text-align:left"><strong>5 file Markdown</strong></td><td style="text-align:left"><strong>768</strong></td><td style="text-align:left"><strong>5 ảnh PNG</strong> (script: <code>hinh/script/make_diagrams.py</code>)</td><td style="text-align:left"><strong>5 JSON + 5 HTML</strong></td><td style="text-align:left"><strong>175</strong></td><td style="text-align:left"><strong>40% / 40% / 20%</strong></td></tr></tbody></table>
-<h2>4. Kết quả kiểm chứng</h2>
-<h3>4.1. Kiểm chứng <code>validate_json.py</code></h3>
+<h2 id="4-ket-qua-kiem-chung">4. Kết quả kiểm chứng</h2>
+<h3 id="4-1-kiem-chung-validatejson-py">4.1. Kiểm chứng <code>validate_json.py</code></h3>
 <p>Đã cập nhật <code>on_tap/scripts/validate_json.py</code> và <code>on_tap/scripts/build_html.py</code> để hỗ trợ mã môn <code>&quot;nt209&quot;</code> (bỏ mục đề luyện thi cho <code>nt209</code> trong <code>index.html</code>). Kết quả chạy trên cả 5 file JSON:</p>
 <ul><li><code>chuong_01.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_02.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_03.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_04.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li><code>chuong_05.json</code>: <strong>✔ PASS</strong> | <code>questions=35</code> | <code>ans={0: 9, 1: 9, 2: 9, 3: 8}</code> | <code>levels={&#x27;nhan_biet&#x27;: 14, &#x27;hieu_ap_dung&#x27;: 14, &#x27;van_dung&#x27;: 7}</code></li><li>Không có cảnh báo <code>longest-option bias</code> hay tham chiếu chữ cái <code>A/B/C/D</code> trong <code>explanation</code>.</li></ul>
-<h3>4.2. Kiểm chứng <code>gcc 15.2.0</code> &amp; <code>objdump</code> (x86-64 Linux)</h3>
+<h3 id="4-2-kiem-chung-gcc-15-2-0-objdump">4.2. Kiểm chứng <code>gcc 15.2.0</code> &amp; <code>objdump</code> (x86-64 Linux)</h3>
 <p>Đã biên dịch và chạy thực tế bộ ví dụ C (<code>absdiff_c</code>, <code>pcount_do</code>, <code>pcount_while</code>, <code>mul12</code>, <code>fun2</code>, <code>func_add</code>, <code>swap_l</code>, <code>incr</code>, <code>call_incr</code>, <code>pcount_r</code>) với <code>-O1</code> và <code>-Og</code>:</p>
 <ul><li>Kết quả chạy: <code>absdiff(3,10)=7</code>, <code>pcount_do(0xB5)=5</code>, <code>pcount_while(0xB5)=5</code>, <code>mul12(7)=84</code>, <code>fun2(3,5,2)=28</code>, <code>func_add(5,6)=11</code>, <code>swap_l(15213,18243) -&gt; (18243,15213)</code>, <code>call_incr()=33426</code>, <code>pcount_r(0xB5)=5</code>.</li><li>Khác biệt chính so với slide cũ (CS:APP2e / GCC đời trước):<ol><li><code>gcc 15.2.0</code> chèn <strong><code>endbr64</code></strong> (Intel CET) đầu mỗi hàm.</li><li><code>objdump</code> mặc định lược bỏ hậu tố kích thước (<code>mov</code>, <code>sub</code>, <code>add</code>).</li><li><code>pcount_while</code> khớp hoàn toàn slide: <code>-Og</code> sinh <strong>jump-to-middle</strong>, <code>-O1</code> sinh <strong>guarded-do</strong>.</li><li><code>call_incr()</code> với <code>-O1</code> được <strong>inline &amp; gập hằng</strong> thành <code>mov $0x8292, %eax</code> (<code>33426</code>); với <code>-Og</code> Ubuntu GCC tự bật <strong>Stack Canary</strong> (<code>%fs:0x28</code>, <code>__stack_chk_fail@plt</code>).</li><li><code>pcount_r</code> không còn tiền tố <code>rep; ret</code> như slide cũ.</li><li><code>absdiff_c</code> dùng <code>cmovg</code> thay vì <code>cmovle</code> (chỉ đảo vai trò hai thanh ghi <code>%rax</code>/<code>%rdx</code>).</li></ol></li></ul>
-<h3>4.3. Kiểm chứng toán học bằng Python</h3>
+<h3 id="4-3-kiem-chung-toan-hoc-bang-python">4.3. Kiểm chứng toán học bằng Python</h3>
 <p>Toàn bộ câu hỏi tính toán trong <code>chuong_01.json</code>..<code>chuong_05.json</code> (<code>verified_by_script: true</code>) đã được kiểm tra bằng Python (<code>struct.unpack</code>/<code>pack</code>, phép toán bit, mô phỏng bảng trace Assignment 3, vòng lặp <code>do-while</code>/<code>for</code>, offset stack frame).</p>
-<h2>5. Lưu ý, phần thiếu tài liệu &amp; lỗi in ấn phát hiện trong slide gốc</h2>
+<h2 id="5-luu-y-phan-thieu-tai-lieu-loi-in-an-phat-hien-trong-slide-goc">5. Lưu ý, phần thiếu tài liệu &amp; lỗi in ấn phát hiện trong slide gốc</h2>
 <ol><li><strong>Thiếu slide <code>switch</code> / jump table:</strong> Đề cương (<code>DeCuong</code>, tr. 4) có nhắc cấu trúc <code>switch</code>, nhưng không có trong <code>Tuan04</code>/<code>Tuan05</code>. Chương 3 đã ghi chú rõ và bổ sung tóm tắt ngắn gắn nhãn <code>[Bổ sung]</code>.</li><li><strong>Thiếu slide các chương cuối đề cương:</strong> Đề cương có các buổi về <em>Mảng/Struct/Union (Ch. 3.4)</em>, <em>Buffer Overflow chuyên sâu (Ch. 3.5)</em>, <em>Linking/ELF (Ch. 4)</em>, <em>Cache/Memory hierarchy (Ch. 5)</em> nhưng thư mục <code>/home/hung/UIT/CK1/NT209/</code> hiện chỉ có 7 PDF (đến hết Tuần 7–9).</li><li><strong>Giới hạn môi trường <code>gcc -m32</code>:</strong> Máy thiếu gói multilib 32-bit (<code>bits/libc-header-start.h: No such file or directory</code>), nên các ví dụ IA32 được kiểm chứng logic/tay và đối chiếu qua bản x86-64 tương ứng.</li><li><strong>Lỗi in ấn trong slide gốc <code>C2 - Bieu dien DL.pdf</code></strong> (đã ghi rõ trong Chương 1, mục 5, không tự ý sửa ngầm):<ul><li>Tr. 7 (<code>DWord</code> Little-endian): in thiếu số <code>0</code> (<code>0x11C07EA</code> thay vì <code>0x011C07EA</code>).</li><li>Tr. 10 (bảng 3-bit cột <em>Quá K=2</em>): mâu thuẫn với phần lý thuyết đúng ở tr. 8.</li><li>Tr. 11 (Ví dụ 3 dấu–lượng của <code>-100d</code>): ghi đúng <code>100d = 64h</code> nhưng đáp án lại ghi nhầm <code>80000096h</code> thay vì <code>0x80000064</code>.</li></ul></li><li><strong>Lỗi cố ý trong bài tập <code>Tuan05</code>:</strong> Bài tập 7 (<code>func5</code>, tr. 23) sai <code>$0x48</code> thay vì <code>$0x30</code>, <code>movl (%eax), %al</code>, ghi đè <code>%eax</code>; Bài tập bonus (tr. 27) dùng <code>sall/sarl %ecx</code> thay vì <code>%cl</code>. Cả hai đã được giải thích chi tiết trong Chương 2 &amp; Chương 3.</li></ol>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -327,6 +350,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Parallel Reduce (Thu gọn song song)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="parallel-reduce">Parallel Reduce (Thu gọn song song)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Cho mảng <code>A</code> gồm $n$ phần tử và một phép toán hai ngôi có tính kết hợp (ví dụ phép cộng <code>+</code>), tính tổng (hoặc giá trị thu gọn) toàn bộ phần tử trong <code>A</code>. <strong>Đầu vào:</strong> <code>(A, n)</code>. <strong>Đầu ra:</strong> một giá trị vô hướng $\sum_{i=0}^{n-1} A[i]$. <strong>Mô hình tính toán:</strong> Work–Depth (DAG) và Fork–Join (N-ary <code>parallel_for</code> hoặc binary fork <code>In parallel</code>).</p>
 <ul><li><strong>[Ý1] Khai thác tính kết hợp để bỏ phụ thuộc tuần tự:</strong> Bản tuần tự cộng dồn <code>A[0] + A[1] + ... + A[n-1]</code> tạo chuỗi phụ thuộc dài $n-1$ (không song song hóa được). Nhờ tính kết hợp <code>(a+b)+(c+d) = a+b+c+d</code>, ta có thể gom cặp độc lập để tạo thành cây nhị phân cân bằng có độ cao $\lceil \log_2 n \rceil$.</li><li><strong>[Ý2] Cách 1 — Giảm kích thước bài toán theo tầng (<code>parallel_for</code>):</strong> Ở mỗi vòng, chia mảng <code>A</code> thành $n/2$ cặp phần tử liền kề không giao nhau <code>(A[2i], A[2i+1])</code>, cộng song song tất cả các cặp vào mảng trung gian <code>B</code> có kích thước $n/2$, sau đó gọi đệ quy <code>reduce(B, n/2)</code> cho đến khi $n = 1$. Nếu $n$ lẻ thì đệm thêm 1 phần tử (tương đương cộng <code>0</code>).</li><li><strong>[Ý3] Cách 2 — Chia để trị nhị phân (<code>Divide-and-Conquer</code>):</strong> Chia mảng <code>A</code> thành hai nửa trái (<code>A[0..n/2-1]</code>) và phải (<code>A[n/2..n-1]</code>), gọi đệ quy song song trên hai nửa để nhận <code>L</code> và <code>R</code>, rồi kết hợp bằng một phép cộng <code>L + R</code>.</li><li><strong>[Ý4] Không ghi đè dữ liệu gây race:</strong> Mỗi cặp ghi vào một ô riêng biệt <code>B[i]</code> (Cách 1) hoặc hai nhánh đệ quy làm việc trên hai đoạn mảng tách rời rồi trả giá trị cục bộ <code>L, R</code> (Cách 2), nên hoàn toàn <strong>race-free</strong> (tránh được lỗi <em>determinacy race</em> khi nhiều luồng cùng ghi biến <code>sum</code>).</li><li><strong>[Ý5] So với bản tuần tự:</strong> Bản tuần tự có $W(n) = \Theta(n), D(n) = \Theta(n)$. Cả hai bản song song giữ nguyên tổng số phép toán $W(n) = \Theta(n)$ (<strong>work-efficient</strong>) nhưng giảm chiều sâu từ tuyến tính xuống $D(n) = \Theta(\log n)$, cho độ song song lớn và mở rộng tốt theo số lõi $p$ theo cận $T_p \le W/p + D$.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>Lecture1.pptx</code> (s15, s20), <code>L2.pptx</code> (s8, s38, s40), <code>L5.pptx</code> (s13–14).</em></p>
 <p><strong>Cách 1 — Giảm kích thước bài toán (mã giả theo slide <code>L2.pptx</code> s8):</strong></p>
 <pre><code class="language-text">1. reduce(A, n) {
@@ -301,7 +324,7 @@
 6.   return L + R;                       // [Join]
 7. }</code></pre>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">Cách 1, dòng 2</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Điều kiện dừng: còn 1 phần tử thì trả về <code>A[0]</code>.</td></tr><tr><td style="text-align:left">Cách 1, dòng 3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Nếu $n$ lẻ thì nới $n \leftarrow n+1$ (thực tế coi phần tử đệm là <code>0</code>).</td></tr><tr><td style="text-align:left">Cách 1, dòng 4–5</td><td style="text-align:center">[Ý1], [Ý2], [Ý4]</td><td style="text-align:left"><strong>Chạy song song:</strong> $n/2$ phép cộng cặp độc lập, mỗi luồng ghi vào 1 ô <code>B[i]</code> riêng biệt.</td></tr><tr><td style="text-align:left">Cách 1, dòng 6</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Gọi đệ quy trên mảng <code>B</code> có kích thước giảm một nửa.</td></tr><tr><td style="text-align:left">Cách 2, dòng 2</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Điều kiện dừng: mảng 1 phần tử trả về <code>A[0]</code>.</td></tr><tr><td style="text-align:left">Cách 2, dòng 3–5</td><td style="text-align:center">[Ý1], [Ý3], [Ý4]</td><td style="text-align:left"><strong>Chạy song song (Fork):</strong> hai nhánh đệ quy trái/phải xử lý hai vùng nhớ tách rời.</td></tr><tr><td style="text-align:left">Cách 2, dòng 6</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Join:</strong> chờ cả <code>L</code> và <code>R</code> hoàn tất rồi cộng kết quả <code>L + R</code>.</td></tr></tbody></table>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <p>Với cả hai cách (giả sử $n$ là lũy thừa của 2 để biểu diễn gọn):</p>
 <ul><li><strong>Work $W(n)$:</strong><ul><li>Cách 1: $W(n) = W(n/2) + \Theta(n)$, với $W(1) = \Theta(1)$. Áp dụng <strong>Master Theorem</strong> với $a = 1, b = 2 \Rightarrow \log_b a = 0$, $f(n) = \Theta(n) = \Omega(n^{0+\epsilon})$ ($\epsilon = 1$) và điều kiện chính quy $1 \cdot (n/2) \le c \cdot n$ ($c = 1/2 &lt; 1$) $\Rightarrow$ <strong>Trường hợp 3:</strong></li></ul></li></ul>
 <p>$$W(n) = \Theta(n)$$ (Cụ thể số phép cộng: $n/2 + n/4 + \dots + 1 = n - 1$.)</p>
@@ -312,7 +335,7 @@
 <ul><li>Cách 2 (cả N-ary lẫn binary forking):</li></ul>
 <p>$$D(n) = \max(D(n/2), D(n/2)) + \Theta(1) = D(n/2) + \Theta(1) \Rightarrow D(n) = \Theta(\log n)$$</p>
 <ul><li><strong>Parallelism ($W/D$) và so sánh tuần tự:</strong><ul><li>$\text{Parallelism} = \dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li><li>So với tuần tự ($W = \Theta(n), D = \Theta(n)$): <strong>giữ nguyên Work</strong> (work-efficient), giảm Depth từ tuyến tính xuống lôgarit.</li></ul></li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Cho mảng <code>A = [1, 3, 2, 6, 5, 4, 8, 7]</code> ($n = 8$, ví dụ từ <code>Lecture1.pptx</code> s20, s26). Chạy tay theo Cách 1:</p>
 <ol><li><strong>Khởi tạo ($n=8$):</strong> Gọi <code>reduce(A, 8)</code> (dòng 1). $n \ne 1$ (dòng 2), $n$ chẵn (dòng 3).</li><li><strong>Round 1 (dòng 4–5, [Ý2], [Ý4]):</strong> 4 phép cộng chạy song song tạo <code>B</code> ($n/2 = 4$): Gọi đệ quy <code>reduce([4, 8, 9, 15], 4)</code> (dòng 6).<ul><li><code>B[0] = A[0] + A[1] = 1 + 3 = 4</code></li><li><code>B[1] = A[2] + A[3] = 2 + 6 = 8</code></li><li><code>B[2] = A[4] + A[5] = 5 + 4 = 9</code></li><li><code>B[3] = A[6] + A[7] = 8 + 7 = 15</code></li></ul></li><li><strong>Round 2 (dòng 4–5, [Ý2]):</strong> 2 phép cộng chạy song song tạo <code>B&#x27;</code> ($n = 2$): Gọi đệ quy <code>reduce([12, 24], 2)</code> (dòng 6).<ul><li><code>B&#x27;[0] = 4 + 8 = 12</code></li><li><code>B&#x27;[1] = 9 + 15 = 24</code></li></ul></li><li><strong>Round 3 (dòng 4–5, [Ý2]):</strong> 1 phép cộng tạo <code>B&#x27;&#x27;</code> ($n = 1$): Gọi đệ quy <code>reduce([36], 1)</code> (dòng 6) → dòng 2 trả về <strong>36</strong>.<ul><li><code>B&#x27;&#x27;[0] = 12 + 24 = 36</code></li></ul></li><li><strong>Tổng kết:</strong> Work $W(8) = 4 + 2 + 1 = 7 = n - 1$, Depth $D(8) = 3 = \log_2 8$.</li></ol>
 <figure><img src="../hinh/parallel_reduce.png" alt="Cây nhị phân song song Parallel Reduce trên mảng 8 phần tử" loading="lazy" /><figcaption>Cây nhị phân song song Parallel Reduce trên mảng 8 phần tử</figcaption></figure>
@@ -348,6 +371,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

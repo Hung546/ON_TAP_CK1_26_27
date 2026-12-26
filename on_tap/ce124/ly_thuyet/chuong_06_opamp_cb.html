@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,23 +300,23 @@
     </div>
   </nav>
   <main>
-<h1>Chương 6 (Phần 1): Op-Amp cơ bản và hồi tiếp âm</h1>
+<h1 id="chuong-6-op-amp-co-ban-va-hoi-tiep-am">Chương 6 (Phần 1): Op-Amp cơ bản và hồi tiếp âm</h1>
 <blockquote><p><strong>Nguồn slide:</strong></p>
 <ul><li><code>Buổi 08. Chương 6 - Mạch khuếch đại thuật toán Opamp.pdf</code> (33 trang; số chương <strong>trong slide</strong>: <strong>Chương 6</strong>).  </li><li><code>Buổi 09. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code> (23 trang; số chương <strong>trong slide</strong>: <strong>Chương 7</strong> ⚠ — khác số chương trên tên file buổi học!).  </li></ul>
 <p><strong>Đối chiếu đề thi:</strong> Các khái niệm $A_{ol}$, bão hòa $\pm V_{MAX}$, công thức $A_{cl}$ của mạch đảo / không đảo / theo áp là nền tảng trực tiếp cho Chương 6 phần 2 (ứng dụng) và Chương 7 (mạch lọc tích cực).</p></blockquote>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Nắm cấu tạo 5 chân, đặc tính Op-Amp lý tưởng so với thực tế và 2 chế độ hoạt động (vi sai / đồng pha).</li><li>Hiểu ý nghĩa các thông số cơ bản: $A_{ol}$, CMRR, $V_{O(p-p)}$, $V_{OS}$, $I_{BIAS}$, $I_{OS}$, $Z_{in}$, $Z_{out}$, slew-rate.</li><li>Phân tích và chứng minh công thức độ lợi vòng kín $A_{cl}$, trở kháng vào/ra của 3 mạch hồi tiếp âm cơ bản (Không đảo, Đảo, Theo điện áp).</li></ul>
-<h2>2. Kiến thức trọng tâm</h2>
-<h3>2.1. Cấu tạo, lý tưởng vs thực tế (<code>Buổi 08</code> tr. 3–7)</h3>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm</h2>
+<h3 id="2-1-cau-tao-ly-tuong-vs-thuc-te">2.1. Cấu tạo, lý tưởng vs thực tế (<code>Buổi 08</code> tr. 3–7)</h3>
 <ul><li><strong>Op-Amp (Operational Amplifier):</strong> mạch tích hợp khuếch đại độ chênh lệch điện áp giữa hai ngõ vào: $V_{out} = A_{ol}(V^+ - V^-)$.</li><li><strong>5 chân cơ bản <em>(tr. 3)</em>:</strong> ngõ vào đảo (<code>-</code>, Inverting), ngõ vào không đảo (<code>+</code>, Non-inverting), ngõ ra (<code>Output</code>), hai chân nguồn cấp ($+V_{CC}$ và $-V_{CC}$).</li></ul>
 <table><thead><tr><th style="text-align:left">Đặc tính <em>(tr. 4–5)</em></th><th style="text-align:center">Op-Amp <strong>lý tưởng</strong></th><th style="text-align:center">Op-Amp <strong>thực tế</strong></th></tr></thead><tbody><tr><td style="text-align:left">Độ lợi áp vòng hở ($A_{ol}$)</td><td style="text-align:center">$\infty$</td><td style="text-align:center">Rất lớn ($10^5$–$2\times 10^5$)</td></tr><tr><td style="text-align:left">Trở kháng vào ($Z_{in}$)</td><td style="text-align:center">$\infty$ ($I^+ = I^- = 0$)</td><td style="text-align:center">Rất lớn</td></tr><tr><td style="text-align:left">Trở kháng ra ($Z_{out}$)</td><td style="text-align:center">$0$</td><td style="text-align:center">Rất nhỏ</td></tr><tr><td style="text-align:left">Băng thông (Bandwidth)</td><td style="text-align:center">$\infty$</td><td style="text-align:center">Hữu hạn</td></tr><tr><td style="text-align:left">Điện áp bù ($V_{OS}$), dòng phân cực ($I_{BIAS}$)</td><td style="text-align:center">$0$</td><td style="text-align:center">Khác $0$, có nhiễu</td></tr></tbody></table>
-<h3>2.2. Hai chế độ hoạt động (<code>Buổi 08</code> tr. 21–24)</h3>
+<h3 id="2-2-hai-che-do-hoat-dong">2.2. Hai chế độ hoạt động (<code>Buổi 08</code> tr. 21–24)</h3>
 <ul><li><strong>Chế độ vi sai (Differential mode):</strong><ul><li><em>Single-ended:</em> tín hiệu đưa vào 1 ngõ, ngõ kia nối mass (vào <code>-</code> thì đảo pha, vào <code>+</code> thì cùng pha).</li><li><em>Double-ended:</em> hai tín hiệu ngược pha đưa vào hai ngõ vào.</li></ul></li><li><strong>Chế độ đồng pha (Common mode):</strong> hai tín hiệu cùng pha, cùng tần số, cùng biên độ đưa vào cả hai ngõ → <strong>bị triệt tiêu</strong> ở ngõ ra (nhờ vậy khử tốt nhiễu đồng pha).</li></ul>
-<h3>2.3. Các thông số cơ bản của Op-Amp (<code>Buổi 08</code> tr. 25–32)</h3>
+<h3 id="2-3-cac-thong-so-co-ban-cua-op-amp">2.3. Các thông số cơ bản của Op-Amp (<code>Buổi 08</code> tr. 25–32)</h3>
 <ul><li><strong>Hệ số triệt tín hiệu đồng pha (CMRR) <em>(tr. 26)</em>:</strong></li></ul>
 <p>$$\text{CMRR} = \frac{A_{ol}}{A_{cm}}, \qquad \text{CMRR(dB)} = 20 \log_{10}\left(\frac{A_{ol}}{A_{cm}}\right)$$ Với $A_{ol}$ là độ lợi vòng hở (~200,000), $A_{cm}$ là độ lợi đồng pha (&lt; 1).</p>
 <ul><li><strong>Độ lợi vòng hở ($A_{ol}$) <em>(tr. 27)</em>:</strong> hệ số khuếch đại khi không có hồi tiếp ngoài; quá lớn nên chỉ cần $V_d$ cỡ mV là ngõ ra đã <strong>bão hòa</strong> ở $\pm V_{MAX}$.</li><li><strong>Ngưỡng áp ra tối đa ($V_{O(p-p)}$) <em>(tr. 28)</em>:</strong> thực tế luôn <strong>nhỏ hơn</strong> $\pm V_{CC}$ và phụ thuộc điện trở tải (ví dụ KA741 cấp $\pm 15\,\text{V}$ nhưng ngõ ra tối đa $\pm 13\,\text{V}$ với tải $2\,\text{k}\Omega$, $\pm 14\,\text{V}$ với tải $10\,\text{k}\Omega$).</li><li><strong>Điện áp bù ($V_{OS}$), dòng phân cực ($I_{BIAS}$), dòng bù ($I_{OS}$) <em>(tr. 29–30)</em>:</strong> gây sai lệch DC ở ngõ ra trong Op-Amp thực tế (có thể giảm bằng điện trở bù $R_C = R_i \parallel R_f$ ở ngõ còn lại — <code>Buổi 09</code> tr. 13–15).</li><li><strong>Độ dốc điện áp (Slew-rate, SR) <em>(tr. 32)</em>:</strong> tốc độ biến thiên tối đa của ngõ ra, giới hạn khả năng hoạt động ở tần số cao.</li></ul>
-<h3>2.4. ★ Hồi tiếp âm và 3 mạch khuếch đại cơ bản (<code>Buổi 09</code> tr. 3–12)</h3>
+<h3 id="2-4-hoi-tiep-am-va-3-mach-khuech-dai-co-ban">2.4. ★ Hồi tiếp âm và 3 mạch khuếch đại cơ bản (<code>Buổi 09</code> tr. 3–12)</h3>
 <blockquote><p><strong>Vì sao cần hồi tiếp âm? <em>(tr. 3–4)</em>:</strong> Vì $A_{ol} \approx 10^5$ quá lớn làm Op-Amp dễ bão hòa. Đưa một phần tín hiệu ngõ ra quay về ngõ vào đảo (<code>-</code>, lệch pha $180^\circ$) giúp Op-Amp làm việc <strong>tuyến tính</strong>, đặt được độ lợi vòng kín $A_{cl}$ theo ý muốn và mở rộng băng thông.</p></blockquote>
 <p>Hai quy tắc vàng khi phân tích Op-Amp lý tưởng có hồi tiếp âm (<strong>ngắn mạch ảo</strong>):</p>
 <p>$$V^+ \approx V^- \qquad \text{và} \qquad I^+ = I^- = 0$$</p>
@@ -301,23 +324,23 @@
 <p><em>Hình 6.1: Ba cấu hình hồi tiếp âm chuẩn: (Trái) Khuếch đại không đảo. (Giữa) Khuếch đại đảo. (Phải) Mạch theo điện áp (bộ đệm).</em></p>
 <table><thead><tr><th style="text-align:left">Cấu hình</th><th style="text-align:center">Độ lợi vòng kín $A_{cl}$</th><th style="text-align:center">Hệ số hồi tiếp $B$</th><th style="text-align:center">Trở kháng vào $Z_{in}$</th><th style="text-align:center">Trở kháng ra $Z_{out}$</th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Không đảo (Non-inverting)</strong></td><td style="text-align:center">$1 + \dfrac{R_f}{R_i}$</td><td style="text-align:center">$\dfrac{R_i}{R_i + R_f}$</td><td style="text-align:center">$(1 + A_{ol} B) Z_{in(\text{op})} \to \infty$</td><td style="text-align:center">$\dfrac{Z_{out(\text{op})}}{1 + A_{ol} B} \to 0$</td><td style="text-align:left">Cùng pha</td></tr><tr><td style="text-align:left"><strong>Đảo (Inverting)</strong></td><td style="text-align:center">$-\dfrac{R_f}{R_i}$</td><td style="text-align:center">$\dfrac{R_i}{R_i + R_f}$</td><td style="text-align:center">$\approx R_i$</td><td style="text-align:center">$\dfrac{Z_{out(\text{op})}}{1 + A_{ol} B} \to 0$</td><td style="text-align:left">Ngược pha $180^\circ$</td></tr><tr><td style="text-align:left"><strong>Theo điện áp (Voltage follower)</strong></td><td style="text-align:center">$1$</td><td style="text-align:center">$1$</td><td style="text-align:center">$\to \infty$</td><td style="text-align:center">$\to 0$</td><td style="text-align:left">Phối hợp trở kháng ($R_f=0, R_i=\infty$)</td></tr></tbody></table>
 <p><em>(Lưu ý trên slide <code>Buổi 09</code> tr. 8 viết nhầm chữ &quot;đặc biệt của mạch khuếch đại đảo&quot; — thực tế Voltage Follower là trường hợp đặc biệt của mạch <strong>không đảo</strong> với $R_f = 0, R_i = \infty$.)</em></p>
-<h3>2.5. Tích độ lợi – băng thông (Gain-Bandwidth Product) (<code>Buổi 09</code> tr. 16–19)</h3>
+<h3 id="2-5-tich-do-loi-bang-thong">2.5. Tích độ lợi – băng thông (Gain-Bandwidth Product) (<code>Buổi 09</code> tr. 16–19)</h3>
 <ul><li>Khi tăng độ lợi vòng kín $A_{cl}$, băng thông hoạt động giảm sao cho tích $A_{cl} \cdot BW = \text{hằng số}$ (GBW).</li></ul>
-<h2>3. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 6.1 — Tính CMRR theo dB (<code>Buổi 08</code> tr. 26)</h3>
+<h2 id="3-vi-du-giai-tung-buoc">3. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-6-1-tinh-cmrr-theo-db">Ví dụ 6.1 — Tính CMRR theo dB (<code>Buổi 08</code> tr. 26)</h3>
 <p>Cho $A_{ol} = 200{,}000$ và $A_{cm} = 0.5$:</p>
 <p>$$\text{CMRR(dB)} = 20 \log_{10}\left(\frac{200{,}000}{0.5}\right) = 20 \log_{10}(400{,}000) \approx 112.04\,\text{dB}$$</p>
-<h3>Ví dụ 6.2 — Tính độ lợi vòng kín của mạch không đảo và đảo (<code>Buổi 09</code> tr. 6–10)</h3>
+<h3 id="vi-du-6-2-tinh-do-loi-vong-kin-cua-mach-khong-dao-va-dao">Ví dụ 6.2 — Tính độ lợi vòng kín của mạch không đảo và đảo (<code>Buổi 09</code> tr. 6–10)</h3>
 <ol><li><strong>Không đảo</strong> với $R_i = 10\,\text{k}\Omega$, $R_f = 90\,\text{k}\Omega$:</li></ol>
 <p>$$A_{cl} = 1 + \frac{R_f}{R_i} = 1 + \frac{90}{10} = 10$$</p>
 <ol><li><strong>Đảo</strong> với $R_i = 10\,\text{k}\Omega$, $R_f = 47\,\text{k}\Omega$:</li></ol>
 <p>$$A_{cl} = -\frac{R_f}{R_i} = -\frac{47}{10} = -4.7$$</p>
-<h3>Ví dụ 6.3 — Chứng minh $A_{cl(I)} = -\dfrac{R_f}{R_i}$ (<code>Buổi 09</code> tr. 10, 22)</h3>
+<h3 id="vi-du-6-3-chung-minh-a-cl-dfrac-rf-ri">Ví dụ 6.3 — Chứng minh $A_{cl(I)} = -\dfrac{R_f}{R_i}$ (<code>Buổi 09</code> tr. 10, 22)</h3>
 <p>Vì $V^+ = 0$ nên theo ngắn mạch ảo $V^- \approx 0$ (đất ảo). Dòng vào Op-Amp bằng 0 nên KCL tại nút <code>-</code>:</p>
 <p>$$\frac{V_{in} - 0}{R_i} + \frac{V_{out} - 0}{R_f} = 0 \implies \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_i}$$</p>
-<h2>4. Lỗi hay nhầm</h2>
+<h2 id="4-loi-hay-nham">4. Lỗi hay nhầm</h2>
 <ul><li><strong>Áp dụng ngắn mạch ảo ($V^+ = V^-$) khi Op-Amp hở mạch hoặc hồi tiếp dương:</strong> Quy tắc $V^+ \approx V^-$ <strong>chỉ đúng</strong> khi Op-Amp có <strong>hồi tiếp âm</strong> và chưa bị bão hòa.</li><li><strong>Nhầm trở kháng vào mạch đảo là $\infty$:</strong> Vì cực <code>-</code> là đất ảo nên $Z_{in(\text{I})} \approx R_i$ (chỉ có mạch không đảo mới có $Z_{in} \to \infty$).</li><li><strong>Quên kiểm tra bão hòa ngõ ra:</strong> Nếu $A_{cl} \cdot V_{in}$ vượt $\pm V_{MAX}$ thì ngõ ra bị xén ở $\pm V_{MAX}$.</li></ul>
-<h2>5. Tóm tắt công thức</h2>
+<h2 id="5-tom-tat-cong-thuc">5. Tóm tắt công thức</h2>
 <table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th></tr></thead><tbody><tr><td style="text-align:left">CMRR (dB)</td><td style="text-align:left">$20 \log_{10}(A_{ol}/A_{cm})$</td></tr><tr><td style="text-align:left">Độ lợi không đảo</td><td style="text-align:left">$A_{cl(NI)} = 1 + \dfrac{R_f}{R_i}$</td></tr><tr><td style="text-align:left">Độ lợi đảo</td><td style="text-align:left">$A_{cl(I)} = -\dfrac{R_f}{R_i}$, $Z_{in(I)} \approx R_i$</td></tr><tr><td style="text-align:left">Mạch theo áp</td><td style="text-align:left">$A_{cl} = 1$, $V_{out} = V_{in}$</td></tr><tr><td style="text-align:left">Trở kháng hồi tiếp âm</td><td style="text-align:left">$Z_{in(NI)} = (1+A_{ol}B)Z_{in}$, $Z_{out} = \dfrac{Z_{out(\text{op})}}{1+A_{ol}B}$</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -350,6 +373,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

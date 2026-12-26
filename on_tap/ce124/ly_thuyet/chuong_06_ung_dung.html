@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,49 +300,49 @@
     </div>
   </nav>
   <main>
-<h1>Chương 6 (Phần 2): Ứng dụng Op-Amp, mạch đa hài và dao động</h1>
+<h1 id="chuong-6-ung-dung-op-amp-mach-da-hai-va-dao-dong">Chương 6 (Phần 2): Ứng dụng Op-Amp, mạch đa hài và dao động</h1>
 <blockquote><p><strong>Nguồn slide:</strong></p>
 <ul><li><code>Buổi 10. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code> (17 trang; số chương <strong>trong slide</strong>: <strong>Chương 8</strong> ⚠).  </li><li><code>Buổi 11. Chương 6 - Mạch khuếch đại thuật toán Opamp (tt).pdf</code> (21 trang; số chương <strong>trong slide</strong>: <strong>Chương 9</strong> ⚠).  </li><li><code>Buổi 12 - Ôn tập chương 6.pdf</code> (14 trang; ôn tập so sánh, cộng/trừ, tích/vi phân).  </li></ul>
 <p><strong>Đối chiếu đề thi:</strong> Đề CK HKI 2024–2025 hỏi trực tiếp <strong>nguyên lý mạch đa hài 2 transistor $Q_1, Q_2$</strong> (Câu 1 &amp; Câu 9: $Q_1$ off thì $Q_2$ dẫn bão hòa và ngược lại). Phần Op-Amp cơ bản xem <a href="chuong_06_opamp_cb.html">chuong_06_opamp_cb.md</a>.</p></blockquote>
-<h2>1. Mục tiêu chương</h2>
+<h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Phân tích mạch so sánh (Zero/Non-zero detector), mạch <strong>Schmitt Trigger</strong> tạo trễ (UTP, LTP) và mạch chặn áp ngõ ra dùng Zener.</li><li>Thiết kế và tính ngõ ra mạch cộng đảo, mạch cộng có trọng số (ứng dụng DAC), mạch tích phân và mạch vi phân.</li><li>Hiểu nguyên lý mạch đa hài (lưỡng ổn, phi ổn, đơn ổn), điều kiện dao động Barkhausen, mạch dao động <strong>cầu Wien</strong> (sóng sin) và <strong>tích thoát</strong> (sóng vuông – tam giác).</li></ul>
-<h2>2. Kiến thức trọng tâm</h2>
-<h3>2.1. ★ Mạch so sánh và Schmitt Trigger (<code>Buổi 10</code> tr. 4–11; <code>Buổi 12</code> tr. 3–7)</h3>
+<h2 id="2-kien-thuc-trong-tam">2. Kiến thức trọng tâm</h2>
+<h3 id="2-1-mach-so-sanh-va-schmitt-trigger">2.1. ★ Mạch so sánh và Schmitt Trigger (<code>Buổi 10</code> tr. 4–11; <code>Buổi 12</code> tr. 3–7)</h3>
 <ul><li><strong>Mạch so sánh vòng hở (Comparator) <em>(tr. 4–5)</em>:</strong> Không có hồi tiếp nên ngõ ra chỉ có 2 mức bão hòa $\pm V_{MAX}$:<ul><li>$V^+ &gt; V^- \implies V_{out} = +V_{MAX}$; $\quad V^+ &lt; V^- \implies V_{out} = -V_{MAX}$.</li><li><em>Zero-level detector:</em> $V_{ref} = 0$. <em>Non-zero detector:</em> so sánh với một ngưỡng $V_{ref} \ne 0$.</li></ul></li><li><strong>Mạch tạo trễ (Schmitt Trigger — hồi tiếp dương) <em>(tr. 6–8)</em>:</strong> Để chống nhiễu làm ngõ ra đảo trạng thái liên tục quanh ngưỡng, dùng cầu chia áp $R_1, R_2$ hồi tiếp từ $V_{out}$ về chân <code>+</code> tạo <strong>2 ngưỡng kích</strong>:</li></ul>
 <p>$$B = \frac{R_1}{R_1 + R_2}, \qquad \text{UTP} = +B\, V_{MAX}, \qquad \text{LTP} = -B\, V_{MAX}$$</p>
 <ul><li>(Với Schmitt Trigger <strong>đảo</strong>, tín hiệu vào chân <code>-</code>, hồi tiếp vào chân <code>+</code>.)</li><li>Độ rộng trễ (hysteresis): $V_H = \text{UTP} - \text{LTP}$.</li></ul>
 <ul><li><strong>Mạch chặn ngõ ra bằng Diode Zener <em>(tr. 9–10)</em>:</strong> Đặt 1 hoặc 2 diode Zener mắc ngược chiều nhau trong nhánh hồi tiếp để kẹp ngõ ra ở mức mong muốn (ví dụ $+V_Z$ và $-0.7\,\text{V}$ nếu dùng 1 Zener; $\pm(V_Z + 0.7\,\text{V})$ nếu dùng 2 Zener ngược chiều).</li></ul>
 <figure><img src="../hinh/ch06_schmitt_wien.png" alt="Đặc tuyến trễ Schmitt Trigger và dạng sóng mạch dao động tích thoát" loading="lazy" /><figcaption>Đặc tuyến trễ Schmitt Trigger và dạng sóng mạch dao động tích thoát</figcaption></figure>
 <p><em>Hình 6.2: (Trái) Đặc tuyến trễ của mạch Schmitt Trigger đảo với UTP = +3 V, LTP = −3 V, ngõ ra bão hòa $\pm 12\,\text{V}$. (Phải) Dạng sóng xung vuông ($V_{out1}$) và tam giác ($V_{out2}$) của mạch dao động tích thoát.</em></p>
-<h3>2.2. Mạch cộng (Summing Amplifier) &amp; ứng dụng DAC (<code>Buổi 10</code> tr. 12–14; <code>Buổi 12</code> tr. 8–12)</h3>
+<h3 id="2-2-mach-cong-ung-dung-dac">2.2. Mạch cộng (Summing Amplifier) &amp; ứng dụng DAC (<code>Buổi 10</code> tr. 12–14; <code>Buổi 12</code> tr. 8–12)</h3>
 <ul><li>Với mạch cộng đảo $n$ ngõ vào qua $R_1, R_2, \dots, R_n$, điện trở hồi tiếp $R_f$:</li></ul>
 <p>$$V_{out} = -\left(\frac{R_f}{R_1} V_1 + \frac{R_f}{R_2} V_2 + \dots + \frac{R_f}{R_n} V_n\right)$$</p>
 <ul><li>Khi $R_1 = R_2 = \dots = R_n = R_f$: $V_{out} = -(V_1 + V_2 + \dots + V_n)$.</li><li><strong>DAC nhị phân có trọng số (4-bit) <em>(tr. 13–14)</em>:</strong> Các điện trở ngõ vào tỉ lệ $R, 2R, 4R, 8R$ để tạo trọng số $1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}$.</li></ul>
-<h3>2.3. Mạch tích phân và vi phân (<code>Buổi 10</code> tr. 15–16; <code>Buổi 12</code> tr. 13)</h3>
+<h3 id="2-3-mach-tich-phan-va-vi-phan">2.3. Mạch tích phân và vi phân (<code>Buổi 10</code> tr. 15–16; <code>Buổi 12</code> tr. 13)</h3>
 <table><thead><tr><th style="text-align:left">Mạch</th><th style="text-align:left">Vị trí $R$ và $C$</th><th style="text-align:left">Phương trình ngõ ra</th><th style="text-align:left">Tỉ số thay đổi / Ghi chú</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tích phân (Integrator)</strong></td><td style="text-align:left">$R$ ở ngõ vào <code>-</code>, $C$ ở nhánh hồi tiếp</td><td style="text-align:left">$V_{out}(t) = -\dfrac{1}{RC}\displaystyle\int V_{in}(t)\,dt$</td><td style="text-align:left">Khi $V_{in}$ hằng (xung vuông): độ dốc $\dfrac{\Delta V_{out}}{\Delta t} = -\dfrac{V_{in}}{RC}$ (tạo sóng tam giác)</td></tr><tr><td style="text-align:left"><strong>Vi phân (Differentiator)</strong></td><td style="text-align:left">$C$ ở ngõ vào <code>-</code>, $R$ ở nhánh hồi tiếp</td><td style="text-align:left">$V_{out}(t) = -RC\,\dfrac{dV_{in}(t)}{dt}$</td><td style="text-align:left">Sóng tam giác vào → sóng vuông ra</td></tr></tbody></table>
-<h3>2.4. ★ Mạch đa hài dùng hai Transistor BJT (<code>Buổi 11</code> tr. 3–7)</h3>
+<h3 id="2-4-mach-da-hai-dung-hai-transistor-bjt">2.4. ★ Mạch đa hài dùng hai Transistor BJT (<code>Buổi 11</code> tr. 3–7)</h3>
 <blockquote><p><strong>★ Dễ thi:</strong> Có mặt 2 lần trong Đề CK HKI 2024–2025 (Câu 1 &amp; Câu 9).</p></blockquote>
 <ul><li><strong>Nguyên tắc chung <em>(tr. 3)</em>:</strong> Ngõ ra là xung vuông chỉ có 2 trạng thái: <strong>$Q_1$ ngưng (off) thì $Q_2$ dẫn bão hòa (saturation) và ngược lại</strong>.</li><li><strong>Ba loại mạch đa hài:</strong><ol><li><strong>Lưỡng ổn / ổn định (Bistable):</strong> có 2 trạng thái bền ($Q_1$ off / $Q_2$ sat và ngược lại); chỉ đổi trạng thái khi có xung kích ngoài <em>(tr. 4)</em>.</li><li><strong>Phi ổn / không ổn định (Astable):</strong> <strong>không</strong> có trạng thái bền; hai transistor tự động luân phiên đóng/cắt nhờ quá trình nạp/xả tụ $C_1, C_2$ → tự phát xung vuông liên tục <em>(tr. 5–7)</em>.</li><li><strong>Đơn ổn (Monostable):</strong> có 1 trạng thái bền và 1 trạng thái tạm bền.</li></ol></li></ul>
-<h3>2.5. Mạch dao động (Oscillator) (<code>Buổi 11</code> tr. 8–19)</h3>
+<h3 id="2-5-mach-dao-dong">2.5. Mạch dao động (Oscillator) (<code>Buổi 11</code> tr. 8–19)</h3>
 <ul><li>Không cần tín hiệu vào, tự tạo dao động tuần hoàn từ nguồn cấp DC và nhiễu khởi động.</li><li><strong>Điều kiện dao động hồi tiếp (Barkhausen) <em>(tr. 10, 12)</em>:</strong><ol><li>Độ lệch pha vòng kín bằng <strong>$0^\circ$</strong> (hay bội của $360^\circ$).</li><li>Độ lợi vòng kín $|A_v B| = 1$ để duy trì ổn định (khi mới khởi động cần $|A_v B| &gt; 1$).</li></ol></li><li><strong>Mạch dao động cầu Wien (Wien-Bridge) <em>(tr. 13–17)</em>:</strong> phát sóng <strong>sin</strong> tần số thấp (&lt; 1 MHz).<ul><li>Mạch hồi tiếp Lead–Lag RC có độ suy hao $B = \dfrac{1}{3}$ và lệch pha $0^\circ$ tại tần số cộng hưởng:</li></ul></li></ul>
 <p>$$f_r = \frac{1}{2\pi R C}$$</p>
 <ul><li>Op-Amp không đảo cần độ lợi <strong>$A_v = 1 + \dfrac{R_3}{R_4} = 3 \implies R_3 = 2 R_4$</strong> để $A_v B = 1$. Dùng diode Zener ở mạch hồi tiếp để tự khởi động ($A_v &gt; 3$ khi nhỏ) và ổn định biên độ <em>(tr. 17)</em>.</li></ul>
 <ul><li><strong>Mạch dao động tích thoát (Relaxation Oscillator) <em>(tr. 18–19, 21)</em>:</strong> ghép nối tiếp <strong>Schmitt Trigger</strong> và <strong>mạch tích phân</strong> để tạo đồng thời <strong>xung vuông</strong> và <strong>xung tam giác</strong> (Hình 6.2 phải).</li></ul>
-<h2>3. Ví dụ giải từng bước</h2>
-<h3>Ví dụ 6.4 — Schmitt Trigger (Hình 6.2 trái)</h3>
+<h2 id="3-vi-du-giai-tung-buoc">3. Ví dụ giải từng bước</h2>
+<h3 id="vi-du-6-4-schmitt-trigger">Ví dụ 6.4 — Schmitt Trigger (Hình 6.2 trái)</h3>
 <p>Cho mạch Schmitt Trigger đảo có $R_1 = 10\,\text{k}\Omega$, $R_2 = 30\,\text{k}\Omega$, ngõ ra bão hòa $\pm V_{MAX} = \pm 12\,\text{V}$:</p>
 <p>$$B = \frac{10}{10 + 30} = 0.25 \implies \text{UTP} = +0.25 \times 12 = +3\,\text{V}, \quad \text{LTP} = -3\,\text{V}$$</p>
-<h3>Ví dụ 6.5 — Thiết kế mạch cộng có trọng số (<code>Buổi 12</code> tr. 12)</h3>
+<h3 id="vi-du-6-5-thiet-ke-mach-cong-co-trong-so">Ví dụ 6.5 — Thiết kế mạch cộng có trọng số (<code>Buổi 12</code> tr. 12)</h3>
 <p>Thiết kế mạch cộng đảo đạt $|V_{out}| = 0.1 V_1 + 0.2 V_2 + 0.3 V_3 + 0.4 V_4$ với $R_f = 10\,\text{k}\Omega$:</p>
 <p>$$R_k = \frac{R_f}{w_k} \implies R_1 = \frac{10}{0.1} = 100\,\text{k}\Omega, \quad R_2 = 50\,\text{k}\Omega, \quad R_3 \approx 33.33\,\text{k}\Omega, \quad R_4 = 25\,\text{k}\Omega$$</p>
-<h3>Ví dụ 6.6 — Tần số dao động cầu Wien &amp; độ dốc tích phân</h3>
+<h3 id="vi-du-6-6-tan-so-dao-dong-cau-wien-do-doc-tich-phan">Ví dụ 6.6 — Tần số dao động cầu Wien &amp; độ dốc tích phân</h3>
 <ol><li><strong>Cầu Wien</strong> với $R = 10\,\text{k}\Omega$, $C = 10\,\text{nF}$:</li></ol>
 <p>$$f_r = \frac{1}{2\pi (10^4)(10^{-8})} \approx 1591.55\,\text{Hz}$$</p>
 <ol><li><strong>Tích phân</strong> (<code>Buổi 12</code> tr. 13) với $V_{in} = 2\,\text{V}$, $R = 10\,\text{k}\Omega$, $C = 10\,\text{nF}$:</li></ol>
 <p>$$\frac{\Delta V_{out}}{\Delta t} = -\frac{V_{in}}{RC} = -\frac{2}{10^4 \times 10^{-8}} = -20{,}000\,\text{V/s} = -20\,\text{V/ms}$$</p>
-<h2>4. Lỗi hay nhầm</h2>
+<h2 id="4-loi-hay-nham">4. Lỗi hay nhầm</h2>
 <ul><li><strong>Nhầm hồi tiếp âm và dương:</strong> Op-Amp khuếch đại tuyến tính dùng <strong>hồi tiếp âm</strong>; Schmitt Trigger và mạch dao động cầu Wien cần <strong>hồi tiếp dương</strong> để chuyển trạng thái hoặc duy trì dao động.</li><li><strong>Nhầm vai trò $Q_1, Q_2$ trong mạch đa hài:</strong> Không bao giờ cả hai cùng dẫn tuyến tính; luôn <strong>một con tắt (off), một con bão hòa (sat)</strong>.</li><li><strong>Quên dấu trừ</strong> trong mạch cộng đảo, tích phân và vi phân.</li></ul>
-<h2>5. Tóm tắt công thức</h2>
+<h2 id="5-tom-tat-cong-thuc">5. Tóm tắt công thức</h2>
 <table><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:left">Công thức</th></tr></thead><tbody><tr><td style="text-align:left">Schmitt Trigger đảo</td><td style="text-align:left">$B = \dfrac{R_1}{R_1 + R_2}$, $\text{UTP} = +B V_{MAX}$, $\text{LTP} = -B V_{MAX}$</td></tr><tr><td style="text-align:left">Mạch cộng đảo</td><td style="text-align:left">$V_{out} = -\sum \dfrac{R_f}{R_k} V_k$</td></tr><tr><td style="text-align:left">Tích phân / Vi phân</td><td style="text-align:left">$V_{out} = -\dfrac{1}{RC}\int V_{in}\,dt$ / $V_{out} = -RC\dfrac{dV_{in}}{dt}$</td></tr><tr><td style="text-align:left">Cầu Wien</td><td style="text-align:left">$f_r = \dfrac{1}{2\pi RC}$, điều kiện duy trì $A_v = 3$</td></tr></tbody></table>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -352,6 +375,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

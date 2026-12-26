@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Parallel Filtering / Packing (Lọc và gom mảng song song)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="parallel-filtering-packing">Parallel Filtering / Packing (Lọc và gom mảng song song)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Cho mảng <code>A</code> gồm $n$ phần tử và một mảng cờ nhị phân <code>flag</code> (<code>flag[i] = 1</code> nếu phần tử <code>A[i]</code> thỏa điều kiện giữ lại, <code>0</code> nếu loại bỏ), hãy gom (<em>pack</em>) tất cả các phần tử có <code>flag[i] = 1</code> sang một mảng kết quả <code>B</code> giữ nguyên thứ tự tương đối. <strong>Đầu vào:</strong> <code>(A, flag, n)</code>. <strong>Đầu ra:</strong> mảng <code>B</code> chứa các phần tử thỏa điều kiện (và nếu dùng để <em>partition</em> Quicksort thì gom cả hai nhóm <code>&lt; pivot</code> và <code>≥ pivot</code>). <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join (N-ary <code>parallel_for</code>).</p>
 <ul><li><strong>[Ý1] Dùng <code>scan</code> (Prefix Sum) tìm chỉ số đích duy nhất:</strong> Khi chạy song song, các luồng không biết có bao nhiêu phần tử trước <code>i</code> được chọn. Tính <code>ps = scan(flag)</code> cho biết chính xác số lượng số <code>1</code> trong đoạn <code>1..i</code>.</li><li><strong>[Ý2] Điều kiện ghi vào mảng đích <code>B</code>:</strong> Phần tử <code>A[i]</code> được giữ lại <strong>khi và chỉ khi</strong> <code>ps[i] != ps[i-1]</code> (tức là <code>flag[i] == 1</code>). Vị trí đích duy nhất của nó trong <code>B</code> chính là <code>ps[i]</code> (1-indexed), nên mọi luồng ghi song song vào các ô hoàn toàn tách rời (race-free).</li><li><strong>[Ý3] Tối ưu partition Quicksort chỉ cần MỘT lần <code>scan</code>:</strong> Để tách cả hai nhóm <code>flag=1</code> (<code>&lt; pivot</code>) và <code>flag=0</code> (<code>≥ pivot</code>), không cần chạy 2 lần <code>filter</code>. Vì <code>scan1[i]</code> là tổng tiền tố của các số <code>1</code> và <code>scan2[i]</code> là tổng tiền tố của các số <code>0</code>, luôn có <strong><code>scan1[i] + scan2[i] = i</code></strong>, suy ra <strong><code>scan2[i] = i - scan1[i]</code></strong> (<code>L4.pptx</code> s21).</li><li><strong>[Ý4] So với bản tuần tự:</strong> Tuần tự duyệt từ đầu đến cuối với biến đếm <code>pos++</code>: $W = \Theta(n), D = \Theta(n)$. Bản song song giữ nguyên work $W = \Theta(n)$ (<strong>work-efficient</strong>) và giảm depth xuống $D = \Theta(\log n)$.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L3.pptx</code> (s36–37), <code>L4.pptx</code> (s18–21).</em></p>
 <p><strong>Mã giả <code>filter</code> (đúng theo slide <code>L4.pptx</code> s19, chỉ số 1-based với <code>ps[0] = 0</code>):</strong></p>
 <pre><code class="language-text">1. filter(A, flag, n) {
@@ -294,12 +317,12 @@
 8. }</code></pre>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2</td><td style="text-align:center">[Ý1]</td><td style="text-align:left"><strong>Chạy song song:</strong> tính tổng tiền tố inclusive <code>ps = scan(flag)</code> (quy ước <code>ps[0] = 0</code>).</td></tr><tr><td style="text-align:left">dòng 3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> duyệt đồng thời mọi vị trí <code>i = 1..n</code>.</td></tr><tr><td style="text-align:left">dòng 4–5</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Nếu <code>ps[i] != ps[i-1]</code> thì ghi <code>A[i]</code> vào <code>B[ps[i]]</code> (mỗi phần tử một ô đích riêng, race-free).</td></tr></tbody></table>
 <p><em>(Khi dùng làm <strong>Parallel Partition</strong> với pivot <code>p</code> theo <code>L4.pptx</code> s21: phần tử có <code>flag[i] == 1</code> ghi vào <code>B[scan1[i]]</code>; phần tử có <code>flag[i] == 0</code> ghi vào <code>B[m + scan2[i]]</code> với <code>m = scan1[n]</code> là số phần tử <code>&lt; p</code> và <code>scan2[i] = i - scan1[i]</code>.)</em></p>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <ul><li><strong>Dòng 2 (<code>scan(flag)</code>):</strong> $W_1(n) = \Theta(n)$, $D_1(n) = \Theta(\log n)$ (xem <code>prefix_sum.md</code>).</li><li><strong>Dòng 3–6 (<code>parallel_for</code> kiểm tra &amp; ghi):</strong> $W_2(n) = \Theta(n)$, $D_2(n) = \Theta(1)$ (N-ary fork).</li><li><strong>Tổng hợp:</strong></li></ul>
 <p>$$W(n) = W_1(n) + W_2(n) = \Theta(n)$$</p>
 <p>$$D(n) = D_1(n) + D_2(n) = \Theta(\log n) + \Theta(1) = \Theta(\log n)$$</p>
 <ul><li><strong>Parallelism:</strong> $\dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li><li><strong>So với tuần tự:</strong> <strong>Work-efficient</strong> ($\Theta(n)$), giảm depth từ $\Theta(n)$ xuống $\Theta(\log n)$.</li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Dữ liệu đúng theo slide <code>L4.pptx</code> s19–21: <code>A = [6, 2, 9, 4, 1, 3, 5, 8, 7, 0]</code> ($n = 10$), điều kiện lọc <code>A[i] &lt; 6</code> (dùng 6 làm pivot):</p>
 <ol><li><strong>Tạo mảng cờ <code>flag</code> ([Ý1]):</strong> <code>flag = [0, 1, 0, 1, 1, 1, 1, 0, 0, 1]</code> (6 số <code>1</code>, 4 số <code>0</code>).</li><li><strong>Dòng 2 — <code>scan1 = scan(flag)</code> ([Ý1]):</strong> <code>scan1 = [0, 1, 1, 2, 3, 4, 5, 5, 5, 6]</code>. Tổng số phần tử <code>&lt; 6</code> là <code>m = scan1[10] = 6</code>.</li><li><strong>Tính <code>scan2</code> không cần chạy <code>scan</code> thứ hai ([Ý3]):</strong> <code>scan2[i] = i - scan1[i]</code> → <code>scan2 = [1, 1, 2, 2, 2, 2, 2, 3, 4, 4]</code>.</li><li><strong>Dòng 3–6 — Ghi song song vào <code>B</code> ([Ý2]):</strong><ul><li>Các phần tử có <code>flag[i] = 1</code> ghi vào <code>B[scan1[i]]</code>: <code>[2, 4, 1, 3, 5, 0]</code> (vị trí <code>1..6</code>).</li><li>Các phần tử có <code>flag[i] = 0</code> ghi vào <code>B[6 + scan2[i]]</code>: <code>[6, 9, 8, 7]</code> (vị trí <code>7..10</code>).</li></ul></li><li><strong>Kết quả:</strong> <code>B = [2, 4, 1, 3, 5, 0 | 6, 9, 8, 7]</code>.</li></ol>
 <figure><img src="../hinh/parallel_filter.png" alt="Minh họa Parallel Filter / Partition trên mảng 10 phần tử" loading="lazy" /><figcaption>Minh họa Parallel Filter / Partition trên mảng 10 phần tử</figcaption></figure>
@@ -335,6 +358,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

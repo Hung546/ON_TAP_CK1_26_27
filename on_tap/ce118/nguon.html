@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,20 +300,20 @@
     </div>
   </nav>
   <main>
-<h1>Nguồn tài liệu và báo cáo kiểm tra — CE118 (Thiết kế luận lý số)</h1>
+<h1 id="nguon-tai-lieu-va-bao-cao-kiem-tra-ce118">Nguồn tài liệu và báo cáo kiểm tra — CE118 (Thiết kế luận lý số)</h1>
 <blockquote><p><strong>Mã môn đối chiếu trên slide:</strong> <code>CE_118</code> (khớp với <code>CE118</code>). <strong>Thư mục nguồn gốc (không chỉnh sửa/xóa/đổi tên):</strong> <code>/home/hung/UIT/CK1/Thiết kế luận lí số/</code> (7 file PDF, tổng <strong>230 trang</strong>). <strong>Đề thi luyện tập:</strong> <strong>Không tạo</strong> cho CE118 theo đúng quy tắc trong <code>PLAN.md</code>.</p></blockquote>
 <hr />
-<h2>1. Bảng ánh xạ nguồn gốc → sản phẩm</h2>
+<h2 id="1-bang-anh-xa-nguon-goc-san-pham">1. Bảng ánh xạ nguồn gốc → sản phẩm</h2>
 <table><thead><tr><th style="text-align:center">Chương</th><th style="text-align:left">File PDF gốc</th><th style="text-align:center">Số trang</th><th style="text-align:left">Lý thuyết</th><th style="text-align:center">Số dòng</th><th style="text-align:center">Hình vẽ (PNG)</th><th style="text-align:left">Trắc nghiệm</th><th style="text-align:center">Số câu</th><th style="text-align:left">HTML tương tác</th></tr></thead><tbody><tr><td style="text-align:center"><strong>Ch.1</strong></td><td style="text-align:left"><code>Chapter01_Sequential Logic-advanced .pdf</code> <em>(có dấu cách thừa trước <code>.pdf</code>)</em></td><td style="text-align:center">66</td><td style="text-align:left"><a href="ly_thuyet/chuong_01.html">chuong_01.md</a></td><td style="text-align:center">179</td><td style="text-align:center">4</td><td style="text-align:left"><a href="trac_nghiem/chuong_01.json">chuong_01.json</a></td><td style="text-align:center">30</td><td style="text-align:left"><a href="trac_nghiem/chuong_01.html">chuong_01.html</a></td></tr><tr><td style="text-align:center"><strong>Ch.2</strong></td><td style="text-align:left"><code>Chapter02_StorageComponents - Part1.pdf</code> (31 tr)<br /><code>Chapter02_StorageComponents - Part2.pdf</code> (12 tr)</td><td style="text-align:center">43</td><td style="text-align:left"><a href="ly_thuyet/chuong_02.html">chuong_02.md</a></td><td style="text-align:center">142</td><td style="text-align:center">4</td><td style="text-align:left"><a href="trac_nghiem/chuong_02.json">chuong_02.json</a></td><td style="text-align:center">30</td><td style="text-align:left"><a href="trac_nghiem/chuong_02.html">chuong_02.html</a></td></tr><tr><td style="text-align:center"><strong>Ch.3</strong></td><td style="text-align:left"><code>Chapter03_RegisterTransferDesign_Part1.pdf</code> (21 tr)<br /><code>Chapter03_RegisterTransferDesign_Part2.pdf</code> (36 tr)<br /><code>Chapter03_RegisterTransferDesign_Part3.pdf</code> (25 tr)</td><td style="text-align:center">82</td><td style="text-align:left"><a href="ly_thuyet/chuong_03.html">chuong_03.md</a></td><td style="text-align:center">136</td><td style="text-align:center">4</td><td style="text-align:left"><a href="trac_nghiem/chuong_03.json">chuong_03.json</a></td><td style="text-align:center">30</td><td style="text-align:left"><a href="trac_nghiem/chuong_03.html">chuong_03.html</a></td></tr><tr><td style="text-align:center"><strong>Ch.4</strong></td><td style="text-align:left"><code>Chapter04_ProcessorDesign.pdf</code></td><td style="text-align:center">39</td><td style="text-align:left"><a href="ly_thuyet/chuong_04.html">chuong_04.md</a></td><td style="text-align:center">136</td><td style="text-align:center">4</td><td style="text-align:left"><a href="trac_nghiem/chuong_04.json">chuong_04.json</a></td><td style="text-align:center">30</td><td style="text-align:left"><a href="trac_nghiem/chuong_04.html">chuong_04.html</a></td></tr><tr><td style="text-align:center"><strong>Tổng</strong></td><td style="text-align:left"><strong>7 PDF</strong></td><td style="text-align:center"><strong>230</strong></td><td style="text-align:left"><strong>4 file</strong></td><td style="text-align:center"><strong>593</strong></td><td style="text-align:center"><strong>16 ảnh</strong></td><td style="text-align:left"><strong>4 JSON</strong></td><td style="text-align:center"><strong>120</strong></td><td style="text-align:left"><strong>4 HTML</strong></td></tr></tbody></table>
 <hr />
-<h2>2. Danh sách hình vẽ (<code>ce118/hinh/</code> kèm script trong <code>ce118/hinh/script/</code>)</h2>
+<h2 id="2-danh-sach-hinh-ve">2. Danh sách hình vẽ (<code>ce118/hinh/</code> kèm script trong <code>ce118/hinh/script/</code>)</h2>
 <ul><li><code>gen_ch01.py</code> → <code>c01_latch_ff_timing.png</code>, <code>c01_fsm_moore_mealy.png</code>, <code>c01_implication_table.png</code>, <code>c01_kmap_mod3.png</code>.</li><li><code>gen_ch02.py</code> → <code>c02_ripple_counter_timing.png</code>, <code>c02_ram_expansion.png</code>, <code>c02_stack_fifo_ram.png</code>, <code>c02_datapath_ones_counter.png</code>.</li><li><code>gen_ch03.py</code> → <code>c03_asm_sra.png</code>, <code>c03_left_edge_sra.png</code>, <code>c03_compat_graph_sra.png</code>, <code>c03_scheduling_sra.png</code>.</li><li><code>gen_ch04.py</code> → <code>c04_addressing_modes.png</code>, <code>c04_instruction_cycle.png</code>, <code>c04_risc_pipeline_forwarding.png</code>, <code>c04_risc_branch_prediction.png</code>.</li></ul>
 <hr />
-<h2>3. Kết quả kiểm tra chất lượng</h2>
+<h2 id="3-ket-qua-kiem-tra-chat-luong">3. Kết quả kiểm tra chất lượng</h2>
 <ul><li><strong>Kiểm chứng tính toán bằng Python:</strong> Toàn bộ các phép tính ở 24 câu <code>van_dung</code> (số FF, chu kỳ/tần số/duty cycle clock, chuỗi kích thích <code>T-FF</code>, trễ Ripple Counter và <code>F_max</code>, ghép chip RAM và Decoder, mô phỏng FIFO, xấp xỉ SRA, đỉnh lifetime Left-edge, <code>mobility</code> &amp; số chu kỳ scheduling, số chu kỳ &amp; speedup pipeline RISC có/không data-forwarding và branch prediction) đều <strong>PASS assertion</strong>.</li><li><strong>Kiểm tra schema (<code>on_tap/scripts/validate_json.py</code>):</strong></li></ul>
 <table><thead><tr><th style="text-align:left">File JSON</th><th style="text-align:center">Trạng thái</th><th style="text-align:center">Số câu</th><th style="text-align:center">Phân bố đáp án <code>0/1/2/3</code></th><th style="text-align:center">Phân bố mức độ</th><th style="text-align:center">Cảnh báo</th></tr></thead><tbody><tr><td style="text-align:left"><code>chuong_01.json</code></td><td style="text-align:center">✔ PASS</td><td style="text-align:center">30</td><td style="text-align:center"><code>{0: 8, 1: 8, 2: 7, 3: 7}</code></td><td style="text-align:center"><code>12 / 12 / 6</code> (40/40/20%)</td><td style="text-align:center">0</td></tr><tr><td style="text-align:left"><code>chuong_02.json</code></td><td style="text-align:center">✔ PASS</td><td style="text-align:center">30</td><td style="text-align:center"><code>{0: 8, 1: 8, 2: 7, 3: 7}</code></td><td style="text-align:center"><code>12 / 12 / 6</code> (40/40/20%)</td><td style="text-align:center">0</td></tr><tr><td style="text-align:left"><code>chuong_03.json</code></td><td style="text-align:center">✔ PASS</td><td style="text-align:center">30</td><td style="text-align:center"><code>{0: 8, 1: 8, 2: 7, 3: 7}</code></td><td style="text-align:center"><code>12 / 12 / 6</code> (40/40/20%)</td><td style="text-align:center">0</td></tr><tr><td style="text-align:left"><code>chuong_04.json</code></td><td style="text-align:center">✔ PASS</td><td style="text-align:center">30</td><td style="text-align:center"><code>{0: 8, 1: 8, 2: 7, 3: 7}</code></td><td style="text-align:center"><code>12 / 12 / 6</code> (40/40/20%)</td><td style="text-align:center">0</td></tr></tbody></table>
 <hr />
-<h2>4. Lưu ý đối chiếu slide gốc</h2>
+<h2 id="4-luu-y-doi-chieu-slide-goc">4. Lưu ý đối chiếu slide gốc</h2>
 <ol><li><strong>Lỗi chính tả nhỏ phát hiện trên slide Chương 1 (đã ghi chú trong <code>chuong_01.md</code>):</strong><ul><li><code>p54–p55</code> (Encoding B, bộ đếm Modulo-3): slide ghi <code>Q1(next)</code> có hạng tử <code>Q1&#x27;Q0&#x27;C&#x27;D&#x27;</code>, trong khi theo bảng trạng thái khi <code>CD = 0X</code> giữ nguyên <code>S1 (00)</code> nên hạng tử đúng là <code>Q1&#x27;Q0&#x27;CD&#x27;</code>.</li><li><code>p61 &amp; p64</code>: biểu thức <code>J0</code> gõ lặp <code>Q1D&#x27;</code> hai lần thay vì <code>Q1D + Q1&#x27;D&#x27;</code>.</li></ul></li><li><strong>Quy ước Stack trên RAM 1K (<code>Ch.2 P1, p28</code>):</strong> slide quy định <code>Full</code> khi <code>Top = 1023</code> nên ô nhớ <code>1023</code> không bao giờ được nạp.</li><li><strong>Phạm vi môn:</strong> Slide bắt đầu từ <em>Sequential Logic – Advanced</em> (<code>Ch.1</code>), nên phần đại số Boole và K-map được minh họa trực tiếp từng bước trong ví dụ rút gọn bộ đếm Modulo-3 ở <code>chuong_01.md</code>.</li><li><strong>Nguồn ngoài:</strong> Không sử dụng nguồn web ngoài (các đề CE118 cũ trên Studocu trước mốc 2024 theo ghi chú trong <code>00_ke_hoach.md</code>).</li></ol>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -323,6 +346,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

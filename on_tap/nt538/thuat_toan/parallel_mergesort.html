@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Parallel Mergesort &amp; Parallel Merge (Sắp xếp trộn song song)</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="parallel-mergesort-parallel-merge">Parallel Mergesort &amp; Parallel Merge (Sắp xếp trộn song song)</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Cho hai mảng <strong>đã sắp xếp</strong> <code>A&#x27;</code> (độ dài $n_1$) và <code>B&#x27;</code> (độ dài $n_2$), trộn (<em>merge</em>) chúng thành một mảng đã sắp xếp <code>C</code> độ dài $n_1 + n_2$. Từ đó xây dựng <strong>Parallel Mergesort</strong> để sắp xếp mảng <code>A</code> độ dài $n$. <strong>Đầu vào:</strong> <code>(A, n)</code> (hoặc <code>(A&#x27;, n1, B&#x27;, n2)</code> cho <code>Merge</code>). <strong>Đầu ra:</strong> mảng đã sắp xếp <code>C</code>. <strong>Mô hình tính toán:</strong> Work–Depth / Fork–Join.</p>
 <ul><li><strong>[Ý1] Nút thắt ở bản tuần tự:</strong> Trong Mergesort tuần tự, hai lời gọi đệ quy nửa trái và nửa phải có thể chạy song song ngay lập tức, nhưng hàm <code>merge</code> tuần tự quét hai con trỏ <code>p1, p2</code> tốn depth $\Theta(n)$, khiến tổng depth vẫn bị kẹt ở $\Theta(n)$.</li><li><strong>[Ý2] Ý tưởng cốt lõi của Parallel Merge — dùng Binary Search chia đôi:</strong><ol><li>Chọn phần tử giữa <code>A&#x27;[m]</code> với <code>m = n1 / 2</code>.</li><li>Dùng <code>binary_search(B&#x27;, A&#x27;[m])</code> tìm vị trí <code>m2</code> (số phần tử trong <code>B&#x27;</code> nhỏ hơn <code>A&#x27;[m]</code>).</li><li>Đặt thẳng <code>A&#x27;[m]</code> vào đúng vị trí cuối cùng của nó trong <code>C</code> (<code>C[m + m2]</code>, 0-indexed).</li><li>Chia việc thành <strong>2 bài toán con độc lập chạy song song</strong>: trộn nửa trái <code>A&#x27;[0..m-1]</code> với <code>B&#x27;[0..m2-1]</code>, và trộn nửa phải <code>A&#x27;[m+1..n1-1]</code> với <code>B&#x27;[m2..n2-1]</code>.</li></ol></li><li><strong>[Ý3] Parallel Mergesort:</strong> Chia đều mảng <code>A</code> thành hai nửa, gọi đệ quy <strong>song song</strong> sắp xếp mỗi nửa, rồi ghép lại bằng <code>Parallel Merge</code>.</li><li><strong>[Ý4] So với bản tuần tự &amp; Quicksort:</strong> Giữ nguyên work $W = \Theta(n \log n)$ (<strong>work-efficient</strong>) và đạt depth đa lôgarit $O(\log^3 n)$ (theo <code>L4.pptx</code> s31) hoặc $O(\log^2 n)$ khi cải tiến <code>Parallel Merge</code> xuống $O(\log n)$ depth (nhắc ở <code>L4.pptx</code> s31 &amp; <code>L5.pptx</code> s2). Đặc biệt, Mergesort có cận <strong>trường hợp xấu nhất</strong> bảo đảm $O(n \log n)$ work, trong khi Quicksort chỉ đạt kỳ vọng.</li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L4.pptx</code> (s8–9, s24–31), <code>L5.pptx</code> (s2).</em></p>
 <p><strong>Mã giả <code>Merge</code> song song (đúng theo slide <code>L4.pptx</code> s27):</strong></p>
 <pre><code class="language-text">1. // merge array A&#x27; of length n1 and array B&#x27; of length n2 into array C.
@@ -306,7 +329,7 @@
 18.   Merge(C, n/2, C + n/2, n - n/2, B);             // [SONG SONG - Parallel Merge]
 19. }</code></pre>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Base case: một trong hai mảng rỗng thì chép song song mảng còn lại vào <code>C</code>.</td></tr><tr><td style="text-align:left">dòng 4–6</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Tìm phần tử giữa <code>A&#x27;[m]</code>, <code>binary_search</code> trong <code>B&#x27;</code> lấy <code>m2</code>, đặt thẳng vào <code>C</code>.</td></tr><tr><td style="text-align:left">dòng 7–9</td><td style="text-align:center">[Ý2]</td><td style="text-align:left"><strong>Chạy song song:</strong> trộn 2 cặp đoạn con hoàn toàn tách rời (race-free).</td></tr><tr><td style="text-align:left">dòng 15–17</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> sắp xếp đệ quy đồng thời hai nửa của mảng <code>A</code>.</td></tr><tr><td style="text-align:left">dòng 18</td><td style="text-align:center">[Ý1], [Ý3]</td><td style="text-align:left">Gọi <code>Parallel Merge</code> thay cho <code>merge</code> tuần tự.</td></tr></tbody></table>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <ul><li><strong>Parallel Merge ($n = n_1 + n_2$, theo <code>L4.pptx</code> s29–31):</strong><ul><li><strong>Depth:</strong> Giả sử hoán đổi để <code>n1 &gt;= n2</code> (đảm bảo bài toán con lớn nhất có kích thước $\le 3n/4$). Mỗi mức thực hiện 1 phép <code>binary_search</code> tốn $O(\log n)$:</li></ul></li></ul>
 <p>$$D_{\text{merge}}(n) = D_{\text{merge}}(3n/4) + O(\log n)$$ Áp dụng <strong>Master Theorem</strong> với $a = 1, b = 4/3 \Rightarrow \log_b a = 0$, $f(n) = \log n = \Theta(n^0 \log^1 n)$ ($k = 1$) $\Rightarrow$ <strong>Trường hợp 2:</strong></p>
 <p>$$D_{\text{merge}}(n) = O(\log^2 n)$$ <em>(Lưu ý khác biệt giữa hai slide: <code>L4.pptx</code> s31 ghi rõ <strong>Depth $O(\log^2 n)$</strong> và có thể giảm xuống $O(\log n)$ làm bài tập về nhà; trong khi <code>L5.pptx</code> s2 tóm tắt kết quả cải tiến <strong>Depth $O(\log n)$</strong>.)</em></p>
@@ -319,7 +342,7 @@
 <ul><li>Nếu dùng <code>Parallel Merge</code> cải tiến ($D_{\text{merge}} = O(\log n)$, như <code>L5.pptx</code> s2):</li></ul>
 <p>$$D(n) = D(n/2) + O(\log n) \Rightarrow D(n) = O(\log^2 n)$$</p>
 <ul><li><strong>Parallelism:</strong> $\Theta\!\left(\dfrac{n}{\log^2 n}\right)$ (bản cơ bản) hoặc $\Theta\!\left(\dfrac{n}{\log n}\right)$ (bản cải tiến).</li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Dữ liệu trộn đúng theo slide <code>L4.pptx</code> s26–28: <code>A&#x27; = [2, 3, 4, 6, 9]</code> ($n_1 = 5$) và <code>B&#x27; = [0, 1, 5, 7, 8]</code> ($n_2 = 5$).</p>
 <ol><li><strong>Dòng 4 ([Ý2]):</strong> Tính trung điểm <code>m = ⌊5 / 2⌋ = 2</code> → phần tử chốt <code>A&#x27;[2] = 4</code>.</li><li><strong>Dòng 5 ([Ý2]):</strong> <code>binary_search(B&#x27;, 4)</code> trả về <code>m2 = 2</code> (vì có đúng 2 phần tử <code>0, 1</code> trong <code>B&#x27;</code> nhỏ hơn <code>4</code>).</li><li><strong>Dòng 6 ([Ý2], 0-indexed):</strong> Đặt thẳng <code>C[2 + 2] = C[4] = 4</code>.</li><li><strong>Dòng 7–9 — Gọi đệ quy SONG SONG ([Ý2]):</strong><ul><li>Bài toán con 1: <code>Merge([2, 3], [0, 1])</code> → ghi vào <code>C[0..3] = [0, 1, 2, 3]</code>.</li><li>Bài toán con 2: <code>Merge([6, 9], [5, 7, 8])</code> → ghi vào <code>C[5..9] = [5, 6, 7, 8, 9]</code>.</li></ul></li><li><strong>Kết quả (dòng 10):</strong> <strong><code>C = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></strong>.</li></ol>
 <figure><img src="../hinh/parallel_mergesort.png" alt="Minh họa Parallel Merge bằng Binary Search" loading="lazy" /><figcaption>Minh họa Parallel Merge bằng Binary Search</figcaption></figure>
@@ -355,6 +378,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

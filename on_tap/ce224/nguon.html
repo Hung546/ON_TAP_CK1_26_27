@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,24 +300,24 @@
     </div>
   </nav>
   <main>
-<h1>Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE224 (Cập Nhật Theo 4 File DOCX Giảng Viên)</h1>
+<h1 id="tong-hop-nguon-ra-soat-chat-luong-ce224">Tổng Hợp Nguồn &amp; Rà Soát Chất Lượng — CE224 (Cập Nhật Theo 4 File DOCX Giảng Viên)</h1>
 <blockquote><p><strong>Cập nhật:</strong> 2026-12-26 — <strong>Bám sát 100% phạm vi 4 file <code>.docx</code> mới</strong> do giảng viên dặn đề thi chỉ ra đúng trong các tài liệu này. <strong>Lưu trữ bản cũ:</strong> Toàn bộ tài liệu biên soạn theo slide <code>.pptx</code> trước đây đã được giữ an toàn tại <code>_luu_tru_slide_cu/</code> (tách khỏi trang chủ <code>index.html</code> để tránh học lệch phạm vi).</p></blockquote>
-<h2>1. Nguồn chính thức duy nhất đang dùng</h2>
+<h2 id="1-nguon-chinh-thuc-duy-nhat-dang-dung">1. Nguồn chính thức duy nhất đang dùng</h2>
 <p>Thư mục gốc: <code>CK1/Thiết kế hệ thống nhúng/</code> (không sửa, xóa hay đổi tên file gốc):</p>
 <table><thead><tr><th style="text-align:left">File gốc</th><th style="text-align:left">Vai trò</th></tr></thead><tbody><tr><td style="text-align:left"><code>CE224_On_tap.docx</code> <em>(V5, 12 chuyên đề + bài tích hợp + đáp số tự luyện)</em></td><td style="text-align:left">Quy định toàn bộ phạm vi lý thuyết, công thức, nhãn <code>[MỞ RỘNG]</code>, bài tích hợp băng tải</td></tr><tr><td style="text-align:left"><code>CE224_De_tham_khao_A_B.docx</code></td><td style="text-align:left">Hướng dẫn tự luận chuẩn chấm <code>2,50 điểm</code> (<code>a: 1,00</code>, <code>b: 1,00</code>, <code>c: 0,50</code>) kèm sơ đồ</td></tr><tr><td style="text-align:left"><code>CE224_De_A.docx</code></td><td style="text-align:left">Đề tham khảo gốc A — <strong>75 phút</strong>, không tài liệu, được dùng máy tính cầm tay, <strong>30 TN (7,5 đ) + 1 TL (2,5 đ)</strong></td></tr><tr><td style="text-align:left"><code>CE224_De_B.docx</code></td><td style="text-align:left">Đề tham khảo gốc B — <strong>75 phút</strong>, không tài liệu, được dùng máy tính cầm tay, <strong>30 TN (7,5 đ) + 1 TL (2,5 đ)</strong></td></tr></tbody></table>
-<h2>2. Sản phẩm ôn tập hiện hành (<code>on_tap/ce224/</code>)</h2>
-<h3>2.1. Lý thuyết (<code>ly_thuyet/</code> — 5 file <code>.md</code> + 5 file <code>.html</code>)</h3>
+<h2 id="2-san-pham-on-tap-hien-hanh">2. Sản phẩm ôn tập hiện hành (<code>on_tap/ce224/</code>)</h2>
+<h3 id="2-1-ly-thuyet">2.1. Lý thuyết (<code>ly_thuyet/</code> — 5 file <code>.md</code> + 5 file <code>.html</code>)</h3>
 <ol><li><code>01_tin_hieu_va_phan_cung.md</code> — Chuyên đề 1–4 (sơ đồ khối, ADC, Timer/tràn <code>[MỞ RỘNG]</code>, Cache trực tiếp/AMAT + Flash/SRAM, chống dội, bit GPIO).</li><li><code>02_giao_tiep_va_fsm.md</code> — Chuyên đề 5–6 (UART 8N1, SPI, I2C, CRC, framing, DMA/cache coherency, FSM, FIFO, ring buffer).</li><li><code>03_thoi_gian_thuc_va_pipeline.md</code> — Chuyên đề 7–9 (lịch tác vụ, <code>R</code>, deadline, <code>U</code>, jitter, semaphore đếm, deadlock, ISR/queue, race condition, <code>volatile</code>, pipeline, đa lõi).</li><li><code>04_iot_pin_va_kiem_thu.md</code> — Chuyên đề 10–12 (buffer mất mạng <code>[MỞ RỘNG]</code>, gateway, MQTT chống trùng, dòng/pin <code>[MỞ RỘNG]</code>, <code>R_max</code>, watchdog, đo log, mất điện).</li><li><code>05_bai_tich_hop_va_tu_luan_mau.md</code> — Bài tích hợp <em>bộ đếm băng tải</em> + mẫu giải chuẩn Đề A &amp; B kèm rubric + bảng đính chính 5 giải thích gốc + checklist 30 giây.</li></ol>
-<h3>2.2. Hình vẽ (<code>hinh/</code>)</h3>
+<h3 id="2-2-hinh-ve">2.2. Hình vẽ (<code>hinh/</code>)</h3>
 <ul><li><strong>14 sơ đồ gốc</strong> trích trực tiếp từ <code>.docx</code> (<code>docx_cd01_so_do_khoi.png</code> .. <code>docx_cd12_kiem_thu.png</code>, <code>docx_de_a_fifo.png</code>, <code>docx_de_b_counter_uart.png</code>).</li></ul>
-<h3>2.3. Trắc nghiệm luyện tập theo 4 nhóm chuyên đề (<code>trac_nghiem/</code> — 4 bộ, 128 câu mới)</h3>
+<h3 id="2-3-trac-nghiem-luyen-tap-theo-4-nhom-chuyen-de">2.3. Trắc nghiệm luyện tập theo 4 nhóm chuyên đề (<code>trac_nghiem/</code> — 4 bộ, 128 câu mới)</h3>
 <table><thead><tr><th style="text-align:left">File</th><th style="text-align:center">Phạm vi</th><th style="text-align:center">Số câu</th><th style="text-align:center">Độ khó (<code>NB/HAD/VD</code>)</th><th style="text-align:center">Đáp án (<code>0/1/2/3</code>)</th><th style="text-align:center">Kiểm chứng</th></tr></thead><tbody><tr><td style="text-align:left"><code>nhom_01_tin_hieu_phan_cung.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 1–4</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_02_giao_tiep_fsm.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 5–6</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_03_thoi_gian_thuc.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 7–9</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>nhom_04_iot_pin_kiem_thu.json</code> / <code>.html</code></td><td style="text-align:center">CĐ 10–12</td><td style="text-align:center">32</td><td style="text-align:center"><code>12 / 12 / 8</code></td><td style="text-align:center"><code>8 / 8 / 8 / 8</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr></tbody></table>
-<h3>2.4. Đề thi tương tác (<code>de_thi/</code> — 6 đề chuẩn 75 phút · 30 TN + 1 TL)</h3>
+<h3 id="2-4-de-thi-tuong-tac">2.4. Đề thi tương tác (<code>de_thi/</code> — 6 đề chuẩn 75 phút · 30 TN + 1 TL)</h3>
 <table><thead><tr><th style="text-align:left">File</th><th style="text-align:left">Loại</th><th style="text-align:center">Thời gian / điểm</th><th style="text-align:center">Đáp án (<code>0/1/2/3</code>)</th><th style="text-align:center">Kiểm chứng</th></tr></thead><tbody><tr><td style="text-align:left"><code>de_a_goc.json</code> / <code>.html</code></td><td style="text-align:left"><strong>Đề tham khảo gốc A</strong> (nguyên văn)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_b_goc.json</code> / <code>.html</code></td><td style="text-align:left"><strong>Đề tham khảo gốc B</strong> (nguyên văn)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_01.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 01 (TL: bộ đếm + UART)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_02.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 02 (TL: IoT buffer + pin)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_03.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 03 (TL: ADC/SPI → FIFO RAM)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr><tr><td style="text-align:left"><code>de_luyen_04.json</code> / <code>.html</code></td><td style="text-align:left">Đề luyện mô phỏng 04 (TL: lấy mẫu + FSM + PWM/UART)</td><td style="text-align:center">75 phút · <code>7,5 / 2,5</code></td><td style="text-align:center"><code>8 / 8 / 7 / 7</code></td><td style="text-align:center">PASS (0 cảnh báo)</td></tr></tbody></table>
-<h2>3. Đính chính 5 dòng giải thích gốc trong <code>CE224_De_A.docx</code> &amp; <code>CE224_De_B.docx</code></h2>
+<h2 id="3-dinh-chinh-5-dong-giai-thich-goc-trong-ce224dea-docx-ce224deb-docx">3. Đính chính 5 dòng giải thích gốc trong <code>CE224_De_A.docx</code> &amp; <code>CE224_De_B.docx</code></h2>
 <p>Toàn bộ <strong>60 chữ cái trong bảng đáp án gốc đều đúng</strong>; tuy nhiên 5 dòng giải thích trong file <code>.docx</code> gốc bị diễn giải nhầm (đã đính chính &amp; ghi chú rõ trong <code>de_a_goc.json</code>, <code>de_b_goc.json</code> và <code>05_bai_tich_hop_va_tu_luan_mau.md</code>):</p>
 <ul><li><strong>Đề A · Câu 11 (<code>C</code> = 20 ms):</strong> gốc ghi nhầm sang <code>2400 bit/s</code> (<code>200 ms</code>), thực tế đề cho <code>2400 byte/s</code> (<code>48/2400 = 20 ms</code>).</li><li><strong>Đề A · Câu 17 (<code>C</code> = 10 ms):</strong> gốc ghi nhầm &quot;các nhánh song song&quot;, thực tế là <code>3 + max(4, 7) = 10 ms</code> (1 nhánh).</li><li><strong>Đề A · Câu 18 (<code>C</code> = R):</strong> gốc ghi nhầm &quot;theo thứ tự phụ thuộc&quot;, thực tế là FIFO <code>[P,Q,R] → [R,S] → R</code>.</li><li><strong>Đề A · Câu 23 (<code>D</code> = Semaphore đếm 2):</strong> gốc ghi lẫn &quot;token/bucket&quot;.</li><li><strong>Đề B · Câu 16 (<code>B</code> = X):</strong> gốc ghi nhầm &quot;theo phụ thuộc&quot;, thực tế là FSM vòng <code>(1 + 5) mod 3 = 0 → X</code>.</li></ul>
-<h2>4. Kết quả kiểm chứng tự động</h2>
+<h2 id="4-ket-qua-kiem-chung-tu-dong">4. Kết quả kiểm chứng tự động</h2>
 <ul><li><code>hinh/script/verify_docx_quizzes.py</code>: <strong>73/73</strong> câu tính toán PASS, <strong>0</strong> từ khóa ngoài phạm vi, <strong>0</strong> trùng Đề A/B gốc.</li><li><code>hinh/script/verify_docx_exams.py</code>: <strong>64/64</strong> câu tính toán TN + 4 bài TL PASS, <strong>0</strong> từ khóa ngoài phạm vi, <strong>0</strong> trùng/gần trùng (<code>&gt;= 0.85</code>) trên cả 15 cặp đề.</li><li><code>validate_json.py</code>: <strong>10/10 file JSON hiện hành của CE224 PASS, 0 cảnh báo</strong>.</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -327,6 +350,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

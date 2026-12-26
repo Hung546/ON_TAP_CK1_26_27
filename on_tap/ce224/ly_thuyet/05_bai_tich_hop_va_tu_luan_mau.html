@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,59 +300,59 @@
     </div>
   </nav>
   <main>
-<h1>Bài Tích Hợp, Tự Luận Mẫu (Đề A &amp; B) &amp; Tra Cứu Nhanh</h1>
+<h1 id="bai-tich-hop-tu-luan-mau-tra-cuu-nhanh">Bài Tích Hợp, Tự Luận Mẫu (Đề A &amp; B) &amp; Tra Cứu Nhanh</h1>
 <blockquote><p><strong>Nguồn:</strong> <code>CE224_On_tap.docx</code> (V5, tr. 26–29) và <code>CE224_De_tham_khao_A_B.docx</code> (chuẩn chấm 2,50 điểm). <strong>Cấu trúc câu tự luận trong đề thi (2,50 điểm / 75 phút):</strong></p>
 <ul><li><strong>Ý a) Sơ đồ khối</strong> — <strong><code>1,00 điểm</code></strong> <em>(4 ý × 0,25 đ)</em></li><li><strong>Ý b) Tính toán</strong> — <strong><code>1,00 điểm</code></strong> <em>(4 bước × 0,25 đ — viết công thức, đổi đơn vị, kết luận)</em></li><li><strong>Ý c) Kiểm chứng / chọn tham số biên</strong> — <strong><code>0,50 điểm</code></strong> <em>(2 ý × 0,25 đ — ghi rõ kết quả mong đợi)</em></li></ul></blockquote>
 <hr />
-<h2>0. Hướng dẫn vẽ sơ đồ khối tự luận (quy trình lấy trọn 1,00 điểm)</h2>
+<h2 id="0-huong-dan-ve-so-do-khoi-tu-luan">0. Hướng dẫn vẽ sơ đồ khối tự luận (quy trình lấy trọn 1,00 điểm)</h2>
 <p>Chỉ cần <strong>5 bước ngắn</strong> theo đúng rubric <code>4 × 0,25 đ</code>:</p>
 <ol><li><strong>Vẽ ô chữ nhật theo đúng luồng trái → phải:</strong> <code>Đầu vào → Xử lý/Đệm → Đầu ra</code> (nối bằng mũi tên <strong>1 chiều</strong> thể hiện chiều dữ liệu/tín hiệu).</li><li><strong>Ghi tên giao tiếp trên mũi tên hoặc thành ô riêng:</strong> <code>ADC</code> (tín hiệu analog), <code>GPIO</code> (mức logic/nút nhấn), <code>SPI</code> / <code>I2C</code> / <code>UART 8N1</code> (truyền nối tiếp), <code>PWM</code> (điều khiển tải).</li><li><strong>Ghi rõ vị trí tài nguyên bên trong ô:</strong><ul><li>Bộ đệm → ghi <strong><code>FIFO (trong RAM)</code></strong> <em>(đặt <strong>sau</strong> MCU, <strong>trước</strong> bộ ghi/thẻ nhớ hoặc module truyền)</em>.</li><li>Bộ đếm xung → ghi <strong><code>Counter phần cứng (trong MCU)</code></strong> <em>(không vẽ nhầm thành polling GPIO)</em>.</li><li>Nguồn tải công suất (đèn 12 V, động cơ) → tách <strong><code>driver / tầng công suất</code></strong> riêng khỏi chân logic MCU.</li></ul></li><li><strong>Đặt <code>Timer</code> làm nhánh điều khiển từ dưới/bên cạnh trỏ vào <code>MCU</code></strong>, ghi rõ chu kỳ chụp (vd: <code>Timer 200 ms: chụp/xóa nguyên tử</code>) — <strong>tuyệt đối KHÔNG đặt Timer nối tiếp trên đường xung đầu dò</strong>.</li><li><strong>Viết 1–2 câu chú thích dưới hình</strong> nêu cơ chế khi bận/khi chụp (vd: <em>&quot;Khi thẻ bận, MCU vẫn ghi mẫu vào FIFO; khi thẻ sẵn sàng, bộ ghi rút dữ liệu từ FIFO ra thẻ.&quot;</em>).</li></ol>
-<h3>4 mẫu khung vẽ nhanh phủ kín mọi dạng tự luận CE224</h3>
+<h3 id="4-mau-khung-ve-nhanh-phu-kin-moi-dang-tu-luan-ce224">4 mẫu khung vẽ nhanh phủ kín mọi dạng tự luận CE224</h3>
 <table><thead><tr><th style="text-align:left">Dạng bài</th><th style="text-align:left">Khung sơ đồ chuẩn (vẽ nhanh trong 2 phút)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1. Ghi mẫu khi thẻ/Flash bận</strong> <em>(Đề A, Đề luyện 03)</em></td><td style="text-align:left"><code>Cảm biến</code> → <em>(SPI/ADC)</em> → <code>MCU</code> → <code>FIFO (trong RAM)</code> → <code>Bộ ghi</code> → <code>Thẻ nhớ / Flash</code></td></tr><tr><td style="text-align:left"><strong>2. Đếm xung &amp; gửi định kỳ</strong> <em>(Đề B, Băng tải, Đề luyện 01)</em></td><td style="text-align:left"><code>Đầu dò xung</code> → <code>Counter phần cứng (trong MCU)</code> → <code>UART 8N1</code> → <code>Bảng hiển thị</code> + nhánh <strong><code>Timer T</code></strong> trỏ vào <code>MCU</code></td></tr><tr><td style="text-align:left"><strong>3. Nút IoT mất mạng &amp; pin</strong> <em>(Đề luyện 02)</em></td><td style="text-align:left"><code>Cảm biến</code> → <em>(SPI/I2C/ADC)</em> → <code>MCU</code> → <code>Buffer (trong RAM)</code> → <code>Module mạng / Gateway</code> → <code>Máy chủ</code> + khối <strong><code>Pin</code></strong> cấp nguồn chung</td></tr><tr><td style="text-align:left"><strong>4. Lấy mẫu, FSM &amp; điều khiển tải</strong> <em>(CĐ 1, Đề luyện 04)</em></td><td style="text-align:left"><code>Cảm biến / Nút nhấn</code> → <em>(điều hòa áp / chống dội / ADC)</em> → <code>MCU (FSM)</code> → <code>PWM</code> → <code>Driver (nguồn 12 V riêng)</code> → <code>Tải</code> <em>(có thể thêm nhánh <code>UART</code> báo trạng thái)</em></td></tr></tbody></table>
-<h3>4 lỗi vẽ hay bị trừ điểm</h3>
+<h3 id="4-loi-ve-hay-bi-tru-diem">4 lỗi vẽ hay bị trừ điểm</h3>
 <ul><li>Thiếu <strong>chiều mũi tên</strong> hoặc mũi tên ngược chiều dữ liệu (<code>-0,25 đ</code>).</li><li>Đặt <strong><code>Timer</code> nối tiếp</strong> trên đường xung đầu dò thay vì trỏ vào điều khiển chụp ở MCU (<code>-0,25 đ</code>).</li><li>Ghi mỗi chữ <code>FIFO</code> hoặc <code>Buffer</code> mà <strong>không ghi <code>trong RAM</code></strong> hoặc đặt sai vị trí (<code>-0,25 đ</code>).</li><li>Thiếu <strong>tên giao tiếp</strong> (<code>SPI</code>, <code>UART 8N1</code>, <code>ADC</code>, <code>PWM</code> + <code>driver</code>) (<code>-0,25 đ</code>).</li></ul>
 <hr />
-<h2>1. Bài tích hợp · Bộ đếm sản phẩm trên băng tải (<code>CE224_On_tap.docx</code>, tr. 26–27)</h2>
+<h2 id="1-bai-tich-hop-bo-dem-san-pham-tren-bang-tai">1. Bài tích hợp · Bộ đếm sản phẩm trên băng tải (<code>CE224_On_tap.docx</code>, tr. 26–27)</h2>
 <p><strong>Đề bài:</strong> Đầu dò tạo xung mức cao <strong><code>0,8 ms</code></strong> cho mỗi sản phẩm, tối đa <strong><code>60</code> sản phẩm/s</strong>. MCU đọc GPIO mỗi <strong><code>2 ms</code></strong>. Cứ <strong><code>0,5 s</code></strong>, gửi số đếm của khoảng vừa qua trong bản tin <strong><code>12 byte</code></strong> qua <strong>UART 8N1</strong> ở <strong><code>9600 bit/s</code></strong>. Bỏ qua phụ phí. <em>(Giả thiết: chụp nguyên tử, không tràn quá 1 vòng giữa 2 lần chụp, UART 8N1 = 10 bit/byte.)</em></p>
 <figure><img src="../hinh/docx_cd03_timer.png" alt="Chụp cạnh timer cho bài tích hợp" loading="lazy" /><figcaption>Chụp cạnh timer cho bài tích hợp</figcaption></figure>
-<h3>Lời giải chuẩn có đối chiếu biên</h3>
+<h3 id="loi-giai-chuan-co-doi-chieu-bien">Lời giải chuẩn có đối chiếu biên</h3>
 <ul><li><strong>a) Polling GPIO mỗi <code>2 ms</code> có đảm bảo đếm đủ xung <code>0,8 ms</code> không?</strong><ul><li><strong>KHÔNG bảo đảm.</strong> Ví dụ minh họa: xung bắt đầu ngay sau lần đọc ở <code>0 ms</code> (vd. <code>0,01 ms</code>) và kết thúc ở <code>0,81 ms</code>. Lần đọc kế tiếp tại <code>2 ms</code> thấy mức thấp → <strong>cả hai lần đọc đều bỏ qua xung</strong>.</li></ul></li><li><strong>b) Sơ đồ thay thế bằng bộ đếm phần cứng &amp; cách lấy mẫu ranh giới:</strong><ul><li><code>đầu dò → bộ đếm cạnh lên phần cứng (trong MCU) → chụp số đếm theo timer mỗi 0,5 s → xử lý → UART</code>.</li><li><strong>Chụp giá trị tích lũy nguyên tử</strong>; số đếm của khoảng bằng <strong>hiệu hai ảnh chụp theo modulo</strong> <code>(count_mới - count_cũ) mod M</code>. <strong>Không xóa</strong> bộ đếm trong lúc xung đang đến.</li></ul></li><li><strong>c) Số bit tối thiểu, thời gian UART &amp; % đường truyền bận:</strong><ul><li>Đếm <code>0..30</code> có <code>31</code> giá trị → cần $\lceil \log_2(31) \rceil = \mathbf{5\text{ bit}}$.</li><li>UART 8N1: $12 \times 10 = 120\text{ bit}$ → $t = 120 / 9600 = 0{,}0125\text{ s} = \mathbf{12{,}5\text{ ms}}$.</li><li>Tỷ lệ bận: $12{,}5 / 500 = 0{,}025 = \mathbf{2{,}5\%}$.</li></ul></li><li><strong>d) Hai ca kiểm thử phát hiện đếm thiếu / gán nhầm khoảng:</strong><ul><li><strong>Ca 1:</strong> Tạo đúng <code>30</code> xung trong <code>1</code> khoảng → mong đợi số đếm <strong><code>30</code></strong>.</li><li><strong>Ca 2:</strong> Đặt <code>2</code> xung sát hai phía ranh giới <code>0,5 s</code> → mong đợi mỗi khoảng nhận đúng <strong><code>1</code> xung</strong>; so sánh cả <strong>tổng</strong> lẫn <strong>số theo từng khoảng</strong> để bắt lỗi mất hoặc lặp.</li></ul></li></ul>
 <hr />
-<h2>2. Tự luận mẫu Đề tham khảo A · FIFO khi thẻ nhớ bận (<code>2,50 điểm</code>)</h2>
+<h2 id="2-tu-luan-mau-de-tham-khao-a-fifo-khi-the-nho-ban">2. Tự luận mẫu Đề tham khảo A · FIFO khi thẻ nhớ bận (<code>2,50 điểm</code>)</h2>
 <p><strong>Dữ kiện:</strong> Cảm biến <strong>SPI</strong> tạo <strong><code>400</code> mẫu/s</strong>, mỗi mẫu <strong><code>2 byte</code></strong>. FIFO trong <strong>RAM</strong> ban đầu <strong>rỗng</strong>, chứa <strong><code>256 byte</code></strong> hữu ích. Thẻ nhớ bận đúng <strong><code>250 ms</code></strong>. Tốc độ đều, bỏ qua phụ phí.</p>
-<h3>a) Sơ đồ khối (<code>1,00 điểm</code>)</h3>
+<h3 id="a-so-do-khoi">a) Sơ đồ khối (<code>1,00 điểm</code>)</h3>
 <figure><img src="../hinh/docx_de_a_fifo.png" alt="Sơ đồ luồng ghi mẫu khi thẻ nhớ tạm bận" loading="lazy" /><figcaption>Sơ đồ luồng ghi mẫu khi thẻ nhớ tạm bận</figcaption></figure>
 <p><code>Cảm biến → SPI → MCU → FIFO trong RAM → bộ ghi → thẻ nhớ</code>.</p>
 <ul><li><em>Rubric:</em> Đầu vào/cảm biến &amp; SPI (<code>0,25</code>) · MCU nhận mẫu (<code>0,25</code>) · FIFO ghi rõ trong RAM, sau MCU và trước bộ ghi/thẻ (<code>0,25</code>) · Chiều mũi tên đúng, nêu FIFO đệm khi thẻ bận (<code>0,25</code>).</li></ul>
-<h3>b) Tính toán (<code>1,00 điểm</code>)</h3>
+<h3 id="b-tinh-toan">b) Tính toán (<code>1,00 điểm</code>)</h3>
 <p>$$R = 400 \times 2 = \mathbf{800\text{ byte/s}} \quad (0{,}25)$$</p>
 <p>$$250\text{ ms} = 0{,}250\text{ s} \Rightarrow N = 400 \times 0{,}250 = \mathbf{100\text{ mẫu}} \Rightarrow B = 100 \times 2 = \mathbf{200\text{ byte}} \quad (0{,}25)$$</p>
 <p>$$B_{\text{trống}} = 256 - 200 = \mathbf{56\text{ byte}} \quad (0{,}25)$$</p>
 <p>$$t_{\text{đầy}} = \frac{256}{800} = 0{,}320\text{ s} = \mathbf{320\text{ ms}} \quad (\text{khi FIFO ban đầu rỗng}) \quad (0{,}25)$$</p>
-<h3>c) Hai thử nghiệm sát biên (<code>0,50 điểm</code>)</h3>
+<h3 id="c-hai-thu-nghiem-sat-bien">c) Hai thử nghiệm sát biên (<code>0,50 điểm</code>)</h3>
 <ul><li><strong>Thử 1 (đúng sức chứa):</strong> Giữ thẻ bận, đưa vào đúng <strong><code>128</code> mẫu</strong> (<code>128 × 2 = 256 byte</code>). Kết quả mong đợi: FIFO vừa đầy, giữ đủ <code>128</code> mẫu, chưa mất mẫu (<code>0,25</code>).</li><li><strong>Thử 2 (vượt 1 mẫu):</strong> Đưa tiếp <strong>mẫu thứ <code>129</code></strong> trước khi FIFO được giải phóng. Theo chính sách bỏ mẫu mới: mẫu <code>129</code> bị bỏ, <code>128</code> mẫu cũ còn nguyên, ghi nhận cờ <code>overflow/drop</code> nếu có (<code>0,25</code>).</li></ul>
 <hr />
-<h2>3. Tự luận mẫu Đề tham khảo B · Bộ đếm phần cứng và UART (<code>2,50 điểm</code>)</h2>
+<h2 id="3-tu-luan-mau-de-tham-khao-b-bo-dem-phan-cung-va-uart">3. Tự luận mẫu Đề tham khảo B · Bộ đếm phần cứng và UART (<code>2,50 điểm</code>)</h2>
 <p><strong>Dữ kiện:</strong> Mỗi người qua cổng tạo <code>1</code> xung sạch. <strong>Counter phần cứng</strong> trong MCU được đọc &amp; xóa nguyên tử mỗi <strong><code>200 ms</code></strong>. Sau đó gửi bản tin <strong><code>6 byte</code></strong> qua <strong>UART 8N1</strong> ở <strong><code>1200 bit/s</code></strong> đến bảng hiển thị. Bỏ qua xử lý. <strong>Hạn chót <code>240 ms</code></strong>.</p>
-<h3>a) Sơ đồ khối (<code>1,00 điểm</code>)</h3>
+<h3 id="a-so-do-khoi-2">a) Sơ đồ khối (<code>1,00 điểm</code>)</h3>
 <figure><img src="../hinh/docx_de_b_counter_uart.png" alt="Sơ đồ đếm xung và gửi số đếm định kỳ" loading="lazy" /><figcaption>Sơ đồ đếm xung và gửi số đếm định kỳ</figcaption></figure>
 <p><code>Đầu dò → counter phần cứng (trong MCU) → UART 8N1 → bảng hiển thị</code>. <strong>Timer <code>200 ms</code> kích hoạt MCU</strong> đọc/xóa nguyên tử — <em>không đặt timer nối tiếp trên đường xung đầu dò!</em></p>
 <ul><li><em>Rubric:</em> Đường xung vào counter (<code>0,25</code>) · Counter nằm trong MCU (<code>0,25</code>) · Timer 200 ms điều khiển đọc/xóa nguyên tử (<code>0,25</code>) · Đường bản tin MCU → UART → bảng hiển thị (<code>0,25</code>).</li></ul>
-<h3>b) Tính toán (<code>1,00 điểm</code>)</h3>
+<h3 id="b-tinh-toan-2">b) Tính toán (<code>1,00 điểm</code>)</h3>
 <p>$$\text{UART 8N1: } 10\text{ bit/byte} \Rightarrow 6 \times 10 = \mathbf{60\text{ bit}} \quad (0{,}25)$$</p>
 <p>$$t_{\text{UART}} = \frac{60}{1200} = 0{,}050\text{ s} = \mathbf{50\text{ ms}} \quad (0{,}25)$$</p>
 <p>$$\text{Cận trên trễ} = \text{chờ kỳ chụp gần } 200\text{ ms} + 50\text{ ms} = \mathbf{250\text{ ms}} \quad (0{,}25)$$</p>
 <p>$$250\text{ ms} &gt; 240\text{ ms} \Rightarrow \mathbf{\text{KHÔNG bảo đảm hạn}} \quad (0{,}25)$$</p>
-<h3>c) Chọn chu kỳ mới &amp; kiểm tra không chồng bản tin (<code>0,50 điểm</code>)</h3>
+<h3 id="c-chon-chu-ky-moi-kiem-tra-khong-chong-ban-tin">c) Chọn chu kỳ mới &amp; kiểm tra không chồng bản tin (<code>0,50 điểm</code>)</h3>
 <p>$$T + 50\text{ ms} \le 240\text{ ms} \Rightarrow T \le \mathbf{190\text{ ms}}$$</p>
 <p>$$\text{Không chồng bản tin: } T \ge \mathbf{50\text{ ms}}$$</p>
 <ul><li><strong>Ví dụ chọn $T = 150\text{ ms}$:</strong> cận trễ mới $= 150 + 50 = \mathbf{200\text{ ms}} &lt; 240\text{ ms}$ (<code>0,25</code>); truyền xong sau <code>50 ms</code>, còn dư <strong><code>100 ms</code></strong> trước lần gửi kế tiếp nên không chồng nhau (<code>0,25</code>). <em>(Mọi $T \in [50;\ 190]\text{ ms}$ đều hợp lệ nếu chứng minh đủ 2 bất đẳng thức.)</em></li></ul>
 <hr />
-<h2>4. Lưu ý lỗi in trong bảng giải thích gốc (<code>CE224_De_A.docx</code> &amp; <code>CE224_De_B.docx</code>)</h2>
+<h2 id="4-luu-y-loi-in-trong-bang-giai-thich-goc">4. Lưu ý lỗi in trong bảng giải thích gốc (<code>CE224_De_A.docx</code> &amp; <code>CE224_De_B.docx</code>)</h2>
 <p>Khi rà soát chéo toàn bộ <strong>60 câu trắc nghiệm gốc</strong> bằng Python, <strong>tất cả 60 chữ cái trong bảng đáp án đều chính xác</strong>, nhưng có <strong>5 dòng giải thích trong file <code>.docx</code> gốc bị diễn giải nhầm</strong>:</p>
 <table><thead><tr><th style="text-align:center">Đề / Câu</th><th style="text-align:center">Đáp án đúng</th><th style="text-align:left">Nội dung bảng giải thích gốc (bị nhầm)</th><th style="text-align:left">Giải thích chuẩn</th></tr></thead><tbody><tr><td style="text-align:center"><strong>Đề A · Câu 11</strong></td><td style="text-align:center"><strong><code>C</code> (20 ms)</strong></td><td style="text-align:left">Ghi nhầm <code>2400 bit/s</code>, <code>480 bit/2400 = 200 ms</code></td><td style="text-align:left">Đề cho <strong><code>2400 byte/s</code> hữu ích</strong> → $48/2400 = 0{,}02\text{ s} = \mathbf{20\text{ ms}}$</td></tr><tr><td style="text-align:center"><strong>Đề A · Câu 17</strong></td><td style="text-align:center"><strong><code>C</code> (10 ms)</strong></td><td style="text-align:left">Nói nhầm &quot;các nhánh song song&quot;</td><td style="text-align:left">Phần chung <code>3 ms</code> + <strong>đúng 1 nhánh</strong> (<code>4</code> hoặc <code>7 ms</code>) → $3 + \max(4,7) = \mathbf{10\text{ ms}}$</td></tr><tr><td style="text-align:center"><strong>Đề A · Câu 18</strong></td><td style="text-align:center"><strong><code>C</code> (R)</strong></td><td style="text-align:left">Nói nhầm &quot;theo thứ tự phụ thuộc&quot;</td><td style="text-align:left">FIFO <code>[P,Q,R]</code>, lấy <code>2</code> (<code>P,Q</code>) còn <code>[R]</code>, thêm <code>S</code> → <code>[R,S]</code>, kế tiếp là <strong><code>R</code></strong></td></tr><tr><td style="text-align:center"><strong>Đề A · Câu 23</strong></td><td style="text-align:center"><strong><code>D</code> (Semaphore 2)</strong></td><td style="text-align:left">Nói lẫn &quot;token/bucket&quot;</td><td style="text-align:left"><strong>Semaphore đếm</strong> khởi tạo bằng <code>2</code> đại diện trực tiếp <code>2</code> bộ đệm rảnh</td></tr><tr><td style="text-align:center"><strong>Đề B · Câu 16</strong></td><td style="text-align:center"><strong><code>B</code> (X)</strong></td><td style="text-align:left">Nói nhầm &quot;theo phụ thuộc&quot;</td><td style="text-align:left">FSM vòng <code>X→Y→Z→X</code>, bắt đầu <code>Y</code>, sau <code>5</code> xung: $(1+5)\bmod 3 = 0 \Rightarrow$ <strong><code>X</code></strong></td></tr></tbody></table>
 <hr />
-<h2>5. Checklist tự soát 30 giây trước khi nộp bài</h2>
+<h2 id="5-checklist-tu-soat-30-giay-truoc-khi-nop-bai">5. Checklist tự soát 30 giây trước khi nộp bài</h2>
 <ul><li><input type="checkbox" disabled style="margin-right:6px;vertical-align:middle;" />Đã viết <strong>công thức</strong> trước khi thay số?</li><li><input type="checkbox" disabled style="margin-right:6px;vertical-align:middle;" />Đã đổi <strong>đơn vị</strong> đồng nhất (<code>ms ↔ s</code>, <code>µs ↔ MHz</code>, <code>bit/s ↔ byte/s</code>, <code>mV ↔ V</code>, <code>giờ ↔ giây</code>)?</li><li><input type="checkbox" disabled style="margin-right:6px;vertical-align:middle;" />Đã kiểm tra <strong>cận biên</strong> (<code>0..2^N-1</code>, <code>mod M</code>, đúng sức chứa <code>N</code> vs vượt <code>N+1</code>, đến ngay sau mốc lấy mẫu)?</li><li><input type="checkbox" disabled style="margin-right:6px;vertical-align:middle;" />Sơ đồ khối có ghi rõ <strong>chiều mũi tên</strong>, <strong>tên giao tiếp</strong>, <strong>vị trí bộ đệm/RAM</strong>, và <strong>không đặt nhầm timer nối tiếp trên đường xung</strong>?</li></ul>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
@@ -362,6 +385,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>

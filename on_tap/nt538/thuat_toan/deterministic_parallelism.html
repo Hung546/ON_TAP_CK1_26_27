@@ -181,6 +181,29 @@
     }
     h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
     h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
     a { color: var(--accent); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
     blockquote {
@@ -277,11 +300,11 @@
     </div>
   </nav>
   <main>
-<h1>Deterministic Parallelism — Knuth Shuffle (Priority Write) &amp; List Contraction</h1>
-<h2>1. Ý tưởng thuật toán</h2>
+<h1 id="deterministic-parallelism-knuth-shuffle-list-contraction">Deterministic Parallelism — Knuth Shuffle (Priority Write) &amp; List Contraction</h1>
+<h2 id="1-y-tuong-thuat-toan">1. Ý tưởng thuật toán</h2>
 <p><strong>Bài toán:</strong> Thực hiện song song các thuật toán lặp tuần tự có phụ thuộc dữ liệu ngẫu nhiên (điển hình là <strong>Knuth Shuffle / Random Permutation</strong> — hoán vị ngẫu nhiên mảng <code>A</code> gồm $n$ phần tử dựa trên mảng số ngẫu nhiên <code>H</code> với $H[i] \in [1..i]$) sao cho kết quả và thứ tự phụ thuộc của mọi phép toán <strong>nhất quán hoàn toàn với bản tuần tự</strong> (<em>deterministic parallelism</em>). <strong>Đầu vào:</strong> <code>(A, H, n)</code>. <strong>Đầu ra:</strong> mảng <code>A</code> đã hoán vị giống hệt khi chạy tuần tự. <strong>Mô hình tính toán:</strong> Shared-memory với phép ghi có độ ưu tiên nguyên tử (<em>atomic priority write</em>: <code>max</code>).</p>
 <ul><li><strong>[Ý1] Khái niệm Deterministic Parallelism:</strong> Khác với thuật toán <em>race-free</em> (cấm mọi xung đột đọc/ghi), thuật toán <em>deterministic parallel</em> <strong>có thể có race</strong> (nhiều luồng cùng cập nhật một vị trí nhớ qua phép toán nguyên tử), nhưng đảm bảo mọi lần chạy đều cho <strong>cùng đầu ra và cùng trạng thái trung gian</strong> như bản tuần tự — rất dễ debug.</li><li><strong>[Ý2] Vì sao Knuth Shuffle tuần tự khó song song trực tiếp:</strong> Bản tuần tự duyệt ngược <code>i = n</code> về <code>1</code> và gọi <code>swap(A[H[i]], A[i])</code>. Hai phép hoán đổi <code>(i, H[i])</code> và <code>(j, H[j])</code> <strong>không thể</strong> chạy đồng thời nếu chúng chia sẻ chung một chỉ số (ví dụ <code>H[i] == H[j]</code> hoặc <code>H[i] == j</code>), vì thứ tự sẽ làm sai lệch kết quả so với chạy tuần tự từ lớn đến nhỏ.</li><li><strong>[Ý3] Giải quyết xung đột bằng Priority Write (<code>max</code>):</strong> Ở mỗi vòng lặp, với tất cả các phép swap chưa thực hiện <code>(i, H[i])</code>:<ol><li>Mỗi swap <code>i</code> ghi song song chỉ số ưu tiên <code>i</code> của mình vào cả hai đầu <code>R[i]</code> và <code>R[H[i]]</code> bằng phép ghi lấy cực đại (<strong>priority update</strong> <code>max</code>).</li><li>Vì bản tuần tự thực hiện <code>i</code> <strong>lớn hơn trước</strong>, chỉ những swap có <code>R[i] == i</code> <strong>và</strong> <code>R[H[i]] == i</code> (tức là không có swap lớn hơn nào chạm vào <code>i</code> hay <code>H[i]</code>) mới được phép chạy song song ở vòng này.</li><li>Gom (<em>pack</em>) các swap chưa hoàn tất và lặp lại vòng tiếp theo.</li></ol></li><li><strong>[Ý4] Mở rộng sang List Contraction (<code>L5.pptx</code> s44–46):</strong> Cùng triết lý xử lý theo vòng song song, <code>L5.pptx</code> liệt kê <em>List contraction</em>, <em>Tree contraction</em>, <em>Comparison sort</em>, <em>Convex hull</em>... Trong List Contraction (cũng được tóm tắt là <em>random mate</em> ở <code>L5.pptx</code> s3), mỗi vòng chọn ngẫu nhiên một tập nút độc lập (kỳ vọng khoảng $1/4$ số nút mỗi vòng) để co ngắn danh sách liên kết, giải đệ quy trên danh sách nhỏ hơn rồi mở rộng lại để khôi phục thứ hạng. <em>(Lưu ý: <code>L5.pptx</code> chỉ nêu ý tưởng và hình minh họa các vòng Round 1–4 ở s44–46, không cung cấp mã giả chi tiết cho List Contraction.)</em></li></ul>
-<h2>2. Mã giả và giải thích</h2>
+<h2 id="2-ma-gia-va-giai-thich">2. Mã giả và giải thích</h2>
 <p><em>Nguồn: <code>L5.pptx</code> (s21, s24–46).</em></p>
 <p><strong>Bản tuần tự Knuth Shuffle (<code>L5.pptx</code> s24):</strong></p>
 <pre><code class="language-text">1. KNUTHSHUFFLE(A, H)
@@ -298,7 +321,7 @@
 11.   pack the unfinished swaps                 // [SONG SONG - Filter/Pack]</code></pre>
 <p><em>(Trước mỗi vòng mới cần đặt lại mảng <code>R</code> về <code>0</code> cho các chỉ số còn tham gia.)</em></p>
 <table><thead><tr><th style="text-align:left">Khối dòng</th><th style="text-align:center">Ý tưởng tương ứng</th><th style="text-align:left">Vai trò &amp; tính song song</th></tr></thead><tbody><tr><td style="text-align:left">dòng 2–3</td><td style="text-align:center">[Ý2]</td><td style="text-align:left">Bản tuần tự: ưu tiên tuyệt đối chỉ số <code>i</code> lớn chạy trước <code>i</code> nhỏ.</td></tr><tr><td style="text-align:left">dòng 4</td><td style="text-align:center">[Ý3]</td><td style="text-align:left">Lặp theo các vòng cho tới khi mọi phép hoán đổi đều hoàn tất.</td></tr><tr><td style="text-align:left">dòng 5–7</td><td style="text-align:center">[Ý1], [Ý3]</td><td style="text-align:left"><strong>Chạy song song (có write race kiểm soát bằng atomic <code>max</code>):</strong> mỗi swap đăng ký độ ưu tiên <code>i</code> tại 2 ô <code>R[i]</code> và <code>R[H[i]]</code>.</td></tr><tr><td style="text-align:left">dòng 8–10</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song (race-free):</strong> chỉ swap thắng tuyệt đối ở cả hai đầu mới thực hiện <code>swap(A[H[i]], A[i])</code>.</td></tr><tr><td style="text-align:left">dòng 11</td><td style="text-align:center">[Ý3]</td><td style="text-align:left"><strong>Chạy song song:</strong> dùng <code>parallel_filter</code> gom các swap chưa chạy sang vòng kế tiếp.</td></tr></tbody></table>
-<h2>3. Tính độ phức tạp theo công thức</h2>
+<h2 id="3-tinh-do-phuc-tap-theo-cong-thuc">3. Tính độ phức tạp theo công thức</h2>
 <p><em>Theo <code>L5.pptx</code> (s42):</em></p>
 <ul><li><strong>Số vòng lặp (<code>while</code>):</strong> Do <code>H[i]</code> được chọn ngẫu nhiên đều trong <code>[1..i]</code>, phân tích xác suất chứng minh được số vòng hoàn tất là:</li></ul>
 <p>$$T_{\text{rounds}} = \Theta(\log n) \quad \text{với xác suất cao (w.h.p.)}$$ <em>(Slide <code>L5.pptx</code> s42 chỉ nêu kết quả $\Theta(\log n)$ mà không in đầy đủ chứng minh.)</em></p>
@@ -307,7 +330,7 @@
 <p>$$D(n) / \text{Span} = O(\log n) \quad \text{(w.h.p.)}$$</p>
 <ul><li><strong>Parallelism:</strong> $\dfrac{W(n)}{D(n)} = \Theta\!\left(\dfrac{n}{\log n}\right)$.</li></ul>
 <ul><li><strong>So với bản tuần tự:</strong> Giữ nguyên tổng work $O(n)$ (<strong>work-efficient</strong>) và giảm mạnh thời gian chạy (theo số liệu thực nghiệm trên slide <code>L5.pptx</code> s43: vượt bản tuần tự từ 4 lõi, nhanh hơn 8.5× trên 40 lõi).</li><li><em>(Với <strong>List Contraction</strong> theo <code>L5.pptx</code> s3: mỗi vòng loại bỏ kỳ vọng $1/4$ số nút $\Rightarrow n_{r+1} \approx \frac{3}{4}n_r \Rightarrow$ số vòng $O(\log_{4/3} n) = O(\log n)$, tổng work $O(n)$ kỳ vọng.)</em></li></ul>
-<h2>4. Ví dụ</h2>
+<h2 id="4-vi-du">4. Ví dụ</h2>
 <p>Dữ liệu đúng theo slide <code>L5.pptx</code> s24–40 ($n = 8$):</p>
 <ul><li><code>A = [a, b, c, d, e, f, g, h]</code> (chỉ số 1..8)</li><li><code>H = [1, 1, 2, 4, 2, 3, 4, 2]</code> (tức là các cặp swap <code>(i, H[i])</code>: <code>(1,1), (2,1), (3,2), (4,4), (5,2), (6,3), (7,4), (8,2)</code>).</li></ul>
 <p><strong>Chạy tay Vòng 1:</strong></p>
@@ -345,6 +368,33 @@
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
     })();
   </script>
 </body>
