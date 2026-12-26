@@ -89,3 +89,10 @@ $$\frac{V_{in} - 0}{R_i} + \frac{V_{out} - 0}{R_f} = 0 \implies \frac{V_{out}}{V
 | Độ lợi đảo | $A_{cl(I)} = -\dfrac{R_f}{R_i}$, $Z_{in(I)} \approx R_i$ |
 | Mạch theo áp | $A_{cl} = 1$, $V_{out} = V_{in}$ |
 | Trở kháng hồi tiếp âm | $Z_{in(NI)} = (1+A_{ol}B)Z_{in}$, $Z_{out} = \dfrac{Z_{out(\text{op})}}{1+A_{ol}B}$ |
+
+**Giải thích ký hiệu:**
+- $A_{ol}$: độ lợi vòng hở (chưa hồi tiếp) · $A_{cm}$: độ lợi đồng pha · `CMRR`: hệ số nén tín hiệu đồng pha (`dB`).
+- $A_{cl(NI)}, A_{cl(I)}$: độ lợi vòng kín mạch không đảo / đảo.
+- $R_f$ *(Ω)*: điện trở hồi tiếp từ ngõ ra về cực `-` · $R_i$ *(Ω)*: điện trở ngõ vào.
+- $B = R_i / (R_i + R_f)$: hệ số hồi tiếp âm · $Z_{in}, Z_{out(\text{op})}$ *(Ω)*: trở kháng vào/ra hở mạch của Op-Amp.
+- $V_{in}, V_{out}$ *(V)*: điện áp vào/ra · $\pm V_{MAX}$ *(V)*: mức điện áp bão hòa ngõ ra.

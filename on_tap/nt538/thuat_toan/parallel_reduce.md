@@ -52,6 +52,9 @@
 
 ## 3. Tính độ phức tạp theo công thức
 
+> **Giải thích ký hiệu:** `n`: kích thước dữ liệu đầu vào · `W(n)` (**Work**): tổng số phép toán thực thi (bằng thời gian khi chạy tuần tự 1 bộ xử lý) · `D(n)` / `S(n)` (**Depth / Span**): độ dài đường phụ thuộc dài nhất (thời gian khi có vô hạn bộ xử lý) · `p`: số bộ xử lý (lõi) · `T_p = O(W/p + D)`: cận thời gian chạy trên `p` lõi · **Parallelism** `= W/D`.
+
+
 Với cả hai cách (giả sử $n$ là lũy thừa của 2 để biểu diễn gọn):
 
 - **Work $W(n)$:**

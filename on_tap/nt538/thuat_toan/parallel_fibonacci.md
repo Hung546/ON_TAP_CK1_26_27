@@ -32,6 +32,9 @@
 
 ## 3. Tính độ phức tạp theo công thức
 
+> **Giải thích ký hiệu:** `n`: kích thước dữ liệu đầu vào · `W(n)` (**Work**): tổng số phép toán thực thi (bằng thời gian khi chạy tuần tự 1 bộ xử lý) · `D(n)` / `S(n)` (**Depth / Span**): độ dài đường phụ thuộc dài nhất (thời gian khi có vô hạn bộ xử lý) · `p`: số bộ xử lý (lõi) · `T_p = O(W/p + D)`: cận thời gian chạy trên `p` lõi · **Parallelism** `= W/D`.
+
+
 - **Work $W(n)$:**
   $$W(n) = W(n-1) + W(n-2) + \Theta(1), \quad W(0) = W(1) = \Theta(1)$$
   Giải phương trình đặc trưng $r^2 - r - 1 = 0$ thu được nghiệm dương $\phi = \dfrac{1+\sqrt{5}}{2} \approx 1.618$. Do số lời gọi chính xác là $C(n) = 2F(n+1) - 1$, ta có:

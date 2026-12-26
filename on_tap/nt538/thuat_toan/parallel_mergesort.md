@@ -58,6 +58,9 @@
 
 ## 3. Tính độ phức tạp theo công thức
 
+> **Giải thích ký hiệu:** `n`: kích thước dữ liệu đầu vào · `W(n)` (**Work**): tổng số phép toán thực thi (bằng thời gian khi chạy tuần tự 1 bộ xử lý) · `D(n)` / `S(n)` (**Depth / Span**): độ dài đường phụ thuộc dài nhất (thời gian khi có vô hạn bộ xử lý) · `p`: số bộ xử lý (lõi) · `T_p = O(W/p + D)`: cận thời gian chạy trên `p` lõi · **Parallelism** `= W/D`.
+
+
 - **Parallel Merge ($n = n_1 + n_2$, theo `L4.pptx` s29–31):**
   - **Depth:** Giả sử hoán đổi để `n1 >= n2` (đảm bảo bài toán con lớn nhất có kích thước $\le 3n/4$). Mỗi mức thực hiện 1 phép `binary_search` tốn $O(\log n)$:
     $$D_{\text{merge}}(n) = D_{\text{merge}}(3n/4) + O(\log n)$$

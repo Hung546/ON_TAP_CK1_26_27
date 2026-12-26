@@ -37,6 +37,9 @@
 
 ## 3. Tính độ phức tạp theo công thức
 
+> **Giải thích ký hiệu:** `n`: kích thước dữ liệu đầu vào · `W(n)` (**Work**): tổng số phép toán thực thi (bằng thời gian khi chạy tuần tự 1 bộ xử lý) · `D(n)` / `S(n)` (**Depth / Span**): độ dài đường phụ thuộc dài nhất (thời gian khi có vô hạn bộ xử lý) · `p`: số bộ xử lý (lõi) · `T_p = O(W/p + D)`: cận thời gian chạy trên `p` lõi · **Parallelism** `= W/D`.
+
+
 Đặt $n$ là số mảng con và $m = \sum_{i=0}^{n-1} |A[i]|$ là tổng số phần tử:
 
 - **Dòng 2–3 (`parallel_for` tính `S`):** $W_1 = \Theta(n)$, $D_1 = \Theta(1)$ (N-ary fork).

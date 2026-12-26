@@ -59,6 +59,9 @@
 
 ## 3. Tính độ phức tạp theo công thức
 
+> **Giải thích ký hiệu:** `n`: kích thước dữ liệu đầu vào · `W(n)` (**Work**): tổng số phép toán thực thi (bằng thời gian khi chạy tuần tự 1 bộ xử lý) · `D(n)` / `S(n)` (**Depth / Span**): độ dài đường phụ thuộc dài nhất (thời gian khi có vô hạn bộ xử lý) · `p`: số bộ xử lý (lõi) · `T_p = O(W/p + D)`: cận thời gian chạy trên `p` lõi · **Parallelism** `= W/D`.
+
+
 - **Cách 1 (2 `par_for` + 1 `for`):** $W(N) = \Theta(N^3)$, $D(N) = \Theta(N)$, Parallelism $= \Theta(N^2)$.
 - **Cách 2 (3 `par_for` + `parallel_reduce`):** $W(N) = \Theta(N^3)$, $D(N) = \Theta(\log N)$ (nhờ `parallel_reduce`), Parallelism $= \Theta(N^3 / \log N)$.
 - **Cách 3 (8-way Divide-and-Conquer — đúng theo slide `L3.pptx` s18):**

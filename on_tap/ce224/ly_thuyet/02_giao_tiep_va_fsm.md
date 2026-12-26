@@ -21,6 +21,15 @@ $$t_{\text{transmit}} = \frac{\text{bits\_on\_wire}}{\text{bit\_rate}} \qquad \t
 $$\text{UART 8N1: } \text{bits} = 10 \times \text{bytes} \qquad \text{SPI: } 8\text{ clock/byte} \qquad \text{I2C: } 9\text{ clock/byte}$$
 $$\text{Tỷ lệ byte hữu ích} = \frac{\text{payload}}{\text{payload} + \text{header}}$$
 
+- **Trong đó:**
+  - $t_{\text{transmit}}$ *(s, ms hoặc µs)*: thời gian truyền xong bản tin trên dây.
+  - $\text{bits\_on\_wire}$ *(bit)*: tổng số bit thực tế xuất hiện trên đường truyền (gồm cả bit start/stop/ACK nếu giao thức có).
+  - $\text{bit\_rate}$ *(bit/s hay baud)*: tốc độ truyền theo **bit mỗi giây** (hoặc tần số xung clock `Hz` với SPI/I2C).
+  - $\text{bytes}$ *(byte)*: số byte dữ liệu trong bản tin cần gửi.
+  - $\text{byte\_rate hữu ích}$ *(byte/s)*: tốc độ truyền ròng theo byte mỗi giây (dùng trực tiếp, **không** nhân thêm 10 bit/byte).
+  - $\text{payload}$ *(byte)*: số byte dữ liệu thực sự mang thông tin đo/điều khiển.
+  - $\text{header}$ *(byte)*: số byte tiêu đề / thông tin phụ kèm theo gói tin.
+
 ### 5.3. Ví dụ giải theo bước
 - **UART 8N1:** `24 byte` ở `38 400 bit/s`:
   - $\text{bits} = 24 \times 10 = 240$ bit → $t = 240 / 38400 = 0{,}00625\text{ s} = \mathbf{6{,}25\text{ ms}}$.
@@ -65,6 +74,13 @@ $$\text{Tỷ lệ byte hữu ích} = \frac{\text{payload}}{\text{payload} + \tex
 
 ### 6.2. Công thức
 $$\text{state}_{\text{next}} = \delta(\text{state},\ \text{event})$$
+
+- **Trong đó:**
+  - $\text{state}$: trạng thái **hiện tại** mà máy đang lưu.
+  - $\text{event}$: sự kiện / tín hiệu đầu vào kích hoạt (vd. nhấn nút, hết giờ, hủy).
+  - $\delta$: hàm / quy tắc **chuyển trạng thái** (tương ứng các mũi tên trên sơ đồ FSM).
+  - $\text{state}_{\text{next}}$: trạng thái **tiếp theo** sau khi xử lý sự kiện.
+  - *(Với FSM vòng hoặc bộ đệm vòng kích thước $M$ ô đánh số $0..M-1$):* $\text{idx}_{\text{mới}} = (\text{idx}_{\text{cũ}} + k) \bmod M$, trong đó $k$ là số xung / số lần ghi thêm.
 
 ### 6.3. Ví dụ giải theo bước
 - **Hệ thống:** 3 trạng thái `Chờ → Đang chạy → Hoàn tất`.

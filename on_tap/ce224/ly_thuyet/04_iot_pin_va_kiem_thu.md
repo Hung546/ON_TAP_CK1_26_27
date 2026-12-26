@@ -19,6 +19,15 @@
 $$\text{backlog}_{\text{final}} = \text{backlog}_{\text{initial}} + \text{arrivals} - \text{sent}$$
 $$t_{\text{drain}} = \frac{\text{backlog}}{\text{send\_rate} - \text{arrival\_rate}} \qquad (\text{cần } \text{send\_rate} > \text{arrival\_rate})$$
 
+- **Trong đó:**
+  - $\text{backlog}_{\text{initial}}$ *(gói hoặc byte)*: lượng dữ liệu **đã tồn sẵn** trong bộ đệm từ trước.
+  - $\text{arrivals}$ *(gói hoặc byte)*: lượng dữ liệu **mới sinh thêm** trong suốt khoảng mất mạng ($\text{arrivals} = \text{arrival\_rate} \times t_{\text{mất mạng}}$).
+  - $\text{sent}$ *(gói hoặc byte)*: lượng dữ liệu đã gửi thành công (bằng `0` khi mất mạng).
+  - $\text{backlog}_{\text{final}}$ *(gói hoặc byte)*: tổng tồn đọng còn lại trong bộ đệm.
+  - $\text{send\_rate}$ *(gói/s hoặc byte/s)*: tốc độ gửi đi khi mạng kết nối lại.
+  - $\text{arrival\_rate}$ *(gói/s hoặc byte/s)*: tốc độ sinh dữ liệu mới (phải cùng đơn vị với $\text{send\_rate}$ và $\text{backlog}$).
+  - $t_{\text{drain}}$ *(s)*: thời gian cần để **xả cạn** toàn bộ lượng tồn đọng $\text{backlog}$ (chỉ tồn tại khi $\text{send\_rate} > \text{arrival\_rate}$).
+
 ### 10.3. Ví dụ giải theo bước
 - **Dữ kiện:** Sinh `3` gói/s, đã có sẵn `60` gói, mất mạng `60 s`, mỗi gói `20 byte`. Khi có mạng lại gửi `9` gói/s.
 - **Tồn sau mất mạng:** $60 + 3 \times 60 = \mathbf{240\text{ gói}}$ ($\times 20 = \mathbf{4800\text{ byte}}$).
@@ -52,6 +61,15 @@ $$t_{\text{drain}} = \frac{\text{backlog}}{\text{send\_rate} - \text{arrival\_ra
 $$I_{\text{avg}} = \frac{\sum (I_i \, t_i)}{\sum t_i}$$
 $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \text{ (mA)}}$$
 
+- **Trong đó:**
+  - $I_i$ *(mA)*: **dòng điện tiêu thụ** của thiết bị ở chế độ thứ $i$ (vd. đo, gửi, ngủ).
+  - $t_i$ *(s hoặc ms)*: **thời gian** thiết bị ở trong chế độ thứ $i$ trong 1 chu kỳ (mọi $t_i$ phải cùng đơn vị).
+  - $I_i \, t_i$ *(mA·s)*: **điện lượng** tiêu thụ ở chế độ $i$.
+  - $\sum t_i$ *(s)*: tổng độ dài của 1 chu kỳ hoạt động.
+  - $I_{\text{avg}}$ *(mA)*: **dòng tiêu thụ trung bình** cả chu kỳ.
+  - $\text{capacity}$ *(mAh)*: **dung lượng pin** (miliampe–giờ).
+  - $t_{\text{ideal}}$ *(giờ)*: **thời gian chạy pin lý tưởng** (thực tế thường thấp hơn do hao phí mạch nguồn và giới hạn xả pin).
+
 ### 11.3. Ví dụ giải theo bước
 - **Dữ kiện:** Chu kỳ `10 s`: đo `12 mA` (`1 s`), gửi `36 mA` (`1 s`), ngủ `0,5 mA` (`8 s`). Pin lý tưởng `1040 mAh`.
 - **Điện lượng:** $12\times 1 + 36\times 1 + 0{,}5\times 8 = 12 + 36 + 4 = \mathbf{52\text{ mA}\cdot\text{s}}$.
@@ -81,6 +99,14 @@ $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \
 ### 12.2. Công thức
 $$R_{\max} \approx T_{\text{sample}} \times N_{\text{samples}} + T_{\text{process}} + T_{\text{output}}$$
 $$\text{Đạt hạn nếu } R_{\max} \le D$$
+
+- **Trong đó:**
+  - $T_{\text{sample}}$ *(ms)*: **chu kỳ lấy mẫu / đọc chân** định kỳ của hệ thống.
+  - $N_{\text{samples}}$ *(mẫu)*: **số mẫu liên tiếp** cần đọc để phát hiện & xác nhận sự kiện (vd. cần 2 mẫu cùng mức $\Rightarrow N_{\text{samples}} = 2$).
+  - $T_{\text{process}}$ *(ms)*: thời gian **xử lý** trong MCU sau khi đã xác nhận sự kiện.
+  - $T_{\text{output}}$ *(ms)*: thời gian **đáp ứng đầu ra** (bật đèn, đóng rơ-le, truyền xong bản tin UART...).
+  - $R_{\max}$ *(ms)*: **cận trên độ trễ xấu nhất** (khi sự kiện xảy ra sát ngay sau lần đọc vừa xong).
+  - $D$ *(ms)*: **hạn chót (*deadline*)** yêu cầu của hệ thống.
 
 ### 12.3. Ví dụ giải theo bước
 - Đọc chân mỗi `20 ms`, cần `2` mẫu cùng mức, xử lý `4 ms`, bật đèn `3 ms`, hạn $D = 50\text{ ms}$.

@@ -88,3 +88,10 @@ $$R_k = \frac{R_f}{w_k} \implies R_1 = \frac{10}{0.1} = 100\,\text{k}\Omega, \qu
 | Mạch cộng đảo | $V_{out} = -\sum \dfrac{R_f}{R_k} V_k$ |
 | Tích phân / Vi phân | $V_{out} = -\dfrac{1}{RC}\int V_{in}\,dt$ / $V_{out} = -RC\dfrac{dV_{in}}{dt}$ |
 | Cầu Wien | $f_r = \dfrac{1}{2\pi RC}$, điều kiện duy trì $A_v = 3$ |
+
+**Giải thích ký hiệu:**
+- $B = R_1 / (R_1 + R_2)$: hệ số hồi tiếp dương · $\pm V_{MAX}$ *(V)*: điện áp bão hòa ngõ ra Op-Amp.
+- $\text{UTP}, \text{LTP}$ *(V)*: ngưỡng chuyển mạch trên (*Upper Trigger Point*) và dưới (*Lower Trigger Point*).
+- $R_f$ *(Ω)*: điện trở hồi tiếp · $R_k, V_k$: điện trở *(Ω)* và điện áp *(V)* của nhánh vào thứ $k$.
+- $R$ *(Ω)*, $C$ *(F)*: điện trở và tụ điện quyết định hằng số thời gian $\tau = RC$ *(s)*.
+- $f_r$ *(Hz)*: tần số cộng hưởng / dao động của cầu Wien · $A_v$: độ lợi áp tối thiểu của tầng khuếch đại để duy trì dao động.

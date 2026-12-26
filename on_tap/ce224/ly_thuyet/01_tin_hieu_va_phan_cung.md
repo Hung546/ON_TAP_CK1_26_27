@@ -73,6 +73,14 @@ $$q = \frac{V_{\text{ref}}}{2^N}$$
 $$\text{code} = \text{clip}\!\left(\left\lfloor \frac{V_{\text{in}}}{q} \right\rfloor,\ 0,\ 2^N - 1\right)$$
 $$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc độ ghi (byte/s)} \times \text{thời gian (s)}$$
 
+- **Trong đó:**
+  - $q$ *(V hoặc mV)*: **bước lượng tử** (độ phân giải điện áp ứng với 1 mã số ADC).
+  - $V_{\text{ref}}$ *(V)*: **điện áp tham chiếu** lớn nhất của dải đo ADC.
+  - $N$ *(bit)*: **độ phân giải bit** của ADC (cho $2^N$ mức mã, đánh số từ $0$ đến $2^N - 1$).
+  - $V_{\text{in}}$ *(V hoặc mV)*: **điện áp đầu vào** cần chuyển đổi (phải cùng đơn vị với $q$).
+  - $\text{code}$: **mã số nguyên** đầu ra sau ADC; hàm $\lfloor \cdot \rfloor$ là **lấy phần nguyên**, còn $\text{clip}(\cdot, 0, 2^N-1)$ là kẹp giá trị không vượt khỏi dải $[0;\ 2^N-1]$.
+  - $\text{samples}$: tổng số mẫu cần lưu; $\text{bytes\_per\_sample}$ *(byte/mẫu)*: kích thước ô nhớ cấp cho mỗi mẫu.
+
 > **Lưu ý từ Đề B câu 4:** ADC 12-bit nhưng lưu mỗi mẫu trong ô `16 bit` (`2 byte`) thì dung lượng phải nhân **`2 byte/mẫu`**, *không* lấy `1,5 byte/mẫu`!
 
 ### 2.3. Ví dụ giải theo bước
@@ -112,6 +120,16 @@ $$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc �
 $$T = \text{ticks} \times T_{\text{tick}} \qquad f = \frac{1}{T} \qquad D = \frac{T_{\text{high}}}{T}$$
 $$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$
 
+- **Trong đó:**
+  - $\text{count}_1, \text{count}_2$: giá trị bộ đếm chụp được ở mốc **trước** và mốc **sau**.
+  - $M$ *(trạng thái)*: tổng số giá trị bộ đếm (bộ đếm $N$-bit có $M = 2^N$, vd. 8-bit $\Rightarrow M = 256$).
+  - $\text{ticks}$ *(nhịp)*: số nhịp clock thực tế đã trôi qua giữa 2 lần chụp (phép $\bmod M$ xử lý đúng khi có tối đa 1 lần tràn).
+  - $T_{\text{tick}}$ *(s, ms hoặc µs)*: chu kỳ của 1 nhịp clock timer ($T_{\text{tick}} = 1 / f_{\text{timer}}$).
+  - $T$ *(s, ms hoặc µs)*: **chu kỳ** tín hiệu cần đo (từ cạnh lên này tới cạnh lên kế tiếp).
+  - $f$ *(Hz, kHz)*: **tần số** tín hiệu ($f = 1/T$, chú ý $T$ đổi về giây khi tính Hz).
+  - $T_{\text{high}}$: thời gian tín hiệu ở **mức cao** (cạnh lên tới cạnh xuống kế tiếp).
+  - $D$: **hệ số công tác (*duty cycle*)**, viết dạng thập phân (`0,30`) hoặc phần trăm (`30%`).
+
 ### 3.3. Ví dụ giải theo bước
 - **Dữ kiện:** Timer 8-bit ($M = 256$), $T_{\text{tick}} = 2\ \mu\text{s}$. Cạnh lên ở `230`, cạnh xuống ở `4`, cạnh lên kế tiếp ở `74`.
 - **Bước 1:** Từ `230` đến `4`: $(4 - 230) \bmod 256 = 26 + 4 = 30$ nhịp → $T_{\text{high}} = 30 \times 2 = \mathbf{60\ \mu\text{s}}$.
@@ -143,6 +161,17 @@ $$\text{memory\_block} = \left\lfloor \frac{\text{address}}{\text{block\_size}} 
 $$\text{cache\_line} = \text{memory\_block} \bmod \text{number\_of\_lines}$$
 $$\text{AMAT} = t_{\text{hit}} + \text{miss\_rate} \times \text{miss\_penalty}$$
 $$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}} = 1 - \text{miss\_rate}$$
+
+- **Trong đó:**
+  - $\text{address}$ *(byte)*: địa chỉ ô nhớ mà CPU cần đọc/ghi.
+  - $\text{block\_size}$ (viết tắt $B$, *byte*): kích thước của **1 khối bộ nhớ** (bằng kích thước 1 dòng cache).
+  - $\text{memory\_block}$: chỉ số **khối bộ nhớ** chứa địa chỉ đó (lấy phần nguyên $\lfloor \cdot \rfloor$).
+  - $\text{number\_of\_lines}$ (viết tắt $N$): tổng số **dòng cache** có sẵn.
+  - $\text{cache\_line}$: chỉ số dòng cache mà khối bộ nhớ ánh xạ vào ($0 \to N - 1$).
+  - $t_{\text{hit}}$ *(ns hoặc chu kỳ)*: thời gian truy cập khi **trúng cache (HIT)**.
+  - $\text{miss\_rate}$ *(từ `0` đến `1`)*: tỷ lệ trượt cache (`số miss / tổng số lần truy cập`).
+  - $\text{miss\_penalty}$ *(ns hoặc chu kỳ)*: thời gian phạt **cộng thêm** khi trượt cache (MISS) để nạp khối từ bộ nhớ dưới.
+  - $\text{AMAT}$ *(ns hoặc chu kỳ)*: thời gian truy cập bộ nhớ trung bình (*Average Memory Access Time*).
 
 ### 4.3. Ví dụ giải theo bước
 - **Dữ kiện:** Block = `16 byte`, Cache có `4` dòng (ban đầu rỗng). Chuỗi truy cập: `2, 7, 18, 66, 2`. $t_{\text{hit}} = 2\text{ ns}$, miss penalty = `30 ns`.

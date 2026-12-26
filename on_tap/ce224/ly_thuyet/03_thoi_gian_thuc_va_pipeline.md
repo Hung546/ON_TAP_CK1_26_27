@@ -20,6 +20,18 @@ $$R = t_{\text{finish}} - t_{\text{release}} \qquad \text{deadline}_{\text{abs}}
 $$U = \sum_i \frac{C_i}{T_i} \quad \text{(tải CPU định kỳ)}$$
 $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 
+- **Trong đó:**
+  - $t_{\text{release}}$ *(ms hoặc s)*: thời điểm tác vụ được **phát hành** (đủ điều kiện bắt đầu chạy).
+  - $t_{\text{finish}}$ *(ms hoặc s)*: thời điểm tác vụ **hoàn tất** xong công việc.
+  - $R$ *(ms hoặc s)*: **thời gian đáp ứng** (gồm *cả* thời gian chạy *lẫn* thời gian chờ do bị tác vụ ưu tiên cao chiếm CPU).
+  - $D$ *(ms hoặc s)*: **hạn chót tương đối** (*relative deadline* — khoảng tối đa cho phép kể từ lúc phát hành).
+  - $\text{deadline}_{\text{abs}}$ *(ms hoặc s)*: **hạn chót tuyệt đối** trên trục thời gian (đạt hạn nếu $t_{\text{finish}} \le \text{deadline}_{\text{abs}}$, tức $R \le D$).
+  - $C_i$ *(ms)*: thời gian thực thi CPU cần cho 1 lần chạy của tác vụ thứ $i$.
+  - $T_i$ *(ms)*: chu kỳ lặp lại của tác vụ định kỳ thứ $i$.
+  - $U$: tổng **tải CPU** (*CPU utilization*, dạng thập phân hoặc `%`).
+  - $t_{\text{actual},i}, t_{\text{ideal},i}$ *(ms)*: mốc thời gian bắt đầu **thực tế** và **lý tưởng** ở lần thứ $i$.
+  - $\text{Jitter}$ *(ms)*: **độ lệch thời gian** lớn nhất so với lịch lý tưởng.
+
 ### 7.3. Ví dụ giải theo bước
 - **Dữ kiện:** A phát hành lúc `0 ms`, cần `4 ms` CPU, hạn $D_A = 6\text{ ms}$. B ưu tiên cao hơn đến lúc `2 ms`, cần `3 ms`.
 - **Diễn biến:** A chạy `0–2 ms` (còn `2 ms`) → B chiếm CPU chạy `2–5 ms` → A chạy tiếp `5–7 ms`.
@@ -84,6 +96,15 @@ $$\text{latency}_{\text{first}} = \sum_i t_{\text{stage},i}$$
 $$\text{throughput\_interval} \approx \max_i (t_{\text{stage},i})$$
 $$\text{time}(K\text{ mẫu}) = \text{latency}_{\text{first}} + (K - 1) \times \text{throughput\_interval}$$
 $$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song song}}}{p} \quad \text{(hoặc } \max(t_1, t_2) + t_{\text{ghép}}\text{)}$$
+
+- **Trong đó:**
+  - $t_{\text{stage},i}$ *(ms hoặc µs)*: thời gian xử lý của **tầng thứ $i$** trong pipeline.
+  - $\text{latency}_{\text{first}}$ *(ms hoặc µs)*: **độ trễ của mẫu đầu tiên** đi từ đầu vào đến đầu ra.
+  - $\text{throughput\_interval}$ *(ms/mẫu)*: khoảng cách thời gian giữa **2 kết quả liên tiếp** khi pipeline đã đầy (bị giới hạn bởi tầng chậm nhất).
+  - $K$: tổng số mẫu cần hoàn tất.
+  - $t_{\text{tuần tự}}$ *(ms)*: phần công việc **không** thể chia song song (luôn phải chạy lần lượt).
+  - $t_{\text{song song}}$ *(ms)*: phần công việc chia đều được cho $p$ lõi xử lý ($p$: số lõi).
+  - $t_1, t_2$ *(ms)*: thời gian của 2 nhánh độc lập chạy đồng thời; $t_{\text{ghép}}$ *(ms)*: thời gian gộp kết quả sau cùng.
 
 ### 9.3. Ví dụ giải theo bước
 - **Dữ kiện:** 3 tầng lần lượt `2 ms`, `6 ms`, `4 ms`.
