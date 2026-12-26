@@ -213,8 +213,17 @@ $$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$
 
 ### 4.1. Ý tưởng cốt lõi *(cho người mới)* ★
 **Cache** giống như **một chiếc tủ nhỏ đặt ngay cạnh bàn làm việc của CPU** để lấy dữ liệu cho nhanh (thay vì chạy xuống kho RAM xa lắc):
-- Kho RAM chia thành từng **khối** bằng nhau (`K0, K1, K2...`).
-- Tủ cache có $N$ **ngăn tủ** (*dòng cache*). Với **ánh xạ trực tiếp**, mỗi khối **chỉ được cất vào đúng 1 ngăn cố định** là `số khối mod N`.
+- **Khối nhớ `K0, K1, K2...` là gì?** Kho RAM được cắt thành từng **"thùng" dữ liệu bằng nhau** (vd `16 byte/thùng`):
+  - **`K0` (Khối 0):** chứa các byte địa chỉ `0 → 15`
+  - **`K1` (Khối 1):** chứa các byte địa chỉ `16 → 31`
+  - **`K2` (Khối 2):** chứa các byte địa chỉ `32 → 47`
+  - **`K4` (Khối 4):** chứa các byte địa chỉ `64 → 79` ...
+- **Dòng cache (`Ngăn 0, Ngăn 1...`) là gì?** Là các **ngăn tủ** có sẵn trong cache (vd tủ có `N = 4` ngăn thì đánh số **`Ngăn 0, Ngăn 1, Ngăn 2, Ngăn 3`**).
+- **Khi nào là `HIT` (trúng)?** Lúc CPU hỏi tìm khối `Kx`, mở đúng ngăn tủ của nó ra thấy **`Kx` ĐANG NẰM SẴN bên trong** → lấy xài ngay, cực nhanh!
+- **Khi nào là `MISS` (trượt)?** Mở ngăn tủ ra thấy **trống không** *hoặc* đang chứa **khối khác** (không phải `Kx`) → phải xuống RAM lấy `Kx` lên cất vào ngăn đó (nếu có khối cũ thì **đá khối cũ ra**).
+- **Tại sao phải chia lấy nguyên rồi chia lấy dư (`mod`)?**
+  - **Chia lấy nguyên `⌊address / B⌋`:** giống xếp chai vào thùng (`16` chai/thùng) — để biết địa chỉ lẻ (vd `18`) **nằm trong thùng `K` số mấy** (`⌊18/16⌋ = 1` → thùng `K1`).
+  - **Chia lấy dư `mod N`:** tủ chỉ có `N` ngăn nên thùng dư ra phải **quay vòng xếp lại từ `Ngăn 0`**. Lấy phần dư giúp thùng nào cũng rơi gọn vào `Ngăn 0..N−1` *(vd 4 ngăn: `K0→Ngăn 0`, `K1→Ngăn 1`, `K2→Ngăn 2`, `K3→Ngăn 3`, `K4→Ngăn 0`!)*.
 - **Cục bộ thời gian** (*Đề A câu 7*): vừa dùng món đó xong thì lát nữa lại dùng tiếp.
 - **Cục bộ không gian** (*Đề B câu 7*): lấy phần tử đầu mảng thì lát nữa hay lấy tiếp phần tử kế bên.
 
@@ -230,10 +239,10 @@ $$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}}
 
 - **Trong đó:**
   - $\text{address}$ *(byte)*: địa chỉ ô nhớ CPU cần đọc.
-  - $\text{block\_size}$ (viết tắt $B$, *byte*): kích thước của **1 khối dữ liệu**.
-  - $\text{memory\_block}$: chỉ số **khối bộ nhớ** chứa địa chỉ đó (cắt phần nguyên).
-  - $\text{number\_of\_lines}$ (viết tắt $N$): số **ngăn tủ (dòng cache)** có sẵn.
-  - $\text{cache\_line}$: ngăn tủ mà khối phải cất vào (`0` đến `N − 1`).
+  - $\text{block\_size}$ (viết tắt $B$, *byte*): kích thước của **1 khối dữ liệu (`K`)**.
+  - $\text{memory\_block}$: chỉ số **khối bộ nhớ (`K0, K1...`)** chứa địa chỉ đó (cắt phần nguyên).
+  - $\text{number\_of\_lines}$ (viết tắt $N$): tổng số **ngăn tủ (dòng cache)** có sẵn.
+  - $\text{cache\_line}$: ngăn tủ (`Ngăn 0` đến `Ngăn N − 1`) mà khối phải cất vào.
   - $t_{\text{hit}}$ *(ns)*: thời gian đọc khi **trúng (`HIT`)**.
   - $\text{miss\_rate}$ *(0 → 1)*: tỷ lệ trượt (`số MISS / tổng lượt đọc`).
   - $\text{miss\_penalty}$ *(ns)*: thời gian phải chờ **cộng thêm** khi trượt (`MISS`).
@@ -245,27 +254,27 @@ $$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}}
 
 ![4 ngăn tủ minh họa đúng từng lượt của đề 4.3](../hinh/intuition_cache_lockers.png)
 
-*Cách đọc hình:* Hình vẽ **riêng cho đề 4.3** (`2, 7, 18, 66, 2`). Nhìn từ trái sang phải để thấy `K4` đá `K0` khỏi Ngăn `0`.
+*Cách đọc hình:* Hình vẽ **riêng cho đề 4.3** (`2, 7, 18, 66, 2`). Nhìn từ trái sang phải để thấy `K4` đá `K0` khỏi `Ngăn 0`.
 
 - **Giải chậm từng bước:**
-  1. `addr = 2` → $\lfloor 2/16 \rfloor = \mathbf{K0}$ → Ngăn `0 mod 4 = 0`. Tủ trống → **MISS**, nạp `K0`.
-  2. `addr = 7` → vẫn là **K0** → Ngăn `0` đã có sẵn `K0` → **HIT**!
-  3. `addr = 18` → $\lfloor 18/16 \rfloor = \mathbf{K1}$ → Ngăn `1` trống → **MISS**, nạp `K1`.
-  4. `addr = 66` → $\lfloor 66/16 \rfloor = \mathbf{K4}$ → Ngăn `4 mod 4 = 0` đang chứa `K0` → **MISS**, **đá `K0` ra** để cất `K4`.
-  5. `addr = 2` → lại cần **K0** ở Ngăn `0`, nhưng `K0` vừa bị đá rồi → **MISS**!
+  1. `addr = 2` → $\lfloor 2/16 \rfloor = \mathbf{K0}$ (`Khối 0`) → `Ngăn 0 mod 4 = Ngăn 0`. Ngăn trống → **MISS**, nạp `K0`.
+  2. `addr = 7` → vẫn là **K0** → `Ngăn 0` đã có sẵn `K0` → **HIT**!
+  3. `addr = 18` → $\lfloor 18/16 \rfloor = \mathbf{K1}$ (`Khối 1`) → `Ngăn 1` trống → **MISS**, nạp `K1`.
+  4. `addr = 66` → $\lfloor 66/16 \rfloor = \mathbf{K4}$ (`Khối 4`) → `Ngăn 4 mod 4 = Ngăn 0` đang chứa `K0` → **MISS**, **đá `K0` ra** để cất `K4`.
+  5. `addr = 2` → lại cần **K0** ở `Ngăn 0`, nhưng `K0` vừa bị đá rồi → **MISS**!
   - **Tính AMAT:** có `4` miss / `5` lượt $\Rightarrow \text{miss\_rate} = 0{,}8$ → $\text{AMAT} = 2 + 0{,}8 \times 30 = \mathbf{26\text{ ns}}$.
 
 ### 4.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề bài (dựa theo bài gốc):** Cùng cache `4` ngăn rỗng (`B = 16 byte`), CPU đọc chuỗi **`14, 15, 16, 17, 14`**.
   **Yêu cầu:** Cho biết từng lượt là `HIT` hay `MISS`, và giải thích ngắn vì sao lượt cuối lại `HIT`.
 - **Hiểu yêu cầu đề:**
-  - *Lượt nào `HIT` / `MISS`*: khi CPU hỏi tới địa chỉ đó, khối chứa nó **đã nằm sẵn trong ngăn tủ** hay chưa (có rồi = `HIT`, chưa có = `MISS`).
-- **Giải nhanh:**
-  - `14` (`K0`, N0 → **MISS**)
-  - `15` (`K0`, N0 → **HIT**)
-  - `16` (`K1`, N1 → **MISS**)
-  - `17` (`K1`, N1 → **HIT**)
-  - `14` (`K0`, N0 → **HIT** vì `K1` nằm ở Ngăn `1`, **không đá** `K0`!)
+  - *Lượt nào `HIT` / `MISS`*: khi CPU hỏi tới địa chỉ đó, khối chứa nó (`K0, K1...`) **đã nằm sẵn trong đúng ngăn tủ** (`Ngăn 0, Ngăn 1...`) hay chưa (có rồi = `HIT`, chưa có = `MISS`).
+- **Giải nhanh:** *(quy ước: **`Ngăn 0`, `Ngăn 1`** là dòng cache số `0` và số `1`)*
+  - `14` (`Khối 0` → `Ngăn 0`, đang trống → **MISS**, nạp `K0`)
+  - `15` (`Khối 0` → `Ngăn 0`, đã có `K0` → **HIT**)
+  - `16` (`Khối 1` → `Ngăn 1`, đang trống → **MISS**, nạp `K1`)
+  - `17` (`Khối 1` → `Ngăn 1`, đã có `K1` → **HIT**)
+  - `14` (`Khối 0` → `Ngăn 0`, vẫn còn `K0` → **HIT** vì `K1` nằm ở `Ngăn 1`, **không đá** `K0`!)
 
 ---
 
