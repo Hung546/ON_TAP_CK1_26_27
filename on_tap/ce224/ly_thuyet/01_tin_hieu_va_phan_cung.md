@@ -100,6 +100,10 @@ $$\text{bytes} = \text{samples} \times \text{bytes\_per\_sample} = \text{tốc �
 
 ### 2.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** ADC `12-bit`, $V_{\text{ref}} = 3{,}072\text{ V}$. Tính bước lượng tử $q$, số bước ứng với `3 mV`, và bộ nhớ lưu `1200` mẫu (mỗi mẫu lưu trong ô `16-bit`).
+- **Hiểu yêu cầu đề:**
+  - *Bước lượng tử $q$*: độ rộng 1 bậc thang điện áp (1 mã ADC tương ứng bao nhiêu mV).
+  - *Số bước ứng với `3 mV`*: khi điện áp đổi `3 mV` thì ADC phải **nhảy qua bao nhiêu bậc $q$** (lấy `3 mV / q`).
+  - *Bộ nhớ*: tổng số byte cần cấp để cất hết `1200` mẫu (mỗi ô `16-bit = 2 byte`).
 - **Giải nhanh:**
   - $q = 3{,}072 / 4096 = \mathbf{0{,}75\text{ mV}}$
   - Số bước $= 3 / 0{,}75 = \mathbf{4\text{ bước}}$
@@ -152,6 +156,10 @@ $$\text{ticks} = (\text{count}_2 - \text{count}_1) \bmod M$$
 
 ### 3.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** Timer `2 MHz` ($T_{\text{tick}} = 0{,}5\ \mu\text{s}$), đo được chu kỳ `800` nhịp và mức cao `300` nhịp. Tính $T, f, D$. *(Cùng dạng Đề A câu 3: 8-bit đang ở `253`, sau `6` xung là bao nhiêu?)*
+- **Hiểu yêu cầu đề:**
+  - *Chu kỳ $T$*: thời gian dài bao nhiêu để xong **1 vòng xung** (từ cạnh lên này tới cạnh lên kế).
+  - *Tần số $f$*: trong **1 giây** xung lặp lại được bao nhiêu vòng.
+  - *Duty cycle $D$*: trong 1 chu kỳ, tín hiệu **bật mức cao chiếm bao nhiêu %**.
 - **Giải nhanh:**
   - $T = 800 \times 0{,}5 = \mathbf{400\ \mu\text{s}}$
   - $f = \mathbf{2{,}5\text{ kHz}}$
@@ -204,6 +212,8 @@ $$\text{hit\_rate} = \frac{\text{số lần trúng}}{\text{tổng lần đọc}}
 
 ### 4.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** Cùng cache `4` ngăn rỗng (`B = 16`), đọc chuỗi `14, 15, 16, 17, 14`. Lượt nào trúng, vì sao lượt cuối trúng?
+- **Hiểu yêu cầu đề:**
+  - *Lượt nào trúng (`HIT`)*: khi CPU cần địa chỉ đó thì khối chứa nó **đã nằm sẵn trong đúng ngăn tủ** hay chưa (chưa có = `MISS`).
 - **Giải nhanh:** `14` (K0, N0 → **MISS**), `15` (K0, N0 → **HIT**), `16` (K1, N1 → **MISS**), `17` (K1, N1 → **HIT**), `14` (K0, N0 → **HIT** vì `K1` nằm ở Ngăn `1`, **không đá** `K0`!).
 
 ---

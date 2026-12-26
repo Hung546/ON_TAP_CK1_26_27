@@ -38,6 +38,8 @@ $$\text{Tỷ lệ byte hữu ích} = \frac{\text{payload}}{\text{payload} + \tex
 
 ### 5.4. Tự luyện & đáp số
 - **Đề:** I2C gửi `1` byte địa chỉ + `1` byte chọn thanh ghi + `2` byte dữ liệu; mỗi byte có ACK. Ở `100 kHz`, tính thời gian SCL (chưa tính START/STOP).
+- **Hiểu yêu cầu đề:**
+  - *Thời gian SCL*: tổng thời gian để đồng hồ `SCL` phát **đủ số xung clock** đẩy hết các byte **và cả bit ACK đi kèm mỗi byte** ra đường dây.
 - **Đáp số:** Tổng `4 byte` × `9 clock/byte` = **`36 clock`** → $t = 36 / 100\,000 = \mathbf{360\ \mu\text{s}}$.
 
 ### 5.5. Bảng tổng hợp các điểm hay thi *(từ Đề A & Đề B)* ★

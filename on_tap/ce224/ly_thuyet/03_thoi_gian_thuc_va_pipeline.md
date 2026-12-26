@@ -40,6 +40,8 @@ $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 
 ### 7.4. Tự luyện & đáp số
 - **Đề:** Giữ nguyên A; đổi B đến lúc `3 ms` và chỉ cần `2 ms` CPU. A xong lúc nào, đạt hạn `6 ms` không?
+- **Hiểu yêu cầu đề:**
+  - *A xong lúc nào ($R_A$)*: đếm tổng thời gian từ lúc A bắt đầu xin chạy (`0 ms`) cho đến khi A làm xong hoàn toàn (cộng cả đoạn A bị B nhảy vào chen ngang).
 - **Đáp số:** A chạy `0–3 ms` (còn `1 ms`) → B chạy `3–5 ms` → A chạy `5–6 ms`. $R_A = \mathbf{6\text{ ms}}$ → **đúng hạn** (`0 ms` dư).
 
 ### 7.5. Bảng điểm hay thi *(từ Đề A & Đề B)* ★
@@ -119,6 +121,9 @@ $$\text{time}_{\text{song song}} = t_{\text{tuần tự}} + \frac{t_{\text{song 
 
 ### 9.4. Tự luyện tương tự *(giải nhanh)*
 - **Đề (dựa theo bài gốc):** Tầng 2 giảm từ `6 ms` xuống `3 ms` (`2, 3, 4 ms`). Tầng nào nghẽn mới? Mẫu thứ `5` xong lúc nào?
+- **Hiểu yêu cầu đề:**
+  - *Tầng nghẽn mới*: tầng tốn **nhiều thời gian nhất** — nó quyết định nhịp nhả sản phẩm của cả dây chuyền.
+  - *Mẫu thứ `5` xong lúc nào*: thời điểm chiếc mẫu thứ `5` bước ra khỏi tầng cuối cùng (`mẫu đầu + 4 × nhịp ra`).
 - **Giải nhanh:**
   - Tầng 3 (**`4 ms`**) nghẽn mới
   - Mẫu 1 xong lúc `2 + 3 + 4 = 9 ms`

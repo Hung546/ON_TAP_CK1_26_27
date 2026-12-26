@@ -51,6 +51,9 @@ Chỉ cần **5 bước ngắn** theo đúng rubric `4 × 0,25 đ`:
   - `đầu dò → bộ đếm cạnh lên phần cứng (trong MCU) → chụp số đếm theo timer mỗi 0,5 s → xử lý → UART`.
   - **Chụp giá trị tích lũy nguyên tử**; số đếm của khoảng bằng **hiệu hai ảnh chụp theo modulo** `(count_mới - count_cũ) mod M`. **Không xóa** bộ đếm trong lúc xung đang đến.
 - **c) Số bit tối thiểu, thời gian UART & % đường truyền bận:**
+  - *Hiểu yêu cầu:*
+    - **số bit tối thiểu** = cần ít nhất bao nhiêu bit nhị phân để đánh số đủ mọi giá trị đếm `0..30` (31 số).
+    - **% đường truyền bận** = trong `0,5 s`, dây UART phải chạy truyền hết bao nhiêu phần trăm thời gian.
   - Đếm `0..30` có `31` giá trị → cần $\lceil \log_2(31) \rceil = \mathbf{5\text{ bit}}$.
   - UART 8N1: $12 \times 10 = 120\text{ bit}$ → $t = 120 / 9600 = 0{,}0125\text{ s} = \mathbf{12{,}5\text{ ms}}$.
   - Tỷ lệ bận: $12{,}5 / 500 = 0{,}025 = \mathbf{2{,}5\%}$.
@@ -71,6 +74,10 @@ Chỉ cần **5 bước ngắn** theo đúng rubric `4 × 0,25 đ`:
 - *Rubric:* Đầu vào/cảm biến & SPI (`0,25`) · MCU nhận mẫu (`0,25`) · FIFO ghi rõ trong RAM, sau MCU và trước bộ ghi/thẻ (`0,25`) · Chiều mũi tên đúng, nêu FIFO đệm khi thẻ bận (`0,25`).
 
 ### b) Tính toán (`1,00 điểm`)
+- *Hiểu yêu cầu:*
+  - **số byte tích lại** = lượng dữ liệu bị dồn trong `250 ms` thẻ bận.
+  - **chỗ trống còn lại** = FIFO còn nhét thêm được bao nhiêu byte nữa.
+  - **thời gian bận tối đa ($t_{\text{đầy}}$)** = nếu FIFO rỗng và thẻ cứ bận mãi thì sau bao lâu đầy cứng.
 $$R = 400 \times 2 = \mathbf{800\text{ byte/s}} \quad (0{,}25)$$
 $$250\text{ ms} = 0{,}250\text{ s} \Rightarrow N = 400 \times 0{,}250 = \mathbf{100\text{ mẫu}} \Rightarrow B = 100 \times 2 = \mathbf{200\text{ byte}} \quad (0{,}25)$$
 $$B_{\text{trống}} = 256 - 200 = \mathbf{56\text{ byte}} \quad (0{,}25)$$
@@ -94,6 +101,9 @@ $$t_{\text{đầy}} = \frac{256}{800} = 0{,}320\text{ s} = \mathbf{320\text{ ms}
 - *Rubric:* Đường xung vào counter (`0,25`) · Counter nằm trong MCU (`0,25`) · Timer 200 ms điều khiển đọc/xóa nguyên tử (`0,25`) · Đường bản tin MCU → UART → bảng hiển thị (`0,25`).
 
 ### b) Tính toán (`1,00 điểm`)
+- *Hiểu yêu cầu:*
+  - **thời gian gửi bản tin ($t_{\text{UART}}$)** = mất bao lâu để đẩy đủ `6 byte` (60 bit) ra dây UART.
+  - **cận trên độ trễ** = thời gian lâu nhất từ lúc có 1 người đi qua (ngay sát sau lần chụp vừa xong) cho tới khi bảng hiển thị nhận xong số đếm.
 $$\text{UART 8N1: } 10\text{ bit/byte} \Rightarrow 6 \times 10 = \mathbf{60\text{ bit}} \quad (0{,}25)$$
 $$t_{\text{UART}} = \frac{60}{1200} = 0{,}050\text{ s} = \mathbf{50\text{ ms}} \quad (0{,}25)$$
 $$\text{Cận trên trễ} = \text{chờ kỳ chụp gần } 200\text{ ms} + 50\text{ ms} = \mathbf{250\text{ ms}} \quad (0{,}25)$$

@@ -35,6 +35,8 @@ $$t_{\text{drain}} = \frac{\text{backlog}}{\text{send\_rate} - \text{arrival\_ra
 
 ### 10.4. Tự luyện & đáp số
 - **Đề:** Có `240` gói tồn (`20 byte/gói`), muốn dọn hết trong `30 s` trong khi vẫn sinh `3` gói/s. Tính tốc độ gửi tối thiểu (`gói/s` và `byte/s`).
+- **Hiểu yêu cầu đề:**
+  - *Tốc độ gửi tối thiểu*: mỗi giây phải đẩy đi **ít nhất bao nhiêu gói** để vừa tiêu thụ hết gói mới đẻ ra (`3 gói/s`), vừa dọn sạch đống `240` gói cũ trong đúng `30 s`.
 - **Đáp số:** Tốc độ dọn ròng $= 240 / 30 = 8\text{ gói/s}$ → tốc độ gửi tối thiểu $= 8 + 3 = \mathbf{11\text{ gói/s}} = \mathbf{220\text{ byte/s}}$ hữu ích.
 
 ### 10.5. Dạng câu IoT trong Đề A & Đề B ★
@@ -78,6 +80,9 @@ $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \
 
 ### 11.4. Tự luyện & đáp số
 - **Đề:** Giữ `1 s` đo và `1 s` gửi, tăng ngủ lên `18 s` (chu kỳ `20 s`). Tính $I_{\text{avg}}$ và số bản tin/phút.
+- **Hiểu yêu cầu đề:**
+  - *$I_{\text{avg}}$*: mức dòng điện tương đương nếu thiết bị rút đều suốt cả chu kỳ `20 s` (cộng `mA·s` từng chế độ rồi chia `20 s`).
+  - *Số bản tin/phút*: trong `60 s` thiết bị kịp thức dậy và gửi đi được bao nhiêu lần.
 - **Đáp số:**
   - Điện lượng $= 12 + 36 + 0{,}5\times 18 = 57\text{ mA}\cdot\text{s}$
   - $I_{\text{avg}} = 57 / 20 = \mathbf{2{,}85\text{ mA}}$
@@ -117,6 +122,9 @@ $$\text{Đạt hạn nếu } R_{\max} \le D$$
 
 ### 12.4. Tự luyện & đáp số
 - **Đề:** Tăng chu kỳ đọc lên `25 ms`, xử lý + đầu ra = `7 ms`. Cận trên? Chu kỳ nguyên lớn nhất để đạt hạn `50 ms`?
+- **Hiểu yêu cầu đề:**
+  - *Cận trên ($R_{\max}$)*: thời gian phản hồi **lâu nhất có thể** khi sự kiện đến đúng ngay sau lần đọc vừa xong.
+  - *Chu kỳ nguyên lớn nhất*: được phép đọc **chậm nhất mỗi bao nhiêu ms** (làm tròn xuống số nguyên) để vẫn kịp hạn `50 ms`.
 - **Đáp số:** $R_{\max} = 2 \times 25 + 7 = \mathbf{57\text{ ms}}$ (không đạt). Giải $2T + 7 \le 50 \Rightarrow T \le 21{,}5\text{ ms}$ → chu kỳ nguyên lớn nhất là **`21 ms`**.
 
 ### 12.5. Các ý kiểm thử & độ tin cậy trong Đề A & Đề B ★
