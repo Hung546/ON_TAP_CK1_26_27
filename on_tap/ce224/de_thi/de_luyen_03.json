@@ -25,6 +25,11 @@
       ],
       "answer_index": 0,
       "explanation": "Flash giữ được dữ liệu khi không có nguồn và thích hợp với dữ liệu ít ghi như hệ số hiệu chuẩn.",
+      "wrong_explanations": {
+        "1": "SRAM thường mất toàn bộ dữ liệu ngay khi tắt nguồn nên không giữ được hệ số hiệu chuẩn.",
+        "2": "Cache dữ liệu chỉ lưu bản sao tạm thời khi chạy và sẽ mất hết nội dung khi mất điện.",
+        "3": "Thanh ghi CPU có dung lượng rất nhỏ và mất sạch giá trị ngay khi ngắt nguồn thiết bị."
+      },
       "verified_by_script": false
     },
     {
@@ -42,6 +47,11 @@
       ],
       "answer_index": 1,
       "explanation": "Phần cứng capture/counter bắt được xung 50 µs độc lập với chu kỳ đọc chậm 2 ms của vòng lặp phần mềm.",
+      "wrong_explanations": {
+        "0": "Ghi nhật ký qua UART còn làm vòng lặp chậm hơn và không giúp bắt được xung ngắn 50 µs giữa hai lần đọc.",
+        "2": "Giảm dung lượng Flash không thay đổi chu kỳ lấy mẫu 2 ms nên vẫn bỏ lỡ xung ngắn.",
+        "3": "Lưu trạng thái vào bộ nhớ ngoài không khắc phục được việc CPU đọc trễ hơn độ rộng xung."
+      },
       "verified_by_script": false
     },
     {
@@ -76,6 +86,11 @@
       ],
       "answer_index": 3,
       "explanation": "ADC N bit có 2^N mức đánh số từ 0 đến 2^N − 1; với N = 10 thu được dải 0 đến 1023.",
+      "wrong_explanations": {
+        "0": "Mã số nguyên không dấu bắt đầu từ 0 chứ không bắt đầu từ 1, nên không có mức 1024.",
+        "1": "Dải 0 đến 511 chỉ có 512 mức, tương ứng với ADC 9 bit chứ không phải 10 bit.",
+        "2": "Dải 0 đến 1024 chứa tới 1025 mức, vượt quá 2^10 = 1024 giá trị của ADC 10 bit."
+      },
       "verified_by_script": false
     },
     {
@@ -195,6 +210,11 @@
       ],
       "answer_index": 2,
       "explanation": "Ở khung I2C tiêu chuẩn, xung thứ 9 sau mỗi byte cho phép bên nhận phản hồi xác nhận ACK hoặc không xác nhận NACK.",
+      "wrong_explanations": {
+        "0": "Giao thức I2C chuẩn không có bit chẵn lẻ tự sửa lỗi ở xung clock thứ chín.",
+        "1": "Tốc độ bus I2C do bên chủ thiết lập và không đổi chế độ bằng xung thứ chín sau mỗi byte.",
+        "3": "Khởi động lại bộ điều khiển I2C không phải chức năng của bit xác nhận thứ chín trong khung truyền."
+      },
       "verified_by_script": false
     },
     {
@@ -212,6 +232,11 @@
       ],
       "answer_index": 3,
       "explanation": "Cơ chế double buffer tách quyền sở hữu rõ ràng giữa vùng DMA đang ghi và vùng CPU đang xử lý.",
+      "wrong_explanations": {
+        "0": "Tắt DMA làm mất khả năng thu nhận mẫu ADC liên tục và bắt CPU phải phục vụ từng mẫu.",
+        "1": "Xóa vùng nhớ DMA đang nạp sẽ phá hủy dữ liệu mới đang được ghi vào RAM.",
+        "2": "Bỏ qua cờ hoàn tất truyền khiến CPU không biết khi nào bộ đệm đã đầy an toàn để đọc."
+      },
       "verified_by_script": false
     },
     {
@@ -229,6 +254,11 @@
       ],
       "answer_index": 0,
       "explanation": "Mỗi cảm biến SPI độc lập cần 1 đường chọn chip CS riêng khi không dùng giải mã địa chỉ ngoài.",
+      "wrong_explanations": {
+        "1": "Bốn đường CS chỉ chọn độc lập được tối đa 4 cảm biến nên còn thiếu một cảm biến chưa có chân chọn.",
+        "2": "Ba đường chỉ đủ cho 8 tổ hợp nếu có mạch giải mã ngoài, còn khi nối trực tiếp sẽ thiếu đường chọn.",
+        "3": "Dùng chung một đường CS cho 5 cảm biến sẽ khiến cả 5 chip cùng phản hồi và xung đột trên đường MISO."
+      },
       "verified_by_script": false
     },
     {
@@ -263,6 +293,11 @@
       ],
       "answer_index": 2,
       "explanation": "CRC sai cho thấy khung dữ liệu có lỗi trên đường truyền và cần xử lý loại bỏ/yêu cầu gửi lại theo quy ước.",
+      "wrong_explanations": {
+        "0": "Mã CRC thông thường chỉ phát hiện có lỗi trong gói tin chứ không xác định chính xác vị trí bit bị đảo.",
+        "1": "CRC dùng để kiểm tra lỗi truyền chứ không phải cơ chế mã hóa bảo mật dữ liệu.",
+        "3": "Sai CRC do lỗi trên đường truyền hoặc nhiễu, không có nghĩa phải đổi sang chân chọn chip CS khác."
+      },
       "verified_by_script": false
     },
     {
@@ -280,6 +315,11 @@
       ],
       "answer_index": 3,
       "explanation": "Bắt đầu [A, B, C, D] → lấy 2 còn [C, D] → thêm E thành [C, D, E] → lấy 1 (C) còn [D, E]. Phần tử đứng đầu là D.",
+      "wrong_explanations": {
+        "0": "Phần tử đầu cũ đã bị lấy ra ngay ở lượt lấy thứ nhất trong hai lần lấy đầu tiên.",
+        "1": "Phần tử thứ hai cũ đã bị lấy ra ở lượt lấy thứ hai trong hai lần lấy đầu tiên.",
+        "2": "Phần tử mới thêm vào đứng ở cuối hàng đợi FIFO nên không thể đứng đầu khi vẫn còn phần tử cũ hơn."
+      },
       "verified_by_script": true
     },
     {
@@ -297,6 +337,11 @@
       ],
       "answer_index": 0,
       "explanation": "Đầu ra phụ thuộc cả lịch sử (đã quét thẻ hợp lệ hay chưa) chứ không chỉ mức logic tức thời của nút Mở.",
+      "wrong_explanations": {
+        "1": "FSM là mô hình phần mềm biểu diễn trạng thái nên không làm thay đổi mức điện áp đầu vào.",
+        "2": "FSM vẫn cần mạch hoặc thuật toán lọc dội riêng cho nút nhấn chứ không tự loại bỏ hiện tượng dội.",
+        "3": "Việc ghi nhớ trạng thái đã quét thẻ khác với việc lưu trữ lâu dài mã thẻ vào bộ nhớ đệm."
+      },
       "verified_by_script": false
     },
     {
@@ -348,6 +393,11 @@
       ],
       "answer_index": 3,
       "explanation": "R = t_finish − t_release, bao gồm cả thời gian chạy thực tế lẫn thời gian phải chờ do bị chiếm CPU.",
+      "wrong_explanations": {
+        "0": "Chỉ tính thời gian CPU chạy sẽ bỏ qua khoảng thời gian tác vụ bị chờ hoặc bị tác vụ ưu tiên cao chiếm CPU.",
+        "1": "Tổng chu kỳ các tác vụ không phản ánh độ trễ hoàn tất của một lần chạy tác vụ cụ thể.",
+        "2": "Thời gian từ lúc bật nguồn đến lần ngắt đầu không liên quan đến thời điểm phát hành và kết thúc tác vụ."
+      },
       "verified_by_script": false
     },
     {
@@ -365,6 +415,11 @@
       ],
       "answer_index": 0,
       "explanation": "Cả hai tác vụ tính 20 + 1 = 21 và lần lượt ghi 21, làm mất một lần tăng do tranh chấp dữ liệu.",
+      "wrong_explanations": {
+        "1": "Chỉ thu được 22 nếu hai thao tác đọc-cộng-ghi diễn ra nối tiếp có bảo vệ chứ không xen kẽ nhau.",
+        "2": "Cả hai tác vụ đều ghi lại kết quả sau khi cộng 1 nên giá trị cuối cùng không thể giữ nguyên là 20.",
+        "3": "Mỗi tác vụ chỉ cộng thêm 1 vào giá trị 20 đã đọc chứ không cộng hai bản sao của 20 với nhau."
+      },
       "verified_by_script": false
     },
     {
@@ -382,6 +437,11 @@
       ],
       "answer_index": 1,
       "explanation": "ISR phải thoát nhanh; đẩy khung vào hàng đợi để tác vụ nền giải mã giúp không chặn ngắt và giữ đủ thứ tự.",
+      "wrong_explanations": {
+        "0": "Giải mã lâu và chờ trong ISR sẽ chặn các ngắt khác và dễ làm mất khung dữ liệu tiếp theo.",
+        "2": "Bỏ ISR và chờ người dùng bấm nút làm hệ thống không tự động thu nhận kịp các khung dữ liệu liên tiếp.",
+        "3": "Một cờ đơn không có bộ đệm sẽ bị ghi đè và làm mất hàng loạt khung dữ liệu đến nhanh."
+      },
       "verified_by_script": false
     },
     {
@@ -501,6 +561,11 @@
       ],
       "answer_index": 0,
       "explanation": "Vì ISR vẫn chạy đều và làm mới watchdog, bộ giám sát tưởng hệ thống còn sống dù luồng chính đã bị treo.",
+      "wrong_explanations": {
+        "1": "Thiết bị không tự khởi động lại vì watchdog vẫn liên tục nhận được lệnh làm mới từ ngắt định kỳ.",
+        "2": "Lỗi treo tác vụ chính không tự động tắt vĩnh viễn ngắt định kỳ trong điều kiện thông thường.",
+        "3": "Việc làm mới watchdog trong ISR không gây xóa sạch dữ liệu lưu trong bộ nhớ Flash."
+      },
       "verified_by_script": false
     },
     {
@@ -518,6 +583,11 @@
       ],
       "answer_index": 1,
       "explanation": "Không được dùng cấu hình lai ghi một phần; cần kiểm tra tính toàn vẹn rồi chọn bản cũ hoặc mới hoàn chỉnh.",
+      "wrong_explanations": {
+        "0": "Dùng bản ghi dở dễ làm lẫn dữ liệu cũ với mới và khiến thiết bị hoạt động sai sau khi khởi động lại.",
+        "2": "Xóa trắng toàn bộ dữ liệu làm mất sạch cấu hình đang hợp lệ trước khi mất nguồn.",
+        "3": "Tốc độ tắt đèn báo nguồn không kiểm chứng được tính toàn vẹn của cấu hình trong bộ nhớ không bay hơi."
+      },
       "verified_by_script": false
     }
   ],

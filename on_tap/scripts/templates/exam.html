@@ -83,6 +83,14 @@
     .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
     .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
     .explain, .essay-sol { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border-left: 4px solid var(--primary); font-size: 0.92rem; }
+    .wrong-expls {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 0.86rem; color: var(--text);
+    }
+    .wrong-expls-title { font-weight: 700; color: var(--bad); margin-bottom: 4px; }
+    .wrong-expls ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .wrong-expls li { line-height: 1.45; }
+    .wrong-expls .opt-ref { font-weight: 600; }
     table.rubric { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
     table.rubric th, table.rubric td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
     table.rubric th { background: var(--th-bg); }
@@ -341,10 +349,25 @@
         const reviewBtn = info
           ? `<a class="review-pill" href="${escapeHtml(info.href)}">📖 Ôn lại: ${escapeHtml(info.label)}</a>`
           : "";
+        let wrongExplHtml = "";
+        if (state.submitted && q.wrong_explanations && typeof q.wrong_explanations === "object") {
+          const items = q.options
+            .map((opt, oi) => {
+              if (oi === q.answer_index) return "";
+              const reason = q.wrong_explanations[String(oi)];
+              if (!reason) return "";
+              return `<li><strong>${letters[oi]}.</strong> <span class="opt-ref">${escapeHtml(opt)}</span> — ${escapeHtml(reason)}</li>`;
+            })
+            .filter(Boolean)
+            .join("");
+          if (items) {
+            wrongExplHtml = `<div class="wrong-expls"><div class="wrong-expls-title">Vì sao 3 lựa chọn còn lại sai:</div><ul>${items}</ul></div>`;
+          }
+        }
         const explainHtml = state.submitted ? `
           <div class="explain">
             <strong>${chosen === q.answer_index ? "✔ Đúng" : "✖ Sai"}</strong> — Đáp án đúng: <strong>${letters[q.answer_index]}. ${escapeHtml(q.options[q.answer_index])}</strong><br/>
-            ${escapeHtml(q.explanation)}
+            ${escapeHtml(q.explanation)}${wrongExplHtml}
             <div class="explain-meta">
               <small style="color:var(--muted)">Chủ đề: <strong>${escapeHtml(q.topic)}</strong> • Nguồn: ${escapeHtml(q.slide_ref)}</small>
               ${reviewBtn}

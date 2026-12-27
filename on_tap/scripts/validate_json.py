@@ -61,6 +61,25 @@ def validate_question(q: dict, idx: int, seen_ids: set[str], json_dir: Path, err
             if not img_path.exists():
                 errors.append(f"{prefix}: image not found at {img_path}")
 
+    wrong_expl = q.get("wrong_explanations")
+    if wrong_expl is not None:
+        if not isinstance(wrong_expl, dict):
+            errors.append(f"{prefix}: 'wrong_explanations' must be a dict mapping wrong index '0'..'3' -> string")
+        elif isinstance(ans, int) and 0 <= ans <= 3:
+            expected_keys = {str(i) for i in range(4) if i != ans}
+            actual_keys = {str(k) for k in wrong_expl.keys()}
+            if actual_keys != expected_keys:
+                errors.append(
+                    f"{prefix}: 'wrong_explanations' keys {sorted(actual_keys)} != expected {sorted(expected_keys)}"
+                )
+            for k, v in wrong_expl.items():
+                if not isinstance(v, str) or not v.strip():
+                    errors.append(f"{prefix}: 'wrong_explanations[{k}]' must be a non-empty string")
+                elif LETTER_REF_RE.search(v):
+                    warnings.append(
+                        f"{prefix}: wrong_explanations[{k}] may reference option letter A/B/C/D: {v[:80]}"
+                    )
+
 
 def validate_essay(e: dict, idx: int, seen_ids: set[str], json_dir: Path, errors: list[str]) -> float:
     prefix = f"Essay[{idx}] ({e.get('id', 'missing_id')})"

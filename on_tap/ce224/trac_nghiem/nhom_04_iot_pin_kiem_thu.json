@@ -27,7 +27,12 @@
       ],
       "answer_index": 3,
       "explanation": "Khi mạng hồi phục, gói mới vẫn tiếp tục sinh ra nên tốc độ giảm tồn ròng là send_rate - arrival_rate. Nếu send_rate ≤ arrival_rate thì tồn đọng không bao giờ tự giảm về 0.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì khi tốc độ gửi bằng đúng tốc độ sinh mới thì tồn đọng ròng không đổi, các gói cũ mắc kẹt trong đệm mãi không xả hết.",
+        "1": "Sai vì xóa bản tin cũ làm mất dữ liệu cần lưu trữ trong thời gian mất mạng chứ không phải điều kiện xả hết tồn đọng đúng nghĩa.",
+        "2": "Sai vì tăng RAM chỉ kéo dài thời gian chịu mất mạng trước khi tràn đệm, không tạo ra tốc độ xả lớn hơn tốc độ sinh gói."
+      }
     },
     {
       "id": "ce224_n4_q02",
@@ -44,7 +49,12 @@
       ],
       "answer_index": 1,
       "explanation": "Gateway đóng vai trò cầu nối giao thức nhờ sở hữu đồng thời cả hai giao diện (nối tiếp cục bộ phía cảm biến và mạng IP phía máy chủ).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì switch Ethernet thuần lớp 2 không có giao diện nối tiếp để kết nối cảm biến và không có chức năng chuyển đổi giao thức lên tầng IP.",
+        "2": "Sai vì bộ định thời Timer chỉ dùng để đếm thời gian hoặc tạo ngắt chu kỳ, hoàn toàn không có khả năng truyền thông hay chuyển đổi giao thức mạng.",
+        "3": "Sai vì mạch chia áp thụ động chỉ hạ mức điện áp tín hiệu chứ không thể đóng gói hay chuyển giao thức nối tiếp sang ngăn xếp mạng IP."
+      }
     },
     {
       "id": "ce224_n4_q03",
@@ -61,7 +71,12 @@
       ],
       "answer_index": 0,
       "explanation": "Cặp định danh (device_id + sequence) duy nhất giúp máy chủ nhận ra bản tin gửi lại của cùng một phép đo và bỏ qua việc ghi trùng.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì gửi lại nhanh hơn thậm chí làm tăng lượng gói trùng trên đường truyền chứ không giúp máy chủ phân biệt bản ghi mới hay cũ.",
+        "2": "Sai vì bỏ xác nhận sẽ dễ mất dữ liệu khi rớt mạng, còn xóa bản ghi cũ nhất sẽ làm mất các phép đo lịch sử hợp lệ thay vì đúng bản trùng.",
+        "3": "Sai vì thay đổi chu kỳ lấy mẫu không cung cấp mã định danh cho từng phép đo nên máy chủ vẫn không nhận ra hai bản tin thuộc cùng một lần đo."
+      }
     },
     {
       "id": "ce224_n4_q04",
@@ -78,7 +93,12 @@
       ],
       "answer_index": 2,
       "explanation": "Dòng đỉnh kiểm tra khả năng cung cấp tức thời (không sụt áp khi phát vô tuyến), còn dòng trung bình I_avg được dùng để ước lượng thời gian dùng pin lý tưởng.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì phát biểu này hoán đổi ngược vai trò: thời lượng pin dựa vào dòng trung bình, còn khả năng chịu tải hay sụt áp tức thời phụ thuộc dòng đỉnh.",
+        "1": "Sai vì dòng đỉnh là mức tiêu thụ cao nhất trong các pha hoạt động nặng như phát vô tuyến nên luôn lớn hơn hoặc bằng dòng trung bình.",
+        "3": "Sai vì bất kể chu kỳ dài bao lâu, chừng nào thiết bị còn thay đổi chế độ hoạt động và ngủ thì dòng đỉnh vẫn khác biệt rõ so với dòng trung bình."
+      }
     },
     {
       "id": "ce224_n4_q05",
@@ -95,7 +115,12 @@
       ],
       "answer_index": 1,
       "explanation": "Công thức t_ideal = capacity / I_avg bỏ qua tổn hao hiệu suất mạch nguồn, sụt áp cắt ngưỡng và suy giảm dung lượng dùng được theo điều kiện thực tế.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì khi dung lượng tính bằng mAh và dòng tính bằng mA thì thương số ra trực tiếp đơn vị giờ, không phải do quên đổi đơn vị.",
+        "2": "Sai vì chế độ ngủ sâu có dòng rất nhỏ so với phát vô tuyến; thiết bị ngủ sâu chính là để tiết kiệm pin chứ không làm pin cạn nhanh hơn.",
+        "3": "Sai vì nếu dòng trung bình giảm xuống thì theo công thức lý tưởng thời gian dùng pin phải tăng lên chứ không thể giải thích việc thời gian thực tế thấp hơn."
+      }
     },
     {
       "id": "ce224_n4_q06",
@@ -112,7 +137,12 @@
       ],
       "answer_index": 3,
       "explanation": "Khi ngắt timer vẫn hoạt động bình thường dù vòng lặp chính đã chết, lệnh kick trong ISR khiến Watchdog tưởng hệ thống vẫn khỏe và không thực hiện khôi phục (reset).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì Watchdog chỉ reset khi không được làm mới kịp thời; khi ngắt timer vẫn đều đặn kick thì thiết bị sẽ không hề được reset.",
+        "1": "Sai vì ngắt timer phần cứng vận hành độc lập với vòng lặp lỗi và không tự ngừng chạy chỉ vì thiếu dung lượng RAM.",
+        "2": "Sai vì lệnh kick Watchdog trong ISR không tác động đến cấu hình chu kỳ hay tốc độ lấy mẫu của bộ cảm biến."
+      }
     },
     {
       "id": "ce224_n4_q07",
@@ -129,7 +159,12 @@
       ],
       "answer_index": 2,
       "explanation": "Để cô lập đúng tác động của bản sửa mã, cần giữ nguyên mọi yếu tố khác: dùng cùng bo mạch và phát lại chính xác cùng chuỗi tín hiệu đầu vào.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì môi trường nhiệt độ và nhiễu khác nhau sẽ tạo thêm biến gây nhiễu, khiến không thể kết luận khác biệt là do mã nguồn.",
+        "1": "Sai vì thay đổi phần cứng cùng lúc với phần mềm làm mất khả năng quy kết nguyên nhân do thay đổi mã nguồn hay do phần cứng mới.",
+        "3": "Sai vì dữ liệu hai ngày bất kỳ có tải và sự kiện khác nhau, lại bỏ sót sai lệch cực trị nên không thể dùng để cô lập thay đổi firmware."
+      }
     },
     {
       "id": "ce224_n4_q08",
@@ -146,7 +181,12 @@
       ],
       "answer_index": 0,
       "explanation": "So sánh trực tiếp kết quả khi bật và tắt ghi log trên cùng kịch bản tải cho phép tách riêng phần thời gian phụ trội (overhead) của cơ chế ghi nhật ký.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì thay đổi xung nhịp CPU làm đổi luôn thời gian thực thi của chương trình chính và không có mốc đối chứng khi tắt log.",
+        "2": "Sai vì thay đổi khối lượng tác vụ khiến mức tải không còn giữ nguyên, không tách riêng được phần trễ sinh ra bởi riêng việc ghi log.",
+        "3": "Sai vì khi không có tải đầu vào thì hệ thống có thể ít hoặc không sinh log thực tế, làm đánh giá sai overhead trong điều kiện vận hành."
+      }
     },
     {
       "id": "ce224_n4_q09",
@@ -163,7 +203,12 @@
       ],
       "answer_index": 3,
       "explanation": "Một quy trình lưu an toàn khi mất điện phải đảm bảo tính nguyên vẹn: hệ thống luôn hồi phục về đúng bản cấu hình cũ hoặc bản mới hoàn chỉnh, tuyệt đối không chấp nhận dữ liệu lai nửa vời.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì thiết bị bị treo ở màn hình lỗi và mất cả cấu hình cũ lẫn mới chứng tỏ hệ thống không có khả năng tự phục hồi an toàn.",
+        "1": "Sai vì dữ liệu lai nửa vời làm hỏng tính toàn vẹn của tệp cấu hình, dễ khiến thiết bị hoạt động sai lệch hoặc treo sau khi khởi động lại.",
+        "2": "Sai vì đèn nguồn sáng chỉ báo đã có điện cấp vào bo mạch, không chứng minh được dữ liệu cấu hình trong bộ nhớ còn nguyên vẹn và hợp lệ."
+      }
     },
     {
       "id": "ce224_n4_q10",
@@ -180,7 +225,12 @@
       ],
       "answer_index": 0,
       "explanation": "Với ràng buộc thời gian thực cứng (hard real-time), chỉ cần một lần vượt hạn là xem như thất bại. Giá trị trung bình tốt không bù đắp được cho việc trễ hạn cực đại.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì hệ thống thời gian thực cứng không chấp nhận xác suất lỗi nhỏ nào; chỉ cần một lần vượt hạn cũng có thể gây mất an toàn.",
+        "2": "Sai vì giá trị trung bình thấp không loại trừ được các đỉnh trễ vượt hạn chót, nên không thể dùng để kết luận đạt ràng buộc cứng.",
+        "3": "Sai vì loại bỏ ngoại lệ khi đo nghiệm thu là che giấu đúng những trường hợp xấu nhất gây lỗi nghiêm trọng trong hệ thống thời gian thực cứng."
+      }
     },
     {
       "id": "ce224_n4_q11",
@@ -197,7 +247,12 @@
       ],
       "answer_index": 2,
       "explanation": "Yêu cầu kiểm thử được phải thay các tính từ mơ hồ bằng tải cụ thể (100 gói/s), khoảng quan sát (10 phút), đại lượng đo (thời gian phản hồi) và ngưỡng chấp nhận (≥ 99% trong 50 ms).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì các cụm từ 'thật nhanh' và 'thời gian dài' hoàn toàn mơ hồ, không nêu tải thử, đại lượng đo hay ngưỡng đạt cụ thể.",
+        "1": "Sai vì yêu cầu chỉ nêu mong muốn định tính 'rất tiết kiệm' mà thiếu số giờ hoạt động, dung lượng pin hay kịch bản đo để nghiệm thu.",
+        "3": "Sai vì 'đẹp mắt', 'hiện đại' và 'cảm giác tin cậy' là đánh giá chủ quan, không có tiêu chí định lượng để đo lường tự động hay lặp lại."
+      }
     },
     {
       "id": "ce224_n4_q12",
@@ -214,7 +269,12 @@
       ],
       "answer_index": 1,
       "explanation": "Đặt sự kiện sát ngay sau lần lấy mẫu vừa xong buộc hệ thống phải chờ gần trọn một chu kỳ T_sample trước khi thấy mẫu đầu tiên, tạo ra trường hợp trễ lớn nhất.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì xảy ra sát ngay trước lúc lấy mẫu lại cho thời gian chờ ngắn nhất (gần bằng 0), không phải trường hợp trễ xấu nhất.",
+        "2": "Sai vì vị trí giữa hai lần lấy mẫu chỉ cho độ trễ trung bình khoảng nửa chu kỳ, làm hụt đi một nửa so với cận trên xấu nhất.",
+        "3": "Sai vì đó là mốc kết thúc của một chu trình phản hồi đã xong, không phải cách xác định thời điểm xuất hiện sự kiện đầu vào xấu nhất."
+      }
     },
     {
       "id": "ce224_n4_q13",
@@ -452,7 +512,12 @@
       ],
       "answer_index": 0,
       "explanation": "Giảm nửa dòng gửi tiết kiệm (40 / 2) × 1 = 20 mA·s/chu kỳ. Giảm nửa dòng ngủ chỉ tiết kiệm (0,8 / 2) × 8 = 3,2 mA·s/chu kỳ.",
-      "verified_by_script": true
+      "verified_by_script": true,
+      "wrong_explanations": {
+        "1": "Sai vì con số 20 mA·s và 3,2 mA·s bị gán ngược giữa hai pha; trong cấu hình này điện lượng pha gửi chiếm áp đảo hơn pha ngủ.",
+        "2": "Sai vì phép tính đã bỏ qua chênh lệch điện lượng thực tế: giảm nửa pha ngủ chỉ bớt 0,4 × 8 = 3,2 mA·s, còn pha gửi bớt tới 20 × 1 = 20 mA·s.",
+        "3": "Sai vì khi thời gian các pha giữ nguyên, giảm dòng tiêu thụ ở bất kỳ pha nào cũng luôn làm giảm điện lượng và giảm dòng trung bình."
+      }
     },
     {
       "id": "ce224_n4_q27",
@@ -537,7 +602,12 @@
       ],
       "answer_index": 3,
       "explanation": "Mỗi giây có 3 gói vào nhưng chỉ 2 gói ra nên tồn đọng tăng ròng +1 gói/s. Sau 30 s: backlog = 120 + (3 - 2) × 30 = 150 gói.",
-      "verified_by_script": true
+      "verified_by_script": true,
+      "wrong_explanations": {
+        "0": "Sai vì nhận định này bỏ qua hoàn toàn 90 gói mới sinh thêm trong 30 giây và nhầm lẫn rằng cứ có mạng là tồn đọng phải giảm.",
+        "1": "Sai vì tuy đúng là gửi đi được 60 gói, nhưng trong cùng 30 giây nút còn sinh thêm 90 gói mới nên tồn đọng không thể giảm.",
+        "2": "Sai vì tồn đọng chỉ đứng yên khi tốc độ gửi bằng tốc độ sinh gói; ở đây gửi 2 gói/s chậm hơn sinh 3 gói/s nên bộ đệm vẫn tiếp tục đầy thêm."
+      }
     },
     {
       "id": "ce224_n4_q32",

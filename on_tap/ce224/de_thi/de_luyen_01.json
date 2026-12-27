@@ -110,7 +110,12 @@
       ],
       "answer_index": 1,
       "explanation": "Duty cycle D = T_high / T cho biết phần trăm thời gian tín hiệu giữ mức cao trong một chu kỳ hoàn chỉnh.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Tỷ số này nghịch đảo và bỏ qua toàn bộ chu kỳ, không phản ánh phần thời gian tín hiệu ở mức cao.",
+        "2": "Phép chia này không tạo ra tỷ lệ không thứ nguyên và không liên quan đến độ rộng mức cao của xung.",
+        "3": "Số cạnh lên mỗi giây là tần số tín hiệu (Hz), không phải tỷ lệ thời gian giữ mức cao trong một chu kỳ."
+      }
     },
     {
       "id": "ce224_dl01_q07",
@@ -127,7 +132,12 @@
       ],
       "answer_index": 2,
       "explanation": "Mỗi dòng cache đóng vai trò khe lưu trữ tạm; nhiều khối bộ nhớ khác nhau có thể ánh xạ luân phiên vào cùng một dòng đó.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Phần dữ liệu của một dòng cache có kích thước đúng bằng một khối bộ nhớ để chứa trọn khối đó.",
+        "1": "Khối bộ nhớ là đơn vị dữ liệu trong bộ nhớ chính, luôn tồn tại độc lập dù có bật hay tắt cache.",
+        "3": "Nhiều khối bộ nhớ khác nhau cùng ánh xạ chung vào một dòng cache, nên chúng là hai khái niệm tách biệt."
+      }
     },
     {
       "id": "ce224_dl01_q08",
@@ -195,7 +205,12 @@
       ],
       "answer_index": 2,
       "explanation": "Mỗi đường CS kích hoạt riêng một thiết bị phụ nhằm tránh nhiều chip cùng lái dữ liệu lên đường MISO gây xung đột.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đường CS chỉ là tín hiệu logic kích hoạt chọn chip, không đủ dòng để thay thế đường cấp nguồn.",
+        "1": "Mọi thiết bị SPI vẫn bắt buộc nhận xung đồng bộ từ đường SCLK dùng chung để dịch bit.",
+        "3": "Số lượng đường CS không làm tăng tốc độ xung clock hay mở rộng độ rộng bus dữ liệu SPI."
+      }
     },
     {
       "id": "ce224_dl01_q12",
@@ -229,7 +244,12 @@
       ],
       "answer_index": 0,
       "explanation": "CRC giúp kiểm tra lỗi toàn vẹn của khung tin nhưng bản thân nó không mã hóa dữ liệu và không nhất thiết chỉ ra vị trí bit lỗi.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "CRC là hàm kiểm tra công khai giúp dò lỗi bit, không che giấu nội dung gói tin trước người nghe lén.",
+        "2": "CRC chỉ báo có sai khác so với lúc gửi; việc lấy lại byte mất phải nhờ cơ chế truyền lại hoặc mã sửa lỗi.",
+        "3": "Việc đồng bộ xung nhịp do đường clock hoặc cấu hình tốc độ baud đảm nhiệm, không phải nhiệm vụ của mã CRC."
+      }
     },
     {
       "id": "ce224_dl01_q14",
@@ -246,7 +266,12 @@
       ],
       "answer_index": 1,
       "explanation": "Vô hiệu hóa (invalidate) bản sao cũ trong cache buộc CPU phải nạp lại dữ liệu mới nhất vừa được DMA ghi vào SRAM.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đổi kích thước dòng cache không xóa được bản sao dữ liệu cũ đang nằm sẵn trong bộ nhớ đệm.",
+        "2": "Chân chọn chip SPI chỉ chọn thiết bị ngoại vi trên bus, không liên quan đến đồng bộ cache với SRAM.",
+        "3": "Tắt ngắt không làm mới nội dung cache nên CPU vẫn đọc lại dữ liệu cũ thay vì mẫu mới từ DMA."
+      }
     },
     {
       "id": "ce224_dl01_q15",
@@ -263,7 +288,12 @@
       ],
       "answer_index": 2,
       "explanation": "Ký tự thoát (escape/byte stuffing) tránh việc byte dữ liệu ngẫu nhiên trùng với dấu phân cách khung gây lệch đồng bộ.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Nếu mất hoặc nhiễu dù chỉ một byte, mọi khung sau đó sẽ bị lệch biên vĩnh viễn không thể tự đồng bộ lại.",
+        "1": "Cách này làm mất dữ liệu thật vì phần payload hợp lệ có thể mang bất kỳ giá trị nào từ 0 đến 255.",
+        "3": "Hạ tốc độ chỉ làm truyền chậm hơn chứ không giải quyết được việc byte dữ liệu trùng với byte bắt đầu khung."
+      }
     },
     {
       "id": "ce224_dl01_q16",
@@ -280,7 +310,12 @@
       ],
       "answer_index": 3,
       "explanation": "Theo quy tắc ưu tiên được đặc tả trong FSM, Hủy được chọn trước Hết giờ nên máy về Chờ và thực hiện hành động tắt đèn.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đề bài không có quy định chuyển sang Hoàn tất hay nháy đèn khi nhận sự kiện Hủy hoặc Hết giờ.",
+        "1": "Bỏ qua sự kiện Hủy sẽ trái với đặc tả ưu tiên buộc máy chuyển về trạng thái Chờ và tắt đèn.",
+        "2": "Nhờ quy ước ưu tiên đã đặt rõ giữa hai sự kiện, FSM vẫn chuyển tiếp xác định chứ không rơi vào trạng thái lỗi."
+      }
     },
     {
       "id": "ce224_dl01_q17",
@@ -314,7 +349,12 @@
       ],
       "answer_index": 1,
       "explanation": "Tổng tải CPU nhỏ hơn 100% chỉ là điều kiện cần; cần vẽ lịch cụ thể mới biết thời gian đáp ứng có vượt deadline hay không.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Với lập lịch ưu tiên cố định, tổng tải dưới 100% chưa bảo đảm mọi tác vụ đều hoàn tất trước hạn chót.",
+        "2": "CPU đơn lõi tại mỗi thời điểm chỉ thực thi được đúng một tác vụ nên chúng phải chia sẻ và chờ nhau.",
+        "3": "Tác vụ ưu tiên thấp luôn bị tạm hoãn hoặc chiếm quyền mỗi khi tác vụ ưu tiên cao hơn sẵn sàng chạy."
+      }
     },
     {
       "id": "ce224_dl01_q19",
@@ -348,7 +388,12 @@
       ],
       "answer_index": 3,
       "explanation": "Thứ tự khóa toàn cục loại bỏ tình huống một tác vụ giữ M1 chờ M2 trong khi tác vụ kia giữ M2 chờ M1.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Bằng mức ưu tiên không ngăn được kịch bản mỗi tác vụ giữ một khóa rồi chờ chéo khóa còn lại.",
+        "1": "Giữ khóa lâu hơn chỉ kéo dài thời gian chặn và làm trầm trọng thêm nguy cơ tranh chấp lẫn trễ hạn.",
+        "2": "Kích thước hàng đợi sự kiện không phá vỡ chu trình chờ vòng giữa hai khóa tài nguyên M1 và M2."
+      }
     },
     {
       "id": "ce224_dl01_q21",
@@ -365,7 +410,12 @@
       ],
       "answer_index": 0,
       "explanation": "Semaphore đếm khởi tạo bằng 3 giảm đi 1 khi cấp một bộ đệm và tăng lên 1 khi tác vụ hoàn trả bộ đệm đó.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Cờ nhị phân chỉ biểu diễn hai trạng thái có hoặc không, không theo dõi được số lượng bộ đệm rảnh từ 0 đến 3.",
+        "2": "Thanh ghi UART chỉ phục vụ giao tiếp nối tiếp, không có cơ chế đồng bộ hay cấp phát bộ đệm giữa các tác vụ.",
+        "3": "Bộ định thời chỉ tạo mốc thời gian, không quản lý việc giảm và tăng số lượng bộ đệm đang rảnh."
+      }
     },
     {
       "id": "ce224_dl01_q22",
@@ -382,7 +432,12 @@
       ],
       "answer_index": 1,
       "explanation": "Một cờ đơn chỉ cho biết có ít nhất một sự kiện; hàng đợi lưu từng bản ghi kèm payload theo đúng thứ tự FIFO.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Cờ đơn chỉ chứa một bit báo có sự kiện nên bị ghi đè, không lưu nổi danh sách dấu thời gian như hàng đợi.",
+        "2": "Hành vi gộp lại chỉ báo một lần là đặc trưng của cờ đơn, ngược với nguyên tắc FIFO giữ đủ bản ghi của hàng đợi.",
+        "3": "Biến cờ thông thường không có khả năng tự điều khiển bật hay tắt ngắt phần cứng của vi điều khiển."
+      }
     },
     {
       "id": "ce224_dl01_q23",
@@ -399,7 +454,12 @@
       ],
       "answer_index": 2,
       "explanation": "Phép đọc, cộng và ghi lại vẫn có thể bị xen kẽ giữa hai tác vụ; cần khóa bảo vệ (mutex) hoặc phép toán nguyên tử.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Từ khóa volatile không cấm ghi dữ liệu; nó chỉ ngăn trình biên dịch tối ưu bỏ qua lần đọc hoặc ghi bộ nhớ.",
+        "1": "Biến volatile vẫn nằm ở vị trí RAM ban đầu, không bị trình biên dịch di chuyển sang bộ nhớ Flash.",
+        "3": "Ngay trên CPU đơn lõi, ngắt hoặc chuyển tác vụ vẫn xen giữa thao tác đọc-sửa-ghi dù biến đã khai báo volatile."
+      }
     },
     {
       "id": "ce224_dl01_q24",
@@ -467,7 +527,12 @@
       ],
       "answer_index": 2,
       "explanation": "Nếu send_rate ≤ arrival_rate thì tốc độ xả ròng không dương nên bộ đệm không thể tự vơi đi.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Nút vẫn có thể tiếp tục sinh gói mới, miễn là tốc độ gửi đi nhanh hơn tốc độ sinh để tồn đọng vơi dần.",
+        "1": "Khi gửi chậm hơn sinh, số bản tin tồn đọng trong RAM sẽ tiếp tục tăng lên và nhanh chóng tràn bộ đệm.",
+        "3": "Kích thước Flash chỉ ảnh hưởng không gian lưu trữ lâu dài, không quyết định tốc độ xả ròng của bộ đệm khi truyền."
+      }
     },
     {
       "id": "ce224_dl01_q28",
@@ -484,7 +549,12 @@
       ],
       "answer_index": 3,
       "explanation": "Giảm nửa dòng gửi tiết kiệm 20 mA·s/chu kỳ; giảm nửa dòng đo tiết kiệm 5 mA·s; giảm nửa dòng ngủ chỉ tiết kiệm 2 mA·s.",
-      "verified_by_script": true
+      "verified_by_script": true,
+      "wrong_explanations": {
+        "0": "Dòng ngủ chỉ 0,5 mA trong 8 s nên giảm một nửa chỉ bớt 2 mAs mỗi chu kỳ, thấp nhất trong ba nhánh.",
+        "1": "Dòng đo 10 mA trong 1 s khi giảm một nửa chỉ tiết kiệm 5 mAs mỗi chu kỳ, kém xa mức 20 mAs của nhánh gửi.",
+        "2": "Không thay đổi mức dòng nào thì điện lượng tiêu thụ mỗi chu kỳ vẫn là 54 mAs, không tiết kiệm được gì."
+      }
     },
     {
       "id": "ce224_dl01_q29",
@@ -518,7 +588,12 @@
       ],
       "answer_index": 1,
       "explanation": "Một tiêu chí kiểm thử tốt nêu rõ tải, khoảng quan sát và ngưỡng chấp nhận giúp kiểm chứng khách quan thay vì cảm tính.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Ngưỡng kiểm thử thuộc đặc tả đo lường và nghiệm thu, không làm mã máy biên dịch ra nhỏ đi.",
+        "2": "Tiêu chí định lượng giúp phát hiện và ghi nhận lỗi chính xác hơn chứ không dùng để bỏ qua ngoại lệ.",
+        "3": "Ngưỡng kiểm thử vẫn cần bộ đếm hoặc công cụ đo thực tế để lấy số liệu so sánh, không thể thay thế phần cứng."
+      }
     }
   ],
   "essay": [

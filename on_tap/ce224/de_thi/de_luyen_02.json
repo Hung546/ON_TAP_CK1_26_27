@@ -25,7 +25,12 @@
       ],
       "answer_index": 0,
       "explanation": "Chân logic MCU 3,3 V không cấp trực tiếp dòng và áp 12 V; cần tầng driver tách biệt đường tín hiệu điều khiển với nguồn tải.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Nối thẳng 12 V vào chân 3,3 V có nguy cơ làm hỏng vi điều khiển và vẫn không cấp đủ dòng cho LED công suất.",
+        "2": "Bộ chuyển kênh I2C chỉ dùng tách nhánh giao tiếp số, không có chức năng đóng cắt hay khuếch đại dòng PWM 12 V.",
+        "3": "Thanh ghi trong Flash chỉ lưu giá trị phần mềm, không tạo được mạch cách ly áp và cấp dòng công suất cho tải."
+      }
     },
     {
       "id": "ce224_dl02_q02",
@@ -42,7 +47,12 @@
       ],
       "answer_index": 1,
       "explanation": "Ngưỡng lọc 12 ms lớn hơn thời gian dội 6 ms nhưng nhỏ hơn thời gian giữ 90 ms, nên gộp dội mà không làm mất thao tác thật.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Ngưỡng 2 ms nhỏ hơn thời gian rung dội 6 ms nên hệ thống vẫn có thể ghi nhận nhầm nhiều lần nhấn.",
+        "2": "Ngưỡng 100 ms lớn hơn thời gian giữ tối thiểu 90 ms nên dễ làm bỏ sót thao tác gạt công tắc hợp lệ.",
+        "3": "Ngưỡng 0,5 ms quá ngắn so với khoảng rung dội 6 ms, hoàn toàn không lọc được xung nhiễu cơ học."
+      }
     },
     {
       "id": "ce224_dl02_q03",
@@ -110,7 +120,12 @@
       ],
       "answer_index": 1,
       "explanation": "Phép trừ modulo xử lý được tối đa một lần tràn; nếu tràn nhiều vòng phải có bộ đếm số lần tràn đi kèm.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Hiệu modulo chỉ phụ thuộc độ lệch giữa hai mốc chụp, nên bộ đếm có thể bắt đầu từ bất kỳ giá trị nào.",
+        "2": "Hai mốc chụp chỉ cần nằm trong cùng khoảng dưới một vòng đếm, dù ở cạnh kề nhau trong một chu kỳ vẫn đúng.",
+        "3": "Nếu tín hiệu nhanh hơn xung timer, khoảng cách giữa hai cạnh còn nhỏ hơn một nhịp nên không đo được chính xác."
+      }
     },
     {
       "id": "ce224_dl02_q07",
@@ -144,7 +159,12 @@
       ],
       "answer_index": 3,
       "explanation": "Truy cập các địa chỉ nằm liền kề nhau là biểu hiện trực tiếp của tính cục bộ không gian.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Cục bộ thời gian nói về việc lặp lại cùng một địa chỉ gần đây, còn ở đây là đọc các phần tử kế cận nhau.",
+        "1": "Nạp cả khối vào cache giúp giảm số lần truy cập bộ nhớ chính nhờ dữ liệu liền kề, không nhằm phân xử xung đột bus.",
+        "2": "Các phần tử mảng nằm liên tiếp nhau là dữ liệu liền khối chứ không phải hiện tượng phân mảnh địa chỉ."
+      }
     },
     {
       "id": "ce224_dl02_q09",
@@ -178,7 +198,12 @@
       ],
       "answer_index": 1,
       "explanation": "CPOL quy định mức clock khi nghỉ, còn CPHA quy định cạnh lấy mẫu và đổi dữ liệu; hai bên phải trùng mode SPI.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đây là các tham số đóng khung bất đồng bộ của UART, không tồn tại trong giao tiếp SPI có xung clock riêng.",
+        "2": "Địa chỉ 7 bit và bit xác nhận ACK là cơ chế khung của bus I2C, không dùng để cấu hình cạnh lấy mẫu SPI.",
+        "3": "Kích thước bộ nhớ không quyết định cực tính clock hay cạnh lấy mẫu dữ liệu trên đường truyền SPI."
+      }
     },
     {
       "id": "ce224_dl02_q11",
@@ -195,7 +220,12 @@
       ],
       "answer_index": 2,
       "explanation": "Nếu nối chung địa chỉ, cả hai cảm biến sẽ cùng trả lời gây xung đột; bộ chuyển kênh I2C tách riêng từng nhánh.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Hai cảm biến trùng địa chỉ sẽ phản hồi cùng lúc trên SDA gây xung đột và sai lệch dữ liệu ở mọi lần đọc.",
+        "1": "Giảm tốc độ clock không giải quyết được xung đột vì cả hai cảm biến vẫn cùng nhận diện một địa chỉ.",
+        "3": "Cảm biến I2C chỉ hiểu giao thức I2C nên không thể giao tiếp bằng cách đổi quy ước khung sang UART."
+      }
     },
     {
       "id": "ce224_dl02_q12",
@@ -246,7 +276,12 @@
       ],
       "answer_index": 1,
       "explanation": "Truyền được hai chiều nhưng luân phiên từng chiều tại một thời điểm là chế độ bán song công (half-duplex).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Chế độ đơn công chỉ truyền cố định một chiều, không cho phép cả hai bên luân phiên phát dữ liệu.",
+        "2": "Song công toàn phần cho phép hai bên phát và nhận đồng thời trên đường tách biệt, khác với luân phiên trên một dây.",
+        "3": "Quảng bá một chiều không hỗ trợ phía nhận phát ngược dữ liệu lại cho bên gửi trên cùng dây."
+      }
     },
     {
       "id": "ce224_dl02_q15",
@@ -263,7 +298,12 @@
       ],
       "answer_index": 2,
       "explanation": "Khi một sự kiện không có cung chuyển hợp lệ tại trạng thái hiện tại, quy ước phổ biến là bỏ qua và giữ nguyên trạng thái.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Một sự kiện dư thừa không có cung chuyển hợp lệ chỉ bị bỏ qua trong FSM chứ không buộc reset cả hệ thống.",
+        "1": "Không được tự ý tạo bước nhảy sang Hoàn tất khi đặc tả không định nghĩa cung chuyển đó cho sự kiện Bắt đầu.",
+        "3": "Chuyển về Chờ và tắt nguồn là phản ứng không được mô tả, làm mất phiên làm việc đang chạy hợp lệ."
+      }
     },
     {
       "id": "ce224_dl02_q16",
@@ -348,7 +388,12 @@
       ],
       "answer_index": 3,
       "explanation": "Khi có sự kiện, X chỉ chuyển sang sẵn sàng (ready); bộ lập lịch vẫn ưu tiên giao CPU cho tác vụ có mức ưu tiên cao hơn.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Timeout chỉ là giới hạn chờ tối đa; khi sự kiện đến sớm lúc 15 ms, tác vụ được đánh thức ngay không phải chờ tới 50 ms.",
+        "1": "Sự kiện đến trước timeout là hoàn toàn hợp lệ và dùng để mở khóa tác vụ, không bị bộ định thời xóa bỏ.",
+        "2": "Các tác vụ trong cùng hệ nhúng vẫn dùng chung không gian RAM, đây không phải lý do gây trễ 4 ms khi cấp CPU."
+      }
     },
     {
       "id": "ce224_dl02_q21",
@@ -365,7 +410,12 @@
       ],
       "answer_index": 0,
       "explanation": "ISR cần thoát thật nhanh: chỉ xác nhận ngắt, cất dữ liệu tối thiểu rồi chuyển việc nặng sang tác vụ nền.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Trình phục vụ ngắt hoàn toàn được phép đọc và xóa cờ trên thanh ghi phần cứng để xác nhận ngắt.",
+        "2": "ISR vẫn dùng được biến toàn cục (thường kèm volatile hoặc hàng đợi) để chuyển dữ liệu ngắn sang tác vụ nền.",
+        "3": "Bộ nhớ Flash vẫn hoạt động bình thường để cấp lệnh cho CPU thực thi mã ngắt khi ngắt xảy ra."
+      }
     },
     {
       "id": "ce224_dl02_q22",
@@ -382,7 +432,12 @@
       ],
       "answer_index": 1,
       "explanation": "Vùng bảo vệ chung (mutex) ngăn thao tác đọc xen vào giữa hai lệnh ghi, giữ cả cặp dữ liệu luôn đồng bộ.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đổi thứ tự ghi chỉ đảo kiểu lệch dữ liệu chứ không ngăn được tác vụ hiển thị chen vào đọc giữa hai lệnh ghi.",
+        "2": "volatile không bảo đảm tính nhất quán giữa hai biến liên quan và còn bỏ sót bảo vệ cho biến còn lại.",
+        "3": "Đọc thưa hơn chỉ giảm xác suất gặp lỗi chứ không triệt tiêu nguy cơ ghép nhiệt độ mới với độ ẩm cũ."
+      }
     },
     {
       "id": "ce224_dl02_q23",
@@ -416,7 +471,12 @@
       ],
       "answer_index": 3,
       "explanation": "Độ trễ mẫu đầu bằng tổng các tầng, nhưng thông lượng ổn định bị giới hạn bởi tầng chậm nhất (bottleneck).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Tổng thời gian ba tầng là độ trễ của một mẫu đi xuyên pipeline, còn nhịp ra ổn định nhanh hơn nhờ chồng lấp.",
+        "1": "Các tầng nhanh luôn phải chờ tầng chậm nhất hoàn tất và chuyển tiếp dữ liệu nên không thể chạy nhanh hơn nút cổ chai.",
+        "2": "Không phải lúc nào tầng cuối cũng là tầng chậm nhất; tầng nào lâu nhất mới quyết định nhịp hoàn tất mẫu."
+      }
     },
     {
       "id": "ce224_dl02_q25",
@@ -450,7 +510,12 @@
       ],
       "answer_index": 1,
       "explanation": "Cặp khóa (device_id, sequence) giúp máy chủ nhận diện chính xác bản ghi đã xử lý trước đó.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Điện áp pin thay đổi chậm và có thể giống nhau ở nhiều gói khác nhau nên không định danh duy nhất bản tin.",
+        "2": "Tần số xung clock gần như cố định trên mọi gói tin nên máy chủ không thể dựa vào đó để lọc bản sao.",
+        "3": "Số lần chớp đèn chỉ phục vụ hiển thị cục bộ, không phân biệt được hai bản tin khác nhau hay gói gửi lại."
+      }
     },
     {
       "id": "ce224_dl02_q27",
@@ -484,7 +549,12 @@
       ],
       "answer_index": 3,
       "explanation": "Dòng trung bình dùng ước lượng thời lượng pin lý tưởng, còn dòng đỉnh kiểm tra khả năng cung cấp tức thời của mạch nguồn.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Dung lượng RAM do số gói và kích thước mỗi gói quyết định, không phụ thuộc vào dòng phát vô tuyến tức thời.",
+        "1": "Tốc độ lấy mẫu của timer do xung clock và cấu hình phần cứng định thời quy định, không do dòng đỉnh pin quyết định.",
+        "2": "Độ phân giải ADC phụ thuộc số bit và điện áp tham chiếu, không được xác định bởi dòng đỉnh phát vô tuyến."
+      }
     },
     {
       "id": "ce224_dl02_q29",
@@ -518,7 +588,12 @@
       ],
       "answer_index": 1,
       "explanation": "Giữ nguyên phần cứng, tải và đầu vào để phần chênh lệch giữa hai phép đo phản ánh đúng overhead ghi log.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Đo lúc rảnh bỏ qua tranh chấp thực tế và không có mốc đối chiếu khi tắt log nên không biết chi phí thật của việc ghi log.",
+        "2": "Thay đổi xung nhịp làm lệch điều kiện so sánh, không thể tách riêng phần thời gian do ghi log gây ra.",
+        "3": "Bỏ đi các mẫu chậm bất thường sẽ che giấu chính độ trễ đỉnh do ghi nhật ký đồng bộ tạo ra."
+      }
     }
   ],
   "essay": [

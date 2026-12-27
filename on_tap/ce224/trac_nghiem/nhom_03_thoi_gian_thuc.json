@@ -27,7 +27,12 @@
       ],
       "answer_index": 2,
       "explanation": "Thời gian đáp ứng tính từ lúc tác vụ sẵn sàng (phát hành) cho đến khi hoàn tất, nên gồm cả thời gian thực thi của chính nó lẫn thời gian phải chờ do tác vụ ưu tiên cao hơn hoặc ngắt chiếm CPU.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì định nghĩa này chỉ mô tả thời gian thực thi (execution time C), bỏ qua phần thời gian tác vụ phải chờ CPU.",
+        "1": "Sai vì thời gian ngủ diễn ra sau khi tác vụ đã hoàn tất công việc, không nằm trong khoảng từ lúc phát hành đến lúc kết thúc.",
+        "3": "Sai vì khi còn chờ sự kiện ngoại vi thì tác vụ chưa được phát hành, đồng thời cách tính này bỏ sót thời gian chạy lệnh của tác vụ."
+      }
     },
     {
       "id": "ce224_n3_q02",
@@ -44,7 +49,12 @@
       ],
       "answer_index": 0,
       "explanation": "Điều kiện U < 100% chưa đủ để đảm bảo từng tác vụ kịp deadline vì thời điểm phát hành và tranh chấp ưu tiên vẫn có thể làm một tác vụ trễ hạn.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì điều kiện U < 100% chỉ là điều kiện cần chứ chưa đủ; thứ tự ưu tiên và thời điểm phát hành vẫn có thể làm một tác vụ trễ hạn.",
+        "2": "Sai vì ngược lại, tác vụ ưu tiên thấp nhất mới là tác vụ dễ bị các tác vụ ưu tiên cao hơn chiếm CPU và phải chờ nhiều nhất.",
+        "3": "Sai vì một lõi CPU đơn chỉ thực thi được một luồng lệnh tại một thời điểm, hai tác vụ chỉ xen kẽ nhau chứ không chạy song song thực sự."
+      }
     },
     {
       "id": "ce224_n3_q03",
@@ -61,7 +71,12 @@
       ],
       "answer_index": 3,
       "explanation": "Sự kiện đến chỉ đưa tác vụ từ trạng thái chờ sang sẵn sàng (ready). Nếu một tác vụ ưu tiên cao hơn đang giữ CPU thì tác vụ đó vẫn phải chờ đến lượt chạy (running).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì tín hiệu ngắt thông thường chỉ kích hoạt trình phục vụ ngắt và đánh thức tác vụ, không tự cộng nhảy đồng hồ hệ thống.",
+        "1": "Sai vì tác vụ này hoạt động theo sự kiện tín hiệu báo dữ liệu mới đến lúc 18 ms, không có giả thiết buộc chờ mốc chu kỳ 22 ms.",
+        "2": "Sai vì cảm biến đã báo có dữ liệu mới sẵn sàng; độ trễ 4 ms xảy ra ở phía bộ lập lịch CPU chứ không do bộ đệm tự khóa."
+      }
     },
     {
       "id": "ce224_n3_q04",
@@ -78,7 +93,12 @@
       ],
       "answer_index": 1,
       "explanation": "Semaphore đếm khởi tạo bằng số lượng tài nguyên giống nhau hiện có (3). Mỗi lần mượn sẽ giảm 1, trả lại sẽ tăng 1 và tự động chặn tác vụ khi giá trị về 0.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì cờ boolean đơn chỉ có hai trạng thái nên không đếm được còn bao nhiêu trong số 3 khe đệm đang trống và không tự chặn tác vụ an toàn.",
+        "2": "Sai vì từ khóa volatile không ngăn race condition khi nhiều tác vụ cùng đọc–sửa–ghi biến đếm số khe trống.",
+        "3": "Sai vì chờ bận gây lãng phí CPU vô ích và không quản lý cấp phát nguyên tử số lượng 3 khe đệm giữa 5 tác vụ."
+      }
     },
     {
       "id": "ce224_n3_q05",
@@ -95,7 +115,12 @@
       ],
       "answer_index": 0,
       "explanation": "Lấy khóa theo thứ tự toàn cục thống nhất phá vỡ điều kiện chờ vòng (circular wait), do đó không thể xảy ra deadlock kiểu T1 giữ M1 chờ M2 trong khi T2 giữ M2 chờ M1.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì thứ tự ngẫu nhiên vẫn cho phép T1 giữ M1 chờ M2 trong khi T2 giữ M2 chờ M1, tạo ra chờ vòng deadlock.",
+        "2": "Sai vì volatile không cung cấp tính loại trừ tương hỗ nên làm hỏng dữ liệu dùng chung khi hai tác vụ cùng cập nhật bảng.",
+        "3": "Sai vì cùng mức ưu tiên không phá vỡ điều kiện chờ vòng giữa M1 và M2, thậm chí trên một lõi hai tác vụ vẫn bị chen ngang khi chờ khóa."
+      }
     },
     {
       "id": "ce224_n3_q06",
@@ -112,7 +137,12 @@
       ],
       "answer_index": 2,
       "explanation": "ISR cần chạy ngắn nhất có thể để tránh làm trễ các ngắt và tác vụ thời gian thực khác. Công việc xử lý nặng như phân tích gói và in log phải chuyển sang tác vụ nền (task).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì chiếm ngữ cảnh ngắt suốt 4 ms sẽ chặn hoặc làm trễ nghiêm trọng các ngắt và tác vụ thời gian thực khác trong hệ thống.",
+        "1": "Sai vì chờ thao tác chậm từ người dùng trong khi tắt toàn bộ ngắt khiến cả hệ thống bị đóng băng và mất các sự kiện quan trọng.",
+        "3": "Sai vì hàm trì hoãn (delay) trong ISR vừa kéo dài độ trễ ngắt toàn hệ thống vừa có nguy cơ gây treo hoặc bỏ lỡ khung dữ liệu đến sau."
+      }
     },
     {
       "id": "ce224_n3_q07",
@@ -129,7 +159,12 @@
       ],
       "answer_index": 1,
       "explanation": "Cờ đơn chỉ giữ trạng thái nhị phân (đã xảy ra ít nhất một lần). Muốn đếm đủ từng sự kiện kèm dữ liệu phụ (payload/timestamp) đúng thứ tự thì phải dùng hàng đợi (queue).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì ngược lại, cờ đơn chỉ tốn khoảng một bit hoặc một byte nên chiếm RAM ít hơn rất nhiều so với hàng đợi lưu nhiều phần tử.",
+        "2": "Sai vì việc đặt giá trị cho cờ đơn trong ISR không hề ảnh hưởng hay xóa các biến cục bộ nằm trên stack của tác vụ.",
+        "3": "Sai vì ISR vẫn hoàn toàn có thể ghi giá trị vào một cờ đơn; hạn chế của cờ đơn là mất thông tin số lần và dữ liệu đi kèm."
+      }
     },
     {
       "id": "ce224_n3_q08",
@@ -146,7 +181,12 @@
       ],
       "answer_index": 3,
       "explanation": "Từ khóa volatile chỉ ngăn trình biên dịch tối ưu bỏ qua việc đọc/ghi lại ô nhớ thực, hoàn toàn không bảo vệ khỏi race condition trong chuỗi đọc–sửa–ghi; vẫn cần mutex hoặc phép toán nguyên tử.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì volatile chỉ ép trình biên dịch truy cập bộ nhớ thật, không sinh lệnh nguyên tử phần cứng nên tác vụ khác vẫn chen ngang giữa lúc đọc và ghi.",
+        "1": "Sai vì volatile không phải cơ chế lập lịch hay khóa đồng bộ nên không hề tạm dừng bất kỳ tác vụ nào khi thực hiện phép cộng.",
+        "2": "Sai vì thứ tự FIFO là tính chất của cấu trúc dữ liệu hàng đợi an toàn luồng, không phải tác dụng của từ khóa volatile."
+      }
     },
     {
       "id": "ce224_n3_q09",
@@ -163,7 +203,12 @@
       ],
       "answer_index": 2,
       "explanation": "Lỗi xảy ra do việc đọc/ghi cặp dữ liệu bị cắt ngang giữa chừng. Phải dùng cùng một mutex hoặc vùng găng bảo vệ toàn bộ thao tác ghi cả cặp và đọc cả cặp để giữ nhất quán.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì tách file nguồn không thay đổi việc hai tác vụ cùng tranh chấp thời gian đọc–ghi nên lỗi dữ liệu không nhất quán vẫn xảy ra.",
+        "1": "Sai vì đọc thưa hơn chỉ làm giảm xác suất gặp lỗi ngẫu nhiên chứ không loại bỏ được việc tác vụ hiển thị bị ngắt ngang giữa hai lần đọc biến.",
+        "3": "Sai vì đổi sang 64 bit không gộp hai biến thành một thao tác nguyên tử, thậm chí trên vi điều khiển 32 bit còn dễ gây đọc nửa giá trị hơn."
+      }
     },
     {
       "id": "ce224_n3_q10",
@@ -180,7 +225,12 @@
       ],
       "answer_index": 1,
       "explanation": "Độ trễ (latency) đo quãng thời gian 1 mẫu đi xuyên từ đầu vào đến đầu ra (tổng các tầng); thông lượng (throughput) đo nhịp hoàn tất mẫu khi pipeline đã đầy (bị giới hạn bởi tầng chậm nhất).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì phát biểu này đã hoán đổi ngược định nghĩa giữa độ trễ (thời gian) và thông lượng (tốc độ hoàn tất mẫu).",
+        "2": "Sai vì điều đó chỉ đúng khi không có chồng lấp; trong pipeline nhiều tầng đầy ống, độ trễ bằng tổng các tầng còn chu kỳ ra mẫu chỉ bằng tầng chậm nhất.",
+        "3": "Sai vì ngược lại, độ trễ của một mẫu đi qua toàn bộ các tầng nên bằng tổng thời gian các tầng, còn thông lượng bị giới hạn bởi tầng chậm nhất."
+      }
     },
     {
       "id": "ce224_n3_q11",
@@ -197,7 +247,12 @@
       ],
       "answer_index": 3,
       "explanation": "Pipeline chỉ chồng lấp được khi các tầng dùng tài nguyên phần cứng độc lập và có bộ đệm chuyển giao dữ liệu. Trên một lõi duy nhất dùng chung không được mặc nhiên giả định chồng lấp.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì khi chạy tuần tự chung một lõi không có đệm thì các mẫu không thể chồng lấp, nên nhịp đầu ra bằng tổng cả ba tầng.",
+        "1": "Sai vì thay đổi độ dài các tầng không tạo ra khả năng thực thi song song nếu giữa chúng vẫn thiếu tài nguyên độc lập và bộ đệm trung gian.",
+        "2": "Sai vì tắt ngắt không giải quyết điều kiện kiến trúc song song giữa các tầng và còn làm hỏng tính đáp ứng thời gian thực của hệ thống."
+      }
     },
     {
       "id": "ce224_n3_q12",
@@ -214,7 +269,12 @@
       ],
       "answer_index": 0,
       "explanation": "Vì mỗi chu kỳ chỉ chạy đúng một nhánh sau đoạn chung t0, thời gian trường hợp xấu nhất là tổng đoạn chung cộng nhánh dài nhất: t0 + max(t1, t2, t3).",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "1": "Sai vì mỗi chu kỳ chỉ chạy đúng một nhánh nên cộng dồn cả ba nhánh sẽ ước lượng thừa quá mức so với trường hợp xấu nhất thực tế.",
+        "2": "Sai vì công thức này bỏ sót đoạn khởi tạo chung t0 vốn luôn luôn chạy kèm với nhánh được chọn trong mỗi chu kỳ.",
+        "3": "Sai vì lấy trung bình cộng của ba nhánh chỉ cho giá trị kỳ vọng trung bình, không đảm bảo cận trên cho trường hợp xấu nhất khi rơi vào nhánh dài nhất."
+      }
     },
     {
       "id": "ce224_n3_q13",
@@ -435,7 +495,12 @@
       ],
       "answer_index": 3,
       "explanation": "A chạy 0–2 ms (còn 3 ms), B chiếm CPU chạy 2–6 ms, A chạy nốt 6–9 ms → R_A = 9 ms > 8 ms (trễ 1 ms). Trong khi đó tổng tải U = 5/12 + 4/16 = 0,4167 + 0,25 = 0,6667 (66,7%) vẫn nhỏ hơn 100%.",
-      "verified_by_script": true
+      "verified_by_script": true,
+      "wrong_explanations": {
+        "0": "Sai vì tuy tính đúng tải U = 66,7%, tác vụ A đã bị B chiếm mất 4 ms nên phải kéo dài tới 5 + 4 = 9 ms mới xong chứ không phải 8 ms.",
+        "1": "Sai vì tổng tải thực tế là 5/12 + 4/16 = 66,7% chứ không phải 75%, và A hoàn tất lúc 9 ms chứ không phải 10 ms.",
+        "2": "Sai vì vừa tính sai tổng tải (đúng là 66,7%), vừa hiểu sai quy tắc lập lịch ưu tiên: B có ưu tiên cao hơn nên chiếm CPU của A ngay lúc 2 ms."
+      }
     },
     {
       "id": "ce224_n3_q26",
@@ -486,7 +551,12 @@
       ],
       "answer_index": 2,
       "explanation": "Cấu hình mới là (3, 4, 5 ms) nên tầng cuối 5 ms thành tầng chậm nhất. Mẫu đầu xong lúc 3 + 4 + 5 = 12 ms; mẫu thứ 5 xong lúc 12 + (5 - 1) × 5 = 32 ms.",
-      "verified_by_script": true
+      "verified_by_script": true,
+      "wrong_explanations": {
+        "0": "Sai vì sau khi giảm xuống 4 ms thì tầng giữa đã nhanh hơn tầng cuối 5 ms nên không còn là nút cổ chai, kéo theo thời điểm mẫu thứ 5 bị tính hụt.",
+        "1": "Sai vì tầng đầu 3 ms là tầng nhanh nhất chứ không phải tầng chậm nhất, nên nó không thể giới hạn nhịp đầu ra của toàn pipeline.",
+        "3": "Sai vì mọi pipeline đều luôn có ít nhất một tầng chậm nhất giới hạn thông lượng, và 15 ms chỉ nhỉnh hơn thời gian xong mẫu đầu tiên (12 ms)."
+      }
     },
     {
       "id": "ce224_n3_q29",
@@ -520,7 +590,12 @@
       ],
       "answer_index": 3,
       "explanation": "Cần giữ đủ cả 4 sự kiện kèm dấu thời gian theo đúng thứ tự mà không ghi đè mất sự kiện khi tác vụ chưa kịp chạy, nên phải dùng FIFO tối thiểu 4 khe với phần tử đủ chứa dữ liệu kèm theo.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì các sự kiện đến sau sẽ ghi đè mất dấu thời gian cũ và cờ đơn không ghi nhận đủ số lần sự kiện trước khi tác vụ kịp đọc.",
+        "1": "Sai vì độ sâu 2 khe không đủ chứa đợt dội tối đa 4 sự kiện liên tiếp, dẫn đến đánh mất dữ liệu khẩn cấp quan trọng.",
+        "2": "Sai vì thực hiện công việc dài 4 ms trong ISR vi phạm nguyên tắc thoát nhanh và làm trễ các ngắt lẫn tác vụ thời gian thực khác."
+      }
     },
     {
       "id": "ce224_n3_q31",
@@ -537,7 +612,12 @@
       ],
       "answer_index": 2,
       "explanation": "Chu trình A:K1→K2, B:K2→K3, C:K3→K1 tạo chờ vòng 3 nút. Chỉ cần sửa C thành K1 → K3 là mọi tác vụ đều tuân theo thứ tự tăng dần K1 < K2 < K3, triệt tiêu hoàn toàn chờ vòng.",
-      "verified_by_script": false
+      "verified_by_script": false,
+      "wrong_explanations": {
+        "0": "Sai vì chỉ thêm một khóa mới mà giữ nguyên vòng chờ K1 → K2 → K3 → K1 thì vẫn tốn thêm tài nguyên mà không xóa được nguy cơ deadlock giữa ba khóa cũ.",
+        "1": "Sai vì thay đổi mức ưu tiên không phá vỡ chu trình phụ thuộc vòng giữa ba khóa K1, K2, K3 nên tác vụ C vẫn có thể bị chặn vòng khi chờ khóa.",
+        "3": "Sai vì volatile chỉ tác động đến tối ưu truy cập bộ nhớ của trình biên dịch, hoàn toàn không thay đổi đồ thị thứ tự lấy khóa gây deadlock."
+      }
     },
     {
       "id": "ce224_n3_q32",

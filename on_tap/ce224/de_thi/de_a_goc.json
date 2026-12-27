@@ -25,6 +25,11 @@
       ],
       "answer_index": 3,
       "explanation": "Dung lượng cần bằng tốc độ ghi nhân thời gian: đổi 6 giờ thành 21,600 s trước khi nhân để được byte, không phải bit.",
+      "wrong_explanations": {
+        "0": "Điện áp pin chỉ ảnh hưởng đến nguồn cấp và thời lượng chạy, không quyết định dung lượng dữ liệu cần lưu.",
+        "1": "Số chân GPIO dùng để giao tiếp ngoại vi, không liên quan đến tốc độ sinh byte của bản ghi.",
+        "2": "Tần số CPU thể hiện tốc độ xử lý lệnh chứ không cho biết mỗi giây ghi bao nhiêu byte vào bộ nhớ."
+      },
       "verified_by_script": false
     },
     {
@@ -42,6 +47,11 @@
       ],
       "answer_index": 1,
       "explanation": "Độ dội khoảng 8 ms nằm giữa thời gian lọc và thời gian giữ theo dữ kiện. Vì vậy đây là khoảng có thể gộp thành một lần nhấn hợp lệ.",
+      "wrong_explanations": {
+        "0": "Mỗi lần nhấn tạo nhiều cạnh lên do dội cơ khí nên sẽ bị đếm dư thành nhiều lần nhấn.",
+        "2": "Đếm cả cạnh lên và cạnh xuống còn làm tăng gấp đôi số lần đếm nhầm trong khoảng dội 4 ms.",
+        "3": "Tăng tốc độ đọc mà không lọc sẽ bắt trọn mọi dao động ngắn khi dội thay vì gộp thành một lần nhấn."
+      },
       "verified_by_script": false
     },
     {
@@ -93,6 +103,11 @@
       ],
       "answer_index": 2,
       "explanation": "Flash là bộ nhớ không mất dữ liệu khi tắt nguồn; RAM thì không giữ nội dung theo cách này.",
+      "wrong_explanations": {
+        "0": "Cache là bộ nhớ đệm tạm thời, sẽ mất sạch nội dung ngay khi ngắt nguồn pin.",
+        "1": "SRAM là bộ nhớ khả biến nên không thể giữ mã nhận dạng sau khi tháo pin.",
+        "3": "Thanh ghi bên trong CPU chỉ giữ dữ liệu tức thời khi đang cấp nguồn, mất hết khi tắt máy."
+      },
       "verified_by_script": false
     },
     {
@@ -110,6 +125,11 @@
       ],
       "answer_index": 0,
       "explanation": "Nếu khoảng lấy mẫu dài hơn xung, cả lần đọc trước và sau đều có thể thấy mức thấp; dùng capture/counter phần cứng để không bỏ xung ngắn.",
+      "wrong_explanations": {
+        "1": "Xung 40 µs ngắn hơn rất nhiều so với chu kỳ đọc 1 ms nên không thể xuất hiện ở cả hai lần lấy mẫu liên tiếp.",
+        "2": "Việc đọc chân thưa bằng polling chỉ gây bỏ sót xung chứ không tự làm tràn bộ đếm phần cứng.",
+        "3": "Chu kỳ lấy mẫu chậm trong phần mềm không hề làm thay đổi tần số xung nhịp của CPU."
+      },
       "verified_by_script": false
     },
     {
@@ -127,6 +147,11 @@
       ],
       "answer_index": 2,
       "explanation": "Đọc lại cùng địa chỉ sau thời gian ngắn là tính cục bộ thời gian; cache có thể trả bản sao đang lưu.",
+      "wrong_explanations": {
+        "0": "Phân xử bus là cơ chế cấp quyền truy cập khi nhiều thiết bị tranh chấp đường truyền, không phải mẫu truy cập dữ liệu lặp lại.",
+        "1": "Song song dữ liệu là xử lý đồng thời nhiều phần tử, khác với việc đọc lại cùng một giá trị sau thời gian ngắn.",
+        "3": "Cục bộ không gian nói về truy cập các địa chỉ nằm liền kề nhau, còn ở đây chương trình dùng lại đúng cùng một địa chỉ."
+      },
       "verified_by_script": false
     },
     {
@@ -161,6 +186,11 @@
       ],
       "answer_index": 0,
       "explanation": "Mỗi chip SPI có thể cần một đường CS riêng để bộ điều khiển chọn đúng thiết bị.",
+      "wrong_explanations": {
+        "1": "Chỉ có 2 đường CS thì không đủ điều khiển riêng 3 chip nếu không có mạch giải mã bên ngoài.",
+        "2": "Dùng 4 đường CS là dư một đường vì chỉ cần một đường chọn riêng cho mỗi chip trong 3 chip.",
+        "3": "Nếu cả 3 chip dùng chung 1 đường CS thì không thể chọn riêng từng thiết bị, dẫn đến xung đột khi giao tiếp."
+      },
       "verified_by_script": false
     },
     {
@@ -178,6 +208,11 @@
       ],
       "answer_index": 2,
       "explanation": "Chọn từng nhánh giúp chỉ thiết bị được chọn trả lời; nếu nhiều thiết bị cùng địa chỉ cùng phản hồi sẽ có xung đột.",
+      "wrong_explanations": {
+        "0": "Dù đọc theo thứ tự nào thì khi phát địa chỉ trùng nhau, cả hai cảm biến vẫn cùng phản hồi trên bus.",
+        "1": "Hạ xung nhịp SCL chỉ làm truyền chậm hơn chứ không giải quyết được xung đột do trùng địa chỉ I2C.",
+        "3": "Thay đổi điện trở kéo lên chỉ ảnh hưởng mức điện và sườn tín hiệu, không tách được hai thiết bị trùng địa chỉ."
+      },
       "verified_by_script": false
     },
     {
@@ -212,6 +247,11 @@
       ],
       "answer_index": 1,
       "explanation": "Hai vùng đệm tách quyền sở hữu: một vùng MCU ghi, vùng kia thiết bị đọc. Khi đổi vai, cần quy tắc đồng bộ.",
+      "wrong_explanations": {
+        "0": "Đọc cùng vùng DMA đang ghi theo chiều nào vẫn dễ gặp dữ liệu trộn lẫn giữa cũ và mới.",
+        "2": "Xóa vùng nhớ đang được DMA ghi sẽ làm hỏng hoặc mất dữ liệu mẫu đang thu thập.",
+        "3": "Bỏ tín hiệu hoàn tất khiến CPU không biết khi nào DMA đã ghi xong để đổi vùng an toàn."
+      },
       "verified_by_script": false
     },
     {
@@ -229,6 +269,11 @@
       ],
       "answer_index": 0,
       "explanation": "CRC có thể báo khung có lỗi nhưng bản thân CRC không nhất thiết chỉ ra vị trí bit sai.",
+      "wrong_explanations": {
+        "1": "CRC dùng để kiểm tra lỗi truyền chứ không phải kỹ thuật mã hóa bảo mật dữ liệu.",
+        "2": "CRC thông thường chỉ cho biết khung có sai khác, không chỉ rõ vị trí cụ thể của bit lỗi.",
+        "3": "CRC chủ yếu phát hiện lỗi chứ không bảo đảm sửa được mọi lỗi dữ liệu như mã sửa lỗi chuyên dụng."
+      },
       "verified_by_script": false
     },
     {
@@ -263,6 +308,11 @@
       ],
       "answer_index": 3,
       "explanation": "CPOL là mức đồng hồ khi nghỉ; CPHA xác định cạnh nào lấy mẫu/đổi dữ liệu. Hai tham số cùng chọn mode SPI.",
+      "wrong_explanations": {
+        "0": "Địa chỉ IP và cổng thuộc tầng mạng TCP/IP, không tồn tại trong giao thức SPI ở mức phần cứng.",
+        "1": "Đây là thông số lượng tử hóa của bộ chuyển đổi tương tự sang số, không quy định cạnh clock SPI.",
+        "2": "Bit start và bit stop dùng để đóng khung bất đồng bộ trên UART, không áp dụng cho bus đồng bộ SPI."
+      },
       "verified_by_script": false
     },
     {
@@ -280,6 +330,11 @@
       ],
       "answer_index": 1,
       "explanation": "Trạng thái đã ghi nhớ việc thanh toán trước đó nên lần nhấn sau được xử lý theo lịch sử, không chỉ theo đầu vào hiện thời.",
+      "wrong_explanations": {
+        "0": "Nếu không có đầu vào để phân biệt hành động theo sự kiện trước đó thì không phát sinh nhu cầu rẽ nhánh theo trạng thái.",
+        "2": "Nếu mọi nút đều bị bỏ qua thì hành vi luôn giống hệt nhau, không cần lưu lịch sử thanh toán.",
+        "3": "Hành vi chỉ phụ thuộc đầu vào tức thời là mạch tổ hợp thuần túy, không cần ghi nhớ trạng thái trước đó."
+      },
       "verified_by_script": false
     },
     {
@@ -331,6 +386,11 @@
       ],
       "answer_index": 1,
       "explanation": "Cả hai tác vụ đọc 12 rồi cùng ghi 13, làm mất một lần tăng. Khóa hoặc phép nguyên tử làm chuỗi cập nhật không bị xen kẽ.",
+      "wrong_explanations": {
+        "0": "Để ra 14 thì tác vụ sau phải đọc được 13 do tác vụ trước ghi, nhưng đề nêu cả hai đều đã đọc 12.",
+        "2": "Mỗi tác vụ đều cộng 1 rồi ghi giá trị mới là 13 vào bộ đếm nên kết quả không thể giữ nguyên 12.",
+        "3": "Các tác vụ thực hiện phép tăng thêm 1 chứ không nhân đôi hay cộng hai giá trị cũ 12 với nhau."
+      },
       "verified_by_script": false
     },
     {
@@ -348,6 +408,11 @@
       ],
       "answer_index": 1,
       "explanation": "ISR cần thoát nhanh. Đưa xử lý dài sang task giảm thời gian chặn các ngắt khác.",
+      "wrong_explanations": {
+        "0": "Xử lý nặng và in log ngay trong ISR sẽ giữ CPU rất lâu, làm trễ hoặc mất các ngắt khác.",
+        "2": "Chờ đợi thụ động trong ISR chặn đứng toàn bộ hệ thống và kéo dài thời gian khóa ngắt vô ích.",
+        "3": "Vòng lặp thử lại không xác định trong ISR có thể làm treo hệ thống hoặc gây quá hạn thời gian thực."
+      },
       "verified_by_script": false
     },
     {
@@ -399,6 +464,11 @@
       ],
       "answer_index": 3,
       "explanation": "Semaphore đếm khởi tạo bằng 2 theo dõi trực tiếp số bộ đệm rảnh (giảm khi cấp, tăng khi hoàn trả). [Ghi chú: bảng giải thích gốc ghi lẫn sang \"token/bucket\".]",
+      "wrong_explanations": {
+        "0": "Biến chỉ đọc không thể thay đổi số lượng khi cấp phát hay hoàn trả bộ đệm, cũng không giúp tác vụ chờ an toàn.",
+        "1": "Bộ định thời chỉ tạo mốc thời gian chứ không theo dõi số lượng bộ đệm đang rảnh hay bận.",
+        "2": "Cờ nhị phân chỉ biểu diễn 0 hoặc 1 trạng thái nên không đếm được hai bộ đệm giống nhau."
+      },
       "verified_by_script": false
     },
     {
@@ -450,6 +520,11 @@
       ],
       "answer_index": 0,
       "explanation": "Khóa duy nhất giúp bên nhận nhận ra bản ghi đã xử lý khi gói bị gửi lại; xử lý lại có thể làm trùng kết quả.",
+      "wrong_explanations": {
+        "1": "Bỏ dấu thời gian làm mất thông tin phân biệt mẫu, không giúp máy chủ nhận diện gói bị gửi lại.",
+        "2": "Đổi đơn vị chỉ biến đổi cách biểu diễn giá trị, bản ghi trùng lặp vẫn sẽ bị lưu hai lần.",
+        "3": "Tăng công suất chỉ cải thiện tín hiệu vô tuyến chứ không ngăn được việc gửi lại khi gói xác nhận bị mất."
+      },
       "verified_by_script": false
     },
     {
@@ -467,6 +542,11 @@
       ],
       "answer_index": 1,
       "explanation": "Bộ giám sát vẫn được làm mới bởi ISR dù task khác bị kẹt; vì vậy watchdog có thể chưa phát hiện lỗi task.",
+      "wrong_explanations": {
+        "0": "Do ngắt vẫn liên tục làm mới watchdog, bộ giám sát tưởng hệ thống khỏe nên không khởi động lại.",
+        "2": "Ngắt phần cứng thường vẫn chạy bình thường ngay cả khi luồng chính bị kẹt vòng lặp hoặc deadlock.",
+        "3": "Cách đặt lệnh làm mới watchdog chỉ là lỗi logic giám sát, không làm hao hụt bộ nhớ Flash."
+      },
       "verified_by_script": false
     },
     {
@@ -501,6 +581,11 @@
       ],
       "answer_index": 2,
       "explanation": "So sánh hai phiên bản công bằng cần giữ phần cứng, đầu vào và tải như nhau; khi đó khác biệt đầu ra mới có ý nghĩa.",
+      "wrong_explanations": {
+        "0": "Kích thước tệp biên dịch không cho biết hành vi logic hay nguyên nhân khiến đầu ra khác nhau.",
+        "1": "Thay đổi đồng thời cả tải không kiểm soát sẽ làm lẫn lộn nguyên nhân gây khác biệt kết quả.",
+        "3": "Đổi cả phần cứng cảm biến lẫn firmware khiến không thể xác định khác biệt đến từ mã hay từ cảm biến."
+      },
       "verified_by_script": false
     },
     {
@@ -518,6 +603,11 @@
       ],
       "answer_index": 3,
       "explanation": "Yêu cầu thời gian thực cứng bị vi phạm ngay khi có một lần vượt hạn, dù trung bình hoặc phần lớn mẫu đều đúng hạn.",
+      "wrong_explanations": {
+        "0": "Vượt hạn thời gian thực cứng là vi phạm yêu cầu định thời, không thể bỏ qua chỉ bằng việc xem RAM.",
+        "1": "Với hệ thống thời gian thực cứng, chỉ một lần trễ hạn cũng không đạt chứ không tính theo đa số.",
+        "2": "Thời gian trung bình tốt hơn không bù đắp được trường hợp xấu nhất đã vượt quá hạn cứng."
+      },
       "verified_by_script": false
     }
   ],

@@ -126,6 +126,14 @@
     }
     .explain.ok { border-left-color: var(--ok); }
     .explain.bad { border-left-color: var(--bad); }
+    .wrong-expls {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 0.86rem; color: var(--text);
+    }
+    .wrong-expls-title { font-weight: 700; color: var(--bad); margin-bottom: 4px; }
+    .wrong-expls ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .wrong-expls li { line-height: 1.45; }
+    .wrong-expls .opt-ref { font-weight: 600; }
     .empty { text-align: center; color: var(--muted); padding: 36px; background: var(--card); border-radius: 12px; border: 1px dashed var(--border); }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     a.back { text-decoration: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
@@ -265,11 +273,26 @@
             <span>${escapeHtml(q.options[origIdx])}</span>
           </button>`;
         }).join("");
+        let wrongExplHtml = "";
+        if (isDone && q.wrong_explanations && typeof q.wrong_explanations === "object") {
+          const items = optIdxList
+            .map((origIdx, dispIdx) => {
+              if (origIdx === q.answer_index) return "";
+              const reason = q.wrong_explanations[String(origIdx)];
+              if (!reason) return "";
+              return `<li><strong>${letters[dispIdx]}.</strong> <span class="opt-ref">${escapeHtml(q.options[origIdx])}</span> — ${escapeHtml(reason)}</li>`;
+            })
+            .filter(Boolean)
+            .join("");
+          if (items) {
+            wrongExplHtml = `<div class="wrong-expls"><div class="wrong-expls-title">Vì sao 3 lựa chọn còn lại sai:</div><ul>${items}</ul></div>`;
+          }
+        }
         const explainHtml = isDone ? `
           <div class="explain ${isCorrect ? "ok" : "bad"}">
             <strong>${isCorrect ? "✔ Chính xác!" : "✖ Chưa đúng."}</strong>
             Đáp án đúng: <strong>${escapeHtml(q.options[q.answer_index])}</strong><br/>
-            <span>${escapeHtml(q.explanation)}</span><br/>
+            <span>${escapeHtml(q.explanation)}</span>${wrongExplHtml}<br/>
             <small style="color:var(--muted)">Tham chiếu: ${escapeHtml(q.slide_ref)}</small>
           </div>` : "";
         return `

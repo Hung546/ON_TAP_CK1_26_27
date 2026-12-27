@@ -25,6 +25,11 @@
       ],
       "answer_index": 0,
       "explanation": "Tín hiệu điện áp analog nằm trong dải đo (0,2–2,8 V trong 0–3,3 V) được đưa vào khối chuyển đổi ADC.",
+      "wrong_explanations": {
+        "1": "UART là giao tiếp truyền thông số nối tiếp nên không đo trực tiếp điện áp tương tự liên tục.",
+        "2": "Chân GPIO số chỉ phân biệt mức logic cao hoặc thấp nên không đọc được giá trị điện áp liên tục từ 0,2 V đến 2,8 V.",
+        "3": "SPI là bus truyền dữ liệu số đồng bộ nên cần bộ chuyển đổi ngoài chứ không nhận thẳng tín hiệu tương tự."
+      },
       "verified_by_script": false
     },
     {
@@ -42,6 +47,11 @@
       ],
       "answer_index": 1,
       "explanation": "Ngưỡng 24 ms lớn hơn chu kỳ hợp lệ tối đa 18 ms (tránh báo giả) và nhỏ hơn hạn báo lỗi 30 ms.",
+      "wrong_explanations": {
+        "0": "Ngưỡng 12 ms nhỏ hơn chu kỳ hợp lệ tối đa 18 ms nên sẽ báo lỗi giả ngay cả khi cảm biến bình thường.",
+        "2": "Ngưỡng 35 ms vượt quá hạn báo lỗi 30 ms nên hệ thống phát hiện mất cảm biến quá muộn.",
+        "3": "Ngưỡng 15 ms vẫn nhỏ hơn chu kỳ hợp lệ tối đa 18 ms nên dễ gây cảnh báo rút cảm biến sai."
+      },
       "verified_by_script": false
     },
     {
@@ -76,6 +86,11 @@
       ],
       "answer_index": 3,
       "explanation": "Bộ nhớ được cấp phát theo ô 16 bit (2 byte) dù chỉ dùng 12 bit dữ liệu, nên cần 240 × 2 = 480 byte.",
+      "wrong_explanations": {
+        "0": "Tính 360 byte là ước lượng thấp hơn thực tế 120 byte chứ không phải dư thừa.",
+        "1": "Con số 360 byte chỉ đúng nếu đóng gói chặt 12 bit mỗi mẫu, còn lưu vào biến 16 bit tốn tới 480 byte.",
+        "2": "Dung lượng mảng mẫu trong RAM chỉ phụ thuộc số mẫu và kích thước mỗi biến chứ không nhân với số chân GPIO."
+      },
       "verified_by_script": true
     },
     {
@@ -110,6 +125,11 @@
       ],
       "answer_index": 1,
       "explanation": "Chu kỳ là khoảng cách giữa hai cạnh cùng loại liên tiếp; cạnh lên đến cạnh xuống chỉ cho độ rộng mức cao.",
+      "wrong_explanations": {
+        "0": "Hiệu giữa một cạnh lên và cạnh xuống kế tiếp chỉ đo độ rộng mức cao chứ không phải cả chu kỳ.",
+        "2": "Thời gian từ lúc cấp nguồn đến cạnh lên đầu tiên chỉ là độ trễ khởi động chứ không phản ánh chu kỳ xung.",
+        "3": "Hai lần bộ đếm tràn về 0 phụ thuộc độ rộng timer chứ không gắn với chu kỳ của chuỗi xung đầu vào."
+      },
       "verified_by_script": false
     },
     {
@@ -212,6 +232,11 @@
       ],
       "answer_index": 3,
       "explanation": "Dấu đầu khung kèm byte thoát giúp bộ nhận nhận biết chính xác vị trí bắt đầu bản tin mới sau khi mất đồng bộ.",
+      "wrong_explanations": {
+        "0": "Tăng gấp đôi tốc độ xung nhịp CPU không giúp xác định vị trí bắt đầu của khung dữ liệu trong luồng byte.",
+        "1": "Lưu toàn bộ byte vào Flash vẫn không tách được ranh giới bản tin nếu thiếu ký tự đánh dấu đầu khung.",
+        "2": "Giảm biên độ tín hiệu bằng bộ chia áp chỉ làm méo mức logic chứ không giải quyết đồng bộ khung."
+      },
       "verified_by_script": false
     },
     {
@@ -229,6 +254,11 @@
       ],
       "answer_index": 0,
       "explanation": "Không nhận được ACK sau byte địa chỉ thường do sai địa chỉ I2C, dây nối/nguồn cảm biến lỗi hoặc thiết bị bận.",
+      "wrong_explanations": {
+        "1": "Cảm biến I2C không tự động chuyển sang giao thức UART khi không phản hồi ACK.",
+        "2": "Thiếu ACK trên bus I2C xảy ra giữa MCU và thiết bị ngoại vi chứ không do tràn SRAM bên trong MCU.",
+        "3": "CPOL và CPHA là thông số pha và cực tính xung nhịp của giao tiếp SPI chứ không phải của I2C."
+      },
       "verified_by_script": false
     },
     {
@@ -246,6 +276,11 @@
       ],
       "answer_index": 1,
       "explanation": "Chỉ được hoán đổi vai trò khi DMA đã báo xong và có quy tắc đồng bộ rõ ràng (và invalidate cache nếu có).",
+      "wrong_explanations": {
+        "0": "Bỏ cờ báo hoàn tất khiến CPU không biết khi nào DMA đã ghi xong dữ liệu để hoán đổi an toàn.",
+        "2": "Cho CPU và DMA cùng ghi vào một địa chỉ sẽ gây xung đột và ghi đè hỏng dữ liệu mẫu.",
+        "3": "Ghi ngược thứ tự vào cả hai bộ đệm không tách được quyền sở hữu giữa hai khối khi đổi vai."
+      },
       "verified_by_script": false
     },
     {
@@ -263,6 +298,11 @@
       ],
       "answer_index": 2,
       "explanation": "Dội cơ học tạo nhiều cạnh giả trong vài mili giây khiến FSM tưởng người dùng nhấn nhiều lần liên tiếp.",
+      "wrong_explanations": {
+        "0": "Lọc dội nhằm làm sạch tín hiệu cơ học chứ không có mục đích tăng tốc độ thực thi của FSM.",
+        "1": "Lọc dội và bắt cạnh là bước xử lý sự kiện logic, không phải biện pháp giảm sụt áp trên dây nối.",
+        "3": "FSM vẫn luôn cần trạng thái ban đầu xác định dù tín hiệu nút nhấn đã được lọc dội sạch."
+      },
       "verified_by_script": false
     },
     {
@@ -331,6 +371,11 @@
       ],
       "answer_index": 2,
       "explanation": "Hai tác vụ chờ vòng tài nguyên lẫn nhau làm cả hai bị treo vô thời hạn; tránh bằng cách lấy khóa cùng thứ tự.",
+      "wrong_explanations": {
+        "0": "Tràn bộ đệm vòng liên quan đến tốc độ sản xuất vượt tốc độ tiêu thụ chứ không do giữ khóa chờ nhau.",
+        "1": "Trượt cache do xung đột dòng là hiện tượng ánh xạ bộ nhớ làm giảm tốc độ chứ không treo hai tác vụ chờ khóa.",
+        "3": "Nhiễu điện từ gây lỗi mức tín hiệu vật lý chứ không tạo ra phụ thuộc vòng giữa các khóa phần mềm."
+      },
       "verified_by_script": false
     },
     {
@@ -348,6 +393,11 @@
       ],
       "answer_index": 3,
       "explanation": "P có jitter 0 ms; Q lệch so với lịch lý tưởng là 0, 3, 2, 0 ms nên jitter lớn nhất của Q là 3 ms.",
+      "wrong_explanations": {
+        "0": "Tác vụ Q có các mốc 13 ms và 18 ms lệch khỏi lịch lý tưởng 10 ms và 20 ms nên jitter khác 0 ms.",
+        "1": "Tác vụ P luôn chạy đúng bội số của 10 ms nên có jitter bằng 0 ms, nhỏ hơn chứ không lớn hơn Q.",
+        "2": "Giá trị 5 ms là độ lệch của khoảng cách giữa hai lần liên tiếp (18 − 13 = 5 ms so với chu kỳ 10 ms), không phải độ lệch cực đại so với lịch lý tưởng (0, 10, 20, 30 ms)."
+      },
       "verified_by_script": true
     },
     {
@@ -365,6 +415,11 @@
       ],
       "answer_index": 0,
       "explanation": "Cờ nhị phân không đếm được số lần xảy ra và không giữ dấu thời gian; cần hàng đợi nếu phải bảo toàn từng sự kiện.",
+      "wrong_explanations": {
+        "1": "Một cờ nhị phân chỉ lưu hai trạng thái 0 hoặc 1 nên không đếm được đã có đúng bốn xung.",
+        "2": "Cờ đơn không kèm bộ đệm dấu thời gian nên không thể biết thời điểm xảy ra từng xung.",
+        "3": "Vì flag đã được gán bằng 1 từ xung đầu tiên nên tác vụ nền vẫn biết có sự kiện đã xảy ra."
+      },
       "verified_by_script": false
     },
     {
@@ -382,6 +437,11 @@
       ],
       "answer_index": 1,
       "explanation": "Thực hiện nguyên tử hoặc dùng khóa bảo vệ chung ngăn B xen vào giữa thao tác đọc-tăng-ghi của A.",
+      "wrong_explanations": {
+        "0": "Tăng kích thước ngăn xếp chỉ tránh tràn stack chứ không ngăn hai tác vụ xen kẽ trên biến dùng chung.",
+        "2": "Đưa xử lý vào hàm in log làm chậm chương trình và vẫn không bảo vệ được biến đếm khỏi tranh chấp.",
+        "3": "Đổi độ phân giải timer không tạo ra cơ chế loại trừ tương hỗ giữa thao tác tăng và thao tác reset."
+      },
       "verified_by_script": false
     },
     {
@@ -433,6 +493,11 @@
       ],
       "answer_index": 0,
       "explanation": "Gateway có cả giao diện cục bộ (nối tiếp) lẫn giao diện mạng IP để đóng gói và chuyển tiếp bản tin.",
+      "wrong_explanations": {
+        "1": "Bộ đếm vòng 8 bit chỉ đếm hoặc chỉ mục mảng trong bộ nhớ chứ không chuyển đổi giao thức mạng.",
+        "2": "Bộ chia áp điện trở chỉ giảm biên độ điện áp tương tự chứ không gom và đóng gói dữ liệu lên IP.",
+        "3": "Thanh ghi trạng thái chỉ lưu cờ bên trong chip chứ không nối kết giao tiếp nối tiếp với mạng IP."
+      },
       "verified_by_script": false
     },
     {
@@ -484,6 +549,11 @@
       ],
       "answer_index": 3,
       "explanation": "Với hệ thời gian thực cứng, chỉ một lần vượt deadline là vi phạm yêu cầu dù giá trị trung bình rất tốt.",
+      "wrong_explanations": {
+        "0": "Hệ thời gian thực cứng không chấp nhận bất kỳ lần trễ hạn nào dù 99% các mẫu khác đều đúng hạn.",
+        "1": "Thời gian trung bình tốt không thể bù đắp cho việc vi phạm dù chỉ một hạn chót cứng.",
+        "2": "Dung lượng RAM còn dư không xóa bỏ được lỗi trễ hạn cứng nên vẫn chưa đạt yêu cầu."
+      },
       "verified_by_script": false
     },
     {
@@ -501,6 +571,11 @@
       ],
       "answer_index": 0,
       "explanation": "Giữ nguyên phần cứng, tải và chuỗi đầu vào giúp mọi chênh lệch đo được phản ánh đúng ảnh hưởng của mã mới.",
+      "wrong_explanations": {
+        "1": "Kích thước tệp biên dịch nhỏ hay lớn không phản ánh trực tiếp hiệu năng thời gian chạy của firmware.",
+        "2": "Thay đổi đồng thời cảm biến và chu kỳ lấy mẫu sẽ làm nhiễu kết quả, không biết chênh lệch do mã mới hay phần cứng.",
+        "3": "Chạy trên hai mức tải khác nhau chưa đo sẽ khiến phép so sánh mất công bằng và không cô lập được thay đổi."
+      },
       "verified_by_script": false
     },
     {
@@ -518,6 +593,11 @@
       ],
       "answer_index": 1,
       "explanation": "Tiêu chí định lượng nêu đủ tải (40 gói/s), khoảng quan sát (30 phút) và ngưỡng chấp nhận (≤ 25 ms).",
+      "wrong_explanations": {
+        "0": "Nhận xét giao diện trực quan mang tính cảm tính và không có thông số cụ thể để đo kiểm đạt hay không.",
+        "2": "Cụm từ nhanh và ổn định quá mơ hồ vì không nêu rõ mức tải, thời gian thử và ngưỡng trễ tối đa.",
+        "3": "Yêu cầu tiết kiệm pin nhất có thể thiếu con số mục tiêu dòng tiêu thụ hay thời lượng pin để xác minh."
+      },
       "verified_by_script": false
     }
   ],

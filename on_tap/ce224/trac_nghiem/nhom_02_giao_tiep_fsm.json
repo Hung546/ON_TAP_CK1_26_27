@@ -27,6 +27,11 @@
       ],
       "answer_index": 1,
       "explanation": "Khung UART 8N1 gồm 1 bit start + 8 bit dữ liệu + 0 bit parity + 1 bit stop = 10 bit trên dây cho mỗi byte.",
+      "wrong_explanations": {
+        "0": "Con số 8 bit chỉ tính riêng dữ liệu hữu ích, đã bỏ quên 1 bit start và 1 bit stop bắt buộc trên đường dây.",
+        "2": "Con số 9 bit chỉ mới cộng thêm 1 bit điều khiển, thiếu mất bit start hoặc bit stop của khung 8N1.",
+        "3": "Con số 11 bit tương ứng cấu hình có thêm 1 bit parity (chẳng hạn 8E1 hoặc 8O1), còn chữ N trong 8N1 nghĩa là không có parity."
+      },
       "verified_by_script": false
     },
     {
@@ -44,6 +49,11 @@
       ],
       "answer_index": 3,
       "explanation": "Mỗi byte trên bus I2C chiếm 9 xung clock gồm 8 bit dữ liệu và 1 bit ACK/NACK do bên nhận kéo xuống hoặc thả nổi ở xung thứ 9.",
+      "wrong_explanations": {
+        "0": "Giao thức I2C không dùng bit thứ 9 để gửi bit chẵn lẻ hay mã CRC kiểm tra lỗi cho từng byte.",
+        "1": "Tốc độ xung nhịp SCL do master quy định trên bus chứ không được chuyển đổi bằng bit thứ 9 sau mỗi byte.",
+        "2": "Bit thứ 9 không lặp lại bit trọng số cao nhất của dữ liệu mà dành riêng cho tín hiệu xác nhận giữa hai bên."
+      },
       "verified_by_script": false
     },
     {
@@ -61,6 +71,11 @@
       ],
       "answer_index": 0,
       "explanation": "Bán song công (half-duplex) cho phép truyền hai chiều nhưng hai đầu phải luân phiên nhau chứ không phát cùng lúc trên cùng kênh.",
+      "wrong_explanations": {
+        "1": "Song công toàn phần cho phép cả hai thiết bị truyền và nhận đồng thời, trái với việc phải thay phiên nhau trên một cặp dây.",
+        "2": "Đơn công chỉ truyền theo một chiều cố định từ nguồn tới đích, không cho phép hai đầu luân phiên gửi ngược lại nhau.",
+        "3": "RS-485 trên một cặp dây hoạt động nối tiếp luân phiên từng chiều chứ không phải quảng bá song song nhiều làn dữ liệu."
+      },
       "verified_by_script": false
     },
     {
@@ -78,6 +93,11 @@
       ],
       "answer_index": 2,
       "explanation": "Chế độ SPI được xác định bởi cặp CPOL (mức logic khi SCLK nghỉ) và CPHA (chọn cạnh đầu hay cạnh thứ hai để lấy mẫu và đổi dữ liệu).",
+      "wrong_explanations": {
+        "0": "Tốc độ baud và bit stop là tham số đặc trưng của giao tiếp bất đồng bộ UART, không tồn tại trên SPI.",
+        "1": "Điện trở kéo lên và địa chỉ 7 bit là đặc điểm của bus I2C, còn SPI dùng chân chọn chip CS và ngõ ra chủ động.",
+        "3": "Bộ đệm DMA và độ dài CRC ảnh hưởng khâu lưu trữ và kiểm lỗi khung tin, không giải quyết việc lấy mẫu sai cạnh xung clock SPI."
+      },
       "verified_by_script": false
     },
     {
@@ -95,6 +115,11 @@
       ],
       "answer_index": 3,
       "explanation": "Hai thiết bị cùng địa chỉ cố định trên cùng nhánh I2C sẽ cùng trả lời và xung đột. Dùng I2C mux giúp bật từng nhánh độc lập khi đọc từng cảm biến.",
+      "wrong_explanations": {
+        "0": "Giảm tốc độ xung SCL không tách được địa chỉ nên cả hai cảm biến vẫn phản hồi cùng lúc và tiếp tục gây xung đột trên bus.",
+        "1": "Thay đổi giá trị điện trở kéo lên chỉ tác động đặc tính điện của đường dây chứ không phân biệt được hai thiết bị trùng địa chỉ.",
+        "2": "Giao thức I2C không có cơ chế nối thêm bit parity vào chân SDA để chọn riêng một trong hai thiết bị cùng địa chỉ."
+      },
       "verified_by_script": false
     },
     {
@@ -112,6 +137,11 @@
       ],
       "answer_index": 1,
       "explanation": "CRC được thiết kế để phát hiện sai khác toàn vẹn khung tin. Bản thân giá trị CRC không mã hóa nội dung và không tự chỉ ra vị trí chính xác của bit bị lỗi.",
+      "wrong_explanations": {
+        "0": "CRC là mã kiểm tra toàn vẹn đường truyền chứ không phải khóa mật mã để mã hóa hoặc giải mã ở tầng ứng dụng.",
+        "2": "Giá trị CRC thông thường chỉ cho biết khung tin có sai khác để loại bỏ hoặc yêu cầu gửi lại, không tự định vị và sửa bit hỏng.",
+        "3": "Lỗi CRC có thể chỉ do nhiễu thoáng qua làm lật một vài bit trong khung chứ chưa chứng minh đường dây đã đứt vật lý hoàn toàn."
+      },
       "verified_by_script": false
     },
     {
@@ -129,6 +159,11 @@
       ],
       "answer_index": 0,
       "explanation": "Double buffering tách thành hai vùng nhớ riêng: DMA ghi vào vùng A trong khi CPU đọc xử lý vùng B, xong thì hoán đổi vai trò để tránh ghi đè dữ liệu đang dùng.",
+      "wrong_explanations": {
+        "1": "Dùng chung một mảng duy nhất để DMA ghi đè trong lúc CPU đang đọc sẽ làm lẫn dữ liệu cũ mới và sai kết quả phân tích.",
+        "2": "Tắt DMA sau mỗi mẫu để CPU tự chép làm mất lợi ích giảm tải của DMA và tăng nguy cơ trễ nhịp lấy mẫu liên tục.",
+        "3": "Từ khóa volatile chỉ ngăn trình biên dịch tối ưu hóa thao tác đọc/ghi của CPU, hoàn toàn không khóa được phần cứng DMA."
+      },
       "verified_by_script": false
     },
     {
@@ -146,6 +181,11 @@
       ],
       "answer_index": 2,
       "explanation": "Nếu không invalidate dòng cache cũ, CPU sẽ đọc nhầm dữ liệu cũ trong cache thay vì dữ liệu mới mà DMA vừa ghi thẳng vào RAM.",
+      "wrong_explanations": {
+        "0": "Khởi động lại bộ định thời không cập nhật hay xóa các dòng dữ liệu cũ đang nằm hợp lệ trong cache dữ liệu.",
+        "1": "Ghi đè số 0 vào vùng nhớ qua CPU sẽ tự xóa mất gói tin mới mà DMA vừa ghi vào RAM.",
+        "3": "Tăng mức ưu tiên ngắt chỉ thay đổi thứ tự phục vụ tác vụ của CPU, không giải quyết việc cache vẫn giữ bản sao cũ so với RAM."
+      },
       "verified_by_script": false
     },
     {
@@ -163,6 +203,11 @@
       ],
       "answer_index": 0,
       "explanation": "Dấu đầu khung giúp tìm ranh giới bản tin khi bắt đầu nghe giữa luồng; cơ chế thoát ký tự (escape/byte stuffing) tránh nhầm lẫn nếu giá trị đó xuất hiện ngay trong dữ liệu hữu ích.",
+      "wrong_explanations": {
+        "1": "Bỏ tiêu đề khung khiến bên thu mất hoàn toàn dấu hiệu nhận biết ranh giới bản tin khi bắt đầu lắng nghe giữa chừng.",
+        "2": "Đếm cố định 10 byte sẽ bị lệch khung vĩnh viễn nếu bên thu bật lên giữa chừng hoặc bị mất dù chỉ một byte trên đường truyền.",
+        "3": "Đảo toàn bộ bit của mỗi byte không tạo ra ký hiệu phân cách duy nhất để xác định vị trí bắt đầu khung."
+      },
       "verified_by_script": false
     },
     {
@@ -180,6 +225,11 @@
       ],
       "answer_index": 2,
       "explanation": "Cùng một sự kiện nhấn nút 'Mở' nhưng kết quả phụ thuộc vào việc trước đó đã nhập đúng mã hay chưa. FSM mô hình hóa chính xác lịch sử này thông qua trạng thái hiện tại.",
+      "wrong_explanations": {
+        "0": "Ưu điểm của FSM là tính rõ ràng và mô hình hóa trạng thái logic, không phải luôn chạy nhanh hơn vòng lặp thường gấp nhiều lần.",
+        "1": "FSM chỉ xử lý các sự kiện logic đã được lọc sạch chứ không tự động khử dội cơ khí cho công tắc vật lý.",
+        "3": "Mọi FSM đều bắt buộc phải xác định rõ trạng thái ban đầu để tránh hành vi không xác định khi mới cấp nguồn."
+      },
       "verified_by_script": false
     },
     {
@@ -197,6 +247,11 @@
       ],
       "answer_index": 3,
       "explanation": "Một FSM rõ ràng phải xác định đủ 4 yếu tố: trạng thái ban đầu, hành động khi vào/ở trạng thái, quy tắc cho sự kiện không hợp lệ (thường giữ nguyên) và ưu tiên khi có nhiều sự kiện đồng thời.",
+      "wrong_explanations": {
+        "0": "Màu dây nguồn và phiên bản trình biên dịch là chi tiết vật lý hoặc công cụ build, không thuộc đặc tả logic hoạt động của FSM.",
+        "1": "Kích thước file mã nguồn trên máy tính không quyết định hành vi chuyển trạng thái của hệ thống nhúng khi vận hành.",
+        "2": "Tên thương mại của chip và chu kỳ bảo trì nhà xưởng không định nghĩa cách FSM phản ứng trước các sự kiện đầu vào."
+      },
       "verified_by_script": false
     },
     {
@@ -214,6 +269,11 @@
       ],
       "answer_index": 1,
       "explanation": "FIFO (First-In, First-Out) bảo toàn đúng thứ tự đến: bản tin nào được đẩy vào sớm nhất sẽ được lấy ra đầu tiên.",
+      "wrong_explanations": {
+        "0": "Lấy phần tử vào sau cùng ra trước là nguyên lý của ngăn xếp LIFO (stack), ngược hoàn toàn với hàng đợi FIFO.",
+        "2": "Lấy phần tử có giá trị nhỏ nhất trước là hàng đợi ưu tiên (priority queue), không phải FIFO tuần tự theo thời điểm đến.",
+        "3": "Chọn ngẫu nhiên sẽ phá vỡ thứ tự thời gian phát sinh sự kiện mà FIFO được thiết kế để bảo toàn."
+      },
       "verified_by_script": false
     },
     {
@@ -418,6 +478,11 @@
       ],
       "answer_index": 2,
       "explanation": "Nếu không chống dội và phát hiện cạnh trước khi phát sự kiện cho FSM, mỗi cạnh dội sẽ kích hoạt một lần chuyển trạng thái làm đèn bật/tắt loạn xạ.",
+      "wrong_explanations": {
+        "0": "FSM không tự hủy bỏ cung chuyển trạng thái chỉ vì nhận nhiều cạnh nhanh, nên đèn không cố định ở trạng thái tắt hẳn.",
+        "1": "CRC là kỹ thuật kiểm tra toàn vẹn khung dữ liệu truyền thông, không phải bộ lọc có sẵn trong FSM để khử dội nút nhấn.",
+        "3": "Tín hiệu dội trên nút nhấn chỉ gây đảo trạng thái FSM ngoài ý muốn chứ không làm thay đổi tốc độ baud hay chu kỳ đếm của UART."
+      },
       "verified_by_script": false
     },
     {
@@ -435,6 +500,11 @@
       ],
       "answer_index": 0,
       "explanation": "Theo quy tắc ưu tiên đã đặc tả rõ cho trường hợp đồng thời, 'Dừng khẩn' thắng 'Hết giờ' nên FSM chuyển từ Đang chạy về Chờ và tắt đèn.",
+      "wrong_explanations": {
+        "1": "Dù 'Hết giờ' là sự kiện kết thúc chu trình thông thường nhưng quy tắc đã ghi rõ 'Dừng khẩn' có độ ưu tiên cao hơn khi xảy ra đồng thời.",
+        "2": "Hai sự kiện không tự triệt tiêu nhau mà phải được phân giải theo đúng thứ tự ưu tiên đã đặc tả trước để bảo đảm an toàn.",
+        "3": "Tập trạng thái của FSM là hữu hạn và cố định theo thiết kế nên máy không thể tự sinh thêm trạng thái thứ tư khi chạy."
+      },
       "verified_by_script": false
     },
     {
@@ -452,6 +522,11 @@
       ],
       "answer_index": 2,
       "explanation": "Theo quy ước chuẩn của FSM, khi gặp sự kiện không có cung chuyển hợp lệ từ trạng thái hiện tại, máy giữ nguyên trạng thái và đầu ra hiện hành thay vì tự nhảy sai.",
+      "wrong_explanations": {
+        "0": "Không có lý do gì phải reset cưỡng bức về Chờ khi sự kiện 'Bắt đầu' dư thừa không được định nghĩa là lệnh hủy hay reset.",
+        "1": "Việc tự ý nhảy tắt sang Hoàn tất khi người dùng chỉ bấm lặp 'Bắt đầu' sẽ phá vỡ luồng xử lý và bật đèn nháy sai thời điểm.",
+        "3": "Sự kiện không có cung hợp lệ không được đảo ngược chiều chuyển sang trạng thái trước đó trừ khi thiết kế có vẽ cung riêng."
+      },
       "verified_by_script": false
     },
     {
@@ -469,6 +544,11 @@
       ],
       "answer_index": 1,
       "explanation": "UART 8N1: 48 × 10 = 480 bit → 480 / 9600 = 0,050 s = 50 ms. SPI: 48 × 8 = 384 clock → 384 / 200 000 = 0,00192 s = 1,92 ms.",
+      "wrong_explanations": {
+        "0": "Việc có dây clock riêng giúp SPI đồng bộ và chạy ở tần số cao hơn nhiều so với UART, không làm SPI chậm hơn.",
+        "2": "Hai giao thức có tốc độ truyền và số bit phụ phí khung hoàn toàn khác nhau nên thời gian truyền 48 byte không thể bằng nhau.",
+        "3": "UART 8N1 bắt buộc gửi kèm bit start và bit stop cho từng byte (10 bit/byte), nên ở 9600 bit/s không thể chỉ tốn 40 ms (tức chỉ tính 8 bit/byte)."
+      },
       "verified_by_script": true
     },
     {

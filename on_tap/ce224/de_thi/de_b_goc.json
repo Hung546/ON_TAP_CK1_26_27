@@ -42,6 +42,11 @@
       ],
       "answer_index": 3,
       "explanation": "Độ rộng mức cao đo từ cạnh lên tới cạnh xuống; chu kỳ phải đo giữa hai cạnh cùng loại.",
+      "wrong_explanations": {
+        "0": "Điện áp nguồn CPU không phản ánh độ rộng xung mức cao của tín hiệu đang đo.",
+        "1": "Khoảng giữa hai cạnh lên liên tiếp là chu kỳ, mà hai tín hiệu có cùng tần số nên chu kỳ giống nhau.",
+        "2": "Đếm số chu kỳ trong một phút chỉ cho biết tần số, không phân biệt được độ rộng mức cao."
+      },
       "verified_by_script": false
     },
     {
@@ -93,6 +98,11 @@
       ],
       "answer_index": 2,
       "explanation": "Khoảng 20 ms dài hơn khoảng xung hợp lệ nhưng vẫn nằm trong ngưỡng phát hiện lỗi đã cho; không thể xem là giá trị bình thường.",
+      "wrong_explanations": {
+        "0": "Ngưỡng 10 ms nhỏ hơn chu kỳ hợp lệ tối đa 15 ms nên sẽ gây báo lỗi giả ngay khi cảm biến bình thường.",
+        "1": "Số đo bằng 0 có thể là giá trị hợp lệ hoặc giữ nguyên giá trị cũ khi mất kết nối, không đáng tin để phát hiện rút cảm biến.",
+        "3": "Đợi đến 30 ms mới báo thì đã vượt quá yêu cầu phải phát hiện trong vòng 25 ms kể từ mẫu cuối."
+      },
       "verified_by_script": false
     },
     {
@@ -127,6 +137,11 @@
       ],
       "answer_index": 1,
       "explanation": "Truy cập các phần tử ở địa chỉ gần nhau thể hiện tính cục bộ không gian; nạp cả khối giúp tận dụng đặc tính này.",
+      "wrong_explanations": {
+        "0": "Nạp dòng cache giảm độ trễ truy cập bộ nhớ chứ không trực tiếp rút ngắn số chu kỳ thực thi phép cộng trong ALU.",
+        "2": "Truy cập phần tử đầu tiên của dòng chưa có trong cache vẫn bị trượt bắt buộc (compulsory miss).",
+        "3": "Cơ chế cache không hề làm thay đổi dung lượng phần cứng của RAM vật lý."
+      },
       "verified_by_script": false
     },
     {
@@ -195,6 +210,11 @@
       ],
       "answer_index": 1,
       "explanation": "Bên nhận gửi ACK ở xung clock thứ chín sau tám bit dữ liệu.",
+      "wrong_explanations": {
+        "0": "Tốc độ CPU được cấu hình qua bộ tạo xung nội bộ, không truyền qua bit thứ chín của khung I2C.",
+        "2": "I2C không dùng bit thứ chín để reset toàn bộ thiết bị trên bus.",
+        "3": "Mỗi byte truyền trên I2C chỉ gồm 8 bit dữ liệu; bit thứ chín dành cho phản hồi ACK/NACK từ bên nhận."
+      },
       "verified_by_script": false
     },
     {
@@ -212,6 +232,11 @@
       ],
       "answer_index": 2,
       "explanation": "Dữ liệu đi được hai chiều nhưng mỗi thời điểm chỉ truyền một chiều nên đây là half-duplex.",
+      "wrong_explanations": {
+        "0": "Đơn công chỉ cho dữ liệu đi một chiều cố định, không cho hai đầu luân phiên phát.",
+        "1": "Song công toàn phần cho phép hai đầu phát và nhận đồng thời, khác với cơ chế luân phiên trên cùng kênh.",
+        "3": "Quảng bá một chiều chỉ có một nguồn phát tới nhiều nơi nhận, không hỗ trợ trao đổi luân phiên hai chiều."
+      },
       "verified_by_script": false
     },
     {
@@ -229,6 +254,11 @@
       ],
       "answer_index": 2,
       "explanation": "Dấu phân cách không xuất hiện trong payload giúp bộ nhận tìm lại ranh giới khung sau khi mất đồng bộ.",
+      "wrong_explanations": {
+        "0": "Dung lượng Flash chỉ là nơi lưu mã và dữ liệu, không giúp đồng bộ ranh giới khung khi nghe giữa luồng.",
+        "1": "Nếu bắt đầu nghe lệch giữa luồng, cách đếm nhóm ba byte sẽ mãi gom sai biên các bản tin liên tiếp.",
+        "3": "Đèn báo chỉ hiển thị trạng thái bên ngoài cho người dùng, không giúp bộ nhận tách đúng ranh giới gói tin."
+      },
       "verified_by_script": false
     },
     {
@@ -246,6 +276,11 @@
       ],
       "answer_index": 0,
       "explanation": "Loại bản sao cache cũ để CPU đọc lại bản mới trong RAM; thao tác invalidate cần đặt ở đúng thời điểm đồng bộ.",
+      "wrong_explanations": {
+        "1": "Tắt ngắt không xóa bản sao cũ trong cache nên CPU vẫn đọc phải dữ liệu lỗi thời.",
+        "2": "Đọc lại khi cache chưa vô hiệu hóa sẽ tiếp tục trúng bản sao cũ thay vì lấy dữ liệu mới từ RAM.",
+        "3": "Ghi số 0 sẽ làm hỏng chính dữ liệu mới mà DMA vừa đưa vào bộ nhớ."
+      },
       "verified_by_script": false
     },
     {
@@ -331,6 +366,11 @@
       ],
       "answer_index": 0,
       "explanation": "Thứ tự khóa toàn cục ngăn A giữ khóa 1 chờ khóa 2 trong khi B giữ khóa 2 chờ khóa 1.",
+      "wrong_explanations": {
+        "1": "Tăng ngăn xếp chỉ tránh tràn bộ nhớ stack chứ không phá vỡ chu trình chờ khóa ngược nhau.",
+        "2": "Cùng mức ưu tiên vẫn để hai tác vụ giữ mỗi bên một khóa rồi chờ nhau vô hạn.",
+        "3": "Giữ khóa lâu hơn chỉ tăng khả năng xung đột và chờ đợi, không loại bỏ được deadlock."
+      },
       "verified_by_script": false
     },
     {
@@ -348,6 +388,11 @@
       ],
       "answer_index": 0,
       "explanation": "Ready nghĩa là đủ điều kiện chạy; scheduler vẫn có thể cấp CPU cho tác vụ ưu tiên cao hơn.",
+      "wrong_explanations": {
+        "1": "Giới hạn 30 ms chỉ là thời gian chờ tối đa (timeout); khi sự kiện đến lúc 12 ms thì tác vụ đã sẵn sàng chạy.",
+        "2": "Trong RTOS, mỗi tác vụ có ngăn xếp riêng nên không bị chặn chỉ vì dùng chung ngăn xếp.",
+        "3": "Sự kiện đến trước hạn timeout sẽ đánh thức tác vụ chứ không mặc định bị bỏ qua."
+      },
       "verified_by_script": false
     },
     {
@@ -365,6 +410,11 @@
       ],
       "answer_index": 2,
       "explanation": "Giữ tải và đầu vào như nhau để chênh lệch đo được chủ yếu phản ánh chi phí logging.",
+      "wrong_explanations": {
+        "0": "Lúc hệ thống rảnh không có cùng khối lượng công việc thực tế nên không phản ánh đúng chi phí ghi log.",
+        "1": "Thay đổi nhiều yếu tố cùng lúc khiến không thể tách riêng phần thời gian tăng thêm do việc ghi log.",
+        "3": "Loại bỏ các mẫu chậm sẽ che giấu chính độ trễ mà phép đo đang cần đánh giá."
+      },
       "verified_by_script": false
     },
     {
@@ -382,6 +432,11 @@
       ],
       "answer_index": 0,
       "explanation": "Vùng bảo vệ chung khiến thao tác đọc không xen vào giữa hai bước cập nhật dữ liệu.",
+      "wrong_explanations": {
+        "1": "Từ khóa volatile chỉ ngăn trình biên dịch tối ưu hóa lần đọc biến x, không bảo đảm tính nguyên tử cho cả cặp x và y.",
+        "2": "Đảo thứ tự chỉ khiến tác vụ đọc có thể gặp y mới nhưng x cũ chứ không loại bỏ trạng thái lệch cặp.",
+        "3": "Kéo dài khoảng cách giữa hai lần đọc càng tăng nguy cơ tác vụ ghi xen vào giữa x và y."
+      },
       "verified_by_script": false
     },
     {
@@ -450,6 +505,11 @@
       ],
       "answer_index": 2,
       "explanation": "Gateway gom dữ liệu cục bộ rồi đóng gói/chuyển tiếp qua mạng IP.",
+      "wrong_explanations": {
+        "0": "Bộ chia tần số chỉ biến đổi xung nhịp, không có khả năng đóng gói hay định tuyến bản tin lên mạng IP.",
+        "1": "Thanh ghi trạng thái chỉ lưu cờ nội bộ trong chip, không phải cầu nối giao thức sang mạng IP.",
+        "3": "Bộ so sánh điện áp chỉ tạo mức logic theo ngưỡng điện, không xử lý truyền thông nối tiếp hay giao thức IP."
+      },
       "verified_by_script": false
     },
     {
@@ -501,6 +561,11 @@
       ],
       "answer_index": 3,
       "explanation": "Cấu hình chỉ ghi một phần có thể tạo trạng thái lai. Không dùng cho tới khi kiểm tra và commit hoàn tất.",
+      "wrong_explanations": {
+        "0": "Nhiệt độ CPU không chứng minh được dữ liệu cấu hình trong bộ nhớ còn nguyên vẹn sau mất điện.",
+        "1": "Tốc độ hay số byte ghi được không ngăn được trạng thái cấu hình bị hỏng do ghi dở dang.",
+        "2": "Đèn nguồn tắt nhanh chỉ cho thấy ngắt điện vật lý, không kiểm chứng được tính toàn vẹn dữ liệu khi bật lại."
+      },
       "verified_by_script": false
     },
     {
@@ -518,6 +583,11 @@
       ],
       "answer_index": 2,
       "explanation": "Một tiêu chí kiểm thử tốt nêu tải, khoảng quan sát và ngưỡng chấp nhận; từ chung chung không thể kết luận đạt.",
+      "wrong_explanations": {
+        "0": "Cụm từ rất nhanh mang tính chủ quan, thiếu ngưỡng thời gian và điều kiện tải để kiểm chứng đạt hay không.",
+        "1": "Ít hao pin không nêu dòng tiêu thụ tối đa hay thời lượng pin cụ thể nên không thể kết luận bằng phép đo.",
+        "3": "Dễ dùng là yêu cầu định tính mơ hồ, không có chỉ số định lượng rõ ràng để xác minh trực tiếp."
+      },
       "verified_by_script": false
     }
   ],

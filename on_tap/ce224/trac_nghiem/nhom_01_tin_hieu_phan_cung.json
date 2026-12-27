@@ -27,6 +27,11 @@
       ],
       "answer_index": 0,
       "explanation": "Quy trình thiết kế từ yêu cầu sang sơ đồ khối luôn bắt đầu từ ba câu hỏi cốt lõi: cần đo tín hiệu gì ở đầu vào, bộ điều khiển phải quyết định ra sao ở khâu xử lý và thiết bị cần tác động như thế nào ở đầu ra.",
+      "wrong_explanations": {
+        "1": "Số chân chip, ngôn ngữ hay vỏ nhựa là quyết định triển khai chi tiết sau khi đã rõ kiến trúc chức năng đầu vào, xử lý và đầu ra.",
+        "2": "Kết nối máy chủ, giao diện web và đặt tên biến thuộc tầng ứng dụng mạng và phần mềm, không phải bước xác định sơ đồ khối điều khiển cốt lõi.",
+        "3": "Giá bán, bảo hành và cổng sạc là ràng buộc thương mại hoặc cơ khí, chưa trả lời được hệ thống cần đo, quyết định và tác động những gì."
+      },
       "verified_by_script": false
     },
     {
@@ -44,6 +49,11 @@
       ],
       "answer_index": 2,
       "explanation": "Tín hiệu điện áp analog biến thiên liên tục phải đưa vào ADC để lượng tử hóa thành mã số nguyên. GPIO chỉ phân biệt mức logic 0/1, còn PWM là ngõ ra và UART dùng cho bản tin số.",
+      "wrong_explanations": {
+        "0": "Chân GPIO số chỉ phân biệt hai mức logic cao hoặc thấp nên không đo được các giá trị điện áp trung gian liên tục trong dải 0,3–2,7 V.",
+        "1": "PWM là ngoại vi phát xung ở ngõ ra để điều khiển tải, không có chức năng đọc điện áp analog từ cảm biến.",
+        "3": "UART dùng để truyền nhận các bản tin dữ liệu số đã đóng khung chứ không thể trực tiếp lấy mẫu điện áp tương tự."
+      },
       "verified_by_script": false
     },
     {
@@ -61,6 +71,11 @@
       ],
       "answer_index": 1,
       "explanation": "Chân logic của MCU chỉ chịu điện áp thấp và dòng nhỏ nên không thể cấp trực tiếp tải 24 V. Cần đặt tầng driver phù hợp ở giữa và giữ tách biệt đường nguồn tải công suất khỏi chân MCU.",
+      "wrong_explanations": {
+        "0": "Nối trực tiếp nguồn 24 V vào chân MCU 3,3 V sẽ gây quá áp và phá hỏng vi điều khiển ngay lập tức.",
+        "2": "Điện trở kéo lên nối nguồn 3,3 V không thể tạo ra mức áp 24 V hay cung cấp dòng công suất lớn cho dải LED.",
+        "3": "Mã nguồn không thể thay đổi giới hạn điện áp phần cứng của chân MCU, nên chân logic vẫn chỉ xuất được tối đa khoảng 3,3 V."
+      },
       "verified_by_script": false
     },
     {
@@ -78,6 +93,11 @@
       ],
       "answer_index": 3,
       "explanation": "Flash giữ nguyên dữ liệu khi mất nguồn và phù hợp với dữ liệu ít thay đổi như mã hiệu chuẩn hoặc mã nhận dạng. SRAM, cache và thanh ghi CPU đều mất nội dung khi ngắt nguồn.",
+      "wrong_explanations": {
+        "0": "Cache là bộ nhớ tạm khả biến chỉ giữ bản sao dữ liệu khi cấp điện, sẽ mất hết hệ số hiệu chuẩn khi thay pin.",
+        "1": "Thanh ghi trong CPU chỉ phục vụ tính toán tức thời, dung lượng rất nhỏ và tự mất nội dung khi mất nguồn.",
+        "2": "SRAM là bộ nhớ khả biến dùng cho biến chạy chương trình nên toàn bộ bảng hệ số sẽ bị xóa sạch khi ngắt pin."
+      },
       "verified_by_script": false
     },
     {
@@ -95,6 +115,11 @@
       ],
       "answer_index": 2,
       "explanation": "ADC N bit có đúng 2^N mức mã nguyên, đánh số từ 0 đến 2^N - 1. Với N = 10, số mã là 2^10 = 1024 và dải mã hợp lệ là 0..1023.",
+      "wrong_explanations": {
+        "0": "ADC 10 bit tạo ra 2^10 = 1024 mã phân biệt và bắt đầu từ 0, nên bỏ sót mã 0 sẽ chỉ còn 1023 mã không đúng chuẩn.",
+        "1": "Tổng số mã đúng là 1024 nhưng hệ nhị phân không dấu luôn đánh số từ 0 đến 1023 thay vì từ 1 đến 1024.",
+        "3": "Dải 512 mã (0 đến 511) chỉ ứng với ADC 9 bit (2^9 = 512), chưa tận dụng hết độ phân giải 10 bit."
+      },
       "verified_by_script": true
     },
     {
@@ -112,6 +137,11 @@
       ],
       "answer_index": 0,
       "explanation": "Dung lượng = số mẫu × số byte mỗi mẫu = (tốc độ mẫu/giây) × (số giây) × (byte/mẫu). Đã biết thời gian 4 giờ và 2 byte/mẫu nên đại lượng còn thiếu là số mẫu mỗi giây.",
+      "wrong_explanations": {
+        "1": "Điện áp đỉnh chỉ ảnh hưởng dải đo và việc chọn Vref hoặc bảo vệ ngõ vào, không làm thay đổi số byte cần lưu cho mỗi mẫu.",
+        "2": "Kích thước cache ảnh hưởng tốc độ truy cập bộ nhớ của CPU chứ không quyết định tổng dung lượng dữ liệu thô sinh ra trong 4 giờ.",
+        "3": "Số chân GPIO còn trống không liên quan đến tốc độ sinh mẫu hay tổng dung lượng dữ liệu cần ghi."
+      },
       "verified_by_script": false
     },
     {
@@ -129,6 +159,11 @@
       ],
       "answer_index": 3,
       "explanation": "Một chu kỳ đầy đủ nằm giữa hai cạnh cùng loại liên tiếp (thường là hai cạnh lên). Độ rộng mức cao chỉ kéo dài từ lúc tín hiệu bật lên (cạnh lên) tới lúc hạ xuống (cạnh xuống) ngay kế tiếp.",
+      "wrong_explanations": {
+        "0": "Khoảng từ cạnh lên đến cạnh xuống chỉ là độ rộng mức cao chứ không đủ một chu kỳ, còn hai cạnh xuống liên tiếp lại là cả chu kỳ.",
+        "1": "Mốc reset 0 của bộ đếm là ngẫu nhiên so với pha xung nên không phản ánh chu kỳ, còn từ cạnh xuống đến cạnh lên là độ rộng mức thấp.",
+        "2": "Khoảng giữa hai cạnh khác loại chỉ đo được mức cao hoặc mức thấp tùy thứ tự, còn cộng hai mốc cạnh lên không tạo ra hiệu số thời gian."
+      },
       "verified_by_script": false
     },
     {
@@ -146,6 +181,11 @@
       ],
       "answer_index": 1,
       "explanation": "Phép trừ modulo M chỉ khôi phục đúng số nhịp khi có không quá 1 lần tràn giữa hai ảnh chụp, tức khoảng đo nhỏ hơn M nhịp. Nếu tràn nhiều vòng thì cần cộng thêm số vòng tràn đã đếm được.",
+      "wrong_explanations": {
+        "0": "Công thức modulo được sinh ra để không phải xóa bộ đếm về 0 trước mỗi lần chụp, tránh làm gián đoạn hoặc trôi thời gian đo.",
+        "2": "Khi bộ đếm quay vòng qua tràn, giá trị count2 có thể nhỏ hơn count1 nhưng phép trừ modulo M vẫn khôi phục đúng số nhịp.",
+        "3": "Mô-đun M của bộ đếm nhị phân luôn là lũy thừa của 2 (số chẵn), không yêu cầu phải là số lẻ để phép trừ modulo hoạt động đúng."
+      },
       "verified_by_script": false
     },
     {
@@ -163,6 +203,11 @@
       ],
       "answer_index": 1,
       "explanation": "Dòng cache là khe lưu trữ cố định trong bộ nhớ cache; khối bộ nhớ là mảnh dữ liệu từ bộ nhớ chính được ánh xạ và nạp vào một dòng cache tương ứng.",
+      "wrong_explanations": {
+        "0": "Dòng cache nằm trong chính bộ nhớ cache nhanh cạnh CPU, còn khối bộ nhớ nằm ở bộ nhớ chính chứ không phải thanh ghi CPU.",
+        "2": "Mỗi dòng cache và mỗi khối bộ nhớ đều chứa nhiều byte liên tiếp (thường từ vài byte đến hàng chục byte), không chỉ 1 bit hay 1 byte.",
+        "3": "Dòng cache chỉ vị trí lưu trữ cố định trong cache còn khối bộ nhớ là nhóm byte ngoài bộ nhớ chính nên hai khái niệm không thể đánh đồng."
+      },
       "verified_by_script": false
     },
     {
@@ -180,6 +225,11 @@
       ],
       "answer_index": 3,
       "explanation": "Cục bộ không gian xuất hiện khi chương trình đọc các địa chỉ gần nhau như phần tử kế tiếp trong mảng; việc nạp cả một khối bộ nhớ vào dòng cache giúp các lượt đọc lân cận trúng ngay.",
+      "wrong_explanations": {
+        "0": "Tính nguyên tử mô tả thao tác không bị chia cắt giữa chừng khi có ngắt hoặc đa luồng, không giải thích việc trúng cache liên tiếp.",
+        "1": "Chống dội là kỹ thuật lọc nhiễu cơ khí cho nút nhấn hoặc công tắc ở đầu vào số, không liên quan đến bộ nhớ cache.",
+        "2": "Cục bộ thời gian xảy ra khi truy cập lặp lại cùng một địa chỉ cố định, còn ở đây chương trình đang duyệt sang các phần tử kế cận nhau."
+      },
       "verified_by_script": false
     },
     {
@@ -197,6 +247,11 @@
       ],
       "answer_index": 0,
       "explanation": "Truy cập lặp lại cùng một địa chỉ trong khoảng thời gian ngắn là tính cục bộ thời gian. Nhờ đó dữ liệu đã được giữ lại trong cache sẽ tiếp tục cho kết quả trúng ở các vòng sau.",
+      "wrong_explanations": {
+        "1": "Cục bộ không gian mô tả việc đọc các địa chỉ nằm cạnh nhau, không phải đọc lặp đi lặp lại cùng một hằng số ở một địa chỉ duy nhất.",
+        "2": "Xung đột dòng xảy ra khi nhiều khối nhớ khác nhau ánh xạ trùng một dòng cache và liên tục đẩy nhau ra, trái ngược với việc giữ trúng một biến cố định.",
+        "3": "Tràn bộ đếm vòng là hiện tượng quay về 0 của thanh ghi timer hoặc chỉ số mảng, không phải nguyên nhân khiến cache đọc trúng hằng số."
+      },
       "verified_by_script": false
     },
     {
@@ -214,6 +269,11 @@
       ],
       "answer_index": 2,
       "explanation": "Vì độ rộng xung (120 µs) nhỏ hơn nhiều so với chu kỳ polling (2 ms), cả hai lần đọc liên tiếp đều có thể rơi vào mức thấp và bỏ lỡ xung. Giải pháp là dùng mạch chốt, input capture hoặc bộ đếm phần cứng.",
+      "wrong_explanations": {
+        "0": "Việc đọc chân quá chậm không thể khiến phần cứng GPIO tự đổi cấu hình thành ngõ ra PWM.",
+        "1": "Polling thưa chỉ làm mất hoặc bỏ lỡ xung chứ không thể tự nhân đôi số xung ghi nhận được.",
+        "3": "Chu kỳ polling của phần mềm không làm kéo dài xung vật lý từ cảm biến và không tác động đến tần số lấy mẫu ADC."
+      },
       "verified_by_script": false
     },
     {
@@ -248,6 +308,11 @@
       ],
       "answer_index": 1,
       "explanation": "Thời gian chống dội cần lớn hơn thời gian dội tối đa (6 ms) để lọc sạch nhiễu, đồng thời nhỏ hơn thời gian giữ ngắn nhất (65 ms) để không bỏ sót lần tác động ngắn. Mức 12 ms thỏa cả hai điều kiện.",
+      "wrong_explanations": {
+        "0": "Khoảng chờ 2 ms ngắn hơn thời gian dội tối đa 6 ms nên công tắc vẫn còn dao động và dễ bị ghi nhận nhiều lần giả.",
+        "2": "Khoảng chờ 80 ms dài hơn cả trạng thái giữ ổn định ngắn nhất 65 ms nên có nguy cơ bỏ sót hoàn toàn các lần tác động hợp lệ ngắn.",
+        "3": "Không chờ chống dội mà chỉ đọc nhanh mỗi 0,5 ms sẽ bắt trọn các gai dội cơ khí và tạo ra nhiều sự kiện sai."
+      },
       "verified_by_script": false
     },
     {
@@ -265,6 +330,11 @@
       ],
       "answer_index": 0,
       "explanation": "Ngưỡng im lặng phải lớn hơn khoảng cách hợp lệ lớn nhất (22 ms) để tránh báo lỗi giả, nhưng không vượt quá hạn báo lỗi (40 ms). Ngưỡng 30 ms nằm gọn trong khoảng (22; 40] ms.",
+      "wrong_explanations": {
+        "1": "Ngưỡng 18 ms nhỏ hơn khoảng cách bản tin bình thường tối đa 22 ms nên hệ thống sẽ liên tục báo lỗi đứt dây giả dù cảm biến vẫn ổn.",
+        "2": "Ngưỡng 45 ms vượt quá giới hạn yêu cầu 40 ms nên không kịp phát hiện sự cố đứt dây đúng thời hạn.",
+        "3": "Ngưỡng 80 ms chậm gấp đôi hạn 40 ms được yêu cầu, làm hệ thống phản ứng quá muộn khi mất cảm biến."
+      },
       "verified_by_script": false
     },
     {
@@ -435,6 +505,11 @@
       ],
       "answer_index": 1,
       "explanation": "Với bộ chia áp đưa tín hiệu analog vào ADC, cần kiểm tra thêm sai số điện trở chia áp, trở kháng nguồn so với ngõ vào ADC và điện áp đỉnh thực tế khi nguồn 5 V hoặc cảm biến sai lệch.",
+      "wrong_explanations": {
+        "0": "Chu kỳ làm mới màn hình và dung lượng Flash không ảnh hưởng đến độ chính xác hay an toàn điện áp tại ngõ vào ADC.",
+        "2": "Tốc độ UART và địa chỉ I2C là thông số giao tiếp số, không kiểm chứng được mạch chia áp analog hay khả năng chịu áp của chân ADC.",
+        "3": "Kích thước dòng cache và số thanh ghi ngắt thuộc kiến trúc CPU, hoàn toàn tách biệt với kiểm tra phần cứng đường chia áp."
+      },
       "verified_by_script": false
     },
     {
@@ -469,6 +544,11 @@
       ],
       "answer_index": 2,
       "explanation": "Với q = 4,096 / 4096 = 1 mV, tỷ số Vin / q = 4200. Hàm clip(..., 0, 4095) kẹp kết quả về 4095; mọi điện áp ≥ 4,096 V đều dính cùng mã trần nên không còn đo chính xác biên độ vượt dải.",
+      "wrong_explanations": {
+        "0": "Độ phân giải phần cứng của ADC 12 bit là cố định, phần mềm không thể tự mở rộng lên 13 bit hay xuất mã 4200 vượt ngoài dải 0..4095.",
+        "1": "Do có quy ước bão hòa (clip) trong đoạn 0..4095, giá trị vượt trần bị kẹp tại 4095 chứ không quay vòng theo modulo thành 104.",
+        "3": "Điện áp vượt ngưỡng tham chiếu dương không bị phần cứng đảo cực âm hay ép về mã 0."
+      },
       "verified_by_script": true
     },
     {
@@ -503,6 +583,11 @@
       ],
       "answer_index": 3,
       "explanation": "addr 12 (K0, D0) → MISS; addr 15 (K0, D0) → HIT; addr 33 (K2, D2) → MISS; addr 35 (K2, D2) → HIT; addr 13 (K0, D0) → HIT vì K2 nằm ở dòng 2 khác dòng 0. Tổng cộng 3 lần trúng.",
+      "wrong_explanations": {
+        "0": "Khối 2 ánh xạ vào dòng 2 còn khối 0 ánh xạ vào dòng 0 nên không hề xảy ra thay thế nhau tại dòng 0.",
+        "1": "Việc truy cập phần tử địa chỉ 13 ở khối 0 không làm xóa dòng cache 2 và chuỗi này có tới 3 lần trúng chứ không phải 2.",
+        "2": "Cache phân chia khối theo biên 16 byte (phần nguyên khi chia 16) chứ không yêu cầu địa chỉ phải chẵn mới có thể trúng."
+      },
       "verified_by_script": true
     },
     {
