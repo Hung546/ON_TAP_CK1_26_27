@@ -86,6 +86,7 @@ def build_index(root_dir: Path) -> None:
                     "de_luyen_02": "Đề luyện 02 (mô phỏng)",
                     "de_luyen_03": "Đề luyện 03 (mô phỏng)",
                     "de_luyen_04": "Đề luyện 04 (mô phỏng)",
+                    "00_nhap_mon_ce118": "★ 00. Nhập môn (cho người mới)",
                 }
                 name = custom_labels.get(f.stem, f.stem.replace("_", " ").title())
                 items.append(f"<li><a href='{html.escape(rel)}'>{html.escape(name)}</a> <span class='ext'>{html.escape(f.suffix)}</span></li>")

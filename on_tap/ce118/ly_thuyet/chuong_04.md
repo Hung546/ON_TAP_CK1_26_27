@@ -1,7 +1,15 @@
 # Chương 4: Thiết kế bộ xử lý (Processor Design)
 
 > **Nguồn slide:** `Chapter04_ProcessorDesign.pdf` (39 trang).  
-> **Tham chiếu chéo:** Nguyên lý Pipelining mức Datapath/Control xem [Chương 3, mục 3.3](chuong_03.md#33-chaining-multicycling-và-pipelining-p3-p3p15); mô hình Datapath 3-port RF xem [Chương 2, mục 3.5](chuong_02.md#35-datapath-và-controller--ví-dụ-ones-counter-p2-p3p11).
+> **Người mới bắt đầu?** Xem [00. Nhập môn CE118 từ con số 0](00_nhap_mon_ce118.html) | Pipelining xem [Chương 3](chuong_03.html#3-3-chaining-multicycling-va-pipelining) | Datapath 3-port RF xem [Chương 2](chuong_02.html#3-5-datapath-va-controller-vi-du-one-s-counter).
+
+---
+
+## 0. Hiểu từ con số 0 *(cho người mới)*
+
+Chương 4 gom hết kiến thức 3 chương trước để **ráp thành 1 con CPU thật**: biết đọc lệnh (`Load`, `Add`, `Branch`), biết lấy dữ liệu ở đâu (**6 chế độ định địa chỉ**), và biết chạy kiểu **dây chuyền (`Pipeline`)** cho nhanh gấp gần 4 lần!
+
+![Hiểu Pipeline 4 tầng và 6 chế độ định địa chỉ cho người mới](../hinh/beginner_c04_pipeline_addressing.png)
 
 ---
 

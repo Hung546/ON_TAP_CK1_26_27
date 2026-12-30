@@ -1,7 +1,16 @@
 # Chương 3: Đặc tả và thiết kế mức chuyển thanh ghi (Register Transfer Design)
 
 > **Nguồn slide:** `Chapter03_RegisterTransferDesign_Part1.pdf` (21 trang), `Part2.pdf` (36 trang), `Part3.pdf` (25 trang).  
-> **Tham chiếu chéo:** Mô hình FSM `⟨S, I, O, f, h⟩` xem [Chương 1, mục 3.3](chuong_01.md#33-mô-hình-fsm-moore-và-mealy-p27p34); kiến trúc Datapath/Controller cho One's-counter xem [Chương 2, mục 3.5](chuong_02.md#35-datapath-và-controller--ví-dụ-ones-counter-p2-p3p11).
+> **Người mới bắt đầu?** Xem [00. Nhập môn CE118 từ con số 0](00_nhap_mon_ce118.html) | Mô hình FSM xem [Chương 1](chuong_01.html#3-3-mo-hinh-fsm-moore-va-mealy) | Datapath/Controller xem [Chương 2](chuong_02.html#3-5-datapath-va-controller-vi-du-one-s-counter).
+
+---
+
+## 0. Hiểu từ con số 0 *(cho người mới)*
+
+- **Biểu đồ `ASM`** chỉ là **lưu đồ code** dành cho mạch phần cứng (với đúng 3 hình: chữ nhật, thoi, bo tròn).
+- **`Left-Edge` (chia sẻ thanh ghi)** chỉ là **bài toán xếp lịch mượn phòng học**: biến nào không "sống" trùng giờ nhau thì nhét chung vào 1 thanh ghi để tiết kiệm mạch!
+
+![Hiểu 3 hình của biểu đồ ASM và thuật toán Left-Edge](../hinh/beginner_c03_asm_left_edge.png)
 
 ---
 

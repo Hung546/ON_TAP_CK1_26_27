@@ -1,7 +1,21 @@
 # Chương 1: Mạch tuần tự nâng cao (Sequential Logic – Advanced)
 
 > **Nguồn slide:** `Chapter01_Sequential Logic-advanced .pdf` (66 trang, mã môn trong slide: `CE_118`).  
+> **Người mới bắt đầu?** Xem trước [00. Nhập môn CE118 từ con số 0](00_nhap_mon_ce118.html) (~5 phút) để nắm hết ký hiệu trước khi học chi tiết chương này.  
 > **Lưu ý:** Slide CE118 bắt đầu từ mạch tuần tự nâng cao (p2–p3); đại số Boole và bìa Karnaugh (K-map) là kiến thức nền và được minh họa từng bước ngay trong ví dụ rút gọn ở mục 4.
+
+---
+
+## 0. Hiểu từ con số 0 *(cho người mới chưa biết gì)*
+
+- **Mạch tuần tự khác gì mạch thường?** Mạch thường *(cổng AND/OR)* **không có trí nhớ** — đổi đầu vào là đầu ra đổi liền. Mạch tuần tự có thêm **ô nhớ `1` bit (`Latch` / `Flip-Flop`)** nên nhớ được quá khứ.
+- **Flip-Flop (`FF`)** giống máy ảnh chụp đúng 1 khoảnh khắc (`CLK` nhảy `0 → 1`); **Latch** giống cửa sổ mở suốt lúc `CLK = 1` nên dễ dính nhiễu.
+
+![Hiểu Latch, Flip-Flop, t_su và t_h bằng ví dụ đời thường](../hinh/beginner_c01_latch_vs_ff.png)
+
+- **FSM (Máy trạng thái hữu hạn)** chỉ là bảng luật cho biết *"đang ở trạng thái nào + gặp đầu vào gì → nhảy sang trạng thái nào và xuất kết quả gì"*. Vì trong slide có nhiều kiểu viết tắt (`S0 (00) / Y=0`, `Cnt=1 / Y=1`, `CD=0X`, `Q+`, `C'`), hãy nhìn bảng giải mã này trước khi đọc mục 3.3:
+
+![Cách đọc mọi kiểu viết FSM: Moore, Mealy, bảng trạng thái và ký hiệu viết tắt](../hinh/beginner_c01_fsm_notations.png)
 
 ---
 

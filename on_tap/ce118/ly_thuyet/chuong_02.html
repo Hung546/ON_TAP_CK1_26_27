@@ -301,7 +301,11 @@
   </nav>
   <main>
 <h1 id="chuong-2-cac-thanh-phan-luu-tru">Chương 2: Các thành phần lưu trữ (Storage Components)</h1>
-<blockquote><p><strong>Nguồn slide:</strong> <code>Chapter02_StorageComponents - Part1.pdf</code> (31 trang) và <code>Chapter02_StorageComponents - Part2.pdf</code> (12 trang). <strong>Tham chiếu chéo:</strong> Nguyên lý Latch/FF và quy trình tổng hợp FSM xem <a href="chuong_01.html">Chương 1</a>.</p></blockquote>
+<blockquote><p><strong>Nguồn slide:</strong> <code>Chapter02_StorageComponents - Part1.pdf</code> (31 trang) và <code>Chapter02_StorageComponents - Part2.pdf</code> (12 trang). <strong>Người mới bắt đầu?</strong> Xem <a href="00_nhap_mon_ce118.html">00. Nhập môn CE118 từ con số 0</a> | Nguyên lý Latch/FF và FSM xem <a href="chuong_01.html">Chương 1</a>.</p></blockquote>
+<hr />
+<h2 id="0-hieu-tu-con-so-0">0. Hiểu từ con số 0 <em>(cho người mới)</em></h2>
+<p>Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: <strong>Ghép nhiều Flip-Flop (mỗi cái nhớ 1 bit) lại với nhau thì tạo ra được những đồ dùng gì?</strong> Hãy nhớ bằng 4 đồ vật quen thuộc sau trước khi vào công thức:</p>
+<figure><img src="../hinh/beginner_c02_memory_stack_fifo.png" alt="Hiểu Register, RAM, Stack và FIFO bằng đồ vật đời thường" loading="lazy" /><figcaption>Hiểu Register, RAM, Stack và FIFO bằng đồ vật đời thường</figcaption></figure>
 <hr />
 <h2 id="1-muc-tieu-chuong">1. Mục tiêu chương</h2>
 <ul><li>Thiết kế và đọc bảng hoạt động của <strong>Register</strong>, <strong>Shift Register with Parallel Load (SRwPL)</strong>, <strong>Synchronous/Asynchronous/BCD/Mixed-mode Counter</strong>. (P1 p4–p19)</li><li>Tính toán <strong>trễ truyền lan cộng dồn</strong> và <strong>tần số xung nhịp tối đa <code>F_max</code></strong> trong bộ đếm bất đồng bộ (Ripple Counter). (P1 p16–p17)</li><li>Hiểu cấu trúc <strong>Register-file</strong> (1-port và 3-port: 1 write, 2 read) và tổ chức <strong>SRAM/DRAM</strong>. (P1 p20–p23)</li><li>Thực hiện <strong>mở rộng độ rộng bit</strong> và <strong>mở rộng dung lượng từ nhớ</strong> của RAM. (P1 p24–p25)</li><li>Trình bày nguyên lý <strong>Push-down Stack (LIFO)</strong> và <strong>FIFO Queue</strong> dùng thanh ghi dịch hoặc RAM. (P1 p26–p31)</li><li>Kết hợp <strong>Datapath</strong> (với 3-port Register-file, ALU, Shifter) và <strong>Controller (FSM)</strong> qua ví dụ <strong>One&#x27;s-counter</strong>. (P2 p3–p11)</li></ul>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhập môn CE118 từ con số 0 (Dành cho người mới hoàn toàn)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1 id="nhap-mon-ce118-tu-con-so-0">Nhập môn CE118 từ con số 0 <em>(Dành cho người mới hoàn toàn)</em></h1>
+<blockquote><p><strong>Nếu bạn mở slide CE118 và thấy toàn chữ lạ (<code>Latch</code>, <code>FF</code>, <code>FSM</code>, <code>Moore</code>, <code>Mealy</code>, <code>ASM</code>, <code>Left-edge</code>, <code>Pipeline</code>, <code>t_su</code>, <code>Q+</code>, <code>X</code>, <code>0/1</code>) thì đọc trang này trước (~5 phút).</strong> Mọi thứ được giải thích bằng <strong>đồ vật đời thường + hình minh họa trực quan</strong>, không giả định bạn đã biết gì trước đó!</p></blockquote>
+<hr />
+<h2 id="1-buc-tranh-toan-canh-mon-ce118-thuc-chat-day-cai-gi">1. Bức tranh toàn cảnh: Môn CE118 thực chất dạy cái gì?</h2>
+<p>Tưởng tượng bạn đang <strong>tự chế một bộ não máy tính mini từ các viên gạch điện tử (<code>0</code> và <code>1</code>)</strong>:</p>
+<table><thead><tr><th style="text-align:center">Chương</th><th style="text-align:left">Câu hỏi đời thường mà chương đó giải quyết</th><th style="text-align:center">Đọc tiếp</th></tr></thead><tbody><tr><td style="text-align:center"><strong>Chương 1</strong></td><td style="text-align:left">Làm sao để mạch <strong>&quot;nhớ&quot; được trạng thái</strong> và <strong>&quot;tự chuyển bước&quot;</strong> (như đèn giao thông, nút bấm)?</td><td style="text-align:center"><a href="chuong_01.html">Chương 1</a></td></tr><tr><td style="text-align:center"><strong>Chương 2</strong></td><td style="text-align:left">Làm sao ghép nhiều ô nhớ lại thành <strong>thanh ghi, RAM, chồng đĩa (Stack), hàng đợi (FIFO)</strong>?</td><td style="text-align:center"><a href="chuong_02.html">Chương 2</a></td></tr><tr><td style="text-align:center"><strong>Chương 3</strong></td><td style="text-align:left">Có 1 bài toán tính toán → làm sao <strong>xếp lịch chạy &amp; dùng chung phần cứng</strong> cho đỡ tốn tiền?</td><td style="text-align:center"><a href="chuong_03.html">Chương 3</a></td></tr><tr><td style="text-align:center"><strong>Chương 4</strong></td><td style="text-align:left">Ráp mọi thứ lại thành <strong>1 con CPU thật</strong> hiểu lệnh (<code>Load</code>, <code>Add</code>, <code>Branch</code>) và chạy thật nhanh!</td><td style="text-align:center"><a href="chuong_04.html">Chương 4</a></td></tr></tbody></table>
+<hr />
+<h2 id="2-hieu-latch-flip-flop-tsu-th-trong-10-giay">2. Hiểu <code>Latch</code>, <code>Flip-Flop</code>, <code>t_su</code>, <code>t_h</code> trong 10 giây <em>(Chương 1)</em></h2>
+<p>Mạch <strong>tổ hợp</strong> <em>(như cổng AND, OR)</em> không biết nhớ — đầu vào đổi là đầu ra đổi liền. Mạch <strong>tuần tự</strong> có thêm <strong>bộ nhớ (<code>1</code> bit <code>0</code> hoặc <code>1</code>)</strong> — chính là <strong>Latch</strong> và <strong>Flip-Flop</strong>!</p>
+<figure><img src="../hinh/beginner_c01_latch_vs_ff.png" alt="Hiểu Latch vs Flip-Flop và t_su, t_h bằng ví dụ chụp ảnh" loading="lazy" /><figcaption>Hiểu Latch vs Flip-Flop và t_su, t_h bằng ví dụ chụp ảnh</figcaption></figure>
+<ul><li><strong>Latch</strong> giống <strong>cửa sổ mở suốt lúc <code>CLK = 1</code></strong>: bên ngoài rung lắc nhiễu kiểu gì thì bên trong đổi theo kiểu đó → dễ lưu sai.</li><li><strong>Flip-Flop (FF)</strong> giống <strong>máy ảnh chụp đúng 1 khoảnh khắc</strong> (lúc <code>CLK</code> nhảy <code>0 → 1</code>):<ul><li><strong><code>t_su</code> (<em>setup</em>):</strong> phải <strong>đứng yên trước</strong> lúc bấm máy.</li><li><strong><code>t_h</code> (<em>hold</em>):</strong> phải <strong>giữ nguyên tư thế sau</strong> lúc bấm máy.</li><li>Nhờ đó bức ảnh (<code>bit 0/1</code>) không bao giờ bị nhòe!</li></ul></li></ul>
+<hr />
+<h2 id="3-hieu-fsm-moore-mealy-va-cach-doc-moi-kieu-viet">3. Hiểu <code>FSM</code>, <code>Moore</code>, <code>Mealy</code> và cách đọc MỌI kiểu viết <em>(Chương 1 — quan trọng nhất!)</em></h2>
+<p><strong>FSM</strong> (<em>Finite State Machine — Máy trạng thái hữu hạn</em>) đơn giản là:</p>
+<ul><li>Một hệ thống chỉ ở <strong>1 trong vài trạng thái cố định</strong> (ví dụ cái đèn chỉ có <code>TẮT</code> hoặc <code>BẬT</code>, đèn giao thông chỉ có <code>ĐỎ</code>, <code>XANH</code>, <code>VÀNG</code>).</li><li>Mỗi khi có <strong>đầu vào</strong> (bấm nút, hết giờ), nó <strong>chuyển sang trạng thái khác</strong> và <strong>bật/tắt ngõ ra</strong>.</li></ul>
+<h3 id="giai-ma-4-cach-viet-fsm-ban-se-gap-trong-slide-de-thi">Giải mã 4 cách viết FSM bạn sẽ gặp trong slide &amp; đề thi:</h3>
+<figure><img src="../hinh/beginner_c01_fsm_notations.png" alt="Cách đọc mọi kiểu viết FSM: Moore, Mealy, bảng trạng thái và ký hiệu viết tắt" loading="lazy" /><figcaption>Cách đọc mọi kiểu viết FSM: Moore, Mealy, bảng trạng thái và ký hiệu viết tắt</figcaption></figure>
+<p><em>Mẹo nhớ siêu ngắn:</em></p>
+<ul><li><strong>Thấy ngõ ra ghi TRONG vòng tròn</strong> (<code>S0 / Y=0</code>) → <strong>Moore</strong> (<em>&quot;Đứng ở phòng nào bật đèn phòng đó&quot;</em> — ổn định hơn, nhưng đổi trễ 1 nhịp <code>CLK</code>).</li><li><strong>Thấy ngõ ra ghi TRÊN mũi tên</strong> (<code>1 / 0</code>, <code>Cnt=1 / Y=1</code>) → <strong>Mealy</strong> (<em>&quot;Đứng ở phòng đó VÀ bấm gì thì ra đó&quot;</em> — nhanh hơn, ít trạng thái hơn, nhưng dễ dính nhiễu đầu vào).</li><li><strong>Nhãn dạng <code>A / B</code> trên mũi tên hoặc trong bảng trạng thái</strong> luôn đọc theo đúng thứ tự: <strong><code>[Đầu vào] / [Ngõ ra]</code></strong>!</li></ul>
+<hr />
+<h2 id="4-hieu-4-loai-bo-nho-doi-thuong">4. Hiểu 4 loại bộ nhớ đời thường <em>(Chương 2)</em></h2>
+<figure><img src="../hinh/beginner_c02_memory_stack_fifo.png" alt="Hiểu Register, RAM, Stack, FIFO bằng đồ vật đời thường" loading="lazy" /><figcaption>Hiểu Register, RAM, Stack, FIFO bằng đồ vật đời thường</figcaption></figure>
+<ul><li><strong>Register (Thanh ghi):</strong> 1 cái hộp cất đúng 1 con số.</li><li><strong>RAM:</strong> dãy tủ có đánh số phòng (<strong>địa chỉ</strong>). Muốn <strong>rộng bit hơn</strong> → ghép ngang; muốn <strong>nhiều ô hơn</strong> → ghép dọc + dùng <strong>Decoder</strong> chọn tủ.</li><li><strong>Stack (LIFO):</strong> chồng đĩa ăn cơm — cái đặt <strong>sau cùng</strong> lấy ra <strong>trước tiên</strong> (chỉ 1 con trỏ <code>Top</code>).</li><li><strong>FIFO Queue:</strong> xếp hàng mua nước — ai vào <strong>trước</strong> ra <strong>trước</strong> (2 con trỏ <code>Front</code> &amp; <code>Back</code>).</li></ul>
+<hr />
+<h2 id="5-hieu-asm-va-thuat-toan-left-edge">5. Hiểu <code>ASM</code> và thuật toán <code>Left-Edge</code> <em>(Chương 3)</em></h2>
+<figure><img src="../hinh/beginner_c03_asm_left_edge.png" alt="Hiểu biểu đồ ASM và thuật toán Left-Edge bằng ví dụ xếp lịch phòng học" loading="lazy" /><figcaption>Hiểu biểu đồ ASM và thuật toán Left-Edge bằng ví dụ xếp lịch phòng học</figcaption></figure>
+<ul><li><strong>Biểu đồ ASM</strong> thực chất là <strong>lưu đồ code</strong> dành cho phần cứng, chỉ có 3 hình: hình chữ nhật <em>(1 nhịp đồng hồ)</em>, hình thoi <em>(câu hỏi Đúng/Sai)</em>, hình bo tròn <em>(việc làm kèm ngay trên nhánh đó — kiểu Mealy)</em>.</li><li><strong>Thuật toán Left-Edge</strong> giống <strong>xếp lịch mượn phòng học</strong>: 2 biến nào <strong>không sống cùng giờ</strong> thì dùng <strong>chung 1 thanh ghi</strong>, đỡ tốn phần cứng!</li></ul>
+<hr />
+<h2 id="6-hieu-pipeline-va-6-che-do-dinh-dia-chi">6. Hiểu <code>Pipeline</code> và <code>6 chế độ định địa chỉ</code> <em>(Chương 4)</em></h2>
+<figure><img src="../hinh/beginner_c04_pipeline_addressing.png" alt="Hiểu Pipeline 4 tầng và 6 chế độ định địa chỉ" loading="lazy" /><figcaption>Hiểu Pipeline 4 tầng và 6 chế độ định địa chỉ</figcaption></figure>
+<ul><li><strong>Pipeline</strong> giống <strong>dây chuyền 4 công đoạn</strong>: lệnh 1 vừa xong bước lấy lệnh (<code>IF</code>) là lệnh 2 nhảy vào lấy lệnh ngay — nên <code>n</code> lệnh chỉ tốn <strong><code>n + 3</code> nhịp</strong> thay vì <strong><code>4n</code> nhịp</strong>!</li><li><strong>6 chế độ định địa chỉ</strong> đơn giản là <strong>6 cách chỉ chỗ cất con số</strong> (đưa thẳng số <code>5</code>, đưa số phòng, đưa số phòng có tờ giấy chỉ sang phòng khác, bước tiến/lùi từ vị trí hiện tại, hay đọc ô thứ <code>i</code> trong mảng).</li></ul>
+<hr />
+<h2 id="7-lo-trinh-hoc-nhanh-cho-nguoi-mat-goc">7. Lộ trình học nhanh cho người mất gốc</h2>
+<ol><li>Đọc kỹ trang này + phóng to 5 hình trên để thuộc <strong>ký hiệu &amp; hình ảnh</strong>.</li><li>Vào lần lượt <a href="chuong_01.html">Chương 1</a> → <a href="chuong_02.html">Chương 2</a> → <a href="chuong_03.html">Chương 3</a> → <a href="chuong_04.html">Chương 4</a> (phần bài tập khó đều đã có giải từng bước).</li><li>Làm trắc nghiệm từng chương để kiểm tra hiểu bài:<ul><li><a href="../trac_nghiem/chuong_01.html">Trắc nghiệm Chương 1 (30 câu)</a></li><li><a href="../trac_nghiem/chuong_02.html">Trắc nghiệm Chương 2 (30 câu)</a></li><li><a href="../trac_nghiem/chuong_03.html">Trắc nghiệm Chương 3 (30 câu)</a></li><li><a href="../trac_nghiem/chuong_04.html">Trắc nghiệm Chương 4 (30 câu)</a></li></ul></li></ol>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
+    })();
+  </script>
+</body>
+</html>

@@ -1,7 +1,15 @@
 # Chương 2: Các thành phần lưu trữ (Storage Components)
 
 > **Nguồn slide:** `Chapter02_StorageComponents - Part1.pdf` (31 trang) và `Chapter02_StorageComponents - Part2.pdf` (12 trang).  
-> **Tham chiếu chéo:** Nguyên lý Latch/FF và quy trình tổng hợp FSM xem [Chương 1](chuong_01.md).
+> **Người mới bắt đầu?** Xem [00. Nhập môn CE118 từ con số 0](00_nhap_mon_ce118.html) | Nguyên lý Latch/FF và FSM xem [Chương 1](chuong_01.html).
+
+---
+
+## 0. Hiểu từ con số 0 *(cho người mới)*
+
+Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: **Ghép nhiều Flip-Flop (mỗi cái nhớ 1 bit) lại với nhau thì tạo ra được những đồ dùng gì?** Hãy nhớ bằng 4 đồ vật quen thuộc sau trước khi vào công thức:
+
+![Hiểu Register, RAM, Stack và FIFO bằng đồ vật đời thường](../hinh/beginner_c02_memory_stack_fifo.png)
 
 ---
 
