@@ -47,6 +47,10 @@ Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: **Ghép nhiều Fli
   - `D_3 = S1'S0'Q_3 + S1'S0I_3 + S1S0'Q_2 + S1S0I_L`
   - 4 chế độ chuẩn: `00` Giữ (Hold), `01` Nạp song song (Load), `10` Dịch phải (Shift right), `11` Dịch trái (Shift left).
 
+![4 chế độ điều khiển S1 S0 của thanh ghi dịch đa năng SRwPL](../hinh/beginner_c02_srwpl_modes.png)
+
+*Cách đọc hình:* Vẽ theo thứ tự `[Q0][Q1][Q2][Q3]` cho khớp phương trình slide (`D_i = Q_{i-1}` là dịch sang phải →, `D_i = Q_{i+1}` là dịch sang trái ←). Nhìn mũi tên là thuộc ngay cả 4 chế độ!
+
 ---
 
 ### 3.2. Bộ đếm (Counter) và trễ Ripple Counter (P1 p9–p19)
@@ -55,6 +59,10 @@ Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: **Ghép nhiều Fli
   - Đếm lên: `0 → 1 → … → 9 (1001) → 0`.
   - Đếm xuống: `0 → 9 → 8 → … → 1 → 0`.
   - Cơ chế: nạp `0` khi đang ở `9 (1001)` và `D = 0`; nạp `9` khi đang ở `0 (0000)` và `D = 1`.
+
+![So sánh Counter Đồng bộ vs Ripple và vòng đếm BCD 0 đến 9](../hinh/beginner_c02_sync_vs_ripple_bcd.png)
+
+*Cách đọc hình:* Đồng bộ = cả 3 FF nghe **chung 1 còi `CLK`** (đổi cùng lúc). Ripple = **quân domino** (`Q` tầng trước kích `CLK` tầng sau nên trễ cộng dồn `N × t_pd`). BCD = dùng 4 FF nhưng cắt vòng tại số `9`.
 - **So sánh Đồng bộ vs Bất đồng bộ (p13):**
 
 | Tiêu chí | Đồng bộ (Synchronous) | Bất đồng bộ (Ripple / Asynchronous) |
@@ -81,6 +89,10 @@ Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: **Ghép nhiều Fli
 - **RAM (p22–p23):** điều khiển qua `CS` (Chip Select) và `RWS` (Read/Write Select: `0 = Read`, `1 = Write`).
   - **SRAM (Static RAM):** không mất dữ liệu theo thời gian (khi còn cấp nguồn).
   - **DRAM (Dynamic RAM):** phải làm tươi (*refresh*) định kỳ.
+
+![Cấu trúc Register-file 3-port và 2 chân điều khiển RAM CS, RWS](../hinh/beginner_c02_ram_and_regfile.png)
+
+*Cách đọc hình:* Bên trái là **Register-file 3-port** (vừa đọc `R0`, `R1`, vừa ghi kết quả vào `R2` trong **đúng 1 nhịp `CLK`**). Bên phải là ý nghĩa 2 chân điều khiển RAM (`CS` bật chip, `RWS = 0` Đọc / `1` Ghi) cùng khác biệt nhanh SRAM vs DRAM.
 - **Quy trình mở rộng RAM (p24–p25):**
   1. **Mở rộng độ rộng bit (`M × (k·B)` từ `M × B`):** dùng `k` chip *song song*, nối **chung** bus địa chỉ, `CS`, `RWS`; ghép các bus dữ liệu riêng biệt.
   2. **Mở rộng dung lượng từ nhớ (`(k·M) × B` từ `M × B`):** dùng `k` chip, nối **chung** bus địa chỉ thấp (`log2(M)` bit) và bus dữ liệu (tri-state); dùng `⌈log2(k)⌉` bit địa chỉ cao qua bộ giải mã **Decoder** để kích hoạt đúng 1 chip qua `CS_i`.
@@ -106,6 +118,10 @@ Chương 2 chỉ trả lời 1 câu hỏi rất dễ hiểu: **Ghép nhiều Fli
     - Theo slide p31: `Full/Empty` đều xảy ra khi `Front = Back` (thực tế cần thêm 1 cờ phân biệt đầy/rỗng).
 
 ![Nguyên lý Stack và FIFO trên RAM 1K](../hinh/c02_stack_fifo_ram.png)
+
+![Diễn hoạt từng bước con trỏ Stack Top và FIFO Front Back](../hinh/beginner_c02_stack_fifo_steps.png)
+
+*Cách đọc hình:* Nhìn từ trái qua phải qua 4 bước (`Rỗng → Push/Ghi 10 → Push/Ghi 20 → Pop/Đọc`): ở **Stack** thì `20` ra trước và `Top` lùi `2 → 1`; ở **FIFO** thì `10` ra trước và `Front` tiến `0 → 1` (còn `Back` giữ nguyên ở `2`).
 
 ---
 
