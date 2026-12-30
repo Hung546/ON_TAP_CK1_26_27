@@ -81,7 +81,8 @@ Mạch **tuần tự** có thêm **bộ nhớ (`1` bit `0` hoặc `1`)** — ch�
 ## 7. Lộ trình học nhanh cho người mất gốc
 1. Đọc kỹ trang này + phóng to 5 hình trên để thuộc **ký hiệu & hình ảnh**.
 2. Vào lần lượt [Chương 1](chuong_01.html) → [Chương 2](chuong_02.html) → [Chương 3](chuong_03.html) → [Chương 4](chuong_04.html) (phần bài tập khó đều đã có giải từng bước).
-3. Làm trắc nghiệm từng chương để kiểm tra hiểu bài:
+3. Xem **[★ 05. Bài tập tổng hợp từ A → Z (giải chi tiết từng dòng cho cả 4 chương)](05_bai_tap_tong_hop_tu_a_den_z.html)** để tự tay làm lại từ đầu đến cuối.
+4. Làm trắc nghiệm từng chương để kiểm tra hiểu bài:
    - [Trắc nghiệm Chương 1 (30 câu)](../trac_nghiem/chuong_01.html)
    - [Trắc nghiệm Chương 2 (30 câu)](../trac_nghiem/chuong_02.html)
    - [Trắc nghiệm Chương 3 (30 câu)](../trac_nghiem/chuong_03.html)

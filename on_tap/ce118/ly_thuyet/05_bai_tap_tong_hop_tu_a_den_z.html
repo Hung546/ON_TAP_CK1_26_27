@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập tổng hợp CE118 từ A → Z (Giải chi tiết từng dòng cho người mới)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1 id="bai-tap-tong-hop-ce118-tu-a-z">Bài tập tổng hợp CE118 từ A → Z <em>(Giải chi tiết từng dòng cho người mới)</em></h1>
+<blockquote><p><strong>Cách dùng trang này:</strong> Mỗi chương có <strong>đúng 1 bài tập bao quát toàn bộ kiến thức cốt lõi</strong>, giải chậm từng dòng như đang ngồi kèm trực tiếp — không nhảy bước, không bỏ qua phép biến đổi, kèm <strong>hình vẽ riêng cho đúng số liệu của bài</strong>! Đọc xong 4 bài này là bạn tự làm lại được gần hết dạng bài thi CE118.</p></blockquote>
+<hr />
+<h2 id="bai-1-tu-thiet-ke-bo-dem-vong-0-1-2-0-tu-a-z">Bài 1 <em>(Chương 1)</em> — Tự thiết kế bộ đếm vòng <code>0 → 1 → 2 → 0</code> từ A → Z</h2>
+<h3 id="de-bai">Đề bài</h3>
+<p>Một nhóm thiết kế vẽ nháp <strong>bộ đếm vòng 3 nấc</strong> <em>(đếm <code>0 → 1 → 2 → 0</code>)</em> có tín hiệu cho phép <strong><code>En</code></strong>:</p>
+<ul><li>Khi <strong><code>En = 0</code></strong>: đứng yên tại chỗ và xuất <strong><code>Y = 0</code></strong>.</li><li>Khi <strong><code>En = 1</code></strong>: tiến lên 1 nấc (<code>S0 → S1 → S2 → S0</code>), riêng lúc <strong>tràn từ <code>S2</code> về <code>S0</code></strong> thì phát xung báo <strong><code>Y = 1</code></strong> <em>(kiểu <strong>Mealy</strong> — ngõ ra nằm trên mũi tên)</em>.</li><li>Trong bản nháp ban đầu, nhóm vẽ lỡ thành <strong>4 trạng thái</strong> <code>S0, S1, S2, S3</code> như bảng dưới:</li></ul>
+<table><thead><tr><th style="text-align:center">Hiện tại</th><th style="text-align:center">Khi <code>En = 0</code> <em>(kế tiếp / <code>Y</code>)</em></th><th style="text-align:center">Khi <code>En = 1</code> <em>(kế tiếp / <code>Y</code>)</em></th></tr></thead><tbody><tr><td style="text-align:center"><code>S0</code></td><td style="text-align:center"><code>S0 / 0</code></td><td style="text-align:center"><code>S1 / 0</code></td></tr><tr><td style="text-align:center"><code>S1</code></td><td style="text-align:center"><code>S1 / 0</code></td><td style="text-align:center"><code>S2 / 0</code></td></tr><tr><td style="text-align:center"><code>S2</code></td><td style="text-align:center"><code>S2 / 0</code></td><td style="text-align:center"><code>S0 / 1</code></td></tr><tr><td style="text-align:center"><code>S3</code></td><td style="text-align:center"><code>S3 / 0</code></td><td style="text-align:center"><code>S1 / 0</code></td></tr></tbody></table>
+<p><strong>Yêu cầu:</strong></p>
+<ol><li>Dùng <strong>Implication Table</strong> kiểm tra và gộp trạng thái thừa <em>(giảm từ 4 xuống còn ít nhất mấy trạng thái?)</em>.</li><li>Cần tối thiểu <strong>mấy Flip-Flop</strong> để nhớ? Mã hóa nhị phân cho các trạng thái.</li><li>Lập đầy đủ <strong>bảng chuyển trạng thái &amp; bảng kích thích</strong> cho cả <strong><code>D-FF</code></strong> lẫn <strong><code>JK-FF</code></strong>.</li><li>Điền <strong>bìa Karnaugh (K-map)</strong> để rút ra phương trình <code>D1, D0, J1, K1, J0, K0</code> và ngõ ra <code>Y</code>.</li><li>So sánh nhanh chọn <strong><code>D-FF</code> hay <code>JK-FF</code></strong> gọn hơn, và viết điều kiện <strong>chu kỳ xung nhịp <code>T_clk</code></strong>.</li></ol>
+<h3 id="hieu-yeu-cau-de">Hiểu yêu cầu đề <em>(bằng lời đời thường)</em></h3>
+<ul><li><strong>Implication Table:</strong> là cái bảng tam giác để <strong>&quot;bắt cặp tìm anh em sinh đôi&quot;</strong> — hai trạng thái nào cho ra cùng kết quả <code>Y</code> và nhảy đi giống hệt nhau thì gộp làm 1 cho đỡ tốn mạch!</li><li><strong>Cần mấy Flip-Flop (<code>m</code>):</strong> <code>1</code> FF chỉ nhớ được <code>2</code> trạng thái (<code>0</code> hoặc <code>1</code>), <code>2</code> FF nhớ được <code>2² = 4</code> trạng thái (<code>00, 01, 10, 11</code>).</li><li><strong>Bảng kích thích:</strong> biết trạng thái <strong>đang đứng (<code>Q</code>)</strong> và trạng thái <strong>muốn nhảy tới (<code>Q+</code>)</strong> → hỏi phải cấp vào chân <code>D</code> hoặc <code>J, K</code> số mấy (<code>0</code>, <code>1</code> hay <code>X</code> = tùy ý)?</li><li><strong>Bìa K-map:</strong> xếp các số <code>0, 1, X</code> vào ô theo <strong>mã Gray</strong> (<code>00, 01, 11, 10</code>) để rút gọn biểu thức logic ngắn nhất.</li></ul>
+<figure><img src="../hinh/capstone_c01_fsm_full_flow.png" alt="Hình minh họa giải bài tổng hợp Chương 1: FSM 4 về 3, Implication Table, K-map và D/JK" loading="lazy" /><figcaption>Hình minh họa giải bài tổng hợp Chương 1: FSM 4 về 3, Implication Table, K-map và D/JK</figcaption></figure>
+<h3 id="giai-chi-tiet-tung-buoc">Giải chi tiết từng bước</h3>
+<h4 id="buoc-1-rut-gon-trang-thai-bang-implication-table">Bước 1 — Rút gọn trạng thái bằng Implication Table</h4>
+<p>Ta kẻ bảng tam giác dưới với <strong>hàng <code>S1, S2, S3</code></strong> và <strong>cột <code>S0, S1, S2</code></strong> (có tổng cộng 6 cặp cần xét):</p>
+<ul><li><strong>Vòng 1 — Kiểm tra ngõ ra <code>Y</code> ở cặp <code>(En=0, En=1)</code>:</strong><ul><li><code>S0</code> cho <code>(0, 0)</code></li><li><code>S1</code> cho <code>(0, 0)</code></li><li><code>S2</code> cho <code>(0, 1)</code> <em>(khác hẳn 3 trạng thái kia!)</em></li><li><code>S3</code> cho <code>(0, 0)</code></li><li>⇒ Gạch <strong><code>X</code></strong> ngay mọi cặp dính tới <strong><code>S2</code></strong>: <code>(S2, S0)</code>, <code>(S2, S1)</code>, <code>(S3, S2)</code>.</li></ul></li><li><strong>Vòng 2 — Với 3 cặp còn lại, nhìn cột &quot;trạng thái kế tiếp&quot;:</strong><ul><li>Cặp <strong><code>(S1, S0)</code></strong>: khi <code>En = 1</code>, <code>S1</code> nhảy sang <code>S2</code>, còn <code>S0</code> nhảy sang <code>S1</code>. Ta kiểm tra ô <strong><code>(S2, S1)</code></strong> → ô này <strong>đã bị gạch <code>X</code> ở vòng 1!</strong> ⇒ Gạch <strong><code>X</code></strong> luôn ô <strong><code>(S1, S0)</code></strong>.</li><li>Cặp <strong><code>(S3, S1)</code></strong>: khi <code>En = 1</code>, <code>S3</code> nhảy sang <code>S1</code>, còn <code>S1</code> nhảy sang <code>S2</code> → kéo theo cặp <strong><code>(S2, S1)</code></strong> (đã bị <code>X</code>!) ⇒ Gạch <strong><code>X</code></strong> luôn ô <strong><code>(S3, S1)</code></strong>.</li><li>Cặp <strong><code>(S3, S0)</code></strong>:<ul><li>Khi <code>En = 0</code>: <code>S3 → S3</code>, <code>S0 → S0</code> <em>(chính là cặp <code>(S3, S0)</code> đang xét — hợp lệ!)</em>.</li><li>Khi <code>En = 1</code>: <code>S3 → S1</code>, <code>S0 → S1</code> <em>(cùng 1 trạng thái <code>S1</code> — khớp 100%!)</em>.</li><li>⇒ <strong>GIỮ <code>(S3, S0)</code> — hai trạng thái này y hệt nhau!</strong></li></ul></li></ul></li><li><strong>Kết luận Bước 1:</strong> Gộp <code>{S0, S3}</code> thành <code>S0</code> → chỉ còn <strong><code>3</code> trạng thái</strong>: <strong><code>{S0, S1, S2}</code></strong>.</li></ul>
+<h4 id="buoc-2-chon-so-flip-flop-ma-hoa-nhi-phan">Bước 2 — Chọn số Flip-Flop &amp; mã hóa nhị phân</h4>
+<ul><li>Vì có <code>3</code> trạng thái: <code>2¹ = 2 &lt; 3 ≤ 4 = 2²</code> → cần tối thiểu <strong><code>2</code> Flip-Flop</strong> (đặt tên <strong><code>Q1</code> và <code>Q0</code></strong>).</li><li>Gán mã nhị phân <em>(tự nhiên, dễ nhớ)</em>:<ul><li><strong><code>S0 = 00</code></strong> (<code>Q1 = 0, Q0 = 0</code>)</li><li><strong><code>S1 = 01</code></strong> (<code>Q1 = 0, Q0 = 1</code>)</li><li><strong><code>S2 = 10</code></strong> (<code>Q1 = 1, Q0 = 0</code>)</li><li>Còn mã <strong><code>11</code> không bao giờ dùng</strong> → mọi kết quả ở hàng <code>11</code> đều điền <strong><code>X</code> (<em>don&#x27;t care</em> — &quot;sao cũng được&quot;)</strong> để giúp rút gọn mạch!</li></ul></li></ul>
+<h4 id="buoc-3-lap-bang-chuyen-trang-thai-bang-kich-thich">Bước 3 — Lập bảng chuyển trạng thái &amp; bảng kích thích (<code>D</code> và <code>JK</code>)</h4>
+<p>Nhắc lại quy tắc lấy <code>D</code> và <code>J, K</code> từ cặp <strong><code>Q → Q+</code></strong>:</p>
+<ul><li><strong>D-FF:</strong> <code>D = Q+</code> <em>(muốn ra số mấy thì cấp đúng số đó vào <code>D</code>!)</em>.</li><li><strong>JK-FF:</strong><ul><li><code>0 → 0</code>: <code>J = 0, K = X</code></li><li><code>0 → 1</code>: <code>J = 1, K = X</code></li><li><code>1 → 0</code>: <code>J = X, K = 1</code></li><li><code>1 → 1</code>: <code>J = X, K = 0</code></li></ul></li></ul>
+<table><thead><tr><th style="text-align:center"><code>Q1 Q0</code></th><th style="text-align:center"><code>En</code></th><th style="text-align:center">Kế tiếp <code>Q1+ Q0+</code></th><th style="text-align:center"><code>Y</code></th><th style="text-align:center"><strong><code>D1 D0</code></strong></th><th style="text-align:center"><strong><code>J1 K1</code></strong></th><th style="text-align:center"><strong><code>J0 K0</code></strong></th></tr></thead><tbody><tr><td style="text-align:center"><code>00</code> (<code>S0</code>)</td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0 0</code></td><td style="text-align:center"><code>0 X</code></td><td style="text-align:center"><code>0 X</code></td></tr><tr><td style="text-align:center"><code>00</code> (<code>S0</code>)</td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0 1</code></td><td style="text-align:center"><code>0 X</code></td><td style="text-align:center"><code>1 X</code></td></tr><tr><td style="text-align:center"><code>01</code> (<code>S1</code>)</td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>0 1</code></td><td style="text-align:center"><code>0 X</code></td><td style="text-align:center"><code>X 0</code></td></tr><tr><td style="text-align:center"><code>01</code> (<code>S1</code>)</td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>1 0</code></td><td style="text-align:center"><code>1 X</code></td><td style="text-align:center"><code>X 1</code></td></tr><tr><td style="text-align:center"><code>10</code> (<code>S2</code>)</td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>1 0</code></td><td style="text-align:center"><code>X 0</code></td><td style="text-align:center"><code>0 X</code></td></tr><tr><td style="text-align:center"><code>10</code> (<code>S2</code>)</td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><strong><code>1</code></strong></td><td style="text-align:center"><code>0 0</code></td><td style="text-align:center"><code>X 1</code></td><td style="text-align:center"><code>0 X</code></td></tr><tr><td style="text-align:center"><code>11</code> <em>(bỏ)</em></td><td style="text-align:center"><code>0</code></td><td style="text-align:center"><code>XX</code></td><td style="text-align:center"><code>X</code></td><td style="text-align:center"><code>X X</code></td><td style="text-align:center"><code>X X</code></td><td style="text-align:center"><code>X X</code></td></tr><tr><td style="text-align:center"><code>11</code> <em>(bỏ)</em></td><td style="text-align:center"><code>1</code></td><td style="text-align:center"><code>XX</code></td><td style="text-align:center"><code>X</code></td><td style="text-align:center"><code>X X</code></td><td style="text-align:center"><code>X X</code></td><td style="text-align:center"><code>X X</code></td></tr></tbody></table>
+<h4 id="buoc-4-rut-gon-bieu-thuc-bang-bia-k-map">Bước 4 — Rút gọn biểu thức bằng bìa K-map <em>(tận dụng hàng <code>11 = X X</code>!)</em></h4>
+<p>Nhớ thứ tự hàng mã Gray: <strong><code>00 → 01 → 11 → 10</code></strong> (hàng <code>10</code> nằm cạnh hàng <code>11</code>, không nằm cạnh <code>01</code>).</p>
+<ol><li><strong>Cho <code>D-FF</code>:</strong> <em>(nhìn hình Bước 4–5 ở trên để thấy đúng các ô!)</em><ul><li><strong><code>D1</code>:</strong> ô <code>1</code> nằm ở <code>(01, En=1)</code> <em>(gom chung với ô <code>X</code> ở <code>(11, En=1)</code> → ra <strong><code>Q0 En</code></strong>)</em> và <code>(10, En=0)</code> <em>(gom chung với ô <code>X</code> ở <code>(11, En=0)</code> → ra <strong><code>Q1 En&#x27;</code></strong>)</em>. ⇒ <strong><code>D1 = Q1 En&#x27; + Q0 En</code></strong></li><li><strong><code>D0</code>:</strong> ô <code>1</code> nằm ở <code>(01, En=0)</code> <em>(gom với <code>(11, En=0)</code> → <strong><code>Q0 En&#x27;</code></strong>)</em> và <code>(00, En=1)</code> <em>(đứng một mình → <strong><code>Q1&#x27; Q0&#x27; En</code></strong>)</em>. ⇒ <strong><code>D0 = Q0 En&#x27; + Q1&#x27; Q0&#x27; En</code></strong></li></ul></li><li><strong>Cho <code>JK-FF</code>:</strong> <em>(cực dễ vì cột <code>0</code> và cột <code>1</code> đầy ô <code>X</code>!)</em><ul><li><strong><code>J1</code>:</strong> có <code>0</code> ở <code>(00,0)</code>, <code>(00,1)</code>, <code>(01,0)</code> và <code>1</code> ở <code>(01,1)</code> <em>(còn lại là <code>X</code>)</em> ⇒ <strong><code>J1 = Q0 En</code></strong></li><li><strong><code>K1</code>:</strong> có <code>0</code> ở <code>(10,0)</code> và <code>1</code> ở <code>(10,1)</code> <em>(còn lại toàn <code>X</code>!)</em> ⇒ <strong><code>K1 = En</code></strong></li><li><strong><code>J0</code>:</strong> có <code>0</code> ở <code>(00,0)</code>, <code>(10,0)</code>, <code>(10,1)</code> và <code>1</code> ở <code>(00,1)</code> <em>(còn lại là <code>X</code>)</em> ⇒ <strong><code>J0 = Q1&#x27; En</code></strong></li><li><strong><code>K0</code>:</strong> có <code>0</code> ở <code>(01,0)</code> và <code>1</code> ở <code>(01,1)</code> <em>(còn lại toàn <code>X</code>!)</em> ⇒ <strong><code>K0 = En</code></strong></li></ul></li><li><strong>Ngõ ra Mealy <code>Y</code>:</strong><ul><li>Chỉ có duy nhất <code>1</code> ở <code>(10, En=1)</code> <em>(gom chung với ô <code>X</code> ở <code>(11, En=1)</code>)</em> ⇒ <strong><code>Y = Q1 En</code></strong>.</li></ul></li></ol>
+<h4 id="buoc-5-ket-luan-kiem-tra-dinh-thoi">Bước 5 — Kết luận &amp; kiểm tra định thời</h4>
+<ul><li><strong><code>D-FF</code> vs <code>JK-FF</code>:</strong> <code>D-FF</code> dễ hiểu, chỉ 1 dây/FF; nhưng <strong><code>JK-FF</code></strong> ở bài này <strong>tối ưu hơn nhiều</strong> (cả <code>K1</code> và <code>K0</code> đều nối thẳng vào <code>En</code>, gần như không tốn cổng logic!).</li><li><strong>Điều kiện chu kỳ <code>CLK</code> an toàn:</strong></li></ul>
+<p>$$T_{\text{clk}} \ge t_{\text{FF}} + t_{\text{logic}} + t_{\text{su}}$$ <em>(Trong đó <code>t_FF</code> là trễ xuất dữ liệu của FF, <code>t_logic</code> là trễ lớn nhất của cổng logic tính đầu vào FF, <code>t_su</code> là thời gian dữ liệu phải đứng yên <strong>trước</strong> cạnh lên <code>CLK</code>.)</em></p>
+<hr />
+<h2 id="bai-2-rap-ram-64k-16-bo-dem-ripple-theo-doi-stack-fifo">Bài 2 <em>(Chương 2)</em> — Ráp RAM <code>64K × 16</code>, bộ đếm Ripple &amp; theo dõi Stack/FIFO</h2>
+<h3 id="de-bai-2">Đề bài</h3>
+<p>Bạn được giao dựng một mạch ghi dữ liệu nhỏ với 3 yêu cầu sau:</p>
+<ol><li>Dùng bộ đếm <strong>bất đồng bộ (Ripple Counter) <code>4-bit</code></strong>, biết mỗi Flip-Flop có trễ truyền lan <strong><code>t_pd = 25 ns</code></strong>.</li><li>Ghép bộ nhớ <strong>RAM <code>64K × 16</code></strong> từ các chip có sẵn <strong><code>16K × 8</code></strong>.</li><li>Dùng <strong>Stack (LIFO)</strong> và <strong>FIFO Queue</strong> <em>(mỗi cái rỗng ban đầu, chỉ số bắt đầu từ <code>0</code>)</em>, lần lượt thực hiện: <strong>nạp <code>10</code> → nạp <code>20</code> → nạp <code>30</code> → lấy ra <code>1</code> lần</strong>.</li></ol>
+<p><strong>Yêu cầu:</strong></p>
+<ol><li>Tính <strong>chu kỳ xung nhịp nhỏ nhất <code>T_min</code></strong> và <strong>tần số tối đa <code>F_max</code></strong> để Ripple Counter đếm đúng. So sánh nhanh với Counter đồng bộ.</li><li>Tính <strong>số chip <code>16K × 8</code> cần dùng</strong>, <strong>số bank</strong>, <strong>tổng số đường địa chỉ</strong>, các đường địa chỉ nào <strong>nối chung</strong>, các đường nào đưa vào <strong>Decoder</strong> (và Decoder cỡ mấy?).</li><li>Cho biết <strong>giá trị lấy ra</strong> và <strong>vị trí con trỏ</strong> (<code>Top</code> của Stack, <code>Front</code> và <code>Back</code> của FIFO) sau 4 thao tác trên.</li></ol>
+<h3 id="hieu-yeu-cau-de-2">Hiểu yêu cầu đề</h3>
+<ul><li><strong>RAM <code>64K × 16</code>:</strong> có <strong><code>64K = 65 536</code> ô nhớ</strong> (chiều dài/sâu), mỗi ô chứa <strong><code>16 bit</code></strong> (chiều rộng).</li><li><strong>Chip <code>16K × 8</code>:</strong> mỗi chip chỉ có <code>16K</code> ô nhớ, mỗi ô chứa <code>8 bit</code> → vừa <strong>hẹp hơn</strong> (thiếu bit rộng) vừa <strong>ngắn hơn</strong> (thiếu số ô).</li><li><strong>Ripple Counter:</strong> FF sau phải chờ FF trước đổi xong mới tới lượt mình → trễ bị <strong>cộng dồn</strong>!</li></ul>
+<figure><img src="../hinh/capstone_c02_system_ram_counter.png" alt="Hình minh họa giải bài tổng hợp Chương 2: RAM 64Kx16, Ripple Counter 4-bit, Stack vs FIFO" loading="lazy" /><figcaption>Hình minh họa giải bài tổng hợp Chương 2: RAM 64Kx16, Ripple Counter 4-bit, Stack vs FIFO</figcaption></figure>
+<h3 id="giai-chi-tiet-tung-buoc-2">Giải chi tiết từng bước</h3>
+<h4 id="phan-1-ripple-counter-4-bit">Phần 1 — Ripple Counter <code>4-bit</code> (<code>t_pd = 25 ns</code>)</h4>
+<ol><li><strong>Tổng trễ cộng dồn</strong> (4 tầng nối tiếp <code>FF0 → FF1 → FF2 → FF3</code>):<ul><li><code>T_min = N × t_pd = 4 × 25 ns =</code> <strong><code>100 ns</code></strong>.</li></ul></li><li><strong>Tần số xung nhịp tối đa:</strong><ul><li>Đổi <code>100 ns = 100 × 10⁻⁹ s = 10⁻⁷ s</code>.</li><li><code>F_max = 1 / T_min = 1 / 10⁻⁷ = 10⁷ Hz =</code> <strong><code>10 MHz</code></strong>.</li></ul></li><li><strong>So sánh với Counter đồng bộ:</strong> Counter đồng bộ cấp chung <code>CLK</code> cho cả 4 FF nên đổi trạng thái <strong>cùng lúc</strong> (chạy nhanh hơn nhiều, nhưng tốn thêm cổng logic).</li></ol>
+<h4 id="phan-2-ghep-chip-16k-8-thanh-ram-64k-16">Phần 2 — Ghép chip <code>16K × 8</code> thành RAM <code>64K × 16</code></h4>
+<ol><li><strong>Mở rộng chiều rộng (mỗi hàng cần mấy chip song song?):</strong><ul><li><code>k_w = 16 / 8 =</code> <strong><code>2</code> chip/hàng</strong> <em>(chip A giữ 8 bit thấp <code>D[7:0]</code>, chip B giữ 8 bit cao <code>D[15:8]</code>; 2 chip này luôn bật <strong>CÙNG lúc</strong>)</em>.</li></ul></li><li><strong>Mở rộng chiều dài / dung lượng (cần mấy hàng/bank?):</strong><ul><li><code>k_d = 64K / 16K =</code> <strong><code>4</code> bank</strong> (<code>Bank 0, Bank 1, Bank 2, Bank 3</code>).</li></ul></li><li><strong>Tổng số chip cần mua:</strong><ul><li><code>N = k_w × k_d = 2 × 4 =</code> <strong><code>8</code> chip <code>16K × 8</code></strong>.</li></ul></li><li><strong>Chia đường địa chỉ (<code>A</code>):</strong><ul><li>Tổng số ô nhớ là <code>64K = 64 × 1024 = 2⁶ × 2¹⁰ = 2¹⁶</code> → tổng cần <strong><code>16</code> đường địa chỉ (<code>A[15:0]</code>)</strong>.</li><li>Mỗi chip <code>16K = 2¹⁴</code> → dùng <strong><code>14</code> bit thấp <code>A[13:0]</code> nối CHUNG</strong> cho cả 8 chip.</li><li>Còn dư <strong><code>2</code> bit cao <code>A[15:14]</code></strong> (<code>2</code> bit chọn được <code>2² = 4</code> bank) → đưa vào <strong><code>Decoder 2-to-4</code></strong> để tạo 4 dây chọn chip <code>CS0, CS1, CS2, CS3</code>.</li></ul></li></ol>
+<h4 id="phan-3-theo-doi-stack-vs-fifo-sau-10-20-30-lay-ra">Phần 3 — Theo dõi Stack (LIFO) vs FIFO sau <code>10 → 20 → 30 → lấy ra</code></h4>
+<ol><li><strong>Stack (LIFO — 1 con trỏ <code>Top</code> bắt đầu ở <code>0</code>):</strong><ul><li><code>Push 10</code>: ghi <code>RAM[0] = 10</code>, tăng <code>Top = 1</code></li><li><code>Push 20</code>: ghi <code>RAM[1] = 20</code>, tăng <code>Top = 2</code></li><li><code>Push 30</code>: ghi <code>RAM[2] = 30</code>, tăng <code>Top = 3</code></li><li><strong><code>Pop</code> (lấy ra):</strong> giảm <code>Top = 2</code>, đọc <code>RAM[2]</code> → <strong>lấy ra số <code>30</code></strong> <em>(vào SAU cùng ra TRƯỚC!)</em>.</li></ul></li><li><strong>FIFO Queue (2 con trỏ <code>Front = 0, Back = 0</code>):</strong><ul><li><code>Write 10</code>: ghi <code>RAM[0] = 10</code>, tăng <code>Back = 1</code></li><li><code>Write 20</code>: ghi <code>RAM[1] = 20</code>, tăng <code>Back = 2</code></li><li><code>Write 30</code>: ghi <code>RAM[2] = 30</code>, tăng <code>Back = 3</code></li><li><strong><code>Read</code> (lấy ra):</strong> đọc <code>RAM[0]</code> → <strong>lấy ra số <code>10</code></strong> <em>(vào TRƯỚC ra TRƯỚC!)</em>, tăng <code>Front = 1</code> (<code>Back</code> vẫn là <code>3</code>).</li></ul></li></ol>
+<p><em>(Liên hệ cuối chương 2: khi ráp CPU mini, <strong>Datapath</strong> chứa các thanh ghi/RAM/ALU/Shifter này để tính toán, còn <strong>Controller (FSM Chương 1)</strong> phát ra tín hiệu điều khiển từng nhịp cho chúng làm việc!)</em></p>
+<hr />
+<h2 id="bai-3-tu-doan-code-nho-lifetime-left-edge-lap-lich-asap-alap-rc">Bài 3 <em>(Chương 3)</em> — Từ đoạn code nhỏ → Lifetime → Left-Edge → Lập lịch ASAP/ALAP/RC</h2>
+<h3 id="de-bai-3">Đề bài</h3>
+<p>Xét đoạn tính toán gồm 6 phép toán với số liệu mẫu <strong><code>a = 6, b = 2, c = 4, d = 2</code></strong>:</p>
+<ol><li><code>t1 = a + b</code> <em>(dùng bộ cộng/trừ <code>AU</code>)</em></li><li><code>t2 = c + d</code> <em>(dùng <code>AU</code>)</em></li><li><code>t3 = t1 - t2</code> <em>(dùng <code>AU</code>)</em></li><li><code>t4 = t2 &gt;&gt; 1</code> <em>(dùng bộ dịch bit <code>Shifter</code> — chia 2 lấy nguyên)</em></li><li><code>t5 = t3 + a</code> <em>(dùng <code>AU</code>)</em></li><li><code>out = t5 + t4</code> <em>(dùng <code>AU</code>)</em></li></ol>
+<p><em>(Giả sử đầu vào <code>a, b, c, d</code> đã có sẵn từ trước nhịp <code>s1</code>; mỗi phép toán tốn <code>1</code> chu kỳ; kết quả <code>out</code> xuất ở cuối.)</em></p>
+<p><strong>Yêu cầu:</strong></p>
+<ol><li>Tính giá trị từng biến (<code>t1, t2, t3, t4, t5, out</code>).</li><li>Lập lịch <strong>ASAP</strong> (sớm nhất), <strong>ALAP</strong> (trễ nhất) và tính <strong>độ linh động <code>mobility</code></strong> của mọi phép toán.</li><li>Dựa trên lịch <strong>ASAP</strong>, xác định <strong>Lifetime</strong> của 9 biến (<code>a, b, c, d, t1, t2, t3, t4, t5</code>) rồi chạy thuật toán <strong>Left-Edge</strong> tìm số thanh ghi tối thiểu.</li><li>Lập lịch <strong>Resource-Constrained (RC)</strong> nếu bị giới hạn chỉ còn <strong><code>1</code> bộ <code>AU</code> + <code>1</code> bộ <code>Shifter</code></strong>.</li></ol>
+<h3 id="hieu-yeu-cau-de-3">Hiểu yêu cầu đề</h3>
+<ul><li><strong>ASAP (<em>As Soon As Possible</em>):</strong> có đủ nguyên liệu là làm <strong>ngay lập tức</strong> (coi như có vô hạn bếp nấu).</li><li><strong>ALAP (<em>As Late As Possible</em>):</strong> tính ngược từ giờ giao hàng về đầu — phép nào <strong>trì hoãn được</strong> mà không làm trễ tổng số nhịp?</li><li><strong><code>mobility = ALAP − ASAP</code>:</strong> khoảng thời gian được phép <strong>&quot;co giãn&quot;</strong> (<code>mobility = 0</code> là việc gấp trên <em>đường tới hạn</em>, không được phép dời!).</li><li><strong>Lifetime của biến:</strong> tính từ <strong>trạng thái ngay sau</strong> khi ghi xong (<em>write state + 1</em>) cho đến <strong>trạng thái cuối cùng</strong> có người đọc nó (<em>last read state</em>).</li></ul>
+<figure><img src="../hinh/capstone_c03_asm_left_edge_sched.png" alt="Hình minh họa giải bài tổng hợp Chương 3: Left-Edge 4 thanh ghi và lập lịch ASAP/ALAP/RC" loading="lazy" /><figcaption>Hình minh họa giải bài tổng hợp Chương 3: Left-Edge 4 thanh ghi và lập lịch ASAP/ALAP/RC</figcaption></figure>
+<h3 id="giai-chi-tiet-tung-buoc-3">Giải chi tiết từng bước</h3>
+<h4 id="buoc-1-kiem-tra-gia-tri-so">Bước 1 — Kiểm tra giá trị số</h4>
+<ul><li><code>t1 = 6 + 2 =</code> <strong><code>8</code></strong></li><li><code>t2 = 4 + 2 =</code> <strong><code>6</code></strong></li><li><code>t3 = 8 - 6 =</code> <strong><code>2</code></strong></li><li><code>t4 = 6 &gt;&gt; 1 =</code> <strong><code>3</code></strong> <em>(dịch phải 1 bit = chia 2)</em></li><li><code>t5 = 2 + 6 =</code> <strong><code>8</code></strong></li><li><code>out = 8 + 3 =</code> <strong><code>11</code></strong></li></ul>
+<h4 id="buoc-2-lap-lich-asap-alap-va-tinh-mobility">Bước 2 — Lập lịch ASAP, ALAP và tính <code>mobility</code></h4>
+<ul><li><strong>ASAP (không giới hạn tài nguyên):</strong><ul><li><strong><code>s1</code>:</strong> <code>t1 = a + b</code>, <code>t2 = c + d</code> <em>(không chờ ai)</em></li><li><strong><code>s2</code>:</strong> <code>t3 = t1 - t2</code>, <code>t4 = t2 &gt;&gt; 1</code> <em>(chờ <code>t1, t2</code> xong ở <code>s1</code>)</em></li><li><strong><code>s3</code>:</strong> <code>t5 = t3 + a</code> <em>(chờ <code>t3</code> xong ở <code>s2</code>)</em></li><li><strong><code>s4</code>:</strong> <code>out = t5 + t4</code> <em>(chờ <code>t5, t4</code> xong)</em> → <strong>Tổng: <code>4</code> chu kỳ!</strong></li></ul></li><li><strong>ALAP (giữ nguyên hạn <code>4</code> chu kỳ, tính ngược từ <code>s4</code>):</strong><ul><li><code>out</code> ở <code>s4</code> → cần <code>t5</code> và <code>t4</code> có mặt <strong>trước <code>s4</code></strong> → <strong><code>t5</code> ở <code>s3</code></strong>, còn <strong><code>t4</code> muộn nhất là <code>s3</code></strong> <em>(được phép dời từ <code>s2</code> sang <code>s3</code>!)</em></li><li><code>t5</code> cần <code>t3</code> → <code>t3</code> ở <code>s2</code> → cần <code>t1, t2</code> ở <code>s1</code>.</li></ul></li></ul>
+<table><thead><tr><th style="text-align:center">Phép toán</th><th style="text-align:center"><code>ASAP</code></th><th style="text-align:center"><code>ALAP</code></th><th style="text-align:center"><strong><code>mobility = ALAP − ASAP</code></strong></th><th style="text-align:left">Ghi chú</th></tr></thead><tbody><tr><td style="text-align:center"><code>t1 = a + b</code></td><td style="text-align:center"><code>s1</code></td><td style="text-align:center"><code>s1</code></td><td style="text-align:center"><strong><code>0</code></strong></td><td style="text-align:left">Đường tới hạn (không dời)</td></tr><tr><td style="text-align:center"><code>t2 = c + d</code></td><td style="text-align:center"><code>s1</code></td><td style="text-align:center"><code>s1</code></td><td style="text-align:center"><strong><code>0</code></strong></td><td style="text-align:left">Đường tới hạn</td></tr><tr><td style="text-align:center"><code>t3 = t1 - t2</code></td><td style="text-align:center"><code>s2</code></td><td style="text-align:center"><code>s2</code></td><td style="text-align:center"><strong><code>0</code></strong></td><td style="text-align:left">Đường tới hạn</td></tr><tr><td style="text-align:center"><strong><code>t4 = t2 &gt;&gt; 1</code></strong></td><td style="text-align:center"><strong><code>s2</code></strong></td><td style="text-align:center"><strong><code>s3</code></strong></td><td style="text-align:center"><strong><code>1</code></strong></td><td style="text-align:left"><strong>Linh động — được phép dời sang <code>s3</code>!</strong></td></tr><tr><td style="text-align:center"><code>t5 = t3 + a</code></td><td style="text-align:center"><code>s3</code></td><td style="text-align:center"><code>s3</code></td><td style="text-align:center"><strong><code>0</code></strong></td><td style="text-align:left">Đường tới hạn</td></tr><tr><td style="text-align:center"><code>out = t5 + t4</code></td><td style="text-align:center"><code>s4</code></td><td style="text-align:center"><code>s4</code></td><td style="text-align:center"><strong><code>0</code></strong></td><td style="text-align:left">Đường tới hạn</td></tr></tbody></table>
+<h4 id="buoc-3-xac-dinh-lifetime-chay-thuat-toan-left-edge">Bước 3 — Xác định Lifetime &amp; chạy thuật toán Left-Edge <em>(trên lịch ASAP)</em></h4>
+<ul><li><strong>Liệt kê Lifetime từng biến</strong> <em>(nhắc lại: biến mới ghi xong ở cuối nhịp nào thì sống từ nhịp <strong>kế tiếp</strong>!)</em>:<ul><li><code>a</code>: có sẵn từ đầu, đọc cuối cùng ở <code>s3</code> → <strong><code>s1–s3</code></strong> (dài <code>3</code>)</li><li><code>b, c, d</code>: có sẵn từ đầu, đọc ở <code>s1</code> → <strong><code>s1</code></strong> (dài <code>1</code>)</li><li><code>t1, t2</code>: ghi cuối <code>s1</code>, đọc ở <code>s2</code> → <strong><code>s2</code></strong> (dài <code>1</code>)</li><li><code>t4</code>: ghi cuối <code>s2</code>, đọc ở <code>s4</code> → <strong><code>s3–s4</code></strong> (dài <strong><code>2</code></strong>)</li><li><code>t3</code>: ghi cuối <code>s2</code>, đọc ở <code>s3</code> → <strong><code>s3</code></strong> (dài <strong><code>1</code></strong>)</li><li><code>t5</code>: ghi cuối <code>s3</code>, đọc ở <code>s4</code> → <strong><code>s4</code></strong> (dài <code>1</code>)</li></ul></li><li><strong>Sắp xếp tăng dần theo nhịp bắt đầu</strong> <em>(nếu trùng thì ưu tiên biến <strong>sống lâu hơn</strong> đứng trước!)</em>: <code>a (s1–s3)</code>, <code>b (s1)</code>, <code>c (s1)</code>, <code>d (s1)</code>, <code>t1 (s2)</code>, <code>t2 (s2)</code>, <strong><code>t4 (s3–s4)</code></strong>, <code>t3 (s3)</code>, <code>t5 (s4)</code>.</li><li><strong>Nhét từng biến vào thanh ghi (không trùng giờ là nhét chung!):</strong><ul><li><strong><code>R1</code>:</strong> <code>a (s1–s3)</code> + <code>t5 (s4)</code></li><li><strong><code>R2</code>:</strong> <code>b (s1)</code> + <code>t1 (s2)</code> + <code>t4 (s3–s4)</code> <em>(vì <code>t4</code> dài hơn nên được ưu tiên vào <code>R2</code> trước <code>t3</code>!)</em></li><li><strong><code>R3</code>:</strong> <code>c (s1)</code> + <code>t2 (s2)</code> + <code>t3 (s3)</code></li><li><strong><code>R4</code>:</strong> <code>d (s1)</code></li></ul></li><li><strong>Kết luận:</strong> Từ <strong><code>9</code> biến</strong>, ta gom gọn còn đúng <strong><code>4</code> thanh ghi</strong> <em>(bằng đúng số biến cùng sống nhiều nhất ở <code>s1</code>: <code>a, b, c, d</code>)</em>.</li></ul>
+<h4 id="buoc-4-lap-lich-rc">Bước 4 — Lập lịch RC <em>(chỉ có <code>1 AU</code> + <code>1 Shifter</code>)</em></h4>
+<ul><li><strong><code>s1</code>:</strong> <code>t1 = a + b</code> <em>(dùng <code>AU</code>; <code>t2</code> phải chờ vì hết <code>AU</code>!)</em></li><li><strong><code>s2</code>:</strong> <code>t2 = c + d</code> <em>(dùng <code>AU</code>)</em></li><li><strong><code>s3</code>:</strong> <code>t3 = t1 - t2</code> <em>(dùng <code>AU</code>)</em> <strong>VÀ</strong> <code>t4 = t2 &gt;&gt; 1</code> <em>(dùng <code>Shifter</code> — <strong>khác loại</strong> nên chạy song song luôn!)</em></li><li><strong><code>s4</code>:</strong> <code>t5 = t3 + a</code> <em>(dùng <code>AU</code>)</em></li><li><strong><code>s5</code>:</strong> <code>out = t5 + t4</code> <em>(dùng <code>AU</code>)</em></li><li><strong>Kết luận:</strong> Giảm từ <code>2 AU</code> xuống <strong><code>1 AU</code></strong> → chỉ phải đánh đổi thêm đúng <strong><code>1</code> chu kỳ</strong> (<code>4 → 5</code> chu kỳ)!</li></ul>
+<hr />
+<h2 id="bai-4-chay-code-tren-cpu-risc-4-tang-pipeline">Bài 4 <em>(Chương 4)</em> — Chạy code trên CPU RISC 4 tầng Pipeline</h2>
+<h3 id="de-bai-4">Đề bài</h3>
+<p>Xét bộ xử lý <strong>RISC 4 tầng</strong> (<code>IF → ID → EX → WB</code>) cho chương trình gồm:</p>
+<ol><li>Một đoạn gồm <strong><code>n = 12</code> lệnh hoàn toàn độc lập</strong>.</li><li>Đoạn lệnh <strong>bị phụ thuộc dữ liệu</strong>:<ul><li>Lệnh 1: <code>ADD sum, a, b</code></li><li>Lệnh 2: <code>ADD total, sum, c</code> <em>(cần dùng ngay <code>sum</code> vừa tính xong ở Lệnh 1!)</em></li></ul></li><li>Một câu hỏi nhận diện <strong>chế độ định địa chỉ</strong> cho 3 lệnh: <code>ADD R1, #5</code> | <code>LOAD R2, (100)</code> | <code>LOAD R3, (Base + R4)</code>.</li></ol>
+<p><strong>Yêu cầu:</strong></p>
+<ol><li>Tính số chu kỳ chạy <code>12</code> lệnh độc lập khi <strong>không pipeline</strong> vs <strong>có pipeline lý tưởng</strong>, và hệ số tăng tốc <strong><code>Speedup</code></strong>.</li><li>Cho biết đoạn 2 lệnh <code>ADD</code> tốn mấy chu kỳ khi <strong>không có Data-Forwarding</strong> (cần chèn mấy <code>No-op</code>?) vs khi <strong>có Data-Forwarding (<code>F1</code>)</strong>.</li><li>Gọi đúng tên <strong>3 chế độ định địa chỉ</strong> ở ý 3.</li></ol>
+<h3 id="hieu-yeu-cau-de-4">Hiểu yêu cầu đề</h3>
+<ul><li><strong>Pipeline <code>4</code> tầng:</strong> <code>IF</code> <em>(lấy lệnh)</em> → <code>ID</code> <em>(giải mã &amp; đọc thanh ghi)</em> → <code>EX</code> <em>(tính toán trong ALU)</em> → <code>WB</code> <em>(ghi kết quả lại vào thanh ghi)</em>.</li><li><strong>Phụ thuộc dữ liệu (<code>RAW</code>):</strong> Lệnh 2 muốn <strong>đọc <code>sum</code></strong> nhưng Lệnh 1 còn đang tính dở, chưa kịp ghi <code>sum</code> ở bước <code>WB</code>.</li><li><strong>Data-Forwarding (<code>F1</code>):</strong> kéo thêm <strong>1 đường dây tắt</strong> đưa kết quả <code>sum</code> từ cuối tầng <code>EX</code> của Lệnh 1 quay thẳng về đầu tầng <code>EX</code> của Lệnh 2!</li></ul>
+<figure><img src="../hinh/capstone_c04_pipeline_trace.png" alt="Hình minh họa giải bài tổng hợp Chương 4: KHÔNG vs CÓ Data-Forwarding" loading="lazy" /><figcaption>Hình minh họa giải bài tổng hợp Chương 4: KHÔNG vs CÓ Data-Forwarding</figcaption></figure>
+<h3 id="giai-chi-tiet-tung-buoc-4">Giải chi tiết từng bước</h3>
+<h4 id="phan-1-n-12-lenh-doc-lap-tren-risc-4-tang">Phần 1 — <code>n = 12</code> lệnh độc lập trên RISC <code>4</code> tầng</h4>
+<ol><li><strong>Không pipeline (chạy lần lượt từng lệnh một):</strong><ul><li><code>T_seq = 4 × n = 4 × 12 =</code> <strong><code>48</code> chu kỳ</strong>.</li></ul></li><li><strong>Có pipeline lý tưởng (<code>k = 4</code> tầng):</strong><ul><li><code>T_pipe = n + k - 1 = n + 3 = 12 + 3 =</code> <strong><code>15</code> chu kỳ</strong> <em>(lệnh đầu mất 4 nhịp, 11 lệnh sau mỗi nhịp xong thêm 1 lệnh!)</em>.</li></ul></li><li><strong>Hệ số tăng tốc (<code>Speedup</code>):</strong><ul><li><code>S = T_seq / T_pipe = 48 / 15 =</code> <strong><code>3,20×</code></strong> <em>(càng nhiều lệnh <code>n</code> thì càng tiệm cận <code>4×</code>)</em>.</li></ul></li></ol>
+<h4 id="phan-2-doan-code-phu-thuoc-sum-a-b-total-sum-c">Phần 2 — Đoạn code phụ thuộc <code>sum = a + b; total = sum + c</code></h4>
+<ol><li><strong>KHÔNG có Data-Forwarding:</strong><ul><li>Lệnh 1 (<code>ADD sum, a, b</code>): chạy <code>IF (t0) → ID (t1) → EX (t2) →</code> <strong><code>WB (t3)</code></strong>.</li><li>Lệnh 2 chỉ được phép đọc <code>sum</code> từ <strong><code>ID (t4)</code></strong> <em>(sau khi <code>WB</code> ở <code>t3</code> đã ghi xong!)</em>.</li><li>Vì vậy giữa Lệnh 1 và Lệnh 2 phải chèn <strong><code>2</code> lệnh <code>No-op</code></strong> (<code>t1</code>, <code>t2</code>) để câu giờ!</li><li>Lệnh 2 chạy: <code>IF (t3) → ID (t4) → EX (t5) → WB (t6)</code> → <strong>Tổng <code>7</code> chu kỳ (<code>t0 → t6</code>)</strong>.</li></ul></li><li><strong>CÓ Data-Forwarding (<code>F1</code>):</strong><ul><li>Cuối <strong><code>t2</code></strong> (<code>EX</code> của Lệnh 1) đã tính xong <code>sum</code> rồi! Đường dây tắt <strong><code>F1</code></strong> chuyển thẳng <code>sum</code> sang đầu <strong><code>t3</code></strong> (<code>EX</code> của Lệnh 2).</li><li><strong>Không cần chèn <code>No-op</code> nào (<code>0</code> stall)!</strong></li><li>Lệnh 2 chạy: <code>IF (t1) → ID (t2) → EX (t3) → WB (t4)</code> → <strong>Tổng chỉ <code>5</code> chu kỳ (<code>t0 → t4</code>)</strong> <em>(nhanh hơn <code>2</code> chu kỳ ngay chỉ với 2 lệnh!)</em>.</li></ul></li></ol>
+<h4 id="phan-3-goi-ten-3-che-do-dinh-dia-chi">Phần 3 — Gọi tên 3 chế độ định địa chỉ</h4>
+<ul><li><code>ADD R1, #5</code> → <strong><code>Immediate</code></strong> <em>(đưa thẳng con số <code>5</code> ngay trong lệnh)</em>.</li><li><code>LOAD R2, (100)</code> → <strong><code>Direct</code></strong> <em>(chỉ thẳng tới ô nhớ số <code>100</code> để lấy dữ liệu)</em>.</li><li><code>LOAD R3, (Base + R4)</code> → <strong><code>Indexed</code></strong> <em>(lấy địa chỉ đầu mảng <code>Base</code> cộng biến chỉ số <code>R4</code> — chuyên dùng duyệt mảng!)</em>.</li></ul>
+<p><em>(Mẹo nhớ phân biệt <code>Direct</code> vs <code>Indirect</code>: <code>Direct</code> là vào thẳng phòng <code>100</code> lấy đồ; còn <code>Indirect</code> là vào phòng <code>100</code> đọc tờ giấy ghi số phòng khác rồi mới chạy sang phòng đó lấy đồ — tốn <strong>2 lần đọc RAM</strong>!)</em></p>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
+    })();
+  </script>
+</body>
+</html>
