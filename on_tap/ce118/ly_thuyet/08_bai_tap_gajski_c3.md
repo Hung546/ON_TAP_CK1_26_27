@@ -1,6 +1,7 @@
 # Bài tập sách Gajski — Chương 3 CE118 *(Ch. 8: Register-Transfer Design)*
 
-> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 8.16 Problems (tr. 385–386)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.
+> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 8.16 Problems (tr. 385–386)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.  
+> **★ Danh sách CÔ GIAO ôn tập (Chương 8):** **`8.5, 8.8, 8.9, 8.10`** *(đã giải đầy đủ hết bên dưới!)*.
 
 ---
 
@@ -20,7 +21,7 @@
 
 ---
 
-## Bài 8.5 — Bộ đếm đổi modulo theo tín hiệu `range`
+## Bài 8.5 ★ `[ĐỀ CÔ GIAO]` — Bộ đếm đổi modulo theo tín hiệu `range`
 - **Đề bài:** Thiết kế ASM cho bộ đếm đếm **`mod 4`** (`0..3`) khi **`range = 0`**, và **`mod 7`** (`0..6`) khi **`range = 1`**.
 - **Lời giải:**
   - **State `S_count`:** kiểm tra **`range = 0 ?`**:
@@ -51,7 +52,42 @@
 
 ---
 
-## Bài 8.10 — Thuật toán **Left-Edge** gán `t1..t8` *(Figure P8.10 — rất hay thi!)*
+## Bài 8.8 ★ `[ĐỀ CÔ GIAO]` — Biểu đồ ASM cho **bộ nhân Shift-and-Add** *(rất sát đề tự luận!)*
+- **Đề bài:** Vẽ biểu đồ ASM mô tả bộ nhân **dịch và cộng (shift-and-add)**: kiểm tra bit thấp nhất (`LSB`) của số nhân **`MR`**; nếu bằng **`1`** thì cộng số bị nhân **`MD`** vào tích riêng **`PP`**; sau đó dịch phải **`(PP, MR)`** đi `1` bit.
+- **Lời giải ASM (5 bước cực rõ — giả sử nhân 2 số `n`-bit):**
+  - **`S0` (State Box — Khởi tạo):** `PP = 0`, `Count = n` *(số bit)*, nạp `MD` và `MR` → sang `S1` *(khi `Start = 1`)*.
+  - **`S1` (Kiểm tra bit thấp nhất):**
+    - Decision Box **`MR[0] = 1 ?`**:
+      - *Nhánh `1` (Đúng):* Conditional Output Box / State: **`PP = PP + MD`** *(nhớ giữ bit carry `C`!)*.
+      - *Nhánh `0` (Sai):* giữ nguyên `PP`.
+    - Sang `S2`.
+  - **`S2` (Dịch phải & giảm đếm):**
+    - Dịch phải ghép cặp `(C, PP, MR) >> 1` *(bit `PP[0]` rơi sang `MR[n-1]`, bit `C` rơi vào `PP[n-1]`)*.
+    - `Count = Count - 1`.
+    - Decision Box **`Count = 0 ?`**:
+      - *Nhánh `0` (chưa đủ `n` vòng):* quay lại **`S1`**.
+      - *Nhánh `1` (đủ `n` vòng):* bật **`Done = 1`** → quay về **`S0`** *(kết quả `2n`-bit nằm ở `(PP, MR)`)*.
+- *Kiểm tra nhanh bằng số nhỏ:* `MD = 5 (0101)`, `MR = 3 (0011)`, `n = 4` → 4 vòng ra đúng `(PP, MR) = 0000 1111 = 15`!
+
+---
+
+## Bài 8.9 ★ `[ĐỀ CÔ GIAO]` — Thiết kế các khối thư viện chuyên biệt *(Library components)*
+- **Đề bài:** Thiết kế các khối thực hiện đúng 4 chức năng sau:
+  - **(a)** Trị tuyệt đối + dịch phải `3` bit (`|x| >> 3`)
+  - **(b)** Trị tuyệt đối + dịch phải `1` hoặc `3` bit (`|x| >> 1` hoặc `|x| >> 3`)
+  - **(c)** Cộng + dịch phải `3` bit (`(a + b) >> 3`)
+  - **(d)** Cộng + dịch phải `1` hoặc `3` bit (`(a + b) >> 1` hoặc `(a + b) >> 3`)
+- **Lời giải cực gọn (tư duy phần cứng thực tế — dịch phải cố định = chỉ NỐI DÂY, tốn `0` cổng!):**
+  - **Khối trị tuyệt đối `ABS(x)`:** kiểm tra bit dấu `x[n-1]`; nếu `x[n-1] = 0` → giữ nguyên `x`; nếu `x[n-1] = 1` → lấy bù 2 (`x' + 1`, dùng `1` bộ bù + `1` bộ `MUX 2-to-1`).
+  - **Khối dịch phải cố định `>> k`:** **KHÔNG cần thanh ghi dịch!** Chỉ nối dây lùi đi `k` vị trí (bit `i` mới lấy từ bit `i + k` cũ; `k` bit trái chèn `0` nếu không dấu hoặc nhân bản bit dấu nếu có dấu).
+  - **(a) `|x| >> 3`:** nối thẳng `ABS` → nối dây dịch phải `3` bit.
+  - **(b) `|x| >> 1` hoặc `>> 3`:** `ABS` → đưa vào **`1` bộ `MUX 2-to-1`** chọn giữa đầu dây `>> 1` (`Sel = 0`) và đầu dây `>> 3` (`Sel = 1`).
+  - **(c) `(a + b) >> 3`:** `Adder (a + b)` → nối dây dịch phải `3` bit.
+  - **(d) `(a + b) >> 1` hoặc `>> 3`:** `Adder (a + b)` → **`1` bộ `MUX 2-to-1`** chọn giữa đầu dây `>> 1` (`Sel = 0`) và đầu dây `>> 3` (`Sel = 1`).
+
+---
+
+## Bài 8.10 ★ `[ĐỀ CÔ GIAO]` — Thuật toán **Left-Edge** gán `t1..t8` *(Figure P8.10 — rất hay thi!)*
 - **Đề bài:** Dùng **Left-Edge algorithm** để gán 8 biến `t1..t8` vào số thanh ghi ít nhất dựa trên bảng lifetime ở **Hình P8.10**.
 
 ![Hình P8.10 từ sách Gajski](../hinh/gajski_p8_10.png)

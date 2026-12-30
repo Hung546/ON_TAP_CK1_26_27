@@ -1,10 +1,11 @@
 # Bài tập sách Gajski — Chương 4 CE118 *(Ch. 9: Processor Design)*
 
-> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 9.12 Problems (tr. 432–433)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.
+> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 9.12 Problems (tr. 432–433)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.  
+> **★ Danh sách CÔ GIAO ôn tập (Chương 9):** **`9.1, 9.2`** *(đã giải đủ cả 2 ngay bên dưới!)*.
 
 ---
 
-## Bài 9.1 — Tính `y = x² + 2x + 3` theo 3 kiểu lệnh *(KHÔNG có Register-file)*
+## Bài 9.1 ★ `[ĐỀ CÔ GIAO]` — Tính `y = x² + 2x + 3` theo 3 kiểu lệnh *(KHÔNG có Register-file)*
 - **Đề bài:** Viết chuỗi lệnh tính **`y = x² + 2x + 3`** (tức `x*x + 2*x + 3`) dùng **(a) 3-address**, **(b) 2-address**, **(c) 1-address (Accumulator `ACC`)**. Đếm số lệnh và số lần truy cập dữ liệu bộ nhớ *(biến `x`, hằng, biến tạm `T1, T2`, `y`)*.
 
 ### (a) Lệnh **3-address** *(không có thanh ghi tạm → dùng `T1, T2` trong RAM)*
@@ -43,7 +44,7 @@
 
 ---
 
-## Bài 9.2 — Làm lại Bài `9.1` khi **CÓ Register-file** *(tối thiểu truy cập RAM!)*
+## Bài 9.2 ★ `[ĐỀ CÔ GIAO]` — Làm lại Bài `9.1` khi **CÓ Register-file** *(tối thiểu truy cập RAM!)*
 - **Mẹo:** Đọc `x` **đúng 1 lần** vào thanh ghi `R1`, tính hết trong thanh ghi, rồi ghi `y` ra RAM **đúng 1 lần**! ⇒ Chỉ **`2` lần truy cập dữ liệu RAM** cho cả kiểu 2-addr và 3-addr!
 
 ### (b) **2-address** *(với `R1, R2`)*

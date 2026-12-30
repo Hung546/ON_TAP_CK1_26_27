@@ -1,7 +1,8 @@
 # Bài tập sách Gajski — Chương 1 CE118 *(Ch. 6: Sequential Logic)*
 
 > **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 6.16 Problems (tr. 263–265)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.  
-> **Mức độ chi tiết:** Dịch & tóm tắt đề tiếng Việt dễ hiểu + giải từng bước rõ ràng (mọi bảng trạng thái & phương trình logic đều đã được kiểm chứng bằng Python).
+> **Mức độ chi tiết:** Dịch & tóm tắt đề tiếng Việt dễ hiểu + giải từng bước rõ ràng (mọi bảng trạng thái & phương trình logic đều đã được kiểm chứng bằng Python).  
+> **★ Danh sách CÔ GIAO ôn tập (Chương 6):** **`6.2, 6.9, 6.11, 6.13, 6.19`** *(đều đã có đủ lời giải chi tiết + hình gốc bên dưới!)*.
 
 ---
 
@@ -15,6 +16,26 @@
   - **(a)** `f = 1 / (20 × 10⁻⁹) =` **`50 MHz`** | `Duty = 5 / 20 =` **`25%`**.
   - **(b)** `f = 1 / (100 × 10⁻⁹) =` **`10 MHz`** | `Duty = 10 / 100 =` **`10%`**.
   - **(c)** **Không hợp lệ (lỗi đánh máy trong sách gốc)!** Vì độ rộng xung mức cao **`t_w = 100 ns` KHÔNG THỂ lớn hơn chu kỳ `T = 1 ns`** *(duty cycle phải luôn nằm trong `[0%, 100%]`)*. *(Nếu sách đảo thứ tự `t_w = 1 ns, T = 100 ns` thì `f = 10 MHz`, `Duty = 1%`.)*
+
+---
+
+## Bài 6.2 ★ `[ĐỀ CÔ GIAO]` — Vẽ dạng sóng `Q` cho SR-Latch `(a) NOR` và `(b) NAND`
+- **Đề bài:** Cho dạng sóng đầu vào **`S, R`** từ `t0` đến `t13` ở **Hình P6.2**. Hãy vẽ dạng sóng ngõ ra **`Q`** cho: **(a) SR-Latch dùng cổng NOR** *(tích cực mức cao)* và **(b) SR-Latch dùng cổng NAND** *(tích cực mức thấp)*.
+
+![Hình P6.2 từ sách Gajski](../hinh/gajski_p6_02.png)
+
+- **Luật nhớ trong 5 giây:**
+  - **(a) NOR (tích cực cao):** `SR = 10` → **`Set (Q = 1)`** | `01` → **`Reset (Q = 0)`** | `00` → **`Giữ nguyên`** | `11` → **`CẤM (Q = Q' = 0)`**.
+  - **(b) NAND (tích cực thấp — đảo ngược với NOR!):** `SR = 01` → **`Set (Q = 1)`** | `10` → **`Reset (Q = 0)`** | `11` → **`Giữ nguyên`** | `00` → **`CẤM (Q = Q' = 1)`**.
+
+![Lời giải dạng sóng SR-Latch NOR và NAND cho Hình P6.2](../hinh/gajski_p6_02_solution.png)
+
+- **Giải thích các khoảng dễ sai nhất:**
+  - **Trước `t0` (`SR = 00`):** NOR đang giữ `0`; NAND rơi vào vùng cấm `00` nên ép **`Q_NAND = 1`**.
+  - **`t1 → t2` và `t3 → t4` (`SR = 11`):** NOR rơi vào vùng cấm `11` → **`Q_NOR = 0`**; NAND đang ở chế độ **Giữ** nên giữ nguyên **`0`**!
+  - **`t5 → t6` (`SR = 00`):** NOR **Giữ `0`**; NAND vào vùng cấm `00` → **`Q_NAND = 1`**.
+  - **`t9 → t10` (`SR = 00`):** NOR **Giữ `1`** (vì trước đó vừa Set ở `t8–t9`); NAND vào vùng cấm `00` → **`Q_NAND = 1`**.
+  - **`t11 → t12` (`SR = 11`):** NOR vào vùng cấm `11` → **`Q_NOR = 0`**; NAND **Giữ `1`**!
 
 ---
 
@@ -34,7 +55,33 @@
 
 ---
 
-## Bài 6.11 — Phân tích mạch tuần tự đầy đủ *(Figure P6.11)*
+## Bài 6.9 ★ `[ĐỀ CÔ GIAO]` — Phân tích bộ đếm Johnson 4-bit *(Figure P6.9)*
+- **Đề bài:** Tìm **(a) bảng trạng thái** và **(b) giản đồ trạng thái** cho mạch tuần tự ở **Hình P6.9**.
+
+![Hình P6.9 từ sách Gajski](../hinh/gajski_p6_09.png)
+
+- **Cách đọc mạch:** 4 D-FF mắc nối tiếp dịch sang phải, nhưng **chân `D` đầu tiên (`Q3`) lấy ngược từ `Q0'`**, và có chân `Reset` tích cực mức thấp (`0` → `0000`).
+  - Phương trình trạng thái kế tiếp: **`Q3+ = Q0'`** | **`Q2+ = Q3`** | **`Q1+ = Q2`** | **`Q0+ = Q1`**.
+- **(a) Bảng trạng thái *(vòng chính bắt đầu sau khi `Reset` về `0000`)*:**
+
+| Hiện tại `Q3 Q2 Q1 Q0` | Kế tiếp `Q3+ Q2+ Q1+ Q0+` |
+| :---: | :---: |
+| `0000` | `1000` |
+| `1000` | `1100` |
+| `1100` | `1110` |
+| `1110` | `1111` |
+| `1111` | `0111` |
+| `0111` | `0011` |
+| `0011` | `0001` |
+| `0001` | `0000` |
+
+- **(b) Giản đồ trạng thái & chức năng:**
+  - Chu trình khép kín **8 trạng thái**: **`0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000`**.
+  - Đây là **Bộ đếm Johnson (twisted-ring counter) `4-bit` — modulo `8`** *(8 trạng thái chính, không giống bộ đếm nhị phân 16 trạng thái)*.
+
+---
+
+## Bài 6.11 ★ `[ĐỀ CÔ GIAO]` — Phân tích mạch tuần tự đầy đủ *(Figure P6.11)*
 - **Đề bài:** Với mạch ở **Hình P6.11** bên dưới, hãy tìm: **(a)** phương trình kích thích, **(b)** phương trình trạng thái kế tiếp, **(c)** bảng trạng thái/ngõ ra, và **(d)** mô tả giản đồ trạng thái.
 
 ![Hình P6.11 từ sách Gajski](../hinh/gajski_p6_11.png)
@@ -92,7 +139,7 @@
 
 ---
 
-## Bài 6.13 — Rút gọn trạng thái FSM `6 → 3` bằng CẢ 2 cách *(Figure P6.13)*
+## Bài 6.13 ★ `[ĐỀ CÔ GIAO]` — Rút gọn trạng thái FSM `6 → 3` bằng CẢ 2 cách *(Figure P6.13)*
 - **Đề bài:** Rút gọn FSM ở **Hình P6.13** bằng **(a) Phân hoạch trạng thái (State partitioning)** và **(b) Implication Table**.
 
 ![Hình P6.13 từ sách Gajski](../hinh/gajski_p6_13.png)
@@ -171,3 +218,22 @@
   - **(a) D-FF:** **`D = Q ⊕ X`**, `Y = Q`.
   - **(b) JK-FF:** **`J = X, K = X`** *(đúng chế độ giữ khi `00`, đảo khi `11`!)*, `Y = Q`.
   - **(c) T-FF *(đẹp nhất!)*:** **`T = X`**, `Y = Q`.
+
+---
+
+## Bài 6.19 ★ `[ĐỀ CÔ GIAO]` — Thiết kế mạch nhận diện chuỗi có **ít nhất 3 bit `1`**
+- **Đề bài:** Thiết kế mạch có ngõ vào **`X`**, ngõ ra **`Y`**, và tín hiệu **`Reset`** bất đồng bộ. Mạch bật **`Y = 1`** nếu tín hiệu `X` đã bằng **`1` ít nhất 3 chu kỳ clock** *(không nhất thiết liên tiếp!)* kể từ khi nhả `Reset`.
+  - **(a)** Vẽ/mô tả giản đồ trạng thái. **(b)** Rút gọn số trạng thái. **(c)** Mã hóa trạng thái giảm logic tổ hợp. **(d)** Viết phương trình & mô tả sơ đồ mạch bằng **`D-FF`**.
+- **(a) Giản đồ trạng thái (Moore — 4 trạng thái đếm số lượng bit `1` đã gặp):**
+  - `s0` *(`0` bit `1`, `Y = 0`)*: `X = 0 → s0` | `X = 1 → s1`
+  - `s1` *(`1` bit `1`, `Y = 0`)*: `X = 0 → s1` | `X = 1 → s2`
+  - `s2` *(`2` bit `1`, `Y = 0`)*: `X = 0 → s2` | `X = 1 → s3`
+  - `s3` *(`≥ 3` bit `1`, **`Y = 1`**)*: `X = 0 → s3` | `X = 1 → s3` *(kẹt luôn ở `s3` đến khi bấm `Reset`!)*
+- **(b) Rút gọn trạng thái:** Cả 4 trạng thái **đã tối thiểu** (`s3` khác output `Y=1`; `s0, s1, s2` cần số lượng bit `1` khác nhau để tới `s3` → không gộp được cặp nào!).
+- **(c) Mã hóa trạng thái (chọn mã Gray để giảm logic):**
+  - **`s0 = 00`** | **`s1 = 01`** | **`s2 = 11`** | **`s3 = 10`** *(lợi thế: `Y = Q1 Q0'` chỉ 1 cổng AND!)*.
+- **(d) Phương trình `D-FF` *(đã kiểm chứng khớp cả 8/8 dòng bằng Python!)*:**
+  - **`D1 = Q1 Q0' + Q1 X' + Q0 X`**
+  - **`D0 = Q1' Q0 + Q1' X + Q0 X'`**
+  - **`Y  = Q1 Q0'`**
+  - *Sơ đồ mạch:* gồm **`2` D-FF (`Q1, Q0`)** có chung `CLK` và nối `Reset` vào chân bất đồng bộ (`Clear`) của cả hai; phía trước ghép các cổng AND/OR/NOT tính `D1, D0` và 1 cổng AND tính `Y = Q1 Q0'`.

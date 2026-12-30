@@ -301,9 +301,9 @@
   </nav>
   <main>
 <h1 id="bai-tap-sach-gajski-chuong-4-ce118">Bài tập sách Gajski — Chương 4 CE118 <em>(Ch. 9: Processor Design)</em></h1>
-<blockquote><p><strong>Nguồn:</strong> <em>Principles of Digital Design</em> — Daniel Gajski, <strong>Section 9.12 Problems (tr. 432–433)</strong> <em>(file PDF gốc đã được đưa vào <code>.gitignore</code>, không push lên GitHub)</em>.</p></blockquote>
+<blockquote><p><strong>Nguồn:</strong> <em>Principles of Digital Design</em> — Daniel Gajski, <strong>Section 9.12 Problems (tr. 432–433)</strong> <em>(file PDF gốc đã được đưa vào <code>.gitignore</code>, không push lên GitHub)</em>. <strong>★ Danh sách CÔ GIAO ôn tập (Chương 9):</strong> <strong><code>9.1, 9.2</code></strong> <em>(đã giải đủ cả 2 ngay bên dưới!)</em>.</p></blockquote>
 <hr />
-<h2 id="bai-9-1-tinh-y-x2-2x-3-theo-3-kieu-lenh">Bài 9.1 — Tính <code>y = x² + 2x + 3</code> theo 3 kiểu lệnh <em>(KHÔNG có Register-file)</em></h2>
+<h2 id="bai-9-1-de-co-giao-tinh-y-x2-2x-3-theo-3-kieu-lenh">Bài 9.1 ★ <code>[ĐỀ CÔ GIAO]</code> — Tính <code>y = x² + 2x + 3</code> theo 3 kiểu lệnh <em>(KHÔNG có Register-file)</em></h2>
 <ul><li><strong>Đề bài:</strong> Viết chuỗi lệnh tính <strong><code>y = x² + 2x + 3</code></strong> (tức <code>x*x + 2*x + 3</code>) dùng <strong>(a) 3-address</strong>, <strong>(b) 2-address</strong>, <strong>(c) 1-address (Accumulator <code>ACC</code>)</strong>. Đếm số lệnh và số lần truy cập dữ liệu bộ nhớ <em>(biến <code>x</code>, hằng, biến tạm <code>T1, T2</code>, <code>y</code>)</em>.</li></ul>
 <h3 id="lenh-3-address">(a) Lệnh <strong>3-address</strong> <em>(không có thanh ghi tạm → dùng <code>T1, T2</code> trong RAM)</em></h3>
 <pre><code class="language-text">1. MUL  T1, x, x      ; T1 = x²     (đọc x, x; ghi T1 -&gt; 3 lần RAM)
@@ -331,7 +331,7 @@
 8. STORE y            ; y = ACC      (1)</code></pre>
 <p>→ <strong><code>8</code> lệnh</strong>, <strong><code>6</code> lần truy cập dữ liệu RAM</strong> <em>(8 nếu hằng <code>2, 3</code> nằm trong RAM)</em>.</p>
 <hr />
-<h2 id="bai-9-2-lam-lai-bai-9-1-khi-co-register-file">Bài 9.2 — Làm lại Bài <code>9.1</code> khi <strong>CÓ Register-file</strong> <em>(tối thiểu truy cập RAM!)</em></h2>
+<h2 id="bai-9-2-de-co-giao-lam-lai-bai-9-1-khi-co-register-file">Bài 9.2 ★ <code>[ĐỀ CÔ GIAO]</code> — Làm lại Bài <code>9.1</code> khi <strong>CÓ Register-file</strong> <em>(tối thiểu truy cập RAM!)</em></h2>
 <ul><li><strong>Mẹo:</strong> Đọc <code>x</code> <strong>đúng 1 lần</strong> vào thanh ghi <code>R1</code>, tính hết trong thanh ghi, rồi ghi <code>y</code> ra RAM <strong>đúng 1 lần</strong>! ⇒ Chỉ <strong><code>2</code> lần truy cập dữ liệu RAM</strong> cho cả kiểu 2-addr và 3-addr!</li></ul>
 <h3 id="2-address">(b) <strong>2-address</strong> <em>(với <code>R1, R2</code>)</em></h3>
 <pre><code class="language-text">1. LOAD R1, x         ; đọc x (1 lần RAM)

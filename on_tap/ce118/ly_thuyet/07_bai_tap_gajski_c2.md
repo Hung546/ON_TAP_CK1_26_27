@@ -1,6 +1,7 @@
 # Bài tập sách Gajski — Chương 2 CE118 *(Ch. 7: Storage Components)*
 
-> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 7.15 Problems (tr. 316–317)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.
+> **Nguồn:** *Principles of Digital Design* — Daniel Gajski, **Section 7.15 Problems (tr. 316–317)** *(file PDF gốc đã được đưa vào `.gitignore`, không push lên GitHub)*.  
+> **★ Danh sách CÔ GIAO ôn tập (Chương 7):** **`7.2, 7.5, 7.8, 7.14, 7.15, 7.16, 7.19`** *(đã giải đầy đủ hết bên dưới!)*.
 
 ---
 
@@ -20,6 +21,18 @@
 
 ---
 
+## Bài 7.2 ★ `[ĐỀ CÔ GIAO]` — Thanh ghi có **2 tín hiệu `Load`** từ 2 nguồn dữ liệu
+- **Đề bài:** Thiết kế thanh ghi có **2 tín hiệu nạp (`L1`, `L2`)** cho phép nạp dữ liệu từ **2 nguồn khác nhau (`A` và `B`)**.
+- **Giải (dùng `MUX 3-to-1` trước mỗi `D-FF` — 100% mạch chuẩn!):**
+  - Với mỗi bit `i`, chân `D_i` chọn 1 trong 3 giá trị:
+    - **`L1 = 0, L2 = 0`:** giữ nguyên **`Q_i`**
+    - **`L1 = 1, L2 = 0`:** nạp từ nguồn **`A_i`**
+    - **`L1 = 0, L2 = 1`:** nạp từ nguồn **`B_i`**
+    - *(Quy ước ưu tiên nếu `L1 = L2 = 1`: chọn `A_i` hoặc cấm cả hai cùng lên `1`.)*
+  - Phương trình đầu vào *(khi ưu tiên `L1`)*: **`D_i = L1' L2' Q_i + L1 A_i + L1' L2 B_i`**.
+
+---
+
 ## Bài 7.3 — Khác nhau giữa `Reset` thanh ghi và `Load` toàn bit `0`
 - **Đề bài:** Giải thích sự khác biệt giữa việc **Reset** thanh ghi và việc **nạp toàn bộ số `0`** (`Load 0000...`).
 - **Trả lời ngắn gọn, dễ nhớ:**
@@ -28,7 +41,7 @@
 
 ---
 
-## Bài 7.5 — Ghép thanh ghi dịch 4-bit thành thanh ghi **xoay trái / xoay phải (Rotate)**
+## Bài 7.5 ★ `[ĐỀ CÔ GIAO]` — Ghép thanh ghi dịch 4-bit thành thanh ghi **xoay trái / xoay phải (Rotate)**
 - **Đề bài:** Dùng một thanh ghi dịch 4-bit (`SRwPL`), nối dây sao cho nó **xoay trái hoặc xoay phải 1 bit**.
 - **Giải:** Chỉ cần **nối vòng bit bị rơi ra quay ngược lại đầu vào phía đối diện**!
   - **Xoay phải (`Q0 → Q1 → Q2 → Q3 → Q0`):** nối **`I_R = Q3`** *(bit rời khỏi đầu `Q3` quay lại chui vào `Q0`)*.
@@ -37,7 +50,7 @@
 
 ---
 
-## Bài 7.8 — Bộ đếm nhị phân chỉ đếm **(a) số CHẴN**, **(b) số LẺ**
+## Bài 7.8 ★ `[ĐỀ CÔ GIAO]` — Bộ đếm nhị phân chỉ đếm **(a) số CHẴN**, **(b) số LẺ**
 - **Đề bài:** Thiết kế bộ đếm nhị phân `(a) 0, 2, 4, 6, 8...` và `(b) 1, 3, 5, 7, 9...`.
 - **Mẹo cực hay (không cần vẽ K-map phức tạp!):**
   - Mọi số chẵn đều có **bit cuối `Q0 = 0`**; mọi số lẻ đều có **bit cuối `Q0 = 1`**!
@@ -86,7 +99,30 @@
 
 ---
 
-## Bài 7.16 — Mở rộng bộ nhớ RAM *(đủ cả 4 câu!)*
+## Bài 7.14 ★ `[ĐỀ CÔ GIAO]` — Bộ đếm bất đồng bộ (Ripple) thập phân **`modulo-100`**
+- **Đề bài:** Thiết kế bộ đếm **Ripple thập phân modulo `100`** (đếm `00 → 99 → 00`).
+- **Giải (ghép 2 bộ đếm BCD `0..9` nối tiếp nhau!):**
+  - **Tầng 1 (chữ số hàng đơn vị `BCD_units`):** đếm `0 → 9 → 0` theo xung `CLK` chính.
+  - **Mỗi bộ BCD `0..9`:** dựng từ bộ đếm Ripple `4-bit` (`Q3 Q2 Q1 Q0`) + **1 cổng `NAND` bắt số `10` (`1010 = Q3 · Q1`)** nối vào chân **`Reset` bất đồng bộ** của 4 FF → vừa chạm `10` là **reset ngay về `0000`**.
+  - **Nối sang Tầng 2 (chữ số hàng chục `BCD_tens`):** lấy tín hiệu tràn/đặt lại từ hàng đơn vị (`Q3` chuyển `1 → 0` ở cuối số `9`!) cấp làm **`CLK`** cho `BCD_tens` → cứ hàng đơn vị đếm đủ `10` nhịp là hàng chục tăng `1`!
+  - Kết quả đếm chính xác **`00, 01, ..., 09, 10, ..., 99, 00`** *(trễ tối đa qua cả 8 FF)*.
+
+---
+
+## Bài 7.15 ★ `[ĐỀ CÔ GIAO]` — Thiết kế **Register-file `8 × 4`** nhiều cổng *(1W/2R, 2W/1R, 2W/2R)*
+- **Đề bài:** Thiết kế tập thanh ghi **`8` thanh ghi × `4` bit/thanh ghi** với: **(a) `1` Write + `2` Read ports**, **(b) `2` Write + `1` Read ports**, **(c) `2` Write + `2` Read ports**.
+- **Quy tắc chung cực dễ thuộc (không bao giờ quên!):**
+  - **Lưu trữ lõi:** dùng **`8` thanh ghi `4-bit`** (`R0..R7`).
+  - **Mỗi cổng ĐỌC (`Read port`):** cần **`1` Decoder `3-to-8`** *(hoặc **`4` bộ `MUX 8-to-1`**, mỗi bit 1 MUX)* để chọn đúng 1 trong 8 thanh ghi đưa ra bus `4-bit` *(có chân cho phép `RE`)*.
+  - **Mỗi cổng GHI (`Write port`):** cần **`1` Decoder `3-to-8`** *(chân enable = `WE`)* giải mã địa chỉ `WA[2:0]` thành 8 dây **`Load_0 .. Load_7`**.
+- **Áp dụng cho từng câu:**
+  - **(a) `1` Write + `2` Read:** `8` thanh ghi `4-bit` + **`1` Decoder `3-to-8` ghi** + **`2` cụm `MUX 8-to-1` (4 bit/cụm)** để đọc `RA`, `RB` cùng lúc *(giống mẫu 3-port trên slide Chương 2!)*.
+  - **(b) `2` Write + `1` Read:** `8` thanh ghi `4-bit` + **`2` Decoder `3-to-8` ghi** *(mỗi thanh ghi nhận thêm `MUX 2-to-1` chọn giữa dữ liệu `WD1` và `WD2`, `Load_i = Load1_i OR Load2_i` — nhớ quy ước ưu tiên nếu 2 cổng cùng ghi 1 thanh ghi!)* + **`1` cụm `MUX 8-to-1` đọc**.
+  - **(c) `2` Write + `2` Read:** kết hợp `(a)` và `(b)`: `8` thanh ghi `4-bit` + **`2` Decoder `3-to-8` ghi** (kèm `MUX 2-to-1` chọn nguồn ghi trước mỗi thanh ghi) + **`2` cụm `MUX 8-to-1` đọc**.
+
+---
+
+## Bài 7.16 ★ `[ĐỀ CÔ GIAO]` — Mở rộng bộ nhớ RAM *(đủ cả 4 câu!)*
 - **Công thức chung:** từ chip `D_chip × W_chip` ghép thành `D_target × W_target`:
   - Số chip ngang (mở rộng bit): `k_w = W_target / W_chip`
   - Số bank dọc (mở rộng số ô): `k_d = D_target / D_chip`
@@ -112,3 +148,20 @@
 - **Bài 7.18 (FIFO `1K` rỗng khi `Front == Back`, đầy khi lệch `1` ô):**
   - Rỗng (`Empty`): **`Front == Back`**.
   - Đầy (`Full`): **`(Back + 1) mod 1024 == Front`** *(chừa trống đúng 1 ô phân cách để `Back` không đuổi kịp `Front` — tránh nhầm đầy với rỗng; dùng được `1023` ô dữ liệu thực tế!)*.
+
+---
+
+## Bài 7.19 ★ `[ĐỀ CÔ GIAO]` — Thiết kế **Datapath đơn giản** tính 3 biểu thức tổng `∑`
+- **Đề bài:** Thiết kế Datapath đơn giản có thể tính lần lượt 3 biểu thức:
+  - **(a)** `S = ∑(i=1..n) a_i · x_i` *(tích vô hướng)*
+  - **(b)** `S = ∑(i=1..n) a_i · x_i + b_i` *(tích vô hướng + cộng hệ số)*
+  - **(c)** `S = ∑(i=1..n) (x_i² + x_i + c_i)` *(đa thức bậc 2 cộng dồn)*
+- **Lời giải theo khối (siêu dễ vẽ trong bài thi Tự luận!):**
+  - **(a) `∑ a_i · x_i`:**
+    - Cần: `2` thanh ghi/cổng đầu vào **`a_i`, `x_i`** → **bộ nhân `MUL`** (`p = a_i · x_i`) → **bộ cộng `ADD`** (`sum + p`) → **thanh ghi tích lũy `ACC`** *(khởi tạo `0`, nối vòng đầu ra `ACC` quay lại `ADD`!)*.
+    - Bộ đếm vòng lặp `i` chạy `1 → n`.
+  - **(b) `∑ (a_i · x_i + b_i)`:**
+    - Giữ nguyên Datapath `(a)`, chỉ **chèn thêm `1` bộ cộng `ADD`** *(hoặc dùng `MUX` trước bộ cộng sẵn có để cộng thêm **`b_i`** ở nhịp thứ 2!)* trước khi cộng dồn vào **`ACC`**.
+  - **(c) `∑ (x_i² + x_i + c_i)`:**
+    - Mẹo siêu gọn (**Hooc-ne / nhân thừa số**): **`x_i² + x_i + c_i = x_i · (x_i + 1) + c_i`**!
+    - Dùng `1` bộ **`MUL`** *(cả 2 ngõ vào nối `x_i` để tính `x_i²`, hoặc `x_i` và `x_i + 1`)* + **`1` bộ `ADD`** + **`MUX`** chọn nguồn (`x_i`, `c_i`, `ACC`) + thanh ghi **`ACC`** cộng dồn qua `n` nhịp! *(Tốn đúng 1 `MUL`, 1 `ADD`, 1 `ACC` + các `MUX` — vừa rẻ vừa chuẩn mực!)*

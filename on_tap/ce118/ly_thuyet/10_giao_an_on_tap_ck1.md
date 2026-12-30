@@ -26,7 +26,7 @@
 - **Việc cần làm:**
   1. *(15 phút)* Đọc lại [Bảng kích thích D/T/SR/JK](chuong_01.html#bang-dac-trung-va-bang-kich-thich-4-loai-flip-flop) và thuộc 4 dòng **`0→0`, `0→1`, `1→0`, `1→1`**.
   2. *(35 phút)* Tự làm lại **không nhìn đáp án**: [Bài tổng hợp 1 (4→3 trạng thái, K-map D & JK)](05_bai_tap_tong_hop_tu_a_den_z.html#bai-1-tu-thiet-ke-bo-dem-vong-0-1-2-0-tu-a-z).
-  3. *(40 phút)* Luyện 3 bài kinh điển trong [Gajski C1](06_bai_tap_gajski_c1.html): **`6.11`** *(phân tích mạch)*, **`6.12 / 6.13`** *(rút gọn trạng thái)*, **`6.16`** *(bộ đếm D/SR/JK/T)*.
+  3. *(40 phút)* **Làm trọn 5 bài CÔ GIAO** trong [Gajski C1](06_bai_tap_gajski_c1.html): **`6.2, 6.9, 6.11, 6.13, 6.19`** *(ưu tiên số 1!)* — còn thời gian xem thêm `6.16`.
   4. *(30 phút)* Làm [Trắc nghiệm Chương 1 (30 câu)](../trac_nghiem/chuong_01.html).
 
 ### Buổi 2 (`1/1`, ~2 giờ) — Chốt **Chương 2**: Lưu trữ + Datapath & Control Unit
@@ -34,7 +34,7 @@
 - **Việc cần làm:**
   1. *(20 phút)* Xem 4 hình mới trong [Chương 2](chuong_02.html): **`SRwPL`**, **Sync vs Ripple & BCD**, **Register-file 3-port & RAM (`CS, RWS`)**, **con trỏ Stack/FIFO**.
   2. *(35 phút)* Tự làm lại **Bài tổng hợp 2** ([RAM `64K×16`, Ripple `4-bit`, Stack/FIFO](05_bai_tap_tong_hop_tu_a_den_z.html#bai-2-rap-ram-64k-16-bo-dem-ripple-theo-doi-stack-fifo)).
-  3. *(35 phút)* Luyện [Gajski C2](07_bai_tap_gajski_c2.html): **`7.1`** *(dạng sóng `Set/Reset`)*, **`7.5`** *(rotate)*, **`7.12`** *(bộ đếm)*, **`7.16 (a–d)`** *(mở rộng RAM)*, **`7.17–7.18`** *(Stack/FIFO)*.
+  3. *(35 phút)* **Làm trọn 7 bài CÔ GIAO** trong [Gajski C2](07_bai_tap_gajski_c2.html): **`7.2, 7.5, 7.8, 7.14, 7.15, 7.16, 7.19`** *(ưu tiên số 1!)* — xem thêm `7.1`, `7.12`.
   4. *(30 phút)* Làm [Trắc nghiệm Chương 2 (30 câu)](../trac_nghiem/chuong_02.html).
 
 ### Buổi 3 (`2/1`, ~2,5 giờ) — **Trọng tâm Tự luận — Chương 3**: ASM, FSMD & Sharing
@@ -42,14 +42,14 @@
 - **Việc cần làm:**
   1. *(20 phút)* Nắm chắc **2 quy tắc ASM**, mô hình **FSMD** (`f_C, f_D, h_C, h_D`), định nghĩa **Lifetime** (*bắt đầu ở `write state + 1`!*).
   2. *(45 phút)* Tự làm lại **Bài tổng hợp 3** ([ASAP/ALAP/RC + Left-Edge](05_bai_tap_tong_hop_tu_a_den_z.html#bai-3-tu-doan-code-nho-lifetime-left-edge-lap-lich-asap-alap-rc)).
-  3. *(55 phút)* Luyện [Gajski C3](08_bai_tap_gajski_c3.html): **`8.4`, `8.5`, `8.7`** *(vẽ ASM)*, **`8.10`** *(Left-Edge)*, **`8.11`** *(Graph partitioning trọng số `s/d`)*, **`8.20 & 8.22`** *(lập lịch ASAP/ALAP/RC)*.
+  3. *(55 phút)* **Làm trọn 4 bài CÔ GIAO** trong [Gajski C3](08_bai_tap_gajski_c3.html): **`8.5, 8.8, 8.9, 8.10`** *(ưu tiên số 1!)* — làm thêm `8.7`, `8.11`, `8.20`, `8.22` để chắc điểm tối đa phần lập lịch.
   4. *(30 phút)* Làm [Trắc nghiệm Chương 3 (30 câu)](../trac_nghiem/chuong_03.html) — nhớ kỹ phân biệt **Chaining** *(nhiều phép trong 1 nhịp)* vs **Multicycling** *(1 phép qua nhiều nhịp)* vs **Pipelining** *(Unit/Control/Datapath)*.
 
 ### Buổi 4 (`3/1`, ~1,5 giờ) — Chốt **Chương 4** *(Trắc nghiệm)*
 - **Mục tiêu:** Không mất điểm trắc nghiệm ở phần ISA, Addressing modes, CISC vs RISC, Pipeline.
 - **Việc cần làm:**
   1. *(25 phút)* Xem lại bảng **so sánh số trường địa chỉ**, **6 chế độ định địa chỉ** *(phân biệt kỹ `Relative` vs `Indexed`, `Direct` vs `Indirect`)*, bảng **CISC vs RISC**.
-  2. *(35 phút)* Tự làm **Bài tổng hợp 4** ([Pipeline `4n` vs `n+3` & Data-Forwarding](05_bai_tap_tong_hop_tu_a_den_z.html#bai-4-chay-code-tren-cpu-risc-4-tang-pipeline)) + **`9.1`, `9.2`, `9.13`, `9.18`** ở [Gajski C4](09_bai_tap_gajski_c4.html).
+  2. *(35 phút)* Tự làm **Bài tổng hợp 4** ([Pipeline `4n` vs `n+3` & Data-Forwarding](05_bai_tap_tong_hop_tu_a_den_z.html#bai-4-chay-code-tren-cpu-risc-4-tang-pipeline)) + **2 bài CÔ GIAO `9.1`, `9.2`** *(cộng thêm `9.13`, `9.18`)* ở [Gajski C4](09_bai_tap_gajski_c4.html).
   3. *(30 phút)* Làm [Trắc nghiệm Chương 4 (30 câu)](../trac_nghiem/chuong_04.html).
 
 ### Buổi 5 (`Sáng 4/1`, ~1 giờ) — Tổng duyệt **Khuôn Tự luận & Vào hỏi đáp cô `13:30`**
