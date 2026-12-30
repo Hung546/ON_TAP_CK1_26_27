@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập sách Gajski — Chương 1 CE118 (Ch. 6: Sequential Logic)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1 id="bai-tap-sach-gajski-chuong-1-ce118">Bài tập sách Gajski — Chương 1 CE118 <em>(Ch. 6: Sequential Logic)</em></h1>
+<blockquote><p><strong>Nguồn:</strong> <em>Principles of Digital Design</em> — Daniel Gajski, <strong>Section 6.16 Problems (tr. 263–265)</strong> <em>(file PDF gốc đã được đưa vào <code>.gitignore</code>, không push lên GitHub)</em>. <strong>Mức độ chi tiết:</strong> Dịch &amp; tóm tắt đề tiếng Việt dễ hiểu + giải từng bước rõ ràng (mọi bảng trạng thái &amp; phương trình logic đều đã được kiểm chứng bằng Python).</p></blockquote>
+<hr />
+<h2 id="bai-6-1-tinh-tan-so-duty-cycle-cua-xung-nhip-clk">Bài 6.1 — Tính tần số &amp; duty cycle của xung nhịp <code>CLK</code></h2>
+<ul><li><strong>Đề bài:</strong> Tính <strong>tần số (<code>f</code>)</strong> và <strong>hệ số chu kỳ (<code>duty cycle</code>)</strong> cho xung nhịp có <em>(độ rộng mức cao <code>t_w</code>, chu kỳ <code>T</code>)</em>:<ul><li>(a) <code>5 ns</code> và <code>20 ns</code></li><li>(b) <code>10 ns</code> và <code>100 ns</code></li><li>(c) <code>100 ns</code> và <code>1 ns</code></li></ul></li><li><strong>Công thức:</strong> <code>f = 1 / T</code> | <code>Duty cycle = (t_w / T) × 100%</code> <em>(trong đó <code>1 ns = 10⁻⁹ s</code>)</em>.</li><li><strong>Giải từng câu:</strong><ul><li><strong>(a)</strong> <code>f = 1 / (20 × 10⁻⁹) =</code> <strong><code>50 MHz</code></strong> | <code>Duty = 5 / 20 =</code> <strong><code>25%</code></strong>.</li><li><strong>(b)</strong> <code>f = 1 / (100 × 10⁻⁹) =</code> <strong><code>10 MHz</code></strong> | <code>Duty = 10 / 100 =</code> <strong><code>10%</code></strong>.</li><li><strong>(c)</strong> <strong>Không hợp lệ (lỗi đánh máy trong sách gốc)!</strong> Vì độ rộng xung mức cao <strong><code>t_w = 100 ns</code> KHÔNG THỂ lớn hơn chu kỳ <code>T = 1 ns</code></strong> <em>(duty cycle phải luôn nằm trong <code>[0%, 100%]</code>)</em>. <em>(Nếu sách đảo thứ tự <code>t_w = 1 ns, T = 100 ns</code> thì <code>f = 10 MHz</code>, <code>Duty = 1%</code>.)</em></li></ul></li></ul>
+<hr />
+<h2 id="bai-6-7-suy-ra-phuong-trinh-dac-trung-4-loai-flip-flop-bang-bia-k-map">Bài 6.7 — Suy ra phương trình đặc trưng 4 loại Flip-Flop bằng bìa K-map</h2>
+<ul><li><strong>Đề bài:</strong> Từ bảng đặc trưng của 4 loại Flip-Flop (<code>SR</code>, <code>JK</code>, <code>D</code>, <code>T</code>), dùng bìa Karnaugh suy ra phương trình <code>Q+ = Q(t+1)</code>.</li><li><strong>Giải từng loại (hàng <code>Q</code>, cột là đầu vào):</strong><ol><li><strong>D-FF:</strong> <code>D = 0 → Q+ = 0</code>; <code>D = 1 → Q+ = 1</code> ⇒ <strong><code>Q+ = D</code></strong>.</li><li><strong>T-FF:</strong> <code>(T=0, Q=0)→0</code>; <code>(0,1)→1</code>; <code>(1,0)→1</code>; <code>(1,1)→0</code> ⇒ <strong><code>Q+ = T&#x27;Q + TQ&#x27; = T ⊕ Q</code></strong>.</li><li><strong>SR-FF</strong> <em>(cấm <code>SR = 11</code> nên điền <code>X</code> ở <code>SR = 11</code>!)</em>:<ul><li>Các ô <code>Q+ = 1</code>: <code>(S=1, R=0, Q=0)</code>, <code>(1, 0, 1)</code>, <code>(0, 0, 1)</code> + don&#x27;t care <code>(1, 1, 0)</code>, <code>(1, 1, 1)</code>.</li><li>Gom 4 ô <code>S = 1</code> ⇒ <code>S</code>; gom 2 ô <code>R=0, Q=1</code> ⇒ <code>R&#x27;Q</code>.</li><li>Kết quả: <strong><code>Q+ = S + R&#x27;Q</code></strong> <em>(kèm điều kiện cấm <code>SR = 0</code>)</em>.</li></ul></li><li><strong>JK-FF:</strong><ul><li>Các ô <code>Q+ = 1</code>: <code>(J=1, K=0, Q=0)</code>, <code>(1, 1, 0)</code>, <code>(0, 0, 1)</code>, <code>(1, 0, 1)</code>.</li><li>Gom <code>(J=1, Q=0)</code> ⇒ <code>JQ&#x27;</code>; gom <code>(K=0, Q=1)</code> ⇒ <code>K&#x27;Q</code>.</li><li>Kết quả: <strong><code>Q+ = JQ&#x27; + K&#x27;Q</code></strong>.</li></ul></li></ol></li></ul>
+<hr />
+<h2 id="bai-6-11-phan-tich-mach-tuan-tu-day-du">Bài 6.11 — Phân tích mạch tuần tự đầy đủ <em>(Figure P6.11)</em></h2>
+<ul><li><strong>Đề bài:</strong> Với mạch ở <strong>Hình P6.11</strong> bên dưới, hãy tìm: <strong>(a)</strong> phương trình kích thích, <strong>(b)</strong> phương trình trạng thái kế tiếp, <strong>(c)</strong> bảng trạng thái/ngõ ra, và <strong>(d)</strong> mô tả giản đồ trạng thái.</li></ul>
+<figure><img src="../hinh/gajski_p6_11.png" alt="Hình P6.11 từ sách Gajski" loading="lazy" /><figcaption>Hình P6.11 từ sách Gajski</figcaption></figure>
+<ul><li><strong>Cách đọc mạch (chậm từng dây):</strong><ul><li>Cổng XOR bên phải tính <strong><code>Q0 ⊕ Q1</code></strong>.</li><li>Cổng XOR bên trái nhận <code>D</code> và <code>(Q0 ⊕ Q1)</code> ⇒ đặt dây giữa là <strong><code>W = D ⊕ Q0 ⊕ Q1</code></strong>.</li><li><code>T0</code> nhận <strong>qua cổng NOT</strong> ⇒ <code>T0 = W&#x27;</code>; <code>T1</code> nhận thẳng <strong><code>W</code></strong>.</li><li>Ngõ ra: <strong><code>Y1 = Q0</code></strong>, <strong><code>Y0 = Q1</code></strong> <em>(kiểu <strong>Moore</strong>, chỉ phụ thuộc trạng thái <code>Q0, Q1</code>!)</em>.</li></ul></li><li><strong>(a) Phương trình kích thích:</strong><ul><li><code>T0 = (D ⊕ Q0 ⊕ Q1)&#x27;</code></li><li><code>T1 = D ⊕ Q0 ⊕ Q1</code></li></ul></li><li><strong>(b) Phương trình trạng thái kế tiếp</strong> <em>(vì T-FF có <code>Q+ = T ⊕ Q</code>)</em>:<ul><li><code>Q0+ = T0 ⊕ Q0 = (D ⊕ Q0 ⊕ Q1)&#x27; ⊕ Q0 =</code> <strong><code>(D ⊕ Q1)&#x27;</code></strong> <em>(rút gọn cực đẹp vì <code>Q0 ⊕ Q0 = 0</code>!)</em></li><li><code>Q1+ = T1 ⊕ Q1 = (D ⊕ Q0 ⊕ Q1) ⊕ Q1 =</code> <strong><code>D ⊕ Q0</code></strong> <em>(vì <code>Q1 ⊕ Q1 = 0</code>!)</em></li></ul></li><li><strong>(c) Bảng trạng thái / ngõ ra (<code>Y1 Y0 = Q0 Q1</code>):</strong></li></ul>
+<table><thead><tr><th style="text-align:center"><code>Q0 Q1</code></th><th style="text-align:center"><code>D = 0</code> → <code>Q0+ Q1+</code></th><th style="text-align:center"><code>D = 1</code> → <code>Q0+ Q1+</code></th><th style="text-align:center">Ngõ ra <code>Y1 Y0</code></th></tr></thead><tbody><tr><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>00</code></td></tr><tr><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>11</code></td><td style="text-align:center"><code>01</code></td></tr><tr><td style="text-align:center"><code>10</code></td><td style="text-align:center"><code>11</code></td><td style="text-align:center"><code>00</code></td><td style="text-align:center"><code>10</code></td></tr><tr><td style="text-align:center"><code>11</code></td><td style="text-align:center"><code>01</code></td><td style="text-align:center"><code>10</code></td><td style="text-align:center"><code>11</code></td></tr></tbody></table>
+<ul><li><strong>(d) Giản đồ trạng thái (đọc nhanh):</strong><ul><li>Với <strong><code>D = 0</code>:</strong> <code>00 → 10 → 11 → 01 → 00</code> <em>(đếm vòng kiểu <strong>Gray code</strong> 2-bit thuận!)</em>.</li><li>Với <strong><code>D = 1</code>:</strong> <code>00 → 01 → 11 → 10 → 00</code> <em>(đếm vòng kiểu <strong>Gray code</strong> 2-bit ngược!)</em>.</li><li>⇒ Đây chính là <strong>bộ đếm mã Gray 2-bit lên/xuống</strong> <em>(kiểu Moore)</em>!</li></ul></li></ul>
+<hr />
+<h2 id="bai-6-12-rut-gon-trang-thai-fsm-8-4">Bài 6.12 — Rút gọn trạng thái FSM <code>8 → 4</code> <em>(Figure P6.12)</em></h2>
+<ul><li><strong>Đề bài:</strong> Tìm FSM tối thiểu từ bảng trạng thái/ngõ ra 8 trạng thái ở <strong>Hình P6.12</strong>.</li></ul>
+<figure><img src="../hinh/gajski_p6_12.png" alt="Hình P6.12 từ sách Gajski" loading="lazy" /><figcaption>Hình P6.12 từ sách Gajski</figcaption></figure>
+<ul><li><strong>Giải từng bước (gộp theo phân hoạch / Implication Table):</strong><ul><li><strong>Bước 1 — Nhóm theo cặp ngõ ra <code>(Y khi x=0, Y khi x=1)</code>:</strong><ul><li><code>s0</code>: <code>(1, 0)</code> → Nhóm <strong><code>A = {s0}</code></strong></li><li><code>s1, s2, s3</code>: đều <code>(0, 0)</code> → Nhóm <strong><code>B = {s1, s2, s3}</code></strong></li><li><code>s4, s5, s6, s7</code>: đều <code>(0, 1)</code> → Nhóm <strong><code>C = {s4, s5, s6, s7}</code></strong></li><li><em>(Mọi cặp khác nhóm bị gạch <code>X</code> ngay!)</em></li></ul></li><li><strong>Bước 2 — Kiểm tra &quot;trạng thái kế tiếp rơi vào nhóm nào?&quot;</strong> <em>(chỉ cần kiểm trong nhóm <code>B</code> và nhóm <code>C</code>)</em>:<ul><li>Trong <strong><code>B = {s1, s2, s3}</code>:</strong><ul><li><code>s1</code>: <code>x=0 → s0</code> (<strong>nhóm <code>A</code></strong>!), <code>x=1 → s4</code> (<code>C</code>)</li><li><code>s2</code>: <code>x=0 → s1</code> (<strong>nhóm <code>B</code></strong>!), <code>x=1 → s5</code> (<code>C</code>)</li><li><code>s3</code>: <code>x=0 → s1</code> (<strong>nhóm <code>B</code></strong>!), <code>x=1 → s5</code> (<code>C</code>)</li><li>⇒ <strong><code>s1</code> tách riêng</strong> vì nhảy sang <code>A</code>, khác <code>s2, s3</code> nhảy sang <code>B</code>! Nhóm <code>B</code> tách thành <strong><code>{s1}</code></strong> và <strong><code>{s2, s3}</code></strong>.</li></ul></li><li>Trong <strong><code>C = {s4, s5, s6, s7}</code>:</strong><ul><li><code>s4, s5</code>: <code>x=0 → s2</code> (<code>{s2, s3}</code>), <code>x=1 → s6</code> (<code>C</code>)</li><li><code>s6, s7</code>: <code>x=0 → s3</code> (<code>{s2, s3}</code>), <code>x=1 → s7</code> (<code>C</code>)</li><li>⇒ <strong>Cả 4 trạng thái <code>s4, s5, s6, s7</code> đều nhảy về đúng cùng nhóm!</strong></li></ul></li></ul></li></ul></li><li><strong>Kết quả tối thiểu:</strong> <strong><code>8</code> trạng thái giảm còn <code>4</code> trạng thái</strong> <em>(giảm từ <code>3</code> FF xuống chỉ còn <strong><code>2</code> FF</strong>!)</em>:<ul><li><code>S_A = {s0}</code> | <code>S_B = {s1}</code> | <code>S_C = {s2, s3}</code> | <code>S_D = {s4, s5, s6, s7}</code>.</li></ul></li></ul>
+<hr />
+<h2 id="bai-6-13-rut-gon-trang-thai-fsm-6-3-bang-ca-2-cach">Bài 6.13 — Rút gọn trạng thái FSM <code>6 → 3</code> bằng CẢ 2 cách <em>(Figure P6.13)</em></h2>
+<ul><li><strong>Đề bài:</strong> Rút gọn FSM ở <strong>Hình P6.13</strong> bằng <strong>(a) Phân hoạch trạng thái (State partitioning)</strong> và <strong>(b) Implication Table</strong>.</li></ul>
+<figure><img src="../hinh/gajski_p6_13.png" alt="Hình P6.13 từ sách Gajski" loading="lazy" /><figcaption>Hình P6.13 từ sách Gajski</figcaption></figure>
+<ul><li><strong>(a) Cách 1 — State Partitioning (siêu nhanh!):</strong><ul><li><strong><code>P0</code> (nhìn dãy ngõ ra ở <code>AB = 00, 01, 10</code>):</strong><ul><li><code>s0, s2</code> đều cho <strong><code>(1, 0, 1)</code></strong> → Nhóm <code>0 = {s0, s2}</code></li><li><code>s1, s3, s4, s5</code> đều cho <strong><code>(0, 1, 1)</code></strong> → Nhóm <code>1 = {s1, s3, s4, s5}</code></li></ul></li><li><strong><code>P1</code> (xét nhóm kế tiếp khi <code>AB = 00, 01, 10</code>):</strong><ul><li>Nhóm <code>0</code>: <code>s0 → (s4, s2, s1) = (1, 0, 1)</code> | <code>s2 → (s1, s0, s3) = (1, 0, 1)</code> → <strong>Giữ <code>{s0, s2}</code>!</strong></li><li>Nhóm <code>1</code>:<ul><li><code>s1 → (s2, s5, s4) = (0, 1, 1)</code></li><li><code>s3 → (s2, s5, s4) = (0, 1, 1)</code></li><li><code>s4 → (s0, s5, s1) = (0, 1, 1)</code></li><li><strong><code>s5 → (s2, s4, s2) = (0, 1, 0)</code></strong> ← <strong>KHÁC ở cột <code>AB = 10</code>!</strong> ⇒ Tách <strong><code>s5</code></strong> ra đứng riêng!</li></ul></li></ul></li><li><strong><code>P2</code>:</strong> kiểm tra lại <code>s1, s3, s4</code> trên <code>{0:{s0,s2}, 1:{s1,s3,s4}, 2:{s5}}</code>: cả 3 đều ra <code>(0, 2, 1)</code> → <strong>DỪNG!</strong></li></ul></li><li><strong>(b) Cách 2 — Implication Table:</strong><ul><li>Vòng 1: gạch <code>X</code> mọi cặp nối giữa <code>{s0, s2}</code> và <code>{s1, s3, s4, s5}</code> (khác output).</li><li>Vòng 2: các ô còn sống <code>(s2, s0)</code>, <code>(s3, s1)</code>, <code>(s4, s1)</code>, <code>(s4, s3)</code> đều chỉ kéo theo các cặp cùng nhóm; riêng <code>(s5, s1)</code>, <code>(s5, s3)</code>, <code>(s5, s4)</code> khi <code>AB = 10</code> kéo theo <strong><code>(s4, s2)</code> hoặc <code>(s1, s2)</code></strong> — đều <strong>đã bị gạch <code>X</code>!</strong></li><li>Vòng 3: gạch <code>X</code> cả 3 ô dính <code>s5</code> → không gạch thêm được nữa → dừng!</li></ul></li><li><strong>Kết quả:</strong> <strong><code>6</code> trạng thái giảm còn <code>3</code> trạng thái:</strong> <strong><code>{s0, s2}</code></strong>, <strong><code>{s1, s3, s4}</code></strong>, <strong><code>{s5}</code></strong> <em>(cần <code>2</code> FF)</em>.</li></ul>
+<hr />
+<h2 id="bai-6-14-ma-hoa-trang-thai-bang-3-cach">Bài 6.14 — Mã hóa trạng thái bằng 3 cách <em>(Figure P6.14)</em></h2>
+<ul><li><strong>Đề bài:</strong> Cho giản đồ trạng thái <strong>5 trạng thái (<code>s0..s4</code>)</strong> ở <strong>Hình P6.14</strong>. Tìm mã hóa theo: <strong>(a) Minimum-bit-change</strong>, <strong>(b) Prioritized adjacency</strong>, <strong>(c) One-hot</strong>.</li></ul>
+<figure><img src="../hinh/gajski_p6_14.png" alt="Hình P6.14 từ sách Gajski" loading="lazy" /><figcaption>Hình P6.14 từ sách Gajski</figcaption></figure>
+<ul><li><strong>Đọc các cung chuyển chính từ hình:</strong><ul><li><code>s0</code>: <code>0→s0</code>, <code>1→s1</code></li><li><code>s1</code>: <code>0→s2</code>, <code>1→s3</code></li><li><code>s2</code>: <code>0→s0</code>, <code>1→s3</code></li><li><code>s3</code>: <code>0→s4</code>, <code>1→s3</code></li><li><code>s4</code>: <code>0→s0</code>, <code>1→s3</code></li></ul></li><li><strong>(a) Minimum-bit-change (dùng <code>3</code> FF):</strong> chọn mã sao cho các cặp có <strong>nhiều mũi tên qua lại nhất</strong> (<code>s3 ↔ s4</code>, <code>s1 → s3</code>, <code>s2 → s3</code>, <code>s2 → s0</code>, <code>s4 → s0</code>) cách nhau đúng <strong>1 bit</strong> (<em>Hamming = 1</em>):<ul><li>Ví dụ tốt: <code>s0 = 000</code>, <code>s1 = 001</code>, <code>s2 = 010</code>, <code>s3 = 011</code>, <code>s4 = 100</code> <em>(hoặc tối ưu hơn cho cạnh <code>s3–s4</code>: <code>s0=000, s1=010, s2=001, s3=011, s4=111</code> — khi đó <code>s0→s1</code>, <code>s2→s0</code>, <code>s2→s3</code>, <code>s1→s3</code>, <code>s3→s4</code> đều chỉ đổi <strong>1 bit</strong>!)</em>.</li></ul></li><li><strong>(b) Prioritized adjacency (dùng <code>3</code> FF):</strong><ul><li><em>Mức 1 (cùng trạng thái kế tiếp với cùng đầu vào):</em> <code>s2</code> và <code>s4</code> (cùng <code>0→s0</code>, <code>1→s3</code>), <code>s1, s2, s3, s4</code> (cùng <code>1→s3</code>).</li><li><em>Mức 2 (cùng cha):</em> <code>(s0, s3)</code> từ <code>s2, s4</code>; <code>(s2, s3)</code> từ <code>s1</code>; <code>(s0, s1)</code> từ <code>s0</code>.</li><li>Chọn mã thỏa nhiều cặp kề nhau nhất: <strong><code>s0 = 000</code>, <code>s1 = 101</code>, <code>s2 = 001</code>, <code>s3 = 011</code>, <code>s4 = 010</code></strong> <em>(cặp <code>s2–s4</code> cùng mã gần, <code>s2–s3</code>, <code>s3–s4</code>, <code>s1–s3</code>, <code>s0–s2</code>, <code>s0–s4</code> đều cách đúng <code>1</code> bit!)</em>.</li></ul></li><li><strong>(c) One-hot (dùng <code>5</code> FF — mỗi trạng thái 1 bit <code>1</code>):</strong><ul><li><code>s0 = 00001</code> | <code>s1 = 00010</code> | <code>s2 = 00100</code> | <code>s3 = 01000</code> | <code>s4 = 10000</code>.</li><li><em>(Đánh đổi: logic đơn giản, chạy nhanh nhất nhưng tốn <code>5</code> FF thay vì <code>3</code> FF.)</em></li></ul></li></ul>
+<hr />
+<h2 id="bai-6-16-bo-dem-0-1-3-6-10-15-0-voi-ca-4-loai-flip-flop">Bài 6.16 — Bộ đếm <code>0, 1, 3, 6, 10, 15, 0...</code> với cả 4 loại Flip-Flop</h2>
+<ul><li><strong>Đề bài:</strong> Thiết kế bộ đếm theo chu trình <code>0 → 1 → 3 → 6 → 10 → 15 → 0</code> dùng mã nhị phân tự nhiên (<code>4</code> FF: <code>Q3 Q2 Q1 Q0</code>) với <strong>(a) D-FF</strong>, <strong>(b) SR-FF</strong>, <strong>(c) JK-FF</strong>, <strong>(d) T-FF</strong>.</li><li><strong>Bảng chuyển trạng thái &amp; kích thích</strong> <em>(10 trạng thái không dùng còn lại là <code>X</code> — don&#x27;t care!)</em>:</li></ul>
+<table><thead><tr><th style="text-align:center">Hiện tại <code>Q3..Q0</code></th><th style="text-align:center">Kế tiếp <code>Q+</code></th><th style="text-align:center"><code>D3 D2 D1 D0</code></th><th style="text-align:center"><code>S3R3</code> <code>S2R2</code> <code>S1R1</code> <code>S0R0</code></th><th style="text-align:center"><code>J3K3</code> <code>J2K2</code> <code>J1K1</code> <code>J0K0</code></th><th style="text-align:center"><code>T3 T2 T1 T0</code></th></tr></thead><tbody><tr><td style="text-align:center"><code>0000</code> (<code>0</code>)</td><td style="text-align:center"><code>0001</code> (<code>1</code>)</td><td style="text-align:center"><code>0001</code></td><td style="text-align:center"><code>0X 0X 0X 10</code></td><td style="text-align:center"><code>0X 0X 0X 1X</code></td><td style="text-align:center"><code>0001</code></td></tr><tr><td style="text-align:center"><code>0001</code> (<code>1</code>)</td><td style="text-align:center"><code>0011</code> (<code>3</code>)</td><td style="text-align:center"><code>0011</code></td><td style="text-align:center"><code>0X 0X 10 X0</code></td><td style="text-align:center"><code>0X 0X 1X X0</code></td><td style="text-align:center"><code>0010</code></td></tr><tr><td style="text-align:center"><code>0011</code> (<code>3</code>)</td><td style="text-align:center"><code>0110</code> (<code>6</code>)</td><td style="text-align:center"><code>0110</code></td><td style="text-align:center"><code>0X 10 X0 01</code></td><td style="text-align:center"><code>0X 1X X0 X1</code></td><td style="text-align:center"><code>0101</code></td></tr><tr><td style="text-align:center"><code>0110</code> (<code>6</code>)</td><td style="text-align:center"><code>1010</code> (<code>10</code>)</td><td style="text-align:center"><code>1010</code></td><td style="text-align:center"><code>10 01 X0 0X</code></td><td style="text-align:center"><code>1X X1 X0 0X</code></td><td style="text-align:center"><code>1100</code></td></tr><tr><td style="text-align:center"><code>1010</code> (<code>10</code>)</td><td style="text-align:center"><code>1111</code> (<code>15</code>)</td><td style="text-align:center"><code>1111</code></td><td style="text-align:center"><code>X0 10 X0 10</code></td><td style="text-align:center"><code>X0 1X X0 1X</code></td><td style="text-align:center"><code>0101</code></td></tr><tr><td style="text-align:center"><code>1111</code> (<code>15</code>)</td><td style="text-align:center"><code>0000</code> (<code>0</code>)</td><td style="text-align:center"><code>0000</code></td><td style="text-align:center"><code>01 01 01 01</code></td><td style="text-align:center"><code>X1 X1 X1 X1</code></td><td style="text-align:center"><code>1111</code></td></tr></tbody></table>
+<ul><li><strong>Phương trình rút gọn</strong> <em>(đã kiểm chứng đúng trên cả 6 trạng thái hợp lệ bằng Python!)</em>:<ul><li><strong>(a) D-FF:</strong> <code>D3 = Q0&#x27; Q1</code> | <code>D2 = Q1 Q2&#x27;</code> | <code>D1 = Q0 Q2&#x27; + Q0&#x27; Q1</code> | <code>D0 = Q1&#x27; + Q0&#x27; Q3</code></li><li><strong>(b) SR-FF:</strong> <code>S3 = Q0&#x27; Q1, R3 = Q0</code> | <code>S2 = Q1 Q2&#x27;, R2 = Q2</code> | <code>S1 = Q0 Q1&#x27;, R1 = Q0 Q2</code> | <code>S0 = Q0&#x27; Q2&#x27;, R0 = Q0 Q1</code></li><li><strong>(c) JK-FF <em>(gọn nhất!)</em>:</strong> <code>J3 = Q2, K3 = Q0</code> | <code>J2 = Q1, K2 = 1</code> | <code>J1 = Q0, K1 = Q0 Q2</code> | <code>J0 = Q2&#x27;, K0 = Q1</code></li><li><strong>(d) T-FF:</strong> <code>T3 = Q2</code> | <code>T2 = Q1</code> | <code>T1 = Q0 Q2 + Q0 Q1&#x27;</code> | <code>T0 = Q3 + Q0 Q1 + Q0&#x27; Q2&#x27;</code></li></ul></li></ul>
+<hr />
+<h2 id="bai-6-18-mach-kiem-tra-chan-le-co-reset-bat-dong-bo">Bài 6.18 — Mạch kiểm tra chẵn lẻ (Parity Checker) có <code>Reset</code> bất đồng bộ</h2>
+<ul><li><strong>Đề bài:</strong> Thiết kế mạch đếm số bit <code>1</code> trong luồng đầu vào <code>X</code>. Xuất <strong><code>Y = 1</code></strong> nếu đã nhận <strong>số lẻ</strong> các bit <code>1</code>. Có tín hiệu <strong><code>Reset</code> bất đồng bộ</strong> đưa về trạng thái đầu. Dùng <strong>(a) D</strong>, <strong>(b) JK</strong>, <strong>(c) T</strong>.</li><li><strong>Mô hình FSM (Moore — chỉ cần <code>2</code> trạng thái = <code>1</code> FF <code>Q</code>):</strong><ul><li><code>S_even (Q = 0, Y = 0)</code>: đang có số <strong>chẵn</strong> bit <code>1</code>.</li><li><code>S_odd  (Q = 1, Y = 1)</code>: đang có số <strong>lẻ</strong> bit <code>1</code>.</li><li>Quy luật: gặp <code>X = 0</code> → giữ nguyên <code>Q</code>; gặp <code>X = 1</code> → <strong>đảo bit <code>Q</code></strong> (<code>Q+ = Q ⊕ X</code>).</li></ul></li><li><strong>Phương trình cho từng loại FF</strong> <em>(nối <code>Reset</code> vào chân bất đồng bộ <code>Clear</code>/<code>Reset</code> của FF)</em>:<ul><li><strong>(a) D-FF:</strong> <strong><code>D = Q ⊕ X</code></strong>, <code>Y = Q</code>.</li><li><strong>(b) JK-FF:</strong> <strong><code>J = X, K = X</code></strong> <em>(đúng chế độ giữ khi <code>00</code>, đảo khi <code>11</code>!)</em>, <code>Y = Q</code>.</li><li><strong>(c) T-FF <em>(đẹp nhất!)</em>:</strong> <strong><code>T = X</code></strong>, <code>Y = Q</code>.</li></ul></li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
+    })();
+  </script>
+</body>
+</html>

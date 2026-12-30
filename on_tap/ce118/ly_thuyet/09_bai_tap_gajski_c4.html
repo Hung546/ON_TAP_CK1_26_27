@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập sách Gajski — Chương 4 CE118 (Ch. 9: Processor Design)</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('ck1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --text: #1f2937;
+      --h1-fg: #0f172a;
+      --h2-fg: #1e3a8a;
+      --h3-fg: #1f2937;
+      --h4-fg: #334155;
+      --bq-fg: #1e293b;
+      --muted: #5b6472;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #eef2f7;
+      --th-bg: #f1f5f9;
+      --stripe-bg: #fafbfd;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --text: #e2e8f0;
+      --h1-fg: #f8fafc;
+      --h2-fg: #93c5fd;
+      --h3-fg: #e2e8f0;
+      --h4-fg: #cbd5e1;
+      --bq-fg: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #0b1220;
+      --code-fg: #e2e8f0;
+      --inline-code-bg: #0b1220;
+      --th-bg: #263449;
+      --stripe-bg: rgba(15, 23, 42, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Noto Sans", "Segoe UI", Roboto, "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .action-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .action-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { border-color: #60a5fa; color: #60a5fa; }
+    main {
+      max-width: 940px;
+      margin: 24px auto 56px;
+      padding: 28px 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--h1-fg);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 2rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--h2-fg);
+    }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: var(--h3-fg); }
+    h4 { font-size: 1rem; margin-top: 1.1rem; color: var(--h4-fg); }
+    h1, h2, h3, h4, h5, h6 { scroll-margin-top: 76px; }
+    .jump-highlight {
+      animation: jumpGlow 3.2s ease-out forwards;
+      border-radius: 8px;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .jump-highlight-block {
+      animation: jumpBlockGlow 3.2s ease-out forwards;
+      border-radius: 6px;
+    }
+    @keyframes jumpGlow {
+      0%   { background-color: rgba(250, 204, 21, 0.38); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75); }
+      22%  { background-color: rgba(250, 204, 21, 0.28); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55); }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+    @keyframes jumpBlockGlow {
+      0%   { background-color: rgba(59, 130, 246, 0.20); }
+      25%  { background-color: rgba(59, 130, 246, 0.14); }
+      100% { background-color: transparent; }
+    }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    blockquote {
+      margin: 14px 0;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      color: var(--bq-fg);
+    }
+    blockquote p { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--h1-fg);
+    }
+    tr:nth-child(even) td { background: var(--stripe-bg); }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    figure {
+      margin: 18px auto;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    figure img:hover {
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+    }
+    html[data-theme="dark"] figure img {
+      filter: brightness(0.90);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 640px) {
+      main { margin: 10px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../../index.html">← Trang tổng hợp môn học</a>
+    <div class="right">
+      
+      <button id="themeToggle" class="theme-btn" type="button">☀ Sáng</button>
+    </div>
+  </nav>
+  <main>
+<h1 id="bai-tap-sach-gajski-chuong-4-ce118">Bài tập sách Gajski — Chương 4 CE118 <em>(Ch. 9: Processor Design)</em></h1>
+<blockquote><p><strong>Nguồn:</strong> <em>Principles of Digital Design</em> — Daniel Gajski, <strong>Section 9.12 Problems (tr. 432–433)</strong> <em>(file PDF gốc đã được đưa vào <code>.gitignore</code>, không push lên GitHub)</em>.</p></blockquote>
+<hr />
+<h2 id="bai-9-1-tinh-y-x2-2x-3-theo-3-kieu-lenh">Bài 9.1 — Tính <code>y = x² + 2x + 3</code> theo 3 kiểu lệnh <em>(KHÔNG có Register-file)</em></h2>
+<ul><li><strong>Đề bài:</strong> Viết chuỗi lệnh tính <strong><code>y = x² + 2x + 3</code></strong> (tức <code>x*x + 2*x + 3</code>) dùng <strong>(a) 3-address</strong>, <strong>(b) 2-address</strong>, <strong>(c) 1-address (Accumulator <code>ACC</code>)</strong>. Đếm số lệnh và số lần truy cập dữ liệu bộ nhớ <em>(biến <code>x</code>, hằng, biến tạm <code>T1, T2</code>, <code>y</code>)</em>.</li></ul>
+<h3 id="lenh-3-address">(a) Lệnh <strong>3-address</strong> <em>(không có thanh ghi tạm → dùng <code>T1, T2</code> trong RAM)</em></h3>
+<pre><code class="language-text">1. MUL  T1, x, x      ; T1 = x²     (đọc x, x; ghi T1 -&gt; 3 lần RAM)
+2. MUL  T2, 2, x      ; T2 = 2x     (đọc x; ghi T2 -&gt; 2 lần RAM, 2 là hằng)
+3. ADD  T1, T1, T2    ; T1 = x²+2x  (đọc T1, T2; ghi T1 -&gt; 3 lần RAM)
+4. ADD  y,  T1, 3     ; y  = T1+3   (đọc T1; ghi y -&gt; 2 lần RAM)</code></pre>
+<p>→ <strong><code>4</code> lệnh</strong>, <strong><code>10</code> lần truy cập dữ liệu RAM</strong> <em>(nếu tính cả hằng số <code>2</code>, <code>3</code> trong RAM thì thêm <code>2</code> lần)</em>.</p>
+<h3 id="lenh-2-address">(b) Lệnh <strong>2-address</strong></h3>
+<pre><code class="language-text">1. MOV  T1, x         ; T1 = x       (2)
+2. MUL  T1, x         ; T1 = x²      (3: đọc T1, x; ghi T1)
+3. MOV  T2, 2         ; T2 = 2       (1)
+4. MUL  T2, x         ; T2 = 2x      (3)
+5. ADD  T1, T2        ; T1 = x²+2x   (3)
+6. ADD  T1, 3         ; T1 = T1+3    (2)
+7. MOV  y,  T1        ; y  = T1      (2)</code></pre>
+<p>→ <strong><code>7</code> lệnh</strong>, <strong><code>16</code> lần truy cập dữ liệu RAM</strong>.</p>
+<h3 id="lenh-1-address">(c) Lệnh <strong>1-address</strong> <em>(có 1 thanh ghi <code>ACC</code>)</em></h3>
+<pre><code class="language-text">1. LOAD  x            ; ACC = x      (1)
+2. MUL   x            ; ACC = x²     (1)
+3. STORE T1           ; T1 = x²      (1)
+4. LOAD  x            ; ACC = x      (1)
+5. MUL   2            ; ACC = 2x     (0 nếu immediate, 1 nếu từ RAM)
+6. ADD   T1           ; ACC = x²+2x  (1)
+7. ADD   3            ; ACC = T1+3   (0 nếu immediate)
+8. STORE y            ; y = ACC      (1)</code></pre>
+<p>→ <strong><code>8</code> lệnh</strong>, <strong><code>6</code> lần truy cập dữ liệu RAM</strong> <em>(8 nếu hằng <code>2, 3</code> nằm trong RAM)</em>.</p>
+<hr />
+<h2 id="bai-9-2-lam-lai-bai-9-1-khi-co-register-file">Bài 9.2 — Làm lại Bài <code>9.1</code> khi <strong>CÓ Register-file</strong> <em>(tối thiểu truy cập RAM!)</em></h2>
+<ul><li><strong>Mẹo:</strong> Đọc <code>x</code> <strong>đúng 1 lần</strong> vào thanh ghi <code>R1</code>, tính hết trong thanh ghi, rồi ghi <code>y</code> ra RAM <strong>đúng 1 lần</strong>! ⇒ Chỉ <strong><code>2</code> lần truy cập dữ liệu RAM</strong> cho cả kiểu 2-addr và 3-addr!</li></ul>
+<h3 id="2-address">(b) <strong>2-address</strong> <em>(với <code>R1, R2</code>)</em></h3>
+<pre><code class="language-text">1. LOAD R1, x         ; đọc x (1 lần RAM)
+2. MOV  R2, R1        ; R2 = x
+3. MUL  R2, R1        ; R2 = x²
+4. MUL  R1, 2         ; R1 = 2x
+5. ADD  R2, R1        ; R2 = x² + 2x
+6. ADD  R2, 3         ; R2 = x² + 2x + 3
+7. STORE y, R2        ; ghi y (1 lần RAM)</code></pre>
+<p>→ <strong><code>7</code> lệnh</strong>, chỉ <strong><code>2</code> lần truy cập dữ liệu RAM</strong>!</p>
+<h3 id="3-address">(c) <strong>3-address</strong> <em>(với <code>R1, R2, R3</code>)</em></h3>
+<pre><code class="language-text">1. LOAD R1, x         ; đọc x (1 lần RAM)
+2. MUL  R2, R1, R1    ; R2 = x²
+3. MUL  R3, R1, 2     ; R3 = 2x
+4. ADD  R2, R2, R3    ; R2 = x² + 2x
+5. ADD  R2, R2, 3     ; R2 = x² + 2x + 3
+6. STORE y, R2        ; ghi y (1 lần RAM)</code></pre>
+<p>→ <strong><code>6</code> lệnh</strong>, chỉ <strong><code>2</code> lần truy cập dữ liệu RAM</strong> <em>(cân bằng tốt nhất!)</em>.</p>
+<hr />
+<h2 id="bai-9-3-thao-tac-stack-fifo-bang-lenh-3-address">Bài 9.3 — Thao tác <code>Stack</code> &amp; <code>FIFO</code> bằng lệnh <strong>3-address</strong></h2>
+<p><em>(Ký hiệu <code>M[ptr]</code> là ô RAM tại địa chỉ con trỏ <code>ptr</code>.)</em></p>
+<ul><li><strong>(a) Push-down Stack</strong> <em>(tương đương <code>(c)</code> LIFO — cùng 1 nguyên lý!)</em>:<ul><li><strong>Push (<code>val</code>):</strong> <code>MOV M[Top], val</code> → <code>ADD Top, Top, 1</code></li><li><strong>Pop (<code>out</code>):</strong> <code>SUB Top, Top, 1</code> → <code>MOV out, M[Top]</code></li></ul></li><li><strong>(b) FIFO Queue:</strong><ul><li><strong>Write (<code>val</code>):</strong> <code>MOV M[Back], val</code> → <code>ADD Back, Back, 1</code></li><li><strong>Read (<code>out</code>):</strong> <code>MOV out, M[Front]</code> → <code>ADD Front, Front, 1</code></li></ul></li><li><em>(Kiểm tra nhanh: nếu mảng vòng cỡ <code>N</code> thì dùng phép <code>mod N</code> sau mỗi lần cộng/trừ!)</em></li></ul>
+<hr />
+<h2 id="bai-9-6-tinh-tich-vo-huong-s-a-i-x-i">Bài 9.6 — Tính tích vô hướng <code>S = ∑(i=1..100) a[i] · x[i]</code> <em>(2-address)</em></h2>
+<ul><li><strong>Ý tưởng:</strong> Dùng vòng lặp <code>100</code> lần (<code>CNT = 100</code>, <code>SUM = 0</code>). Sự khác biệt nằm ở <strong>cách trỏ tới phần tử mảng <code>a[i]</code> và <code>x[i]</code></strong>:<ul><li><strong>(a) Direct:</strong> địa chỉ ghi cứng trong lệnh nên <strong>phải tự sửa địa chỉ lệnh</strong> hoặc lặp 100 đoạn code riêng (rất dở, tốn mã lệnh!).</li><li><strong>(b) Relative:</strong> dùng <code>Base + Offset</code> (phải tự giữ biến <code>offset</code> riêng rồi cộng tay <code>offset = offset + 1</code> mỗi vòng).</li><li><strong>(c) Indexed có tự tăng (<code>auto-increment</code>) <em>(tốt nhất!)</em>:</strong></li></ul></li></ul>
+<pre><code class="language-text">    MOV  SUM, #0
+    MOV  R1, #BaseA     ; trỏ đầu mảng A
+    MOV  R2, #BaseX     ; trỏ đầu mảng X
+    MOV  CNT, #100
+    LOOP:
+      MOV  T, (R1)+     ; đọc A[i] rồi tự tăng R1!
+      MUL  T, (R2)+     ; nhân X[i] rồi tự tăng R2!
+      ADD  SUM, T       ; cộng dồn vào SUM
+      SUB  CNT, #1
+      BNZ  LOOP         ; lặp lại khi CNT ≠ 0</code></pre>
+<p>→ <strong>Ngắn, sạch, không phải tự tính địa chỉ mỗi vòng!</strong></p>
+<hr />
+<h2 id="bai-9-13-mo-rong-so-thanh-ghi-trong-register-file">Bài 9.13 — Mở rộng số thanh ghi trong Register-file</h2>
+<ul><li><strong>Đề bài:</strong> Muốn hỗ trợ Register-file có <strong>(a) 16</strong>, <strong>(b) 32</strong>, <strong>(c) 64</strong>, <strong>(d) 256</strong> thanh ghi thì <strong>mỗi trường chọn thanh ghi</strong> (<code>Src1</code>, <code>Src2</code>, <code>Dst</code>) cần bao nhiêu bit?</li><li><strong>Công thức:</strong> <code>số bit = log2(số thanh ghi)</code>:<ul><li><strong>(a) <code>16</code> thanh ghi:</strong> <code>log2(16) =</code> <strong><code>4</code> bit</strong>/trường <em>(tăng <code>3×4 = 12</code> bit cho lệnh 3-address)</em>.</li><li><strong>(b) <code>32</code> thanh ghi:</strong> <code>log2(32) =</code> <strong><code>5</code> bit</strong>/trường <em>(tổng <code>15</code> bit)</em>.</li><li><strong>(c) <code>64</code> thanh ghi:</strong> <code>log2(64) =</code> <strong><code>6</code> bit</strong>/trường <em>(tổng <code>18</code> bit)</em>.</li><li><strong>(d) <code>256</code> thanh ghi:</strong> <code>log2(256) =</code> <strong><code>8</code> bit</strong>/trường <em>(tổng <code>24</code> bit)</em>.</li></ul></li><li><strong>Hệ quả thiết kế:</strong> Nếu giữ nguyên độ dài lệnh <code>32-bit</code>, tăng số bit cho trường thanh ghi sẽ làm <strong>giảm số bit còn lại cho <code>Opcode</code> hoặc <code>Immediate/Offset</code></strong>!</li></ul>
+<hr />
+<h2 id="bai-9-18-tinh-abs-tren-risc-4-tang-pipeline">Bài 9.18 — Tính <code>abs(x)</code> trên <strong>RISC 4 tầng pipeline</strong> <em>(có vs không Branch Prediction)</em></h2>
+<ul><li><strong>Đề bài:</strong> Viết chương trình tính <code>y = |x|</code> (<code>if x &lt; 0 then y = -x else y = x</code>) trên RISC 4 tầng (<code>IF → ID → EX → WB</code>), so sánh số chu kỳ khi <strong>(a) Không dự đoán nhánh</strong> vs <strong>(b) Có dự đoán nhánh (luôn đoán <em>NOT taken</em>)</strong>.</li><li><strong>Chương trình RISC mẫu:</strong></li></ul>
+<pre><code class="language-text">  100: BGE  x, 0, +2      ; nếu x &gt;= 0 nhảy tới 102 (lưu thẳng y = x)
+  101: SUB  x, 0, x       ; nếu x &lt; 0 thì đảo dấu: x = -x
+  102: STORE y, x         ; lưu kết quả y</code></pre>
+<ul><li><strong>(a) KHÔNG dự đoán nhánh</strong> <em>(phải chèn <code>3 No-op</code> chờ <code>BGE</code> biết kết quả nhảy hay không ở <code>EX</code>)</em>:<ul><li>Dù <code>x ≥ 0</code> hay <code>x &lt; 0</code>, lệnh <code>102</code> cũng hoàn tất rất chậm vì tốn <strong>3 chu kỳ trống (<code>No-op</code>)</strong> ngay sau lệnh <code>BGE</code> (<code>100</code>)!</li><li>Nhánh <code>x &lt; 0</code> (<em>not taken</em>): <code>BGE</code> (<code>t0..t3</code>) → <code>3 NOP</code> (<code>t1..t3</code>) → <code>SUB</code> (<code>t4..t7</code>) → <code>STORE</code> (<code>t5..t8</code>) ⇒ <strong><code>9</code> chu kỳ</strong>.</li></ul></li><li><strong>(b) CÓ dự đoán nhánh — luôn đoán <em>NOT taken</em>:</strong><ul><li>Nạp thẳng <code>101: SUB</code> ở <code>t1</code>, <code>102: STORE</code> ở <code>t2</code> mà <strong>không chèn <code>NOP</code>!</strong></li><li><strong>Nếu đoán ĐÚNG (<code>x &lt; 0</code> — NOT taken):</strong> <code>BGE</code> (<code>t0..t3</code>), <code>SUB</code> (<code>t1..t4</code>), <code>STORE</code> (<code>t2..t5</code>) ⇒ chỉ <strong><code>6</code> chu kỳ</strong> <em>(nhanh hơn <code>3</code> chu kỳ — <strong>giảm 33%</strong>!)</em></li><li><strong>Nếu đoán SAI (<code>x ≥ 0</code> — TAKEN):</strong> đến cuối <strong><code>t2</code></strong> (<code>EX</code> của <code>BGE</code>) mới phát hiện cần nhảy tới <code>102</code> → <strong><code>flush</code> (hủy bỏ)</strong> lệnh <code>SUB</code> đang chạy sai → nạp lại <code>102: STORE</code> ở <code>t3</code> (<code>t3..t6</code>) ⇒ <strong><code>7</code> chu kỳ</strong> <em>(vẫn nhanh hơn <strong>2 chu kỳ</strong> so với chèn <code>3 No-op</code>!)</em>.</li></ul></li><li><strong>Kết luận:</strong> Trong ví dụ <code>abs(x)</code>, <strong>có dự đoán nhánh LUÔN thắng ở cả 2 trường hợp</strong> (<code>6</code> hoặc <code>7</code> chu kỳ so với <code>9</code> chu kỳ)!</li></ul>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" title="Đóng (Esc)">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('themeToggle');
+      function sync(){ btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀ Sáng' : '🌙 Tối'; }
+      sync();
+      btn.addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ck1_theme', next);
+        sync();
+      });
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+      document.querySelectorAll('main figure img').forEach(function(img){
+        img.title = 'Bấm để phóng to';
+        img.addEventListener('click', function(){
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      function closeLb(){ lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+      function highlightHash(){
+        var rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        var id = decodeURIComponent(rawHash.slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        document.querySelectorAll('.jump-highlight, .jump-highlight-block').forEach(function(n){
+          n.classList.remove('jump-highlight', 'jump-highlight-block');
+        });
+        // Smooth scroll to heading leaving breathing room below sticky bar
+        setTimeout(function(){
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          void el.offsetWidth;
+          el.classList.add('jump-highlight');
+          var stopTag = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 99;
+          var sib = el.nextElementSibling;
+          var count = 0;
+          while (sib && count < 4) {
+            if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName[1]) <= stopTag) break;
+            sib.classList.add('jump-highlight-block');
+            sib = sib.nextElementSibling;
+            count++;
+          }
+        }, 60);
+      }
+      window.addEventListener('hashchange', highlightHash);
+      if (window.location.hash) highlightHash();
+    })();
+  </script>
+</body>
+</html>

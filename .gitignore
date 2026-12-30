@@ -19,3 +19,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Large copyrighted textbooks (do not push to GitHub)
+Thiết kế luận lí số/Principles_of_digital_design_0957-Daniel Gajski.pdf
