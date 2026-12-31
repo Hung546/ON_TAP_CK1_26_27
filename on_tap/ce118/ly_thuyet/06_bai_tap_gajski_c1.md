@@ -286,6 +286,10 @@
 | `s6` | `s3 / 0` | `s7 / 1` | `(0, 1)` |
 | `s7` | `s3 / 0` | `s7 / 1` | `(0, 1)` |
 
+- **Xem nhanh bằng Implication Table hình tam giác *(cho bạn thích kẻ bảng gạch `X` — ra đúng y hệt `4` nhóm!)*:**
+
+![Implication Table hình tam giác cho Gajski 6.12](../hinh/implication_gajski_6_12.png)
+
 - **Bước 1 — Phân hoạch `P0` (gom theo cặp ngõ ra `(Y|x=0, Y|x=1)`):**
   - Nhóm **`A = {s0}`** vì ngõ ra = `(1, 0)`.
   - Nhóm **`B = {s1, s2, s3}`** vì ngõ ra = `(0, 0)`.
@@ -376,7 +380,11 @@
     - `G2 = {s5}`: chỉ 1 trạng thái → giữ nguyên.
     - ⇒ `P2 = P1` → **DỪNG!**
 
-- **(b) Cách 2 — Implication Table (liệt kê ĐỦ toàn bộ `15` cặp không thứ tự):**
+- **(b) Cách 2 — Implication Table (bảng tam giác gạch `X` trực quan):**
+
+![Implication Table hình tam giác cho Gajski 6.13](../hinh/implication_gajski_6_13.png)
+
+  *Chi tiết kiểm tra từng ô (đủ toàn bộ `15` cặp không thứ tự):*
 
 | Cặp | So ngõ ra | Cặp kéo theo *(bỏ cặp trùng chính nó hoặc `(si, si)`)* | Vòng 1 | Vòng 2 | Kết luận |
 | :---: | :---: | :--- | :---: | :---: | :---: |
