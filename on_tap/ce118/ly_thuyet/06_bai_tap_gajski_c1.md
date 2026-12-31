@@ -59,22 +59,34 @@
 
 - **Cách đọc mạch:** 4 D-FF mắc nối tiếp dịch sang phải, nhưng **chân `D` đầu tiên (`Q3`) lấy ngược từ `Q0'`**, và có chân `Reset` tích cực mức thấp (`0` → `0000`).
   - Phương trình trạng thái kế tiếp: **`Q3+ = Q0'`** | **`Q2+ = Q3`** | **`Q1+ = Q2`** | **`Q0+ = Q1`**.
-- **(a) Bảng trạng thái *(vòng chính bắt đầu sau khi `Reset` về `0000`)*:**
+- **(a) Bảng trạng thái đầy đủ *(liệt kê hết từ `0000` đến `1111` — đủ `16` dòng, không bao giờ sợ sót!)*:**
+  - *Cách tính từng dòng:* lấy bit cuối **`Q0` đảo ngược** đặt lên đầu (`Q3+ = Q0'`), rồi **dịch 3 bit `Q3 Q2 Q1` sang phải** (`Q2+ Q1+ Q0+ = Q3 Q2 Q1`).
 
-| Hiện tại `Q3 Q2 Q1 Q0` | Kế tiếp `Q3+ Q2+ Q1+ Q0+` |
-| :---: | :---: |
-| `0000` | `1000` |
-| `1000` | `1100` |
-| `1100` | `1110` |
-| `1110` | `1111` |
-| `1111` | `0111` |
-| `0111` | `0011` |
-| `0011` | `0001` |
-| `0001` | `0000` |
+| Hiện tại `Q3 Q2 Q1 Q0` | Kế tiếp `Q3+ Q2+ Q1+ Q0+` | Thuộc vòng nào? |
+| :---: | :---: | :--- |
+| `0000` | `1000` | **Vòng chính** *(bắt đầu từ `Reset`)* |
+| `0001` | `0000` | **Vòng chính** |
+| `0010` | `1001` | Vòng phụ *(không chạm khi `Reset`)* |
+| `0011` | `0001` | **Vòng chính** |
+| `0100` | `1010` | Vòng phụ |
+| `0101` | `0010` | Vòng phụ |
+| `0110` | `1011` | Vòng phụ |
+| `0111` | `0011` | **Vòng chính** |
+| `1000` | `1100` | **Vòng chính** |
+| `1001` | `0100` | Vòng phụ |
+| `1010` | `1101` | Vòng phụ |
+| `1011` | `0101` | Vòng phụ |
+| `1100` | `1110` | **Vòng chính** |
+| `1101` | `0110` | Vòng phụ |
+| `1110` | `1111` | **Vòng chính** |
+| `1111` | `0111` | **Vòng chính** |
 
-- **(b) Giản đồ trạng thái & chức năng:**
-  - Chu trình khép kín **8 trạng thái**: **`0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000`**.
-  - Đây là **Bộ đếm Johnson (twisted-ring counter) `4-bit` — modulo `8`** *(8 trạng thái chính, không giống bộ đếm nhị phân 16 trạng thái)*.
+- **(b) Giản đồ trạng thái & chức năng *(lần theo bảng trên sẽ thấy tự tách thành 2 vòng kín riêng biệt!)*:**
+  - **Vòng chính *(sau khi `Reset` về `0000` — `8` trạng thái)*:**
+    **`0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000`**
+  - **Vòng phụ *(nếu bị nhiễu nhảy nhầm vào `8` trạng thái còn lại)*:**
+    `0010 → 1001 → 0100 → 1010 → 1101 → 0110 → 1011 → 0101 → 0010`
+  - **Kết luận:** Đây là **Bộ đếm Johnson (twisted-ring counter) `4-bit` — modulo `8`**.
 
 ---
 
