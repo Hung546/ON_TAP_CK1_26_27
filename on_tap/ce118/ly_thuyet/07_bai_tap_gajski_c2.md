@@ -82,11 +82,14 @@
 | `13` (`1101`) | `15` (`1111`) |
 | `15` (`1111`) | `1` (`0001`) |
 
-- **Phương trình `D-FF` rút gọn** *(đã kiểm chứng khớp cả 6/6 trạng thái bằng Python!)*:
+- **Bìa K 4×4 khoanh màu & phương trình `D-FF` *(đã kiểm chứng khớp cả 6/6 trạng thái bằng Python!)*:**
+
+![Bìa K 4x4 khoanh màu cho Gajski 7.12: D3, D2, D1, D0](../hinh/kmap_gajski_7_12.png)
+
   - **`D3 = Q2 Q1' + Q3 Q2'`**
-  - **`D2 = Q3' Q2' + Q3 (Q2 ⊕ Q1)`**
+  - **`D2 = Q3' Q2' + Q3 Q2' Q1 + Q3 Q2 Q1'`** *(viết gọn: `Q3' Q2' + Q3 (Q2 ⊕ Q1)`)*
   - **`D1 = Q3 Q1'`**
-  - **`D0 = 1`** *(nhận xét cực thông minh: cả 6 số đều LẺ nên `Q0` luôn bằng `1`!)*
+  - **`D0 = 1`** *(vòng xanh lá gom hết 16 ô — vì cả 6 số đều LẺ nên `Q0` luôn bằng `1`!)*
 
 ---
 

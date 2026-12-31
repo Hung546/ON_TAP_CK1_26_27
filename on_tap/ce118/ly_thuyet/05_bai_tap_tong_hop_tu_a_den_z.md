@@ -81,20 +81,16 @@ Nhắc lại quy tắc lấy `D` và `J, K` từ cặp **`Q → Q+`**:
 | `11` *(bỏ)* | `0` | `XX` | `X` | `X X` | `X X` | `X X` |
 | `11` *(bỏ)* | `1` | `XX` | `X` | `X X` | `X X` | `X X` |
 
-#### Bước 4 — Rút gọn biểu thức bằng bìa K-map *(tận dụng hàng `11 = X X`!)*
-Nhớ thứ tự hàng mã Gray: **`00 → 01 → 11 → 10`** (hàng `10` nằm cạnh hàng `11`, không nằm cạnh `01`).
-1. **Cho `D-FF`:** *(nhìn hình Bước 4–5 ở trên để thấy đúng các ô!)*
-   - **`D1`:** ô `1` nằm ở `(01, En=1)` *(gom chung với ô `X` ở `(11, En=1)` → ra **`Q0 En`**)* và `(10, En=0)` *(gom chung với ô `X` ở `(11, En=0)` → ra **`Q1 En'`**)*.
-     ⇒ **`D1 = Q1 En' + Q0 En`**
-   - **`D0`:** ô `1` nằm ở `(01, En=0)` *(gom với `(11, En=0)` → **`Q0 En'`**)* và `(00, En=1)` *(đứng một mình → **`Q1' Q0' En`**)*.
-     ⇒ **`D0 = Q0 En' + Q1' Q0' En`**
-2. **Cho `JK-FF`:** *(cực dễ vì cột `0` và cột `1` đầy ô `X`!)*
-   - **`J1`:** có `0` ở `(00,0)`, `(00,1)`, `(01,0)` và `1` ở `(01,1)` *(còn lại là `X`)* ⇒ **`J1 = Q0 En`**
-   - **`K1`:** có `0` ở `(10,0)` và `1` ở `(10,1)` *(còn lại toàn `X`!)* ⇒ **`K1 = En`**
-   - **`J0`:** có `0` ở `(00,0)`, `(10,0)`, `(10,1)` và `1` ở `(00,1)` *(còn lại là `X`)* ⇒ **`J0 = Q1' En`**
-   - **`K0`:** có `0` ở `(01,0)` và `1` ở `(01,1)` *(còn lại toàn `X`!)* ⇒ **`K0 = En`**
-3. **Ngõ ra Mealy `Y`:**
-   - Chỉ có duy nhất `1` ở `(10, En=1)` *(gom chung với ô `X` ở `(11, En=1)`)* ⇒ **`Y = Q1 En`**.
+#### Bước 4 — Rút gọn biểu thức bằng bìa K-map khoanh màu *(so sánh `D-FF` vs `JK-FF`, tận dụng hàng `11 = X X`!)*
+Nhớ: dù chọn `D-FF` hay `JK-FF` thì bài này vẫn chỉ dùng **`2` Flip-Flop** (`FF1` lưu `Q1`, `FF0` lưu `Q0`):
+- **Cách 1 — Dùng `D-FF`:** mỗi con FF có `1` chân vào ⇒ vẽ bìa cho **`D1, D0`** *(cộng bìa `Y`)*.
+- **Cách 2 — Dùng `JK-FF`:** mỗi con FF có `2` chân vào ⇒ vẽ bìa cho **`J1, K1, J0, K0`**.
+- **Nhìn màu là đọc được công thức ngay!** *(mỗi khung khoanh màu khớp đúng với hạng tử cùng màu phía trên bìa!)*
+
+![Đầy đủ 7 bìa K khoanh màu cho D1, D0, Y và J1, K1, J0, K0](../hinh/kmap_capstone_c01_all7.png)
+
+- **Cách 1 — `D-FF` + ngõ ra `Y`:** **`D1 = Q0 En + Q1 En'`** | **`D0 = Q0 En' + Q1' Q0' En`** | **`Y = Q1 En`**.
+- **Cách 2 — `JK-FF` *(gọn hơn hẳn!)*:** **`J1 = Q0 En`** | **`K1 = En`** | **`J0 = Q1' En`** | **`K0 = En`** *(chú ý `K1` và `K0` khoanh trọn cột `En = 1` gồm `4` ô!)*.
 
 #### Bước 5 — Kết luận & kiểm tra định thời
 - **`D-FF` vs `JK-FF`:** `D-FF` dễ hiểu, chỉ 1 dây/FF; nhưng **`JK-FF`** ở bài này **tối ưu hơn nhiều** (cả `K1` và `K0` đều nối thẳng vào `En`, gần như không tốn cổng logic!).

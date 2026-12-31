@@ -41,17 +41,14 @@
 
 ## Bài 6.7 — Suy ra phương trình đặc trưng 4 loại Flip-Flop bằng bìa K-map
 - **Đề bài:** Từ bảng đặc trưng của 4 loại Flip-Flop (`SR`, `JK`, `D`, `T`), dùng bìa Karnaugh suy ra phương trình `Q+ = Q(t+1)`.
-- **Giải từng loại (hàng `Q`, cột là đầu vào):**
-  1. **D-FF:** `D = 0 → Q+ = 0`; `D = 1 → Q+ = 1` ⇒ **`Q+ = D`**.
-  2. **T-FF:** `(T=0, Q=0)→0`; `(0,1)→1`; `(1,0)→1`; `(1,1)→0` ⇒ **`Q+ = T'Q + TQ' = T ⊕ Q`**.
-  3. **SR-FF** *(cấm `SR = 11` nên điền `X` ở `SR = 11`!)*:
-     - Các ô `Q+ = 1`: `(S=1, R=0, Q=0)`, `(1, 0, 1)`, `(0, 0, 1)` + don't care `(1, 1, 0)`, `(1, 1, 1)`.
-     - Gom 4 ô `S = 1` ⇒ `S`; gom 2 ô `R=0, Q=1` ⇒ `R'Q`.
-     - Kết quả: **`Q+ = S + R'Q`** *(kèm điều kiện cấm `SR = 0`)*.
-  4. **JK-FF:**
-     - Các ô `Q+ = 1`: `(J=1, K=0, Q=0)`, `(1, 1, 0)`, `(0, 0, 1)`, `(1, 0, 1)`.
-     - Gom `(J=1, Q=0)` ⇒ `JQ'`; gom `(K=0, Q=1)` ⇒ `K'Q`.
-     - Kết quả: **`Q+ = JQ' + K'Q`**.
+
+![Bìa K khoanh màu cho phương trình đặc trưng D, T, SR, JK](../hinh/kmap_gajski_6_7.png)
+
+*Cách đọc hình:* Khung khoanh màu nào ứng đúng với hạng tử cùng màu trong công thức phía trên *(chú ý vòng tím `R'Q` ở `SR` và vòng đỏ `K'Q` ở `JK` **cuộn vòng** nối 2 mép trái–phải!)*.
+- **D-FF:** `Q+ = D`
+- **T-FF:** `Q+ = T'Q + TQ' = T ⊕ Q`
+- **SR-FF:** `Q+ = S + R'Q` *(cấm `SR = 11` nên để `X`)*
+- **JK-FF:** `Q+ = JQ' + K'Q`
 
 ---
 
@@ -232,7 +229,10 @@
 - **(b) Rút gọn trạng thái:** Cả 4 trạng thái **đã tối thiểu** (`s3` khác output `Y=1`; `s0, s1, s2` cần số lượng bit `1` khác nhau để tới `s3` → không gộp được cặp nào!).
 - **(c) Mã hóa trạng thái (chọn mã Gray để giảm logic):**
   - **`s0 = 00`** | **`s1 = 01`** | **`s2 = 11`** | **`s3 = 10`** *(lợi thế: `Y = Q1 Q0'` chỉ 1 cổng AND!)*.
-- **(d) Phương trình `D-FF` *(đã kiểm chứng khớp cả 8/8 dòng bằng Python!)*:**
+- **(d) Bìa K khoanh màu & phương trình `D-FF` *(đã kiểm chứng khớp cả 8/8 dòng bằng Python!)*:**
+
+![Bìa K khoanh màu cho Gajski 6.19: D1, D0, Y](../hinh/kmap_gajski_6_19.png)
+
   - **`D1 = Q1 Q0' + Q1 X' + Q0 X`**
   - **`D0 = Q1' Q0 + Q1' X + Q0 X'`**
   - **`Y  = Q1 Q0'`**
