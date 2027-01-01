@@ -72,12 +72,12 @@ $$\text{Jitter} = \max_i |t_{\text{actual},i} - t_{\text{ideal},i}|$$
 | :--- | :--- | :---: |
 | **Cận trên nhánh rẽ** | Phần chung `3 ms` + đúng 1 nhánh (`4` hoặc `7 ms`) → cận trên $= 3 + \max(4,7) = \mathbf{10\text{ ms}}$ | Đề A câu 17 |
 | **Jitter** | Bắt đầu `0, 11, 19, 30` so với lý tưởng `0, 10, 20, 30` → lệch `0, 1, 1, 0` → max = **`1 ms`** | Đề A câu 21 |
-| **Đáp ứng bị ngắt** | Cần `6 ms`, bị ngắt `3 ms`, hạn `8 ms` → $R = 9\text{ ms}$ → **trễ `1 ms`** | Đề A câu 22 |
+| **Đáp ứng bị ngắt** | Cần `6 ms`, bị ngắt `3 ms` *(nếu chạy ngay khi phát hành)*, hạn `8 ms` → $R = 9\text{ ms}$ → **trễ `1 ms`** | Đề A câu 22 |
 | **Phần trăm CPU** | Hàm chạy `40` lần/s, mỗi lần `3 ms` → $40 \times 3 = 120\text{ ms/s} = \mathbf{12\%}$ | Đề B câu 18 |
 | **Semaphore đếm** | `3` tác vụ dùng chung `2` bộ đệm giống nhau → **Semaphore đếm khởi tạo `2`** | Đề A câu 23 |
 | **Tránh deadlock 2 khóa** | Mọi tác vụ lấy khóa theo **cùng thứ tự toàn cục** (luôn `K1` trước `K2`) | Đề B câu 19 |
-| **Chờ sự kiện (ready ≠ running)** | Sự kiện đến lúc `12 ms` nhưng tác vụ vẫn có thể chạy trễ hơn vì **tác vụ ưu tiên cao hơn đang giữ CPU** | Đề B câu 20 |
-| **Đánh thức theo mốc cố định** | Mốc cách nhau `25 ms`, bắt đầu đúng mốc và chạy `7 ms` → còn chờ $25 - 7 = \mathbf{18\text{ ms}}$ | Đề B câu 23 |
+| **Chờ sự kiện (ready ≠ running)** | Giới hạn chờ `30 ms`; sự kiện đến lúc `12 ms` nhưng tác vụ vẫn có thể chạy trễ hơn vì **tác vụ ưu tiên cao hơn đang giữ CPU** | Đề B câu 20 |
+| **Đánh thức theo mốc cố định** | Mốc cách nhau `25 ms`, bắt đầu đúng mốc và chạy `7 ms` *(nếu không bị gián đoạn)* → còn chờ $25 - 7 = \mathbf{18\text{ ms}}$ | Đề B câu 23 |
 
 ---
 

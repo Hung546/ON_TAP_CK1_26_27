@@ -68,11 +68,14 @@ $$\text{Dải áp cảm biến} \subset \text{Dải áp ADC (vd: } 0{,}2\text{�
 
 ### 1.5. 5 kiến thức nền rất hay ra trắc nghiệm *(có hình cho người mới)* ★
 
-**A. Lưu trữ khi tắt điện (`Đề A câu 5`):**
+**A. Lưu trữ khi tắt điện (Đề A câu 5):**
+> *Đề gốc (Đề A câu 5):* "Cần giữ mã nhận dạng khi tháo pin, mỗi năm chỉ ghi một lần. Chọn nơi lưu nào?" → Đáp án: **`Flash`**.
 - **SRAM / Cache / Thanh ghi CPU:** giống **bàn làm việc** — làm nhanh, nhưng **tắt điện (tháo pin) là mất sạch**.
 - **Flash:** giống **sổ tay ghi chép** — **tắt điện vẫn còn**, rất hợp để lưu **mã nhận dạng (ID)** hay firmware (chỉ thỉnh thoảng mới ghi lại).
 
-**B. Chống dội nút nhấn (`Đề A câu 2`) & Đọc bit GPIO (`Đề B câu 3`):**
+**B. Chống dội nút nhấn (Đề A câu 2) & Đọc bit GPIO (Đề B câu 3):**
+> *Đề gốc (Đề A câu 2):* "Nút nhấn tạo nhiều cạnh trong 4 ms. Mỗi lần nhấn ổn định ít nhất 80 ms. Cách nào lọc được dội?" → Đáp án: **Chờ mức ổn định `8 ms` rồi ghi nhận một lần**.
+> *Đề gốc (Đề B câu 3):* "Cổng GPIO có giá trị nhị phân `10110010`. Đánh số từ bit 0 ở bên phải. Những chân nào đang ở mức cao?" → Đáp án: **`1, 4, 5, 7`**.
 - Khi bạn bấm 1 nút thật, lá kim loại bên trong bị **rung (nảy) vài mili-giây** nên tín hiệu nhảy `0–1–0–1` liên tục (*dội nút*). Cách chữa: **chờ qua lúc rung rồi mới đọc 1 lần** (chọn thời gian chờ nằm **giữa** *lúc dội* và *lúc bạn giữ tay*).
 - Thanh ghi `8-bit` giống **8 bóng đèn xếp hàng**: **luôn đánh số từ PHẢI sang TRÁI bắt đầu bằng `bit 0`**. Ô nào là `1` thì chân đó đang **bật (mức CAO)**.
 
@@ -82,15 +85,24 @@ $$\text{Dải áp cảm biến} \subset \text{Dải áp ADC (vd: } 0{,}2\text{�
 - Nút dội `4 ms`, giữ tay ≥ `80 ms` → chờ ổn định **`8 ms`** (nằm giữa `4` và `80`).
 - Giá trị GPIO `10110010` → đèn sáng (`1`) ở chân **`1, 4, 5, 7`**.
 
-**C. Vì sao đọc định kỳ (`polling`) dễ bỏ sót xung ngắn? (`Đề A câu 6`):**
+**C. Vì sao đọc định kỳ (`polling`) dễ bỏ sót xung ngắn? (Đề A câu 6):**
+> *Đề gốc (Đề A câu 6):* "Một cảm biến chỉ phát xung dài 40 µs. Đọc chân mỗi 1 ms có rủi ro gì nếu không có mạch chốt?" → Đáp án: **Xung nằm trọn giữa hai lần đọc**.
 - **Polling** = cứ vài mili-giây MCU mới "liếc nhìn" chân cảm biến một lần. Nếu xung bật–tắt **quá nhanh**, nó lọt gọn giữa 2 lần liếc nhìn → **mất trắng**!
 
 ![Xung ngắn 40 micro giây lọt giữa 2 lần đọc polling 1 ms](../hinh/beginner_cd01_polling_miss.png)
 
 *Cách chữa:* dùng **bộ đếm / mạch chốt phần cứng** (luôn "canh" sẵn ở chân chip nên không sót xung).
 
-**D. Phát hiện rút / mất cảm biến (`Đề B câu 5`):**
-- Dữ liệu bình thường cách nhau tối đa `15 ms`, đề yêu cầu báo lỗi trong `25 ms` → chọn ngưỡng im lặng ở **giữa**: **`20 ms`** (đủ lâu để không báo nhầm, đủ nhanh để kịp `25 ms`).
+**D. Phát hiện rút / mất cảm biến (Đề B câu 5):**
+> *Đề gốc (Đề B câu 5):* "Muốn nhận biết lỗi cảm biến bị rút khi dữ liệu hợp lệ luôn đến cách nhau tối đa 15 ms. Chọn cách nào nếu cần báo trong 25 ms kể từ mẫu cuối?"
+> - A. Báo sau 10 ms im lặng *(sai: báo nhầm khi cảm biến còn bình thường)*
+> - B. Chỉ báo khi số đo bằng 0 *(sai: số 0 có thể là giá trị hợp lệ hoặc giữ nguyên giá trị cũ)*
+> - **C. Báo khi im lặng đủ 20 ms** *(đúng)*
+> - D. Báo sau 30 ms im lặng *(sai: vượt hạn 25 ms kể từ mẫu cuối)*
+
+![Trục thời gian chọn ngưỡng im lặng phát hiện rút hoặc mất cảm biến](../hinh/beginner_cd01_sensor_timeout.png)
+
+*Chốt nhớ:* Bấm `t = 0` **ngay lúc nhận mẫu hợp lệ cuối cùng** → **`sàn = 15 ms`** (bình thường vẫn im được tới `15 ms`), **`trần = 25 ms`** (hạn chót phải báo kể từ mẫu cuối) → chọn **`20 ms`** ở giữa (không báo nhầm, vẫn kịp hạn).
 
 ---
 

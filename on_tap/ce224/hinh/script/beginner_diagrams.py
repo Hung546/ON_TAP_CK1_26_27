@@ -209,8 +209,77 @@ def make_timer_concept_pure():
     print(f'Saved {out}')
 
 
+def make_sensor_timeout():
+    """Clear timeline diagram for Đề B câu 5: detecting unplugged sensor within 25 ms from last valid sample."""
+    fig, ax = plt.subplots(figsize=(10.4, 4.35), dpi=160)
+    fig.patch.set_facecolor('white')
+    ax.set_facecolor('#FAFBFD')
+
+    # Shaded bands strictly above/around the axis
+    ax.fill_between([0, 15],  -0.28, 0.92, color=BLUE_BG,  alpha=0.80, zorder=1)
+    ax.fill_between([15, 25], -0.28, 0.92, color=GREEN_BG, alpha=0.88, zorder=1)
+    ax.fill_between([25, 33], -0.28, 0.92, color=RED_BG,   alpha=0.80, zorder=1)
+
+    # Main horizontal timeline axis at y = 0.0
+    ax.annotate('', xy=(33.4, 0), xytext=(-0.8, 0),
+                arrowprops=dict(arrowstyle='->', color=DARK, lw=2.3), zorder=3)
+
+    # Region labels inside upper part of each band (completely unobstructed!)
+    ax.text(7.5,  0.50, 'CÒN CÓ THỂ SỐNG\n(bình thường vẫn im tối đa 15 ms)',
+            ha='center', va='center', fontsize=8.0, fontweight='bold', color=BLUE)
+    ax.text(20.0, 0.50, 'VÙNG AN TOÀN\n(chọn ngưỡng ở đây)',
+            ha='center', va='center', fontsize=8.0, fontweight='bold', color=GREEN)
+    ax.text(29.0, 0.50, 'TRỄ HẠN!\n(quá 25 ms)',
+            ha='center', va='center', fontsize=8.0, fontweight='bold', color=RED)
+
+    # Key vertical markers
+    markers = [
+        (0,  DARK, 2.2, '-',  't = 0 ms\n(mẫu cuối)'),
+        (15, BLUE, 2.0, '--', '15 ms\n(SÀN)'),
+        (25, RED,  2.0, '--', '25 ms\n(TRẦN / hạn)'),
+    ]
+    for x, col, lw, ls, txt in markers:
+        ax.plot([x, x], [-0.28, 1.00], color=col, lw=lw, ls=ls, zorder=2)
+        ax.text(x, -0.36, txt, ha='center', va='top', fontsize=8.0, fontweight='bold', color=col)
+
+    # Dot for last valid sample at t=0
+    ax.plot(0, 0, 'o', color=DARK, markersize=10, zorder=5)
+
+    # Overall span bracket from 0 to 25 ms (deadline from last sample)
+    ax.annotate('', xy=(25, 1.08), xytext=(0, 1.08),
+                arrowprops=dict(arrowstyle='<->', color=DARK, lw=1.6), zorder=4)
+    ax.text(12.5, 1.16, 'Hạn chót: tối đa 25 ms kể từ mẫu cuối',
+            ha='center', va='bottom', fontsize=8.4, fontweight='bold', color=DARK)
+
+    # Candidate choices below the axis — staggered cleanly so ZERO lines cross text!
+    choices = [
+        (10,  8.5, -1.04, RED,   RED_BG,   '10 ms: BÁO NHẦM\n(cảm biến chưa kịp gửi tiếp)'),
+        (20, 20.0, -1.52, GREEN, GREEN_BG, '20 ms: CHỌN ✓\n(không báo nhầm, kịp trước 25 ms)'),
+        (30, 30.0, -1.04, RED,   RED_BG,   '30 ms: QUÁ HẠN\n(vượt mốc 25 ms kể từ mẫu cuối)'),
+    ]
+    for xdot, xbox, ybox, col, bg, txt in choices:
+        ax.plot(xdot, 0, 'o', color=col, markersize=9.5, zorder=6)
+        ax.annotate(txt, xy=(xdot, -0.04), xytext=(xbox, ybox),
+                    ha='center', va='top', fontsize=7.9, fontweight='bold', color=col,
+                    bbox=dict(boxstyle='round,pad=0.30', fc=bg, ec=col, lw=1.45),
+                    arrowprops=dict(arrowstyle='->', color=col, lw=1.6), zorder=7)
+
+    ax.set_xlim(-2.1, 34.4)
+    ax.set_ylim(-2.12, 1.56)
+    ax.axis('off')
+    ax.set_title('Đề B câu 5: Chọn ngưỡng im lặng phát hiện rút / mất cảm biến (vạch từ t = 0: mẫu hợp lệ cuối cùng)',
+                 fontsize=10.4, fontweight='bold', color=DARK, pad=10)
+
+    plt.tight_layout(pad=0.45)
+    out = os.path.join(OUT, 'beginner_cd01_sensor_timeout.png')
+    plt.savefig(out, dpi=160, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+    print(f'Saved {out}')
+
+
 if __name__ == '__main__':
     make_debounce_gpio()
     make_polling_miss()
     make_adc_concept_pure()
     make_timer_concept_pure()
+    make_sensor_timeout()

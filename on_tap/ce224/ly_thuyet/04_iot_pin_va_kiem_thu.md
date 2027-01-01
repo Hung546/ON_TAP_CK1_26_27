@@ -92,7 +92,7 @@ $$t_{\text{ideal}}(\text{giờ}) = \frac{\text{capacity (mAh)}}{I_{\text{avg}} \
 
 ### 11.5. Dạng câu trong Đề A & Đề B
 - **Đề A câu 28:** `20 mA` (`1 s`) + `2 mA` (`9 s`) → $(20 + 18)/10 = \mathbf{3{,}8\text{ mA}}$.
-- **Đề B câu 1:** Pin `240 mAh`, chạy `48 h` → $I_{\text{avg,max}} = 240 / 48 = \mathbf{5\text{ mA}}$.
+- **Đề B câu 1:** Pin lý tưởng `240 mAh`, chạy `48 h` → $I_{\text{avg,max}} = 240 / 48 = \mathbf{5\text{ mA}}$.
 
 ---
 
